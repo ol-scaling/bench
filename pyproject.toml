@@ -1,0 +1,14 @@
+[project]
+name = "online-rnn-bench"
+version = "0.1.0"
+description = "Online learning algorithms for recurrent nets and transformers, scored by prequential code length on one byte stream."
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.6.0",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
