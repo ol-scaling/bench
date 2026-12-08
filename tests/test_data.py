@@ -24,7 +24,7 @@ def test_blocks_of_any_size_return_the_stream_once(datadir, sizes):
         xs.append(x)
         ys.append(y)
         pos, i = pos + n, i + 1
-    raw = torch.from_numpy(np.array(s.bytes[s.start:pos + 1], dtype=np.int64))
+    raw = torch.from_numpy(np.fromfile(s.path, dtype=np.uint8)[s.start:pos + 1].astype(np.int64))
     assert torch.equal(torch.cat(xs), raw[:-1])                            # inputs: every byte once, in order
     assert torch.equal(torch.cat(ys), raw[1:])                             # targets: every later byte once
 

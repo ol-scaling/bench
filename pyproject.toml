@@ -6,8 +6,13 @@ requires-python = ">=3.12"
 dependencies = [
     "torch==2.6.0",
     "numpy>=1.26",
-    "matplotlib>=3.8",
+    "pyyaml==6.0.2",
+]
+
+[dependency-groups]
+dev = [                                    # installed by `uv sync` unless --no-dev
     "pytest>=8",
+    "matplotlib>=3.8",                     # bench.py --plot only
 ]
 
 [tool.pytest.ini_options]

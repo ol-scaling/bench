@@ -1,0 +1,10 @@
+# One-layer tanh RNN with 256 units, trained fully online by UORO (a rank-one, unbiased estimate of RTRL's gradient).
+algo:
+  name: uoro
+  net: {name: rnn, hidden: 256, cell: tanh}
+  next_n: 1          # bytes per update
+  optimizer:
+    name: adamw
+    lr: 1e-3
+    betas: [0.9, 0.999]
+    clip: 1.0

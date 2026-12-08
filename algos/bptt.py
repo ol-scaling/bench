@@ -1,6 +1,4 @@
-"""RNN, trained by truncated backpropagation through time.
-
-algo: next_n = n bytes per update; T = how many steps back the gradient reaches (T >= n; default n).
+"""A recurrent net (models/), trained by truncated backpropagation through time.
 
 Each update runs the RNN, with autograd on, over the last T bytes: the T - n bytes kept from before, then the n new ones,
 starting from the hidden state kept from just before those T bytes (no gradient flows into it). The n new bytes are
@@ -11,19 +9,22 @@ Carried between updates: the last T - n bytes and the hidden state before them (
 """
 import torch
 import torch.nn.functional as F
-import model as M
-import optim
+import models
+import optimizers
+from .base import Algorithm
 
 
-class Algo:
-    def __init__(self, model, cfg):
-        a = cfg['algo']
-        self.model, self.n = model, a['next_n']
-        self.T = a.get('T', self.n)
-        assert self.T >= self.n, 'T must be at least next_n'
-        self.opt = optim.Opt(model.parameters(), cfg['opt'])
-        self.past_h = model.h0()                                           # (n_hidden,) state before past_x[0]
-        self.past_x = torch.zeros(0, dtype=torch.long, device=self.past_h.device)  # the last T - n bytes seen
+class BPTT(Algorithm):
+    def __init__(self, device: str, *, net: dict, next_n: int, optimizer: dict, T: int | None = None):
+        """net: a recurrent net's name and arguments (models/). next_n: bytes per update. optimizer: an optimiser's name and
+        arguments. T: steps the gradient reaches back, at least next_n; None = next_n."""
+        self.model = models.make(models.RecurrentNet, **net).to(device)
+        self.n, self.T = next_n, next_n if T is None else T
+        if self.T < self.n:
+            raise ValueError(f'T ({T}) must be at least next_n ({next_n})')
+        self.optimizer = optimizers.make(self.model.parameters(), **optimizer)
+        self.past_h = self.model.h0()                                      # (n_hidden,) state before past_x[0]
+        self.past_x = torch.zeros(0, dtype=torch.long, device=device)      # the last T - n bytes seen
         self.logits = None
 
     def next_n(self):
@@ -45,27 +46,27 @@ class Algo:
         return self.logits.detach()
 
     def learn(self, y):
-        self.opt.zero_grad()
+        self.optimizer.zero_grad()
         F.cross_entropy(self.logits, y).backward()
-        self.opt.step()
+        self.optimizer.step()
         self.logits = None
+
+    def cost(self):
+        m = self.model
+        fwd = self.T * m.step_flops() + self.n * m.readout_flops()
+        return dict(params=sum(p.numel() for p in m.parameters()),
+                    flops_per_update=3 * fwd + self.optimizer.flops(),    # forward, backward (twice the forward), step
+                    pred_memory=m.n + (self.T - self.n),                   # a hidden state and T - n bytes
+                    learn_memory=self.optimizer.state_numbers())
 
     def state(self):
         return [self.past_x, self.past_h]
 
     def state_dict(self):
-        return dict(opt=self.opt.state_dict(), past_x=self.past_x, past_h=self.past_h)
+        return dict(model=self.model.state_dict(), optimizer=self.optimizer.state_dict(),
+                    past_x=self.past_x, past_h=self.past_h)
 
     def load_state_dict(self, d):
-        self.opt.load_state_dict(d['opt'])
+        self.model.load_state_dict(d['model'])
+        self.optimizer.load_state_dict(d['optimizer'])
         self.past_x, self.past_h = d['past_x'], d['past_h']
-
-
-def cost(cfg):
-    m, a = cfg['model'], cfg['algo']
-    n = a['next_n']
-    T = a.get('T', n)
-    fwd = T * M.rnn_step_flops(m) + n * M.readout_flops(m)
-    return dict(flops_per_update=3 * fwd,                                 # forward + backward (twice the forward)
-                pred_memory=m['n'] + (T - n),                               # a hidden state and T - n bytes
-                learn_memory=optim.state_numbers(cfg['opt'], M.n_params(m)))

@@ -1,35 +1,46 @@
 """Shared helpers. Tests run on CPU in float64 so exact algorithms can be compared to 1e-10."""
-import copy, os, sys
+import json, os, sys
 import pytest
 import torch
+from torch.utils._python_dispatch import TorchDispatchMode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
-import algos, prepare                                                      # noqa: E402
-import model as M                                                          # noqa: E402
-from train import DEFAULTS                                                 # noqa: E402
+import bench, prepare                                                     # noqa: E402
+import settings as cli                                                    # noqa: E402  (the helper below is named settings)
 
-torch.set_default_dtype(torch.float64)
 torch.use_deterministic_algorithms(True)
 
-GPT = dict(arch='gpt', n_layer=2, n_head=2, n_embd=16, context=8)
-RNN = dict(arch='rnn', n=6, cell='tanh')
-GRU = dict(arch='rnn', n=5, cell='gru')
+
+@pytest.fixture(autouse=True)
+def float64():
+    """Every test starts in float64 (train.main sets the run's own precision globally, so it must not leak)."""
+    torch.set_default_dtype(torch.float64)
+
+GPT = dict(name='gpt', n_layer=2, n_head=2, n_embd=16, context=8)
+RNN = dict(name='rnn', hidden=6, cell='tanh')
+GRU = dict(name='rnn', hidden=5, cell='gru')
+SPARSE = dict(name='sparse_rnn', hidden=6, fan_in=2)
 
 
-def cfg(model, algo, lr=1e-2, opt='adamw', **opt_kw):
-    c = copy.deepcopy(DEFAULTS)
-    c['model'], c['algo'] = dict(model), dict(algo)
-    c['opt'] = dict(name=opt, lr=lr, schedule='constant', weight_decay=0.0, clip=0.0, **opt_kw)
-    return c
+def net_id(net):
+    return net.get('cell') or net['name']
 
 
-def build(c, seed=0):
+def settings(algo, net=None, lr=1e-2, betas=(0.9, 0.95), **kw):
+    """Settings through the real parser, as --algo.<path>=<value> flags: the algorithm, its net, its other settings, and
+    plain constant-rate AdamW (the optimiser's defaults: no decay, no clip)."""
+    d = dict(name=algo, **({'net': net} if net else {}), **kw,
+             optimizer=dict(name='adamw', lr=lr, betas=list(betas)))
+    return cli.parse([f'--algo.{k}={json.dumps(v)}' for k, v in bench.flat(d).items()])
+
+
+def build(args, seed=0):
     torch.manual_seed(seed)
-    m = M.make(c['model']).double()
-    return m, algos.make(m, c)
+    a = cli.build(args)
+    return a.model, a
 
 
 def run_stream(algo, stream):
@@ -46,6 +57,27 @@ def run_stream(algo, stream):
         ys.append(y)
         pos += n
     return torch.cat(out), torch.cat(ys)
+
+
+class Elementwise(TorchDispatchMode):
+    """Counts elementwise work as optimizers/base.py defines it: one per element an elementwise op writes, one per
+    element a reduction reads; a foreach op counts the same over each tensor of its list. (Matrix multiplies are left to
+    torch's FlopCounterMode.)"""
+    REDUCTIONS = {torch.ops.aten.linalg_vector_norm.default, torch.ops.aten.sum.default, torch.ops.aten.sum.dim_IntList}
+
+    def __init__(self):
+        super().__init__()
+        self.n = 0
+
+    def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+        out = func(*args, **(kwargs or {}))
+        if func.__name__.startswith('_foreach_'):
+            self.n += sum(t.numel() for t in args[0])
+        elif torch.Tag.pointwise in func.tags:
+            self.n += out.numel()
+        elif func in self.REDUCTIONS:
+            self.n += args[0].numel()
+        return out
 
 
 def random_bytes(n, seed=0, vocab=256):
