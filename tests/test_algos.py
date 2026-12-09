@@ -32,8 +32,12 @@ SETTINGS = [  # (algorithm, net, its other settings)
     ('uoro', RNN, dict(next_n=1)),
     ('uoro', GRU, dict(next_n=3)),
     ('uoro', SPARSE, dict(next_n=2)),
+    ('uoro', RNN, dict(next_n=2, rank=3)),
+    ('eprop', RNN, dict(next_n=1)),
+    ('eprop', SPARSE, dict(next_n=3)),
 ]
-ids = [f"{a}-{net_id(net)}-n{kw['next_n']}-T{kw.get('T', '')}" for a, net, kw in SETTINGS]
+ids = [f"{a}-{net_id(net)}-n{kw['next_n']}-T{kw.get('T', '')}{'-k' + str(kw['rank']) if 'rank' in kw else ''}"
+       for a, net, kw in SETTINGS]
 
 
 # ---------------------------------------------------------------- 2. no peeking
@@ -160,6 +164,157 @@ def test_uoro_is_unbiased(net):
         assert want.abs().max() > 1e-3                                     # and the gradient is not trivially zero
 
 
+def test_uoro_rank_k_with_equal_draws_is_rank_one():
+    """Rank k with the same signs in every row is the rank-one estimate exactly: the k estimates coincide and their
+    mean is each of them."""
+    s = random_bytes(5, seed=13, vocab=10)
+    grads = []
+    for rank in (1, 3):
+        m, a = build(settings('uoro', RNN, lr=0.0, next_n=1, rank=rank))
+        g = torch.Generator().manual_seed(3)
+        a.signs = lambda: (torch.randint(0, 2, (RNN['hidden'],), generator=g).float() * 2 - 1).repeat(rank)
+        for t in range(4):
+            a.predict(s[t:t + 1])
+            a.learn(s[t + 1:t + 2])
+        grads.append(rec_grad(m))
+    assert torch.allclose(grads[0], grads[1], atol=1e-6, rtol=1e-5)
+
+
+def test_uoro_rank_k_has_less_variance():
+    """Same weights, 128 draws of the signs: the rank-4 estimate's mean squared error around the true gradient is well
+    under half of rank one's (it should be a quarter)."""
+    s = random_bytes(6, seed=14, vocab=10)
+    want = true_grad_last(RNN, s, 4)
+    err = {}
+    for rank in (1, 4):
+        sq = 0.0
+        for seed in range(128):
+            m, a = build(settings('uoro', RNN, lr=0.0, next_n=1, rank=rank))
+            a.gen.manual_seed(seed)
+            for t in range(5):
+                a.predict(s[t:t + 1])
+                a.learn(s[t + 1:t + 2])
+            sq += (rec_grad(m) - want).pow(2).sum().item() / 128
+        err[rank] = sq
+    assert err[4] < 0.5 * err[1], err
+
+
+def decouple(m):
+    """Stop the units reading each other: keep only the diagonal of a dense W; zero a sparse W (its pattern rarely
+    puts a unit on its own row)."""
+    with torch.no_grad():
+        if hasattr(m, 'idx'):
+            m.rec['W'].zero_()
+        else:
+            m.rec['W'].mul_(torch.eye(m.n))
+
+
+def decoupled_grad_last(net, s, t, seed=0):
+    """true_grad_last for the decoupled net with the same weights (same seed, same zeroing)."""
+    torch.manual_seed(seed)
+    m = models.make(models.RecurrentNet, **net)
+    decouple(m)
+    h = m.h0()
+    for x in s[:t + 1]:
+        h = m.step(h, x)
+    F.cross_entropy(m.readout(h)[None], s[t + 1:t + 2]).backward()
+    return rec_grad(m)
+
+
+@pytest.mark.parametrize('net', [RNN, SPARSE], ids=net_id)
+def test_eprop_is_exact_when_units_are_decoupled(net):
+    """E-prop drops the credit that flows between units. With no such flow (W diagonal, or zero), its trace is the
+    full sensitivity and every update's gradient is the true one through the whole past, with lr = 0."""
+    s = random_bytes(10, seed=15, vocab=10)
+    m, a = build(settings('eprop', net, lr=0.0, next_n=1))
+    decouple(m)
+    for t in range(len(s) - 1):
+        a.predict(s[t:t + 1])
+        a.learn(s[t + 1:t + 2])
+        assert torch.allclose(rec_grad(m), decoupled_grad_last(net, s, t), atol=1e-10, rtol=0), t
+
+
+def reference_eprop(a, y):
+    """E-prop as the per-step recursion over all P weights at once (the first implementation here, 2026-12-08): the
+    direct terms by one reverse-mode product of ones through the cell, the trace advanced every step, gathers by owner."""
+    from torch.func import vjp
+    m = a.model
+    g = a._readout_backward(y)
+    owner = torch.cat([m.owners()[k].flatten() for k in a.names])
+    parts = [m.rec[k].detach() for k in a.names]
+    ones, grad = torch.ones_like(a.h), torch.zeros_like(a.e)
+    for t in range(len(y)):
+        prev, x, h = a.prev[t], a.x[t], a.H[t]
+        d = vjp(lambda *ps: a._cell_parts(ps, prev, x), *parts)[1](ones)
+        with torch.no_grad():
+            a.e.mul_(m.diag_jacobian(prev, h, x)[owner]).add_(torch.cat([p.flatten() for p in d]))
+            grad.addcmul_(a.e, g[t][owner])
+    a._step_with_recurrent_grad(grad)
+
+
+@pytest.mark.parametrize('net,T', [(RNN, 1), (RNN, 5), (SPARSE, 1), (SPARSE, 7), (SPARSE, 16)],
+                         ids=lambda v: net_id(v) if isinstance(v, dict) else f'T{v}')
+def test_eprop_window_trace_equals_the_per_step_recursion(net, T):
+    """The input table's trace advanced once per update (closed form over the window) and the other weights' in their
+    own shapes give the same trace, gradient and weights as the per-step recursion over all weights, update after
+    update, with Adam acting on both. Bytes from 3 values, so rows repeat inside a window."""
+    s = random_bytes(12 * T + 1, seed=18, vocab=3)
+    ma, a = build(settings('eprop', net, lr=1e-2, next_n=T))
+    mb, b = build(settings('eprop', net, lr=1e-2, next_n=T))
+    pos = 0
+    while pos + T + 1 <= len(s):
+        x, y = s[pos:pos + T], s[pos + 1:pos + T + 1]
+        a.predict(x), b.predict(x)
+        a.learn(y), reference_eprop(b, y)
+        assert torch.allclose(rec_grad(ma), rec_grad(mb), atol=1e-12, rtol=1e-9), pos
+        assert torch.allclose(a.e, b.e, atol=1e-12, rtol=1e-9), pos
+        for k in a.names:
+            assert torch.allclose(ma.rec[k], mb.rec[k], atol=1e-12, rtol=1e-9), (pos, k)
+        pos += T
+
+
+@pytest.mark.parametrize('net', [RNN, SPARSE], ids=net_id)
+def test_direct_terms_equal_the_reverse_mode_product(net):
+    """A net's closed-form direct terms are what reverse mode gives for a vector of ones through its step: the input
+    table's row x, and zero elsewhere in the table."""
+    from torch.func import vjp
+    torch.manual_seed(19)
+    m, a = build(settings('eprop', net, lr=0.0, next_n=1))
+    prev, x = torch.randn(m.n).tanh(), torch.tensor(7)
+    h = m.step(prev, x)
+    want = dict(zip(a.names, vjp(lambda *ps: a._cell_parts(ps, prev, x), *[m.rec[k].detach() for k in a.names])[1](torch.ones_like(h))))
+    got = m.direct_terms(prev, h, x)
+    assert torch.allclose(got['E'], want['E'][x], atol=1e-12, rtol=1e-9)
+    assert want['E'].sum(0).allclose(want['E'][x], atol=1e-12, rtol=0)      # every other row is zero
+    for k in ('W', 'b'):
+        assert got[k].shape == m.rec[k].shape and torch.allclose(got[k], want[k], atol=1e-12, rtol=1e-9), k
+
+
+def test_eprop_is_biased_when_units_are_coupled():
+    """With the units coupled, e-prop's gradient differs from the true one (it is an approximation, not a bug)."""
+    s = random_bytes(8, seed=16, vocab=10)
+    m, a = build(settings('eprop', RNN, lr=0.0, next_n=1))
+    for t in range(len(s) - 1):
+        a.predict(s[t:t + 1])
+        a.learn(s[t + 1:t + 2])
+    assert not torch.allclose(rec_grad(m), true_grad_last(RNN, s, len(s) - 2), atol=1e-6, rtol=0)
+
+
+def test_eprop_trace_carries_no_graph():
+    """The trace is state, not a function of the weights: it must not require grad after an update (if it did, the
+    graph would grow with every byte; seen as a 44 GB run of a 1.6M-weight net, 2026-12-08)."""
+    s = random_bytes(6, seed=17, vocab=10)
+    for net in (RNN, SPARSE):
+        m, a = build(settings('eprop', net, lr=1e-2, next_n=2))
+        run_stream(a, s)
+        assert not a.e.requires_grad and a.e.grad_fn is None
+
+
+def test_eprop_refuses_a_gru():
+    with pytest.raises(NotImplementedError):
+        build(settings('eprop', GRU, lr=0.0, next_n=1))
+
+
 def test_uoro_single_draws_vary():
     """Not the exact gradient on any one draw (it is an estimate), but a draw is reproduced by the same seed."""
     s = random_bytes(6, seed=12, vocab=10)
@@ -272,3 +427,22 @@ def test_bptt_matches_plain_tbptt_loop():
         F.cross_entropy(logits, s[p + 1:p + 6]).backward()
         opt.step()
     assert torch.allclose(got, torch.cat(want), atol=1e-12, rtol=0)
+
+
+def test_uoro_resets_an_overflowing_sensitivity():
+    """When the two UORO vectors are no longer finite, or their product passes CAP, learn resets them to zero, counts
+    the reset, and the weights stay finite; otherwise it leaves them alone."""
+    from algos.uoro import CAP
+    a = build(settings('uoro', dict(name='rnn', hidden=8, cell='tanh'), lr=1e-3, next_n=1))[1]
+    s = random_bytes(40, seed=3)
+    a.predict(s[:1]); a.learn(s[1:2])
+    assert int(a.resets) == 0 and torch.isfinite(a.th).all()
+    a.th.fill_(CAP * 10)                            # after the step |s| |th| ~ |th_old| |J_h s|: far past the cap
+    a.s.fill_(1.0)
+    a.predict(s[2:3]); a.learn(s[3:4])
+    assert int(a.resets) == 1 and float(a.th.norm()) == 0 and float(a.s.norm()) == 0
+    a.th.fill_(float('inf'))
+    a.predict(s[4:5]); a.learn(s[5:6])
+    assert int(a.resets) == 2 and all(torch.isfinite(p).all() for p in a.model.parameters())
+    a.predict(s[6:7]); a.learn(s[7:8])                                     # the next step is ordinary again
+    assert int(a.resets) == 2 and float(a.th.norm()) > 0

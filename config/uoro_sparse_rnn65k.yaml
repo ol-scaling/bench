@@ -1,0 +1,12 @@
+# Sparse tanh RNN with 65,536 units, each reading 64 others, trained fully online by UORO: the largest UORO net that is
+# worth a GPU-week on one A40 (5.5 ms per byte). The rate is the result of a short sweep (2026-12-08, first 24k bytes of
+# enwik8): 3e-5 sits at the uniform code length, 1e-5 gives 4.4 bits per byte, 3e-6 gives 3.7; 1e-6 was not tried.
+algo:
+  name: uoro
+  net: {name: sparse_rnn, hidden: 65536, fan_in: 64}
+  next_n: 1          # bytes per update
+  optimizer:
+    name: adamw
+    lr: 3e-6
+    betas: [0.9, 0.999]
+    clip: 1.0

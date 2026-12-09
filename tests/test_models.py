@@ -25,6 +25,31 @@ def test_sparse_step_is_the_dense_formula_on_its_pattern():
     assert torch.allclose(m.step(H, X), torch.stack([m.step(a, b) for a, b in zip(H, X)]), atol=1e-14, rtol=0)
 
 
+@pytest.mark.parametrize('n,k', [(4096, 1024), (4096, 64), (50, 49), (7, 7), (3000, 55)])
+def test_sparse_pattern_is_distinct_and_finishes_at_any_fan_in(n, k):
+    """Each row holds k distinct units, on both sides of the birthday bound k^2 = n (past it the rejection draw would
+    never end) and at fan_in = hidden."""
+    torch.manual_seed(0)
+    idx = models.sparse_rnn.pattern(n, k)
+    assert idx.shape == (n, k) and (idx.sort(1).values.diff(1) > 0).all() and idx.min() >= 0 and idx.max() < n
+
+
+@pytest.mark.parametrize('hidden,fan_in', [(64, 8), (16, 16), (40, 39)])
+def test_sparse_self_weight_is_the_diagonal_and_follows_a_loaded_pattern(hidden, fan_in):
+    """self_weight() is the diagonal of the dense matrix (0 where a unit does not read itself), from the pattern the
+    net was built with and from one loaded with the weights."""
+    torch.manual_seed(3)
+    m = models.make(models.RecurrentNet, name='sparse_rnn', hidden=hidden, fan_in=fan_in)
+    assert torch.equal(m.self_weight(), m.dense().diagonal())
+    torch.manual_seed(4)
+    other = models.make(models.RecurrentNet, name='sparse_rnn', hidden=hidden, fan_in=fan_in)
+    assert fan_in == hidden or not torch.equal(m.idx, other.idx)
+    m.load_state_dict(other.state_dict())
+    assert torch.equal(m.idx, other.idx) and torch.equal(m.self_weight(), other.dense().diagonal())
+    h = torch.randn(3, hidden).tanh()
+    assert torch.allclose(m.diag_jacobian(None, h, None), (1 - h * h) * other.dense().diagonal())
+
+
 def test_sparse_pattern_is_saved_with_the_weights():
     torch.manual_seed(0)
     a = models.make(models.RecurrentNet, name='sparse_rnn', hidden=12, fan_in=3)

@@ -45,6 +45,28 @@ class RNN(RecurrentNet):
     def readout(self, h):
         return h @ self.Wo + self.bo
 
+    input_table = 'E'
+
+    def owners(self):                                                      # tanh only: one gate, one unit per weight
+        self._tanh_only()
+        n, rows = self.n, torch.arange(self.n)
+        return dict(E=rows.expand(V, n), W=rows[:, None].expand(n, n), b=rows)
+
+    def diag_jacobian(self, prev, h, x):                                   # h (n,) or (T, n)
+        self._tanh_only()
+        return (1 - h * h) * self.rec['W'].diagonal()
+
+    def direct_terms(self, prev, h, x):
+        """tanh: with the gain u = 1 - h^2 (n,), dh[i]/dW[i, j] = u[i] prev[j], dh[i]/dE[x, i] = dh[i]/db[i] = u[i]."""
+        self._tanh_only()
+        u = 1 - h * h
+        return dict(E=u, W=u[:, None] * prev[None, :], b=u)
+
+    def _tanh_only(self):
+        if self.cell != 'tanh':
+            raise NotImplementedError(f'a {self.cell} cell mixes h_{{t-1}} into several gates of a unit; e-prop is '
+                                      'written for the tanh cell')
+
     def step_flops(self):
         return len(GATES[self.cell]) * 2 * self.n * self.n
 

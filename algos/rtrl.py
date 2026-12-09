@@ -63,7 +63,8 @@ class Forward(Algorithm):
             prev.append(h)
             h = self.model.step(h, x[t])
             H.append(h)
-        self.prev, self.x, self.H, self.h = torch.stack(prev), x, torch.stack(H), h   # prev, H: (n, n_hidden)
+        self.prev, self.x, self.H = torch.stack(prev), x, torch.stack(H)   # prev, H: (n, n_hidden)
+        self.h.copy_(h)                                                    # in place: the carried state keeps its address
         return self.model.readout(self.H)
 
     def _readout_backward(self, y):

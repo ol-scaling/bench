@@ -172,6 +172,31 @@ def test_a_run_killed_without_a_final_line_shows_as_stale(datadir, tmp_path):
     assert bench.load(str(tmp_path / 'r'))[0]['status'] == 'stale'
 
 
+def test_no_checkpoints_when_asked(datadir, tmp_path):
+    """--ckpt_every 0: no ckpt.pt, not even at the end, and the run still ends with its final line."""
+    d = train.main(args(datadir, tmp_path / 'r', 3000, *SMALL['bptt'], '--ckpt_every', '0', '--ckpt_minutes', '0'))
+    assert not os.path.exists(os.path.join(d, 'ckpt.pt'))
+    assert lines(d)[-1]['status'] == 'done'
+
+
+def test_a_run_above_the_divergence_bound_stops_as_diverged(datadir, tmp_path):
+    """With a bound no model gets under, the run stops at the first logged window past --diverged_after, as diverged."""
+    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], '--log_every', '500', '--ckpt_every', '0',
+                        '--diverged_bpb', '0.01', '--diverged_after', '2000'))
+    log = lines(d)
+    assert log[-1]['status'] == 'diverged' and 2000 <= log[-1]['bytes'] < 3000
+    assert all(l['bpb_window'] > 0.01 for l in log[:-1]) and len(log) == 5    # 500 .. 2000, then the final line
+
+
+def test_divergence_needs_the_asked_number_of_bad_windows_in_a_row(datadir, tmp_path):
+    """With --diverged_windows 3 the same run lasts two more logged windows before it stops as diverged."""
+    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], '--log_every', '500', '--ckpt_every', '0',
+                        '--diverged_bpb', '0.01', '--diverged_after', '2000', '--diverged_windows', '3'))
+    log = lines(d)
+    assert log[-1]['status'] == 'diverged' and 3000 <= log[-1]['bytes'] < 4000
+    assert len(log) == 7                                                      # 500 .. 3000, then the final line
+
+
 def test_log_lines_say_where_the_time_went(datadir, tmp_path):
     """Every line splits the wall time since the line before into phases that add up to it; on CPU, gpu and gpu_busy
     are None."""

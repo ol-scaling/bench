@@ -46,3 +46,25 @@ class RecurrentNet(nn.Module, ABC):
     @abstractmethod
     def readout_flops(self) -> int:
         """FLOPs of one readout, forward."""
+
+    # For rules that keep only each weight's path through the unit it feeds (algos/eprop.py). A net whose weights
+    # feed more than one unit, or whose self-coupling is not cheap, leaves these unimplemented and cannot be trained so.
+    input_table: str | None = None
+    """The name in rec of the (256, n) table the input byte reads a row of, if the cell has one: its direct term is
+    one row per step, so a rule can keep its trace lazily."""
+
+    def owners(self) -> dict:
+        """Per recurrent weight (by name, as in rec): a long tensor of its shape, the unit each entry feeds directly."""
+        raise NotImplementedError(f'{type(self).__name__} does not say which unit each weight feeds (e-prop needs it)')
+
+    def diag_jacobian(self, prev, h, x):
+        """The self-coupling dh_t[i]/dh_{t-1}[i], (n,), given h_{t-1} = prev, h_t = h and the input x; also for a
+        window at once: prev, h (T, n) and x (T,) -> (T, n)."""
+        raise NotImplementedError(f'{type(self).__name__} has no cheap self-coupling (e-prop needs it)')
+
+    def direct_terms(self, prev, h, x) -> dict:
+        """The direct sensitivities dh_t[owner(p)]/dtheta_p of one step, given h_{t-1} = prev, h_t = h and the input
+        x: by name, each in its weight's shape, except the input table's, which is its row x alone, (n,) (the other
+        rows are zero). Equal to the reverse-mode product of a vector of ones through the step with respect to each
+        weight (the tests check this), without the graph."""
+        raise NotImplementedError(f'{type(self).__name__} has no closed-form direct sensitivities (e-prop needs them)')

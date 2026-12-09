@@ -1,6 +1,8 @@
 """What every optimiser shares: its parameters, the learning-rate schedule, gradient clipping, and its carried state.
 
-A subclass gives the update rule (update) and what one update costs (update_flops). Updates are written with torch's
+A subclass gives the update rule (update) and what one update costs (update_flops). The step count is kept twice: t on
+the host (schedules, checkpoints) and t_dev on the device, so that a step captured in a CUDA graph (algos/graphed.py)
+still counts; the compiled AdamW kernel reads its bias corrections from t_dev. Updates are written with torch's
 foreach operations (one call over all parameters, as torch.optim does on GPU), so a step costs a handful of kernel
 launches, not a handful per parameter tensor. A schedule depends only on the number of steps taken so far, never on a
 total length, so any run can stop or resume.
@@ -32,6 +34,7 @@ class Optimizer(ABC):
         self.params = [p for p in params if p.requires_grad]
         self.lr, self.clip, self.schedule, self.warmup = lr, clip, schedule, warmup
         self.t = 0                                                         # steps taken
+        self.t_dev = torch.zeros((), dtype=torch.float64, device=self.params[0].device)   # the same, on the device
         self.state = {}                                                    # name -> one tensor per parameter
 
     def zero_grad(self):
@@ -49,6 +52,7 @@ class Optimizer(ABC):
                 coef = None
             self.update(self.lr * SCHEDULES[self.schedule](self.t, self.warmup), coef)
             self.t += 1
+            self.t_dev += 1                                                # in a captured step, this is what counts
 
     def _clip_coef(self):                                                  # as torch.nn.utils.clip_grad_norm_
         norm = torch.linalg.vector_norm(torch.stack(torch._foreach_norm([p.grad for p in self.params])))
@@ -64,10 +68,10 @@ class Optimizer(ABC):
         """FLOPs of one update (see the module docstring for what counts)."""
 
     def flops(self) -> int:
-        """FLOPs of one step: the update, and clipping when on (a norm per parameter, the norm of those, the
-        coefficient, and scaling every gradient)."""
+        """FLOPs of one step: the update, clipping when on (a norm per parameter, the norm of those, the
+        coefficient, and scaling every gradient), and the device step count."""
         P, k = sum(p.numel() for p in self.params), len(self.params)
-        return self.update_flops() + (2 * P + k + 4 if self.clip else 0)
+        return self.update_flops() + (2 * P + k + 4 if self.clip else 0) + 1
 
     def state_numbers(self) -> int:
         """Numbers carried between steps (learning memory)."""
@@ -78,3 +82,4 @@ class Optimizer(ABC):
 
     def load_state_dict(self, d):
         self.t, self.state = d['t'], d['state']
+        self.t_dev.fill_(self.t)

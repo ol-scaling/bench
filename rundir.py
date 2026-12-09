@@ -3,8 +3,8 @@ and checkpoint.
 
     run.yaml      every command that ran it, each with its commit and uncommitted changes; settings; costs; data; env
     git*.diff     the uncommitted changes of the start (git.diff) and of resume i (git-i.diff), when there were any
-    log.jsonl     one line per interval, then a final line with the status: done, preempted or failed; each line
-                  with where the interval's wall time went (`time`: seconds per phase on the host and on the GPU, gpu_busy; see metrics.Timer)
+    log.jsonl     one line per interval, then a final line with the status: done, preempted, diverged or failed; each
+                  line with where its wall time went (`time`: seconds per phase on the host and the GPU, gpu_busy; metrics.Timer)
     ckpt.pt       everything needed to resume exactly
 """
 import datetime, json, os, platform, shlex, signal, socket, subprocess, sys, tempfile, time
@@ -108,7 +108,8 @@ class Run:
 
     Opening a run creates its folder (or, on --resume, reopens it and restores the algorithm, totals and position from
     the checkpoint, dropping log lines written after it). SIGTERM and SIGINT set `stopped`, so the loop ends after the
-    current update and the run is checkpointed as preempted."""
+    current update and the run is checkpointed as preempted. --diverged_windows logged windows in a row above
+    --diverged_bpb (or one that is NaN) set it too, and the run ends as diverged."""
 
     def __init__(self, args, algo, stream, argv):
         cost = algo.cost()
@@ -123,8 +124,9 @@ class Run:
         self.t0 = self.last_ck = time.time()
         self.timer = metrics.Timer.active = metrics.Timer(args.device)
         self.next_log = self.after(args.log_every)
-        self.next_ck = self.after(args.ckpt_every)
-        self.stopped = False
+        self.next_ck = self.after(args.ckpt_every) if args.ckpt_every else None
+        self.stopped = self.diverged = False
+        self.bad_windows = 0
         for s in (signal.SIGTERM, signal.SIGINT):
             signal.signal(s, self.stop)
 
@@ -147,15 +149,23 @@ class Run:
         self.pos += n
         self.timer.sample()
         if self.meter.bytes >= self.next_log:
-            self.log('interval')
+            w = self.log('interval')['bpb_window']
             self.next_log = self.after(self.args.log_every)
-        if self.meter.bytes >= self.next_ck or time.time() - self.last_ck >= 60 * self.args.ckpt_minutes:
+            bound = self.args.diverged_bpb
+            over = bound and self.meter.bytes >= self.args.diverged_after and w > bound
+            self.bad_windows = self.bad_windows + 1 if over else 0
+            if w != w or self.bad_windows >= self.args.diverged_windows:
+                self.stopped = self.diverged = True
+        if self.args.ckpt_every and (self.meter.bytes >= self.next_ck
+                                     or time.time() - self.last_ck >= 60 * self.args.ckpt_minutes):
             self.checkpoint()
             self.next_ck = self.after(self.args.ckpt_every)
 
     def finish(self):
-        self.checkpoint()                                                  # before the final line, which resets the window
-        self.log('final', status='preempted' if self.stopped else 'done')
+        if self.args.ckpt_every:
+            self.checkpoint()                                              # before the final line, which resets the window
+        status = 'diverged' if self.diverged else 'preempted' if self.stopped else 'done'
+        self.log('final', status=status)
         metrics.Timer.active = None
 
     def fail(self, e):
@@ -168,6 +178,7 @@ class Run:
             line = dict(kind=kind, **line, **extra, time=self.timer.line())
             with open(self.log_path, 'a') as f:
                 f.write(json.dumps(line) + '\n')
+        return line
 
     def checkpoint(self):
         with metrics.phase('checkpoint'):

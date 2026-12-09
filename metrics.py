@@ -88,7 +88,8 @@ class Timer:
         if self.stack:
             self.secs[label] += now - self.mark
         self.mark = now
-        if self.gpu is not None:
+        if self.gpu is not None and not (torch.cuda.is_initialized() and torch.cuda.is_current_stream_capturing()):
+            # (no event inside a graph capture: it would be recorded into the graph, not on the stream)
             self.events.append((self._event(), label))                     # ends a stretch of GPU time in `label`
         return now
 

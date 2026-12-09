@@ -70,9 +70,9 @@ class AdamW(Optimizer):
 
     def _compiled(self, lr, coef):
         b1, b2 = self.betas
-        t = self.t + 1
-        self.scalars[0].fill_(lr / (1 - b1 ** t))                          # fill_ sends the number with the launch:
-        self.scalars[1].fill_(math.sqrt(1 - b2 ** t))                      # no copy from the host, nothing waits
+        t = self.t_dev + 1                                                 # on the device (float64), so a captured step
+        self.scalars[0].copy_(lr / (1 - b1 ** t))                          # keeps its bias corrections moving
+        self.scalars[1].copy_((1 - b2 ** t).sqrt())
         self.scalars[2].fill_(1 - lr * self.weight_decay)
         step_size, bc2, keep = self.scalars
         for p, m, v in zip(self.params, self.state['m'], self.state['v']):

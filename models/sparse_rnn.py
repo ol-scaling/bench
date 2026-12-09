@@ -17,10 +17,13 @@ from .base import RecurrentNet
 
 
 def pattern(n, k):
-    """(n, k): for each of n units, k distinct units out of n, uniformly at random. Rows are drawn with replacement and
-    the few with a repeat drawn again, so the cost is about n k, not n^2 (until k nears n, where it is n^2 anyway)."""
-    if 2 * k > n:
-        return torch.rand(n, n).argsort(1)[:, :k]
+    """(n, k): for each of n units, k distinct units out of n, uniformly at random. While repeats are rare (k^2 < n,
+    the birthday bound) rows are drawn with replacement and the few with a repeat drawn again, at a cost of about n k;
+    past it almost every row would repeat and the loop would never end (seen at k = 1024, n = 4096, 2026-12-08), so
+    rows are random permutations instead, in chunks so the memory stays at chunk * n rather than n^2."""
+    if k * k >= n:
+        rows = max(1, min(n, 2 ** 26 // n))
+        return torch.cat([torch.rand(min(rows, n - i), n).argsort(1)[:, :k] for i in range(0, n, rows)])
     idx = torch.randint(0, n, (n, k))
     while True:
         s = idx.sort(1).values
@@ -42,6 +45,9 @@ class SparseRNN(RecurrentNet):
         n = self.n = hidden
         self.fan_in = fan_in
         self.register_buffer('idx', pattern(n, fan_in))
+        self.register_buffer('self_col', torch.zeros(n, dtype=torch.long), persistent=False)
+        self.register_buffer('self_mask', torch.zeros(n), persistent=False)
+        self._derive()
         self.rec = nn.ParameterDict(dict(E=nn.Parameter(torch.randn(V, n) * 0.5),
                                          W=nn.Parameter(torch.randn(n, fan_in) / math.sqrt(fan_in)),
                                          b=nn.Parameter(torch.zeros(n))))
@@ -63,6 +69,36 @@ class SparseRNN(RecurrentNet):
         out = torch.zeros(self.n, self.n, dtype=self.rec['W'].dtype, device=self.rec['W'].device)
         rows = torch.arange(self.n, device=out.device)[:, None].expand_as(self.idx)
         return out.index_put((rows, self.idx), self.rec['W'])
+
+    def _derive(self):
+        """From the pattern: where each unit reads itself (self_col, (n,): the column, 0 if nowhere; self_mask, (n,):
+        1 where it does). Recomputed after a load, since the pattern comes with the weights."""
+        own = self.idx == torch.arange(self.n, device=self.idx.device)[:, None]    # (n, fan_in)
+        self.self_col.copy_(own.float().argmax(1))
+        self.self_mask.copy_(own.any(1).float())
+
+    def _load_from_state_dict(self, *args, **kw):
+        super()._load_from_state_dict(*args, **kw)
+        self._derive()
+
+    input_table = 'E'
+
+    def owners(self):
+        n, k, rows = self.n, self.fan_in, torch.arange(self.n)
+        return dict(E=rows.expand(V, n), W=rows[:, None].expand(n, k), b=rows)
+
+    def self_weight(self):
+        """W[i, i] of the recurrent matrix, (n,): 0 for the units that do not read themselves."""
+        w = self.rec['W']
+        return w.gather(1, self.self_col[:, None]).squeeze(1) * self.self_mask.to(w.dtype)
+
+    def diag_jacobian(self, prev, h, x):                                   # h (n,) or (T, n)
+        return (1 - h * h) * self.self_weight()
+
+    def direct_terms(self, prev, h, x):
+        """tanh: with the gain u = 1 - h^2 (n,), dh[i]/dW[i, j] = u[i] prev[idx[i, j]], dh[i]/dE[x, i] = dh[i]/db[i] = u[i]."""
+        u = 1 - h * h
+        return dict(E=u, W=u[:, None] * prev[self.idx], b=u)
 
     def step_flops(self):
         return 2 * self.n * self.fan_in

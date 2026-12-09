@@ -2,7 +2,8 @@
 
 FLOPs: each algorithm's cost()['flops_per_update'] agrees with what is counted on one steady-state update: the nets'
 matrix multiplies (torch's FlopCounterMode, 2 per multiply-add) and the optimiser's step (all of its elementwise work,
-as optimizers/base.py defines it). The formulas take the backward pass as twice the
+as optimizers/base.py defines it), and, for a rule that is itself elementwise work over the weights (e-prop's trace),
+that work counted the same way. The formulas take the backward pass as twice the
 forward; for BPTT that is slightly high (the first step needs no gradient for its input state), hence 5%.
 Memory: what an algorithm actually carries between updates (its state tensors plus its optimiser's state) is exactly
 what it declares (pred_memory + learn_memory): neither more nor less.
@@ -26,6 +27,9 @@ CASES = [  # (algorithm, its net, its other settings, tolerance on the FLOP rati
     ('uoro', dict(name='rnn', hidden=32, cell='tanh'), dict(next_n=1), 0.02),
     ('uoro', dict(name='rnn', hidden=16, cell='gru'), dict(next_n=3), 0.02),
     ('uoro', dict(name='sparse_rnn', hidden=64, fan_in=8), dict(next_n=2), 0.02),
+    ('uoro', dict(name='rnn', hidden=32, cell='tanh'), dict(next_n=2, rank=4), 0.02),
+    ('eprop', dict(name='rnn', hidden=32, cell='tanh'), dict(next_n=2), 0.02),
+    ('eprop', dict(name='sparse_rnn', hidden=64, fan_in=8), dict(next_n=3), 0.02),
 ]
 
 
@@ -60,6 +64,13 @@ def test_flops_match_counter(algo, net, kw, tol):
         with counted:
             step()
     a.optimizer.step = counted_step
+    if hasattr(a, 'trace'):                                                # a rule that is itself elementwise work over
+        trace = a.trace                                                    # the weights (e-prop) exposes it as trace
+
+        def counted_trace(*args):
+            with counted:
+                return trace(*args)
+        a.trace = counted_trace
     with FlopCounterMode(display=False, custom_mapping=CPU_ATTENTION) as fc:
         a.predict(s[pos:pos + n])
         a.learn(s[pos + 1:pos + n + 1])

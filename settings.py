@@ -19,7 +19,7 @@ import algos, models, optimizers
 
 INVOCATION = {'config', 'resume', 'allow_dirty', 'help'}      # how a run was started, not what it is
 NESTED = {'net': models.MODELS, 'optimizer': optimizers.OPTIMIZERS}  # nested settings whose name picks a class
-RESUMABLE = {'end', 'device', 'log_every', 'ckpt_every', 'ckpt_minutes'}      # the only settings a resume may change
+RESUMABLE = {'end', 'device', 'graphs', 'log_every', 'ckpt_every', 'ckpt_minutes'}      # the only settings a resume may change
 
 
 def count(s):
@@ -56,9 +56,17 @@ def parser():
     g.add_argument('--seed', type=int, default=0, help='seeds the initial weights')
     g.add_argument('--device', default='cpu', help='cpu, cuda, cuda:1, ...')
     g.add_argument('--dtype', choices=['float32', 'float64'], default='float32', help='precision of weights and states')
+    g.add_argument('--graphs', action=argparse.BooleanOptionalAction, default=False,
+                   help='replay each update as CUDA graphs after a few eager ones (same numbers; algorithms that allow it)')
     g.add_argument('--log_every', type=count, default=100_000, help='bytes')
-    g.add_argument('--ckpt_every', type=count, default=10_000_000, help='bytes')
+    g.add_argument('--ckpt_every', type=count, default=10_000_000, help='bytes; 0 = never checkpoint, not even at the end')
     g.add_argument('--ckpt_minutes', type=float, default=30, help='also checkpoint after this much wall-clock time')
+    g.add_argument('--diverged_bpb', type=float, default=0,
+                   help='stop, with status diverged, once a logged window is above this many bits per byte (0 = never)')
+    g.add_argument('--diverged_after', type=count, default=200_000,
+                   help='bytes before --diverged_bpb applies (a window that is NaN stops the run at any point)')
+    g.add_argument('--diverged_windows', type=int, default=1,
+                   help='logged windows in a row above --diverged_bpb before the run stops (one hard stretch is not divergence)')
     g.add_argument('--name', default=None, help='part of the run id; None = the algorithm')
     g.add_argument('--out', default='runs', help='folder of run folders')
     return p
@@ -104,7 +112,8 @@ def parse(argv):
             p.error(f'{path}: unknown setting {k!r}')
     # the file's settings go in as flags ahead of the command's own, so argparse types and checks them and the command wins
     p.set_defaults(**{k: None for k, v in universal.items() if v is None})
-    from_file = [a for k, v in universal.items() if v is not None for a in (f'--{k}', str(v))]
+    from_file = [a for k, v in universal.items() if v is not None
+                 for a in ((f'--{k}',) if v is True else (f'--no-{k}',) if v is False else (f'--{k}', str(v)))]
     args, rest = p.parse_known_args(from_file + argv)
     for keys, value in overrides(rest, p):
         d = algo
@@ -154,4 +163,5 @@ def resolved(args):
 def build(args):
     """The algorithm, from its settings: name picks the class, the rest are its keyword arguments."""
     kw = {k: v for k, v in args.algo.items() if k != 'name'}
-    return algos.ALGOS[args.algo['name']](args.device, **kw)
+    algo = algos.ALGOS[args.algo['name']](args.device, **kw)
+    return algos.Graphed(algo) if args.graphs else algo
