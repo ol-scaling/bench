@@ -19,7 +19,7 @@ import yaml
 
 
 def load(root):
-    """Every run folder under root: its id, settings, data, commit, status and log lines. Status is that of the final
+    """Every run folder under root: its id, settings, cost, data, commit, status and log lines. Status is that of the final
     line; without one, 'running' if anything in the folder changed within two checkpoint intervals (ckpt_minutes),
     else 'stale' (a run killed without a chance to write its final line; resume it)."""
     runs = []
@@ -37,7 +37,7 @@ def load(root):
         else:
             touched = max(os.path.getmtime(f) for f in glob.glob(os.path.join(d, '*')))
             status = 'running' if time.time() - touched < 2 * 60 * cfg.get('ckpt_minutes', 30) else 'stale'
-        runs.append(dict(id=os.path.basename(d), cfg=cfg, data=run['data'],
+        runs.append(dict(id=os.path.basename(d), cfg=cfg, cost=run['cost'], data=run['data'],
                          commit=run['commands'][0]['commit'], status=status, lines=lines))
     return runs
 

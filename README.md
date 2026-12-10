@@ -37,11 +37,10 @@ refuses to continue on any other code than the run started with. `--allow_dirty`
 | metrics/ | what a run measures and writes down, one file each: `meter` (code length in bits; running totals of area and FLOPs), `timer` (where the wall time goes, by phase, on the host and the GPU), `logger` (log.jsonl, a line per interval; with `wandb=<project>`, each line is also sent to wandb for a live view, while log.jsonl stays the record) |
 | train.py | the one loop: asks the algorithm how many bytes it wants, scores its predictions, lets it learn |
 | settings.py | the settings of a run: defaults, then a YAML file, then `key=value` arguments, merged and type-checked by OmegaConf |
-| rundir.py | a run folder: creating or resuming it, recording the code that ran (commit and diff), and, as the run goes, its log, checkpoints and stop on a signal |
+| rundir.py | a run folder: creating or resuming it and recording the code that ran (commit and diff); and `Run`, the run as it goes, which the loop runs inside: when to log and checkpoint, the stop on a signal or on divergence, the final line |
 | bench.py | reads every run folder; ranks at a common point or plots |
 | config/ | YAML templates: an algorithm with its net, settings and optimiser, reused by many runs |
 | scripts/ | sweeps: `qd.py`, a queue daemon that keeps a node's GPUs full from a shared to-do file and relaunches diverged runs at a third of the rate; `scaling_todo.py`, the UORO-vs-transformer size grid as to-do lines; `scaling_report.py`, bits per byte at fixed data sizes per run |
-| scripts/ | sweeps, as bash loops over train.py |
 | tests/ | the tests that the code is right (see each file's docstring) |
 
 ## Settings

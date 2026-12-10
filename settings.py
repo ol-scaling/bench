@@ -31,9 +31,7 @@ def setting(default, help):
 @dataclass
 class Settings:
     """The settings of a run: the universal ones (the same for every algorithm), with their types, defaults and
-    --help lines, and `algo`. parse returns one of these; dataclasses.asdict of it is what run.yaml saves as `config`.
-    parse also sets on it how the run was launched, which is not a setting: resume (a run folder or None) and
-    allow_dirty."""
+    --help lines, and `algo`. dataclasses.asdict of it is what run.yaml saves as `config`."""
     data: str = setting('data/enwik8', 'the stream: any file, read as raw bytes')
     start: int = setting(0, 'first byte of the stream')
     end: Optional[int] = setting(None, 'stop at this byte; null = the end of the data')
@@ -58,6 +56,13 @@ class Settings:
     algo: dict[str, Any] = field(default_factory=dict, metadata=dict(help='the algorithm: its name and its own settings'))
 
 
+@dataclass
+class Launch:
+    """How a run was launched. Not settings: they are not saved in run.yaml's config and no file can give them."""
+    resume: Optional[str] = None                                           # the run folder to continue; None: a new run
+    allow_dirty: bool = False                                              # run without a clean commit
+
+
 WHOLE = [f.name for f in fields(Settings) if f.type in (int, Optional[int])]   # may be written like 1e6
 
 
@@ -74,7 +79,8 @@ def parser():
 
 
 def parse(argv):
-    """Settings: defaults, then the YAML file (--config, or the run's own run.yaml on --resume), then the arguments."""
+    """(Settings, Launch) of a command. Settings: defaults, then the YAML file (--config, or the run's own run.yaml on
+    --resume), then the arguments."""
     p = parser()
     a = p.parse_intermixed_args(argv)                                      # settings and flags in any order
     if a.config and a.resume:
@@ -94,7 +100,6 @@ def parse(argv):
     except OmegaConfBaseException as e:
         p.error(str(e).splitlines()[0])
     args = OmegaConf.to_object(cfg)                                        # a Settings
-    args.resume, args.allow_dirty = a.resume, a.allow_dirty
     if args.algo.get('name') not in algorithms.ALGORITHMS:
         p.error(f'algo.name must be one of {sorted(algorithms.ALGORITHMS)}, not {args.algo.get("name")!r}')
     if a.resume:
@@ -102,4 +107,4 @@ def parse(argv):
         changed = {k for k, v in asdict(args).items() if v != saved.get(k)} - RESUMABLE
         if changed:
             p.error(f'a resume may change only {sorted(RESUMABLE)}, not {sorted(changed)}')
-    return args
+    return args, Launch(resume=a.resume, allow_dirty=a.allow_dirty)

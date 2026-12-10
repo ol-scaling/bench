@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
-import algorithms, bench                                                 # noqa: E402
+import algorithms                                                        # noqa: E402
 import settings as cli                                                    # noqa: E402  (the helper below is named settings)
 
 torch.use_deterministic_algorithms(True)
@@ -30,11 +30,11 @@ def net_id(net):
 
 
 def settings(algo, net=None, lr=1e-2, betas=(0.9, 0.95), **kw):
-    """Settings through the real parser, as algo.<path>=<value> arguments: the algorithm, its net, its other settings, and
-    plain constant-rate AdamW (the optimiser's defaults: no decay, no clip)."""
+    """Settings through the real parser, as one algo=<its settings> argument: the algorithm, its net, its other
+    settings, and plain constant-rate AdamW (the optimiser's defaults: no decay, no clip)."""
     d = dict(name=algo, **({'net': net} if net else {}), **kw,
              optimizer=dict(name='adamw', lr=lr, betas=list(betas)))
-    return cli.parse([f'algo.{k}={json.dumps(v)}' for k, v in bench.flat(d).items()])
+    return cli.parse([f'algo={json.dumps(d)}'])[0]
 
 
 def build(args, seed=0):

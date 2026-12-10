@@ -4,23 +4,24 @@
     python train.py --resume runs/<run id> [end=2e7]
     python train.py --help                                                # every setting, and how they combine
 
-Settings are read in settings.py; the run folder (run.yaml, log, checkpoint, resume) is kept by rundir.py.
+Settings are read in settings.py; the run folder and the run as it goes (log, checkpoint, resume, final status) are
+kept by rundir.py.
 """
-import sys
+import shlex, sys
 import torch
 import algorithms, data, metrics, rundir, settings
 
 
 def main(argv):
-    args = settings.parse(argv)
+    args, launch = settings.parse(argv)
     stream = data.Stream(args.data, start=args.start, end=args.end, device=args.device)
     torch.set_default_dtype(getattr(torch, args.dtype))                    # initial weights are drawn in this precision
     torch.manual_seed(args.seed)
     algo = algorithms.make(args.device, **args.algo)                       # before anything is written
     if args.graphs:
         algo = algorithms.Graphed(algo)
-    run = rundir.Run(args, algo, stream, argv)                             # on --resume, restored to its checkpoint
-    try:
+    command = shlex.join(['python', 'train.py', *argv])
+    with rundir.Run(args, launch, algo, stream, command) as run:           # on --resume, restored to its checkpoint
         while not run.stopped:                                             # SIGTERM or SIGINT: stop after this update
             n = algo.next_n()                                              # bytes before the next update
             if run.pos + n + 1 > stream.end:
@@ -34,11 +35,7 @@ def main(argv):
             with metrics.phase('learn'):
                 algo.learn(y)
             run.advance(n)                                                 # logs and checkpoints when due
-    except BaseException as e:
-        run.fail(e)
-        raise
-    run.finish()
-    return run.dir
+    return run.dir                                                         # leaving the block wrote the final line
 
 
 if __name__ == '__main__':

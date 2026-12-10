@@ -7,6 +7,10 @@ import yaml
 import algorithms, settings, train
 
 
+def parse(argv):
+    return settings.parse(argv)[0]                                         # the Settings; not how it was launched
+
+
 def build(args):
     return algorithms.make(args.device, **args.algo)
 
@@ -18,12 +22,12 @@ def write(tmp_path, d):
 
 
 def test_templates_build_and_arguments_override_them():
-    a = settings.parse(['--config', 'config/window_backprop_gpt_small.yaml', 'algo.optimizer.lr=3e-4',
+    a = parse(['--config', 'config/window_backprop_gpt_small.yaml', 'algo.optimizer.lr=3e-4',
                         'algo.next_n=1', 'seed=3'])
     assert (a.algo['net']['n_layer'], a.algo['optimizer']['lr'], a.algo['next_n'], a.seed) == (4, 3e-4, 1, 3)
     for t in sorted(glob.glob('config/*.yaml')):                            # every template, its net made small
         small = ['algo.net.hidden=8'] + (['algo.net.fan_in=2'] if 'sparse' in t else [])
-        a = settings.parse(['--config', t] + (small if 'rnn' in t else []))
+        a = parse(['--config', t] + (small if 'rnn' in t else []))
         assert isinstance(a.algo['optimizer']['lr'], float)
         build(a)
 
@@ -31,9 +35,9 @@ def test_templates_build_and_arguments_override_them():
 def test_numbers_are_read_as_numbers(tmp_path):
     p = tmp_path / 'c.yaml'
     p.write_text('end: 1e6\nalgo: {name: rtrl, optimizer: {lr: 1e-3}}\n')   # plain YAML would read both as strings
-    a = settings.parse(['--config', str(p), 'algo.optimizer.betas=[0.5, 0.6]'])
+    a = parse(['--config', str(p), 'algo.optimizer.betas=[0.5, 0.6]'])
     assert a.end == 1_000_000 and a.algo['optimizer'] == dict(lr=1e-3, betas=[0.5, 0.6])
-    assert settings.parse(['algo.name=bptt', 'algo.T=null']).algo['T'] is None
+    assert parse(['algo.name=bptt', 'algo.T=null']).algo['T'] is None
 
 
 RTRL = dict(name='rtrl', net=dict(name='rnn', hidden=4, cell='tanh'), next_n=1, optimizer=dict(name='adamw', lr=1e-3))
@@ -53,7 +57,7 @@ def changed(path, value):
 
 
 def test_a_complete_config_builds(tmp_path):
-    build(settings.parse(['--config', write(tmp_path, dict(algo=RTRL))]))
+    build(parse(['--config', write(tmp_path, dict(algo=RTRL))]))
 
 
 @pytest.mark.parametrize('path,value', [('net.n_layer', 2),          # not an argument of the net
@@ -68,20 +72,20 @@ def test_a_complete_config_builds(tmp_path):
                                         ('optimizer.schedule', 'cosine')])
 def test_a_bad_algorithm_setting_fails_before_the_run(tmp_path, path, value):
     with pytest.raises((TypeError, ValueError)):
-        build(settings.parse(['--config', write(tmp_path, dict(algo=changed(path, value)))]))
+        build(parse(['--config', write(tmp_path, dict(algo=changed(path, value)))]))
 
 
 @pytest.mark.parametrize('bad', [dict(seeds=3), dict(dtype='float16'), dict(algo=dict(name='lstm')), dict(end=10.5)])
 def test_bad_yaml_is_refused(tmp_path, bad):
     with pytest.raises(SystemExit):
-        settings.parse(['--config', write(tmp_path, dict(dict(algo=RTRL), **bad))])
+        parse(['--config', write(tmp_path, dict(dict(algo=RTRL), **bad))])
 
 
 @pytest.mark.parametrize('argv', [['end=10.5'], ['seed=x'], ['algo.name=lstm'], ['lr=0.1'], ['algo.next_n'],
                                   ['--seed', '1'], ['--algo.next_n', '2']])           # settings are key=value
 def test_bad_arguments_are_refused(argv):
     with pytest.raises(SystemExit):
-        settings.parse(['algo.name=rtrl', *argv])
+        parse(['algo.name=rtrl', *argv])
 
 
 def test_a_bad_run_leaves_no_folder(tmp_path, datadir):
@@ -95,15 +99,15 @@ def test_a_bad_run_leaves_no_folder(tmp_path, datadir):
 def test_resume_may_change_only_where_to_stop(tmp_path):
     d = tmp_path / 'run'
     d.mkdir()
-    config = asdict(settings.parse(['--config', write(tmp_path, dict(algo=RTRL))]))
+    config = asdict(parse(['--config', write(tmp_path, dict(algo=RTRL))]))
     (d / 'run.yaml').write_text(yaml.safe_dump(dict(commands=['x'], config=config)))
-    assert settings.parse(['--resume', str(d), 'end=5000']).end == 5000
+    assert parse(['--resume', str(d), 'end=5000']).end == 5000
     for change in (['algo.optimizer.lr=0.5'], ['seed=1'], ['--config', 'config/rtrl_rnn32.yaml']):
         with pytest.raises(SystemExit):
-            settings.parse(['--resume', str(d), *change])
+            parse(['--resume', str(d), *change])
 
 
 def test_an_algorithm_refuses_a_net_of_the_wrong_kind(tmp_path):
     gpt = dict(name='gpt', n_layer=1, n_head=1, n_embd=8, context=4)       # a valid net, but not a recurrent one
     with pytest.raises(ValueError, match='trains a RecurrentNet'):
-        build(settings.parse(['--config', write(tmp_path, dict(algo=dict(RTRL, net=gpt)))]))
+        build(parse(['--config', write(tmp_path, dict(algo=dict(RTRL, net=gpt)))]))

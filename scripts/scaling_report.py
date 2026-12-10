@@ -7,10 +7,10 @@ D bytes for each data size D reached (the cumulative bpb at the first log line a
 parameters, so the same column read down one algorithm is its size scaling and read across is its data scaling.
 """
 import argparse
-import glob
-import json
 import os
-import yaml
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repo, for bench
+import bench                                                               # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('runs')
@@ -19,16 +19,11 @@ a = ap.parse_args()
 sizes = [int(float(x)) for x in a.at.split(',')]
 
 rows = []
-for d in sorted(glob.glob(os.path.join(a.runs, '*'))):
-    try:
-        cfg = yaml.safe_load(open(os.path.join(d, 'run.yaml')))
-        log = [json.loads(l) for l in open(os.path.join(d, 'log.jsonl'))]
-    except (OSError, ValueError):
-        continue
+for r in bench.load(a.runs):
+    log = r['lines']
     if not log:
         continue
-    top = cfg.get('resolved') or cfg['config']
-    algo = top['algo'] if 'algo' in top else top
+    algo = r['cfg']['algo']
     net = algo['net']
     size = net.get('hidden') or f"L{net['n_layer']}d{net['n_embd']}"
     at = {}
@@ -36,10 +31,9 @@ for d in sorted(glob.glob(os.path.join(a.runs, '*'))):
         hit = next((l for l in log if l['bytes'] >= 0.999 * D), None)      # a run ends a few bytes short of end
         if hit:
             at[D] = hit['area_bits'] / hit['bytes']
-    last = log[-1]
-    rows.append(dict(algo=algo['name'], net=f"{net['name']}-{size}", n=algo.get('next_n'), params=cfg['cost']['params'],
-                     lr=algo['optimizer']['lr'], bytes=last['bytes'], status=last.get('status', 'running'), at=at,
-                     name=os.path.basename(d).split('-', 4)[-1]))
+    rows.append(dict(algo=algo['name'], net=f"{net['name']}-{size}", n=algo.get('next_n'), params=r['cost']['params'],
+                     lr=algo['optimizer']['lr'], bytes=log[-1]['bytes'], status=r['status'], at=at,
+                     name=r['id'].split('-', 4)[-1]))
 rows.sort(key=lambda r: (r['algo'], r['n'] or 0, r['params']))
 head = f"{'algo':16s} {'net':18s} {'n':>4s} {'params':>8s} {'lr':>8s} {'bytes':>7s} {'status':9s}" + \
        ''.join(f"{'bpb@' + f'{D:.0e}':>10s}" for D in sizes)

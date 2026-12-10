@@ -18,14 +18,13 @@ NOT_METRICS = ('kind', 'status', 'error')                                  # of 
 
 
 class Logger:
-    def __init__(self, path, wandb_project=None, config=None):
-        """path: the log.jsonl of a run folder. wandb_project: mirror to this wandb project (None: no mirror), with
-        config (a dict) as the run's config."""
-        self.path, self.mirror = path, None
+    def __init__(self, folder, wandb_project=None, config=None):
+        """folder: the run folder, whose log.jsonl this is. wandb_project: mirror to this wandb project (None: no
+        mirror), with config (a dict) as the run's config."""
+        self.path, self.mirror = os.path.join(folder, 'log.jsonl'), None
         if wandb_project:
             import wandb                                                   # only a mirrored run needs it
-            folder = os.path.dirname(os.path.abspath(path))
-            run_id = os.path.basename(folder)
+            run_id = os.path.basename(os.path.abspath(folder))
             self.mirror = wandb.init(project=wandb_project, id=run_id, name=run_id, dir=folder, config=config,
                                      resume='allow')
             self.mirror.define_metric('*', step_metric='bytes')

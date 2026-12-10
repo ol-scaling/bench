@@ -48,7 +48,7 @@ def run_yaml(d):
 @pytest.mark.parametrize('algo', list(SMALL))
 def test_area_is_recomputed_independently(datadir, tmp_path, algo):
     d = train.main(args(datadir, tmp_path / 'runs', 3000, *SMALL[algo]))
-    a = settings.parse(['--config', os.path.join(d, 'run.yaml')])
+    a, _ = settings.parse(['--config', os.path.join(d, 'run.yaml')])
     s = Stream(os.path.join(datadir, 'tiny'), end=3000)
     stream = torch.from_numpy(np.fromfile(s.path, dtype=np.uint8)[:3000].astype(np.int64))
     _, algo_ = build(a, seed=a.seed)

@@ -7,8 +7,10 @@ and checkpoint.
                   line with where its wall time went (`time`: seconds per phase on the host and the GPU, gpu_busy; metrics.Timer)
     ckpt.pt       everything needed to resume exactly
 """
-import datetime, math, os, platform, shlex, signal, socket, subprocess, sys, tempfile, time
+import datetime, math, os, platform, signal, socket, subprocess, sys, tempfile, time
+from contextlib import contextmanager
 from dataclasses import asdict
+from typing import NamedTuple, Optional
 import torch
 import yaml
 import metrics
@@ -16,12 +18,36 @@ import metrics
 REPO = os.path.dirname(os.path.abspath(__file__))
 
 
+@contextmanager
+def replacing(path):
+    """Write a file whole or not at all: the block writes to the path this gives, which then takes the file's place."""
+    yield path + '.tmp'
+    os.replace(path + '.tmp', path)
+
+
+def write(path, text):
+    with replacing(path) as tmp, open(tmp, 'w') as f:
+        f.write(text)
+
+
 # ---------------------------------------------------------------- the code that ran
 
+class Code(NamedTuple):
+    """The code a command runs: its commit (None without one), the uncommitted changes as git status lists them, and
+    their diff against the commit."""
+    commit: Optional[str]
+    changes: list
+    diff: str
+
+    @property
+    def clean(self):
+        return self.commit is not None and not self.changes
+
+
 def git_state():
-    """(commit or None, list of uncommitted changes, diff against the commit). The diff holds every change git status
-    lists, new untracked files included (staged into a throwaway index, so the real one is untouched): applied to the
-    commit with `git apply`, it gives back the code that ran."""
+    """The Code of the repo as it is now. The diff holds every change git status lists, new untracked files included
+    (staged into a throwaway index, so the real one is untouched): applied to the commit with `git apply`, it gives
+    back the code that ran."""
     def git(*a, env=None):
         r = subprocess.run(['git', *a], cwd=REPO, capture_output=True, text=True, env=env)
         return r.stdout if r.returncode == 0 else None
@@ -33,75 +59,60 @@ def git_state():
             git('read-tree', head, env=env)
         git('add', '-A', env=env)
         diff = git('diff', '--cached', '--binary', *([head] if head else []), env=env)
-    return head, [l for l in status.splitlines() if l], diff or ''
+    return Code(head, [l for l in status.splitlines() if l], diff or '')
 
 
-def invocation(command, d, i, state):
-    """This command and the code it ran (state, from git_state): the commit and any uncommitted changes, their diff
-    saved beside run.yaml."""
-    head, changes, diff = state
-    if changes or head is None:
-        write(os.path.join(d, 'git.diff' if i == 0 else f'git-{i}.diff'), diff)
-    return dict(command=command, commit=head, uncommitted=changes)
+# ---------------------------------------------------------------- the folder and its run.yaml
 
-
-# ---------------------------------------------------------------- run.yaml
-
-def write(path, text):
-    with open(path + '.tmp', 'w') as f:
-        f.write(text)
-    os.replace(path + '.tmp', path)
-
-
-def write_yaml(path, d):
-    write(path, yaml.safe_dump(d, sort_keys=False, width=1 << 20))
-
-
-def record(args, cost, stream):
-    """The parts of run.yaml that follow from the settings: the settings, their costs, the data."""
-    return dict(config=asdict(args), cost=cost,
-                data=dict(name=stream.name, sha256=stream.sha256, start=stream.start, end=stream.end))
-
-
-def create(args, command, cost, stream):
-    """A new run folder and its run.yaml; refuses without a clean commit, unless --allow_dirty."""
-    state = git_state()
-    head, changes, _ = state
-    if (head is None or changes) and not args.allow_dirty:
-        sys.exit('refusing to start: no commit or uncommitted changes (commit first, or pass --allow_dirty)')
+def new_folder(args, commit):
+    """An empty folder for a new run, named <time>-<pid>-<commit>-<name>."""
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    rid = f"{stamp}-{os.getpid()}-{head[:7] if head else 'nocommit'}-{args.name or args.algo['name']}"
+    rid = f"{stamp}-{os.getpid()}-{commit[:7] if commit else 'nocommit'}-{args.name or args.algo['name']}"
     d, i = os.path.join(args.out, rid), 1
     while os.path.exists(d):                                               # two runs started in the same second
         i += 1
         d = os.path.join(args.out, f'{rid}-{i}')
     os.makedirs(d)
-    env = dict(python=platform.python_version(), torch=str(torch.__version__), cuda=torch.version.cuda,
-               host=socket.gethostname(), platform=platform.platform(),
-               gpu=torch.cuda.get_device_name() if args.device.startswith('cuda') else None)
-    run = dict(commands=[invocation(command, d, 0, state)], **record(args, cost, stream), env=env)
-    write_yaml(os.path.join(d, 'run.yaml'), run)
     return d
 
 
-def reopen(args, command, cost, stream):
-    """The run folder of --resume, with this resume added to its run.yaml. Continues only on the code the run started
-    with (its commit, clean), unless --allow_dirty; either way the resume and its code are recorded."""
-    path = os.path.join(args.resume, 'run.yaml')
-    with open(path) as f:
-        run = yaml.safe_load(f)
-    start = run['commands'][0]['commit']
-    state = git_state()
-    head, changes, _ = state
-    if (head != start or changes) and not args.allow_dirty:
-        sys.exit(f'refusing to resume: the code is not commit {start} with a clean tree '
-                 '(check it out, or pass --allow_dirty)')
-    if stream.sha256 != run['data']['sha256']:                             # no flag overrides this: it is another run
-        sys.exit(f"refusing to resume: {stream.path} is not the data the run started on (sha256 {run['data']['sha256']})")
-    run['commands'].append(invocation(command, args.resume, len(run['commands']), state))
-    run.update(record(args, cost, stream))                                 # a resume may have moved the end
-    write_yaml(path, run)
-    return args.resume
+def environment(device):
+    return dict(python=platform.python_version(), torch=str(torch.__version__), cuda=torch.version.cuda,
+                host=socket.gethostname(), platform=platform.platform(),
+                gpu=torch.cuda.get_device_name() if device.startswith('cuda') else None)
+
+
+def open_folder(args, launch, command, cost, stream):
+    """The run's folder, with this command recorded in its run.yaml: a new folder, or on --resume the run's own.
+
+    A new run wants a clean commit, and a resume the commit the run started on, clean. --allow_dirty overrides both;
+    the uncommitted changes are then saved beside run.yaml. A resume on other data is refused whatever the flags."""
+    code = git_state()
+    if launch.resume:
+        d = launch.resume
+        with open(os.path.join(d, 'run.yaml')) as f:
+            run = yaml.safe_load(f)
+        start = run['commands'][0]['commit']
+        if not (code.clean and code.commit == start) and not launch.allow_dirty:
+            sys.exit(f'refusing to resume: the code is not commit {start} with a clean tree '
+                     '(check it out, or pass --allow_dirty)')
+        if stream.sha256 != run['data']['sha256']:                         # no flag overrides this: it is another run
+            sys.exit(f"refusing to resume: {stream.path} is not the data the run started on "
+                     f"(sha256 {run['data']['sha256']})")
+    else:
+        if not code.clean and not launch.allow_dirty:
+            sys.exit('refusing to start: no commit or uncommitted changes (commit first, or pass --allow_dirty)')
+        d = new_folder(args, code.commit)
+        run = dict(commands=[])
+    i = len(run['commands'])                                               # 0: the start; i: resume i
+    if not code.clean:
+        write(os.path.join(d, 'git.diff' if i == 0 else f'git-{i}.diff'), code.diff)
+    run['commands'].append(dict(command=command, commit=code.commit, uncommitted=code.changes))
+    run.update(config=asdict(args), cost=cost,                             # a resume may have moved the end
+               data=dict(name=stream.name, sha256=stream.sha256, start=stream.start, end=stream.end))
+    run.setdefault('env', environment(args.device))
+    write(os.path.join(d, 'run.yaml'), yaml.safe_dump(run, sort_keys=False, width=1 << 20))
+    return d
 
 
 # ---------------------------------------------------------------- a run as it goes
@@ -112,19 +123,19 @@ class Run:
     Opening a run creates its folder (or, on --resume, reopens it and restores the algorithm, totals and position from
     the checkpoint, dropping log lines written after it). SIGTERM and SIGINT set `stopped`, so the loop ends after the
     current update and the run is checkpointed as preempted. diverged_windows logged windows in a row above
-    diverged_bpb (or one that is NaN) set it too, and the run ends as diverged."""
+    diverged_bpb (or one that is NaN) set it too, and the run ends as diverged.
 
-    def __init__(self, args, algo, stream, argv):
+    The loop runs inside `with Run(...) as run:`; leaving the block writes the final line, with the run's status."""
+
+    def __init__(self, args, launch, algo, stream, command):
         cost = algo.cost()
-        command = shlex.join(['python', 'train.py', *argv])
-        self.dir = reopen(args, command, cost, stream) if args.resume else create(args, command, cost, stream)
+        self.dir = open_folder(args, launch, command, cost, stream)
         self.args, self.algo = args, algo
-        self.logger = metrics.Logger(os.path.join(self.dir, 'log.jsonl'), wandb_project=args.wandb,
-                                     config=dict(asdict(args), cost=cost))
+        self.logger = metrics.Logger(self.dir, wandb_project=args.wandb, config=dict(asdict(args), cost=cost))
         self.ckpt_path = os.path.join(self.dir, 'ckpt.pt')
         self.meter = metrics.Meter(cost['flops_per_update'])
         self.pos, self.wall0 = stream.start, 0.0                           # wall time of earlier sessions of this run
-        if args.resume:
+        if launch.resume:
             self.restore()
         self.t0 = self.last_ck = time.time()
         self.timer = metrics.Timer.active = metrics.Timer(args.device)
@@ -171,15 +182,19 @@ class Run:
         self.bad_windows = self.bad_windows + 1 if over else 0
         return math.isnan(window) or self.bad_windows >= a.diverged_windows
 
-    def finish(self):
-        if self.args.ckpt_every:
-            self.checkpoint()                                              # before the final line, which resets the window
-        status = 'diverged' if self.diverged else 'preempted' if self.stopped else 'done'
-        self.log('final', status=status)
-        metrics.Timer.active = None
+    def __enter__(self):
+        return self
 
-    def fail(self, e):
-        self.log('final', status='failed', error=repr(e))
+    def __exit__(self, kind, error, traceback):
+        """The end of the run: a last checkpoint, then the final line with its status. An exception in the loop makes
+        the status failed, and goes on up."""
+        if error is not None:
+            self.log('final', status='failed', error=repr(error))
+        else:
+            if self.args.ckpt_every:
+                self.checkpoint()                                          # before the final line, which resets the window
+            status = 'diverged' if self.diverged else 'preempted' if self.stopped else 'done'
+            self.log('final', status=status)
         metrics.Timer.active = None
 
     def log(self, kind, **extra):
@@ -192,9 +207,9 @@ class Run:
     def checkpoint(self):
         with metrics.phase('checkpoint'):
             self.last_ck = time.time()
-            torch.save(dict(algo=self.algo.state_dict(), meter=self.meter.state_dict(), pos=self.pos, wall=self.wall(),
-                            rng=torch.get_rng_state()), self.ckpt_path + '.tmp')
-            os.replace(self.ckpt_path + '.tmp', self.ckpt_path)
+            with replacing(self.ckpt_path) as tmp:
+                torch.save(dict(algo=self.algo.state_dict(), meter=self.meter.state_dict(), pos=self.pos,
+                                wall=self.wall(), rng=torch.get_rng_state()), tmp)
 
     def restore(self):
         ck = torch.load(self.ckpt_path, weights_only=False)
