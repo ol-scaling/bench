@@ -20,6 +20,7 @@ uv run python train.py --config runs/<run id>/run.yaml              # a new run 
 scripts/ladder.sh device=cuda                                       # a sweep: a bash loop over train.py
 uv run python bench.py --at_bytes 1e6                               # rank runs at a common number of bytes
 uv run python bench.py --plot flops                                 # scatter of every logged point, with the frontier
+uv run python quality.py net.hidden=64                              # each rule's gradient against RTRL's, on a small net
 ```
 
 A run refuses to start without a commit or with uncommitted changes, so that its commit reproduces it, and a resume
@@ -31,16 +32,17 @@ refuses to continue on any other code than the run started with. `--allow_dirty`
 | file | what it does |
 |---|---|
 | data.py | the stream: any file, read as raw bytes and loaded once onto the device; `get(pos, n)` returns n inputs and their n targets; its sha256 goes into run.yaml, and a resume refuses a file that no longer matches it |
-| algorithms/ | learning rules, one file each, each a subclass of `base.Algorithm` (the protocol train.py calls) with its cost formulas: `window_backprop` (backprop on windows), `bptt` (truncated backprop through time), `rtrl` (exact forward-mode gradient), `uoro` (its rank-one unbiased estimate; `rank: k` averages k of them), `eprop` (its diagonal: each weight's credit through the one unit it feeds, biased, memory P; the input table's trace is advanced once per update, in closed form); `graphed` wraps an algorithm that allows it (`graphs`, e-prop) and replays its update as two CUDA graphs after four eager ones, the same numbers without the kernel launches |
-| models/ | nets, independent of how they learn, each a subclass of one kind in `base.py`: `WindowNet` (`gpt`) or `RecurrentNet` (`rnn`, tanh or GRU cell; `sparse_rnn`, a fixed random fan-in). An algorithm asks for a kind; any net of that kind works with it |
+| algorithms/ | learning rules, one file each, each a subclass of `base.Algorithm` (the protocol train.py calls) with its cost formulas: `window_backprop` (backprop on windows), `bptt` (truncated backprop through time), `rtrl` (exact forward-mode gradient), `uoro` (its rank-one unbiased estimate; `rank: k` averages k of them), `eprop` (its diagonal: each weight's credit through the one unit it feeds, biased, memory P; the input table's trace is advanced once per update, in closed form; exact on `diag_rnn`), `snap2` (SnAp-2 on `sparse_rnn`: RTRL's sensitivity kept where a weight reaches a unit within two steps, about (1 + fan_in) P numbers; biased, less than e-prop; exact at fan_in = hidden); `graphed` wraps an algorithm that allows it (`graphs`, e-prop) and replays its update as two CUDA graphs after four eager ones, the same numbers without the kernel launches |
+| models/ | nets, independent of how they learn, each a subclass of one kind in `base.py`: `WindowNet` (`gpt`) or `RecurrentNet` (`rnn`, tanh or GRU cell; `sparse_rnn`, a fixed random fan-in; `diag_rnn`, each unit reads only itself and the input; each takes `passes`, applications of the cell per byte, 1 by default). An algorithm asks for a kind; any net of that kind works with it, except the rules that need a net's closed forms (e-prop, SnAp-2: one pass, and they say which nets) |
 | optimizers/ | optimisers, each a subclass of `base.Optimizer` (shared schedule, clipping, carried state) giving its update rule and its FLOPs per step: `adamw` (`kernel`: `compiled`, the default, one torch.compile'd pass per weight with the clip folded in; `fused`, torch's kernel; `foreach`, the update written out, the one the FLOP tests count), `sgd` |
 | metrics/ | what a run measures and writes down, one file each: `meter` (code length in bits; running totals of area and FLOPs), `timer` (where the wall time goes, by phase, on the host and the GPU), `logger` (log.jsonl, a line per interval; with `wandb=<project>`, each line is also sent to wandb for a live view, while log.jsonl stays the record) |
 | train.py | the one loop: asks the algorithm how many bytes it wants, scores its predictions, lets it learn |
 | settings.py | the settings of a run: defaults, then a YAML file, then `key=value` arguments, merged and type-checked by OmegaConf |
 | rundir.py | a run folder: creating or resuming it and recording the code that ran (commit and diff); and `Run`, the run as it goes, which the loop runs inside: when to log and checkpoint, the stop on a signal or on divergence, the final line |
 | bench.py | reads every run folder; ranks at a common point or plots |
-| config/ | YAML templates: an algorithm with its net, settings and optimiser, reused by many runs |
-| scripts/ | sweeps: `qd.py`, a queue daemon that keeps a node's GPUs full from a shared to-do file and relaunches diverged runs at a third of the rate; `scaling_todo.py`, the UORO-vs-transformer size grid as to-do lines; `scaling_report.py`, bits per byte at fixed data sizes per run |
+| quality.py | gradient quality: an RTRL learner trains on the stream and every other rule, given its weights before each update, computes its own gradient; reports the mean cosine to RTRL's gradient, the cosine of the summed gradients (bias without the noise) and the norm ratio |
+| config/ | YAML templates: an algorithm with its net, settings and optimiser, reused by many runs; `onestep_rnn256` is the one-step baseline (BPTT with T = 1, AdamW with beta1 = 0) |
+| scripts/ | sweeps: `optimizer_sweep.sh`, each online rule under AdamW with momentum and without (beta1 = 0); `qd.py`, a queue daemon that keeps a node's GPUs full from a shared to-do file and relaunches diverged runs at a third of the rate; `scaling_todo.py`, the UORO-vs-transformer size grid as to-do lines; `scaling_report.py`, bits per byte at fixed data sizes per run |
 | tests/ | the tests that the code is right (see each file's docstring) |
 
 ## Settings

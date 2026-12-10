@@ -35,6 +35,8 @@ class EProp(Forward):
         input_table; every other recurrent weight must feed the unit of its first index."""
         super().__init__(device, **settings)
         m = self.model
+        if m.passes != 1:
+            raise NotImplementedError('e-prop is written for one pass of the cell per byte')
         owners, self.table = m.owners(), m.input_table
         if self.table not in self.names:
             raise NotImplementedError(f'{type(m).__name__} names no input table in rec; e-prop keeps its trace lazily')
@@ -92,8 +94,8 @@ class EProp(Forward):
         # matrix multiplies: the cell forward in predict; the readout forward in predict and in learn, and its backward.
         # trace(), elementwise, per update: 3 passes over each per-step weight (direct term, trace, gradient; b's direct
         # term is free, hence -nh), 2 over the table, and vectors of nh: gain (2), self-coupling (3), the table's rows
-        # (2), B (1), D g and its sum (2).
-        trace = self.n * (3 * (P - P_E) - nh + 10 * nh) + 2 * P_E
+        # (2) and adding them in (2), B (1), D g and its sum (2).
+        trace = self.n * (3 * (P - P_E) - nh + 12 * nh) + 2 * P_E
         return dict(params=sum(p.numel() for p in m.parameters()),
                     flops_per_update=self.n * per_byte + trace + self.optimizer.flops(),
                     pred_memory=nh,

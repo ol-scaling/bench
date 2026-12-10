@@ -28,6 +28,10 @@ SMALL = {  # the templates, made small
     'bptt': ['--config', 'config/bptt_rnn256.yaml', 'algo.net.hidden=8', 'algo.next_n=4', 'algo.T=8'],
     'rtrl': ['--config', 'config/rtrl_rnn32.yaml', 'algo.net.hidden=4', 'algo.next_n=2'],
     'uoro': ['--config', 'config/uoro_rnn256.yaml', 'algo.net.hidden=4', 'algo.next_n=2'],
+    'eprop': ['--config', 'config/eprop_diag_rnn1024.yaml', 'algo.net.hidden=8', 'algo.next_n=2'],
+    'snap2': ['--config', 'config/snap2_sparse_rnn1024.yaml', 'algo.net.hidden=8', 'algo.net.fan_in=3'],
+    'onestep': ['--config', 'config/onestep_rnn256.yaml', 'algo.net.hidden=8'],
+    'passes': ['--config', 'config/bptt_rnn256.yaml', 'algo.net.hidden=8', 'algo.net.passes=2', 'algo.next_n=4', 'algo.T=8'],
 }
 
 

@@ -11,7 +11,7 @@ import itertools
 import pytest
 import torch
 import torch.nn.functional as F
-from conftest import GPT, RNN, GRU, SPARSE, net_id, settings, build, run_stream, random_bytes
+from conftest import GPT, RNN, GRU, SPARSE, DIAG, PASSES, net_id, settings, build, run_stream, random_bytes
 import models
 from data import V
 
@@ -35,6 +35,17 @@ SETTINGS = [  # (algorithm, net, its other settings)
     ('uoro', RNN, dict(next_n=2, rank=3)),
     ('eprop', RNN, dict(next_n=1)),
     ('eprop', SPARSE, dict(next_n=3)),
+    ('eprop', DIAG, dict(next_n=2)),
+    ('bptt', DIAG, dict(next_n=1, T=1)),
+    ('rtrl', DIAG, dict(next_n=2)),
+    ('uoro', DIAG, dict(next_n=1)),
+    ('snap2', SPARSE, dict(next_n=1)),
+    ('snap2', SPARSE, dict(next_n=3)),
+    ('snap2', dict(name='sparse_rnn', hidden=5, fan_in=5), dict(next_n=2)),
+    ('bptt', PASSES[0], dict(next_n=2, T=4)),
+    ('rtrl', PASSES[1], dict(next_n=2)),
+    ('uoro', PASSES[2], dict(next_n=1)),
+    ('rtrl', PASSES[3], dict(next_n=3)),
 ]
 ids = [f"{a}-{net_id(net)}-n{kw['next_n']}-T{kw.get('T', '')}{'-k' + str(kw['rank']) if 'rank' in kw else ''}"
        for a, net, kw in SETTINGS]
@@ -101,7 +112,8 @@ def test_window_backprop_n1_sees_full_window():
 
 def test_initial_loss_is_about_8_bits():
     s = random_bytes(500, seed=4)
-    for algo, net in [('window_backprop', GPT), ('bptt', RNN), ('rtrl', RNN), ('rtrl', SPARSE), ('uoro', RNN)]:
+    for algo, net in [('window_backprop', GPT), ('bptt', RNN), ('rtrl', RNN), ('rtrl', SPARSE), ('uoro', RNN),
+                      ('eprop', DIAG), ('snap2', SPARSE), ('bptt', PASSES[0])]:
         logits, y = run_stream(build(settings(algo, net, lr=0.0, next_n=4))[1], s)
         bits = F.cross_entropy(logits, y).item() / torch.log(torch.tensor(2.0)).item()
         assert abs(bits - 8.0) < 0.1, (algo, bits)
@@ -129,7 +141,7 @@ def true_grad_last(net, s, t, back=None, seed=0):
     return rec_grad(m)
 
 
-@pytest.mark.parametrize('net', [RNN, GRU, SPARSE], ids=net_id)
+@pytest.mark.parametrize('net', [RNN, GRU, SPARSE, DIAG, *PASSES], ids=net_id)
 @pytest.mark.parametrize('algo,kw', [('rtrl', dict(next_n=1)), ('bptt', dict(next_n=1, T=100))], ids=['rtrl', 'bptt-full'])
 def test_online_gradient_is_exact_through_full_history(net, algo, kw):
     """With lr = 0 and one byte per update, every update's gradient equals the true gradient of that byte's loss
@@ -143,7 +155,8 @@ def test_online_gradient_is_exact_through_full_history(net, algo, kw):
 
 
 @pytest.mark.parametrize('net', [dict(name='rnn', hidden=3, cell='tanh'), dict(name='rnn', hidden=3, cell='gru'),
-                                 dict(name='sparse_rnn', hidden=3, fan_in=2)], ids=net_id)
+                                 dict(name='sparse_rnn', hidden=3, fan_in=2), dict(name='diag_rnn', hidden=3),
+                                 dict(name='rnn', hidden=3, cell='tanh', passes=2)], ids=net_id)
 def test_uoro_is_unbiased(net):
     """lr = 0, one byte per update, three updates: over all 8^3 equally likely sign draws, the mean of UORO's gradient at
     each update equals the true gradient of that byte's loss through the whole past."""
@@ -252,7 +265,7 @@ def reference_eprop(a, y):
     a._step_with_recurrent_grad(grad)
 
 
-@pytest.mark.parametrize('net,T', [(RNN, 1), (RNN, 5), (SPARSE, 1), (SPARSE, 7), (SPARSE, 16)],
+@pytest.mark.parametrize('net,T', [(RNN, 1), (RNN, 5), (SPARSE, 1), (SPARSE, 7), (SPARSE, 16), (DIAG, 1), (DIAG, 6)],
                          ids=lambda v: net_id(v) if isinstance(v, dict) else f'T{v}')
 def test_eprop_window_trace_equals_the_per_step_recursion(net, T):
     """The input table's trace advanced once per update (closed form over the window) and the other weights' in their
@@ -273,7 +286,7 @@ def test_eprop_window_trace_equals_the_per_step_recursion(net, T):
         pos += T
 
 
-@pytest.mark.parametrize('net', [RNN, SPARSE], ids=net_id)
+@pytest.mark.parametrize('net', [RNN, SPARSE, DIAG], ids=net_id)
 def test_direct_terms_equal_the_reverse_mode_product(net):
     """A net's closed-form direct terms are what reverse mode gives for a vector of ones through its step: the input
     table's row x, and zero elsewhere in the table."""
@@ -286,7 +299,7 @@ def test_direct_terms_equal_the_reverse_mode_product(net):
     got = m.direct_terms(prev, h, x)
     assert torch.allclose(got['E'], want['E'][x], atol=1e-12, rtol=1e-9)
     assert want['E'].sum(0).allclose(want['E'][x], atol=1e-12, rtol=0)      # every other row is zero
-    for k in ('W', 'b'):
+    for k in set(a.names) - {'E'}:
         assert got[k].shape == m.rec[k].shape and torch.allclose(got[k], want[k], atol=1e-12, rtol=1e-9), k
 
 
@@ -304,7 +317,7 @@ def test_eprop_trace_carries_no_graph():
     """The trace is state, not a function of the weights: it must not require grad after an update (if it did, the
     graph would grow with every byte; seen as a 44 GB run of a 1.6M-weight net, 2026-12-08)."""
     s = random_bytes(6, seed=17, vocab=10)
-    for net in (RNN, SPARSE):
+    for net in (RNN, SPARSE, DIAG):
         m, a = build(settings('eprop', net, lr=1e-2, next_n=2))
         run_stream(a, s)
         assert not a.e.requires_grad and a.e.grad_fn is None
@@ -313,6 +326,190 @@ def test_eprop_trace_carries_no_graph():
 def test_eprop_refuses_a_gru():
     with pytest.raises(NotImplementedError):
         build(settings('eprop', GRU, lr=0.0, next_n=1))
+
+
+@pytest.mark.parametrize('algo,net', [('eprop', PASSES[0]), ('eprop', PASSES[3]), ('snap2', PASSES[2]), ('snap2', RNN),
+                                      ('snap2', DIAG)], ids=lambda v: net_id(v) if isinstance(v, dict) else v)
+def test_rules_written_for_one_pass_or_one_net_refuse_the_rest(algo, net):
+    with pytest.raises(NotImplementedError):
+        build(settings(algo, net, lr=0.0, next_n=1))
+
+
+# e-prop on the diagonal net: no unit reads another, so nothing is dropped.
+
+def test_eprop_on_the_diagonal_net_is_the_true_gradient():
+    """lr = 0, one byte per update: every update's gradient is the true one through the whole past, with the weights
+    as they are drawn (nothing zeroed, unlike the decoupled test above)."""
+    s = random_bytes(14, seed=21, vocab=10)
+    m, a = build(settings('eprop', DIAG, lr=0.0, next_n=1))
+    for t in range(len(s) - 1):
+        a.predict(s[t:t + 1])
+        a.learn(s[t + 1:t + 2])
+        want = true_grad_last(DIAG, s, t)
+        assert torch.allclose(rec_grad(m), want, atol=1e-10, rtol=0), t
+    assert want.abs().max() > 1e-3
+
+
+@pytest.mark.parametrize('n', [1, 4])
+def test_eprop_on_the_diagonal_net_trains_exactly_as_rtrl(n):
+    """While learning (Adam, lr > 0): the same predictions, gradients and weights as RTRL, update after update, and
+    e-prop's trace is RTRL's sensitivity where it is not zero by construction."""
+    s = random_bytes(40 * n + 1, seed=22, vocab=5)
+    me, e = build(settings('eprop', DIAG, lr=1e-2, next_n=n))
+    mr, r = build(settings('rtrl', DIAG, lr=1e-2, next_n=n))
+    owner = torch.cat([me.owners()[k].flatten() for k in e.names])
+    for pos in range(0, len(s) - n, n):
+        x, y = s[pos:pos + n], s[pos + 1:pos + n + 1]
+        assert torch.allclose(e.predict(x), r.predict(x), atol=1e-10, rtol=0), pos
+        e.learn(y), r.learn(y)
+        assert torch.allclose(rec_grad(me), rec_grad(mr), atol=1e-10, rtol=0), pos
+        assert torch.allclose(e.e, r.S.gather(0, owner[None])[0], atol=1e-10, rtol=0), pos
+        off = r.S.clone().scatter_(0, owner[None], 0.0)
+        assert off.abs().max() == 0, pos                                   # RTRL's S is zero off the owners
+    for k in e.names:
+        assert torch.allclose(me.rec[k], mr.rec[k], atol=1e-10, rtol=0), k
+    assert not torch.allclose(me.rec['w'], build(settings('eprop', DIAG, next_n=n))[0].rec['w'])   # and it did move
+
+
+# SnAp-2
+
+SNAP_NETS = [SPARSE, dict(name='sparse_rnn', hidden=12, fan_in=3), dict(name='sparse_rnn', hidden=5, fan_in=5),
+             dict(name='sparse_rnn', hidden=8, fan_in=7), dict(name='sparse_rnn', hidden=9, fan_in=1)]
+snap_id = lambda v: f"n{v['hidden']}k{v['fan_in']}" if isinstance(v, dict) else f'T{v}'
+
+
+def snap_mask(m, names):
+    """(n, P) bool: unit i keeps weight p iff i is the unit p feeds or reads it. Built from the dense matrix's pattern."""
+    owner = torch.cat([m.owners()[k].flatten() for k in names])
+    reads = torch.zeros(m.n, m.n, dtype=torch.bool)
+    for i in range(m.n):
+        reads[i, i] = True
+        for j in m.idx[i].tolist():
+            reads[i, j] = True
+    return reads[:, owner]
+
+
+def reference_snap(a, S, mask, y):
+    """SnAp-2 as its definition: RTRL's step on the dense (n, P) sensitivity with full Jacobians from autograd, then
+    everything outside the mask dropped. Returns the new S."""
+    from torch.func import jacrev
+    g = a._readout_backward(y)
+    grad = torch.zeros(a.P)
+    for t in range(len(y)):
+        J_theta, J_h = jacrev(a._cell, argnums=(0, 1))(a.theta, a.prev[t], a.x[t])
+        S = mask * (J_h @ S + J_theta)
+        grad += g[t] @ S
+    a._step_with_recurrent_grad(grad)
+    return S
+
+
+def snap_dense(a):
+    """The algorithm's slot storage laid out as the dense (n, P) sensitivity (zero where nothing is kept)."""
+    m = a.model
+    n, k = m.n, m.fan_in
+    S = torch.zeros(n, a.P)
+    for r in range(len(a.unit)):
+        i, j = a.unit[r].item(), a.owner[r].item()
+        cols = [v * n + j for v in range(V)] + [V * n + j * k + c for c in range(k)] + [V * n + n * k + j]
+        assert S[i, cols].abs().max() == 0                                 # no slot twice
+        S[i, cols] = a.S[r]
+    return S
+
+
+@pytest.mark.parametrize('net', SNAP_NETS, ids=snap_id)
+def test_snap_slots_and_edges_are_the_pattern(net):
+    """The slots are exactly the pairs (i, j) with i = j or i reading j, the first n the pairs (j, j); the edges are
+    exactly the triples (i, m, j) with i reading m and both (i, j) and (m, j) slots, each pointing at J_h[i, m]."""
+    m, a = build(settings('snap2', net, lr=0.0, next_n=1), seed=3)
+    n, idx = m.n, m.idx.tolist()
+    want = {(j, j) for j in range(n)} | {(i, j) for i in range(n) for j in idx[i]}
+    slots = list(zip(a.unit.tolist(), a.owner.tolist()))
+    assert len(slots) == len(set(slots)) and set(slots) == want
+    assert slots[:n] == [(j, j) for j in range(n)]
+    assert snap_mask(m, a.names).sum() == len(slots) * (V + m.fan_in + 1)
+    edges = [(slots[d], slots[s], c) for d, s, c in zip(a.dst.tolist(), a.src.tolist(), a.col.tolist())]
+    want_edges = {((i, j), (mm, j), c) for (i, j) in want for c, mm in enumerate(idx[i]) if (mm, j) in want}
+    assert len(edges) == len(set(edges)) and set(edges) == want_edges
+    assert torch.equal(a.row, a.unit[a.dst])
+
+
+@pytest.mark.parametrize('net', SNAP_NETS, ids=snap_id)
+@pytest.mark.parametrize('T', [1, 3])
+def test_snap_equals_masked_rtrl(net, T):
+    """The same sensitivity, gradient and weights as RTRL with the mask applied after every step, update after update,
+    with Adam acting on both. Bytes from 3 values, so the table's rows repeat."""
+    s = random_bytes(15 * T + 1, seed=23, vocab=3)
+    ma, a = build(settings('snap2', net, lr=1e-2, next_n=T), seed=4)
+    mb, b = build(settings('snap2', net, lr=1e-2, next_n=T), seed=4)
+    mask, S = snap_mask(mb, b.names), torch.zeros(mb.n, b.P)
+    for pos in range(0, len(s) - T, T):
+        x, y = s[pos:pos + T], s[pos + 1:pos + T + 1]
+        a.predict(x), b.predict(x)
+        a.learn(y)
+        S = reference_snap(b, S, mask, y)
+        assert torch.allclose(rec_grad(ma), rec_grad(mb), atol=1e-12, rtol=1e-9), pos
+        assert torch.allclose(snap_dense(a), S, atol=1e-12, rtol=1e-9), pos
+        for k in a.names:
+            assert torch.allclose(ma.rec[k], mb.rec[k], atol=1e-12, rtol=1e-9), (pos, k)
+    assert rec_grad(ma).abs().max() > 1e-4 and S.abs().max() > 1e-3
+
+
+@pytest.mark.parametrize('net', [dict(name='sparse_rnn', hidden=5, fan_in=5), dict(name='sparse_rnn', hidden=7, fan_in=7)],
+                         ids=snap_id)
+def test_snap_is_exact_when_every_unit_reads_every_unit(net):
+    """fan_in = hidden: every weight reaches every unit in two steps, nothing is dropped, and every update's gradient
+    is the true one through the whole past (lr = 0)."""
+    s = random_bytes(12, seed=24, vocab=10)
+    m, a = build(settings('snap2', net, lr=0.0, next_n=1))
+    for t in range(len(s) - 1):
+        a.predict(s[t:t + 1])
+        a.learn(s[t + 1:t + 2])
+        assert torch.allclose(rec_grad(m), true_grad_last(net, s, t), atol=1e-10, rtol=0), t
+
+
+def test_snap_is_exact_for_two_steps_then_biased_and_beats_eprop_at_the_second():
+    """From a zero state the first two gradients need only two-step paths, which SnAp-2 keeps: exact. The third needs
+    a three-step path and differs. E-prop is already off at the second (it keeps one-step paths only)."""
+    net = dict(name='sparse_rnn', hidden=12, fan_in=3)
+    s = random_bytes(8, seed=25, vocab=10)
+    grads = {}
+    for algo in ('snap2', 'eprop'):
+        m, a = build(settings(algo, net, lr=0.0, next_n=1))
+        grads[algo] = []
+        for t in range(4):
+            a.predict(s[t:t + 1])
+            a.learn(s[t + 1:t + 2])
+            grads[algo].append(rec_grad(m))
+    true = [true_grad_last(net, s, t) for t in range(4)]
+    assert torch.allclose(grads['snap2'][0], true[0], atol=1e-10, rtol=0)
+    assert torch.allclose(grads['snap2'][1], true[1], atol=1e-10, rtol=0)
+    assert not torch.allclose(grads['snap2'][2], true[2], atol=1e-6, rtol=0)
+    assert torch.allclose(grads['eprop'][0], true[0], atol=1e-10, rtol=0)
+    assert not torch.allclose(grads['eprop'][1], true[1], atol=1e-6, rtol=0)
+    err = lambda algo, t: (grads[algo][t] - true[t]).norm().item()
+    assert err('snap2', 2) < err('eprop', 2) and err('snap2', 3) < err('eprop', 3)
+
+
+def test_snap_with_no_connections_kept_twice_is_eprop():
+    """With W zero nothing crosses a connection, so SnAp-2's extra slots stay zero and its gradient is e-prop's (and
+    the true one)."""
+    s = random_bytes(10, seed=26, vocab=10)
+    ms, a = build(settings('snap2', SPARSE, lr=0.0, next_n=1))
+    me, e = build(settings('eprop', SPARSE, lr=0.0, next_n=1))
+    decouple(ms), decouple(me)
+    for t in range(len(s) - 1):
+        for algo in (a, e):
+            algo.predict(s[t:t + 1])
+            algo.learn(s[t + 1:t + 2])
+        assert torch.allclose(rec_grad(ms), rec_grad(me), atol=1e-12, rtol=0), t
+        assert torch.allclose(rec_grad(ms), decoupled_grad_last(SPARSE, s, t), atol=1e-10, rtol=0), t
+    assert a.S[ms.n:].abs().max() == 0
+
+
+def test_snap_sensitivity_carries_no_graph():
+    m, a = build(settings('snap2', SPARSE, lr=1e-2, next_n=2))
+    run_stream(a, random_bytes(8, seed=17, vocab=10))
+    assert not a.S.requires_grad and a.S.grad_fn is None
 
 
 def test_uoro_single_draws_vary():
@@ -338,7 +535,7 @@ def test_bptt_gradient_is_the_truncated_gradient(T):
         assert torch.allclose(rec_grad(m), true_grad_last(RNN, s, t, back=T), atol=1e-12, rtol=0), t
 
 
-@pytest.mark.parametrize('net', [RNN, GRU, SPARSE], ids=net_id)
+@pytest.mark.parametrize('net', [RNN, GRU, SPARSE, DIAG, *PASSES], ids=net_id)
 def test_rtrl_matches_finite_differences(net):
     """One update over a whole short sequence: the RTRL gradient of the mean loss vs central finite differences."""
     s = random_bytes(7, seed=7, vocab=6)

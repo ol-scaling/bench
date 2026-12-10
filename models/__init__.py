@@ -2,12 +2,13 @@
 algorithm asks for a kind. A new net (a sparse RNN, say) is a file here and an entry in MODELS.
 """
 from .base import RecurrentNet, WindowNet
+from .diag_rnn import DiagRNN
 from .rnn import RNN
 from .sparse_rnn import SparseRNN
 from .transformer import GPT
 
 __all__ = ['RecurrentNet', 'WindowNet', 'MODELS', 'make']
-MODELS = {'gpt': GPT, 'rnn': RNN, 'sparse_rnn': SparseRNN}
+MODELS = {'gpt': GPT, 'rnn': RNN, 'sparse_rnn': SparseRNN, 'diag_rnn': DiagRNN}
 
 
 def make(kind: type, *, name: str, **kw):

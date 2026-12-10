@@ -30,6 +30,14 @@ CASES = [  # (algorithm, its net, its other settings, tolerance on the FLOP rati
     ('uoro', dict(name='rnn', hidden=32, cell='tanh'), dict(next_n=2, rank=4), 0.02),
     ('eprop', dict(name='rnn', hidden=32, cell='tanh'), dict(next_n=2), 0.02),
     ('eprop', dict(name='sparse_rnn', hidden=64, fan_in=8), dict(next_n=3), 0.02),
+    ('eprop', dict(name='diag_rnn', hidden=64), dict(next_n=2), 0.02),
+    ('bptt', dict(name='diag_rnn', hidden=64), dict(next_n=1, T=1), 0.05),
+    ('snap2', dict(name='sparse_rnn', hidden=64, fan_in=8), dict(next_n=1), 0.02),
+    ('snap2', dict(name='sparse_rnn', hidden=48, fan_in=4), dict(next_n=3), 0.02),
+    ('snap2', dict(name='sparse_rnn', hidden=12, fan_in=12), dict(next_n=2), 0.02),
+    ('bptt', dict(name='rnn', hidden=32, cell='tanh', passes=3), dict(next_n=4, T=8), 0.05),
+    ('rtrl', dict(name='sparse_rnn', hidden=16, fan_in=4, passes=2), dict(next_n=2), 0.02),
+    ('uoro', dict(name='rnn', hidden=16, cell='gru', passes=2), dict(next_n=2), 0.02),
 ]
 
 
@@ -43,7 +51,7 @@ CPU_ATTENTION = {
 
 
 def ids(c):
-    return f"{c[0]}-{c[1].get('cell') or c[1]['name']}-n{c[2]['next_n']}"
+    return f"{c[0]}-{c[1].get('cell') or c[1]['name']}-h{c[1].get('hidden', '')}-p{c[1].get('passes', 1)}-n{c[2]['next_n']}"
 
 
 @pytest.mark.parametrize('algo,net,kw,tol', CASES, ids=[ids(c) for c in CASES])

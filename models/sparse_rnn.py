@@ -37,9 +37,13 @@ class SparseRNN(RecurrentNet):
     """rec: E (V, n) input table, W (n, fan_in) the nonzero recurrent weights, b (n). Readout: Wo (n, V), bo (V).
     Buffer idx (n, fan_in): which units each unit reads."""
 
-    def __init__(self, *, hidden: int, fan_in: int):
-        """fan_in: recurrent inputs per unit, 1 .. hidden (hidden: a dense matrix, its columns permuted per row)."""
+    def __init__(self, *, hidden: int, fan_in: int, passes: int = 1):
+        """fan_in: recurrent inputs per unit, 1 .. hidden (hidden: a dense matrix, its columns permuted per row).
+        passes: applications of the cell per byte."""
         super().__init__()
+        if passes < 1:
+            raise ValueError(f'passes ({passes}) must be at least 1')
+        self.passes = passes
         if not 1 <= fan_in <= hidden:
             raise ValueError(f'fan_in ({fan_in}) must be between 1 and hidden ({hidden})')
         n = self.n = hidden
@@ -57,7 +61,7 @@ class SparseRNN(RecurrentNet):
     def h0(self):
         return torch.zeros(self.n, device=self.bo.device, dtype=self.bo.dtype)
 
-    def step_with(self, p, h, x):                                          # h (n,) or (R, n); x () or (R,)
+    def cell_with(self, p, h, x):                                          # h (n,) or (R, n); x () or (R,)
         recurrent = torch.einsum('nk,...nk->...n', p['W'], h[..., self.idx])
         return torch.tanh(F.embedding(x, p['E']) + recurrent + p['b'])
 
@@ -100,7 +104,11 @@ class SparseRNN(RecurrentNet):
         u = 1 - h * h
         return dict(E=u, W=u[:, None] * prev[self.idx], b=u)
 
-    def step_flops(self):
+    def jacobian(self, h):
+        """dh_t[i]/dh_{t-1}[idx[i, j]], (n, fan_in), given h_t = h: the nonzero entries of the step's Jacobian."""
+        return (1 - h * h)[:, None] * self.rec['W']
+
+    def cell_flops(self):
         return 2 * self.n * self.fan_in
 
     def readout_flops(self):

@@ -23,10 +23,12 @@ GPT = dict(name='gpt', n_layer=2, n_head=2, n_embd=16, context=8)
 RNN = dict(name='rnn', hidden=6, cell='tanh')
 GRU = dict(name='rnn', hidden=5, cell='gru')
 SPARSE = dict(name='sparse_rnn', hidden=6, fan_in=2)
+DIAG = dict(name='diag_rnn', hidden=6)
+PASSES = [dict(RNN, passes=2), dict(GRU, passes=2), dict(SPARSE, passes=3), dict(DIAG, passes=2)]   # several passes per byte
 
 
 def net_id(net):
-    return net.get('cell') or net['name']
+    return (net.get('cell') or net['name']) + (f"-p{net['passes']}" if 'passes' in net else '')
 
 
 def settings(algo, net=None, lr=1e-2, betas=(0.9, 0.95), **kw):
@@ -61,9 +63,11 @@ def run_stream(algo, stream):
 
 class Elementwise(TorchDispatchMode):
     """Counts elementwise work as optimizers/base.py defines it: one per element an elementwise op writes, one per
-    element a reduction reads; a foreach op counts the same over each tensor of its list. (Matrix multiplies are left to
+    element a reduction reads or an index_add adds in; a foreach op counts the same over each tensor of its list. (Matrix multiplies are left to
     torch's FlopCounterMode.)"""
     REDUCTIONS = {torch.ops.aten.linalg_vector_norm.default, torch.ops.aten.sum.default, torch.ops.aten.sum.dim_IntList}
+
+    SCATTERS = {torch.ops.aten.index_add.default, torch.ops.aten.index_add_.default}
 
     def __init__(self):
         super().__init__()
@@ -77,6 +81,8 @@ class Elementwise(TorchDispatchMode):
             self.n += out.numel()
         elif func in self.REDUCTIONS:
             self.n += args[0].numel()
+        elif func in self.SCATTERS:
+            self.n += args[3].numel()                                      # (self, dim, index, source)
         return out
 
 

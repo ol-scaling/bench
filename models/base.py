@@ -21,17 +21,24 @@ class WindowNet(nn.Module, ABC):
 class RecurrentNet(nn.Module, ABC):
     """Carries a hidden state h (n,). Trained by algorithms/bptt.py, and by rtrl.py and its approximations (uoro, eprop).
     Its recurrent weights are in `rec` (an nn.ParameterDict) and the step is also a function of them (step_with), so
-    RTRL can differentiate it."""
+    RTRL can differentiate it. A step is `passes` applications of the cell to the same byte (1: the usual net)."""
     n: int
     rec: nn.ParameterDict
+    passes: int = 1
 
     @abstractmethod
     def h0(self):
         """The initial hidden state, (n,)."""
 
     @abstractmethod
+    def cell_with(self, p: dict, h, x):
+        """The cell applied once, with recurrent weights p (by name, as in rec). h (n,), x () byte -> h (n,)."""
+
     def step_with(self, p: dict, h, x):
-        """One step with recurrent weights p (by name, as in rec). h (n,), x () byte -> the next h (n,)."""
+        """One step (one byte) with recurrent weights p: the cell applied `passes` times, the byte fed in each time."""
+        for _ in range(self.passes):
+            h = self.cell_with(p, h, x)
+        return h
 
     def step(self, h, x):
         return self.step_with(dict(self.rec), h, x)
@@ -41,8 +48,12 @@ class RecurrentNet(nn.Module, ABC):
         """h (..., n) -> logits (..., 256): the prediction of the next byte."""
 
     @abstractmethod
+    def cell_flops(self) -> int:
+        """FLOPs of one application of the cell, forward."""
+
     def step_flops(self) -> int:
         """FLOPs of one step, forward."""
+        return self.passes * self.cell_flops()
 
     @abstractmethod
     def readout_flops(self) -> int:

@@ -16,9 +16,12 @@ class RNN(RecurrentNet):
     """h_t = cell(h_{t-1}, x_t); logits_t = h_t @ Wo + bo predicts byte t+1.
 
     rec: recurrent weights, per gate g: E{g} (V, n) input table, W{g} (n, n), b{g} (n). Readout: Wo (n, V), bo (V)."""
-    def __init__(self, *, hidden: int, cell: str):
-        """cell: tanh or gru."""
+    def __init__(self, *, hidden: int, cell: str, passes: int = 1):
+        """cell: tanh or gru. passes: applications of the cell per byte."""
         super().__init__()
+        if passes < 1:
+            raise ValueError(f'passes ({passes}) must be at least 1')
+        self.passes = passes
         if cell not in GATES:
             raise ValueError(f'cell must be one of {sorted(GATES)}, not {cell!r}')
         n = hidden
@@ -34,7 +37,7 @@ class RNN(RecurrentNet):
     def h0(self):
         return torch.zeros(self.n, device=self.bo.device, dtype=self.bo.dtype)
 
-    def step_with(self, p, h, x):                                          # h (n,) or (R, n); x () or (R,)
+    def cell_with(self, p, h, x):                                          # h (n,) or (R, n); x () or (R,)
         if self.cell == 'tanh':
             return torch.tanh(F.embedding(x, p['E']) + h @ p['W'].t() + p['b'])
         z = torch.sigmoid(F.embedding(x, p['Ez']) + h @ p['Wz'].t() + p['bz'])
@@ -67,7 +70,7 @@ class RNN(RecurrentNet):
             raise NotImplementedError(f'a {self.cell} cell mixes h_{{t-1}} into several gates of a unit; e-prop is '
                                       'written for the tanh cell')
 
-    def step_flops(self):
+    def cell_flops(self):
         return len(GATES[self.cell]) * 2 * self.n * self.n
 
     def readout_flops(self):

@@ -6,11 +6,13 @@ from .bptt import BPTT
 from .eprop import EProp
 from .graphed import Graphed
 from .rtrl import RTRL
+from .snap import SnAp2
 from .uoro import UORO
 from .window_backprop import WindowBackprop
 
 __all__ = ['Algorithm', 'ALGORITHMS', 'Graphed', 'make']
-ALGORITHMS = {'window_backprop': WindowBackprop, 'bptt': BPTT, 'rtrl': RTRL, 'uoro': UORO, 'eprop': EProp}
+ALGORITHMS = {'window_backprop': WindowBackprop, 'bptt': BPTT, 'rtrl': RTRL, 'uoro': UORO, 'eprop': EProp,
+              'snap2': SnAp2}
 
 
 def make(device, *, name: str, **kw):
