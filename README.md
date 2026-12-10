@@ -20,6 +20,7 @@ uv run python train.py --config runs/<run id>/run.yaml              # a new run 
 scripts/ladder.sh device=cuda                                       # a sweep: a bash loop over train.py
 uv run python bench.py --at_bytes 1e6                               # rank runs at a common number of bytes
 uv run python bench.py --plot flops                                 # scatter of every logged point, with the frontier
+uv run python bench.py runs other/runs --plot budget                # the benchmark figure, remade from every run folder
 uv run python quality.py net.hidden=64                              # each rule's gradient against RTRL's, on a small net
 ```
 
@@ -39,7 +40,7 @@ refuses to continue on any other code than the run started with. `--allow_dirty`
 | train.py | the one loop: asks the algorithm how many bytes it wants, scores its predictions, lets it learn |
 | settings.py | the settings of a run: defaults, then a YAML file, then `key=value` arguments, merged and type-checked by OmegaConf |
 | rundir.py | a run folder: creating or resuming it and recording the code that ran (commit and diff); and `Run`, the run as it goes, which the loop runs inside: when to log and checkpoint, the stop on a signal or on divergence, the final line |
-| bench.py | reads every run folder; ranks at a common point or plots |
+| bench.py | reads every run folder; ranks at a common point or plots; `--plot budget` is the benchmark figure: per data size, each run's FLOPs per byte against its bits per byte, and per learning rule the best configuration at each budget (seeds averaged). Nothing is stored, so new or longer runs appear the next time it is made |
 | quality.py | gradient quality: an RTRL learner trains on the stream and every other rule, given its weights before each update, computes its own gradient; reports the mean cosine to RTRL's gradient, the cosine of the summed gradients (bias without the noise) and the norm ratio |
 | config/ | YAML templates: an algorithm with its net, settings and optimiser, reused by many runs; `onestep_rnn256` is the one-step baseline (BPTT with T = 1, AdamW with beta1 = 0) |
 | scripts/ | sweeps: `optimizer_sweep.sh`, each online rule under AdamW with momentum and without (beta1 = 0); `qd.py`, a queue daemon that keeps a node's GPUs full from a shared to-do file and relaunches diverged runs at a third of the rate; `scaling_todo.py`, the UORO-vs-transformer size grid as to-do lines; `scaling_report.py`, bits per byte at fixed data sizes per run |
