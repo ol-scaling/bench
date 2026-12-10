@@ -10,8 +10,9 @@ were preempted count up to where they got. Areas over different lengths are neve
 one common number of bytes (or FLOPs), and only runs that reached it appear. Nor are different streams: runs are grouped
 by their data (its sha256) and first byte, and each group is ranked and plotted on its own.
 
-A row shows the settings in which its run differs from the others shown, every default written out (run.yaml's
-resolved settings) and the commit included; what they all share is printed once above them.
+A row shows the settings in which its run differs from the others shown (as run.yaml's config has them: a default
+left out counts as not given), the commit included; what they all share is printed once above them. The commit fixes
+every default.
 """
 import argparse, glob, json, os, time
 import yaml
@@ -19,7 +20,7 @@ import yaml
 
 def load(root):
     """Every run folder under root: its id, settings, data, commit, status and log lines. Status is that of the final
-    line; without one, 'running' if anything in the folder changed within two checkpoint intervals (--ckpt_minutes),
+    line; without one, 'running' if anything in the folder changed within two checkpoint intervals (ckpt_minutes),
     else 'stale' (a run killed without a chance to write its final line; resume it)."""
     runs = []
     for d in sorted(p for p in glob.glob(os.path.join(root, '*')) if os.path.isdir(p)):
@@ -36,7 +37,7 @@ def load(root):
         else:
             touched = max(os.path.getmtime(f) for f in glob.glob(os.path.join(d, '*')))
             status = 'running' if time.time() - touched < 2 * 60 * cfg.get('ckpt_minutes', 30) else 'stale'
-        runs.append(dict(id=os.path.basename(d), cfg=cfg, settings=run.get('resolved', cfg), data=run['data'],
+        runs.append(dict(id=os.path.basename(d), cfg=cfg, data=run['data'],
                          commit=run['commands'][0]['commit'], status=status, lines=lines))
     return runs
 
@@ -68,7 +69,7 @@ def flat(d, prefix=''):
 
 def identity(r):
     """What a run is: its algorithm with every setting, its seed and precision, and its code."""
-    s = r['settings']
+    s = r['cfg']
     return dict(flat(s['algo']), seed=s['seed'], dtype=s['dtype'], commit=(r['commit'] or 'none')[:7])
 
 
@@ -86,9 +87,10 @@ def table(rows):
 
 
 def keep(r, args):
-    return ((not args.data or r['data']['name'] == args.data) and (not args.algo or r['cfg']['algo']['name'] == args.algo)
-            and (not args.status or r['status'] == args.status)
-            and (r['lines'] or [{'bytes': 0}])[-1]['bytes'] >= args.min_bytes)
+    """Whether a run passes the filters: --data, --algo, --status (each one off when not given) and --min_bytes."""
+    scored = r['lines'][-1]['bytes'] if r['lines'] else 0
+    return (args.data in (None, r['data']['name']) and args.algo in (None, r['cfg']['algo']['name'])
+            and args.status in (None, r['status']) and scored >= args.min_bytes)
 
 
 def rank(runs, key, value):
@@ -104,7 +106,7 @@ def rank(runs, key, value):
 
 def kind(r):
     """A plot series: the algorithm and the net it trains."""
-    a = r['settings']['algo']
+    a = r['cfg']['algo']
     return f"{a['name']}/{a['net']['name']}" if isinstance(a.get('net'), dict) else a['name']
 
 

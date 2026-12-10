@@ -6,7 +6,7 @@ import torch.nn as nn
 
 
 class WindowNet(nn.Module, ABC):
-    """Sees a window of at most `context` bytes at once. Trained by algos/window_backprop.py."""
+    """Sees a window of at most `context` bytes at once. Trained by algorithms/window_backprop.py."""
     context: int
 
     @abstractmethod
@@ -19,8 +19,9 @@ class WindowNet(nn.Module, ABC):
 
 
 class RecurrentNet(nn.Module, ABC):
-    """Carries a hidden state h (n,). Trained by algos/bptt.py and algos/rtrl.py. Its recurrent weights are in
-    `rec` (an nn.ParameterDict) and the step is also a function of them (step_with), so RTRL can differentiate it."""
+    """Carries a hidden state h (n,). Trained by algorithms/bptt.py, and by rtrl.py and its approximations (uoro, eprop).
+    Its recurrent weights are in `rec` (an nn.ParameterDict) and the step is also a function of them (step_with), so
+    RTRL can differentiate it."""
     n: int
     rec: nn.ParameterDict
 
@@ -47,7 +48,7 @@ class RecurrentNet(nn.Module, ABC):
     def readout_flops(self) -> int:
         """FLOPs of one readout, forward."""
 
-    # For rules that keep only each weight's path through the unit it feeds (algos/eprop.py). A net whose weights
+    # For rules that keep only each weight's path through the unit it feeds (algorithms/eprop.py). A net whose weights
     # feed more than one unit, or whose self-coupling is not cheap, leaves these unimplemented and cannot be trained so.
     input_table: str | None = None
     """The name in rec of the (256, n) table the input byte reads a row of, if the cell has one: its direct term is

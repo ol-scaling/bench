@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
-import bench, prepare                                                     # noqa: E402
+import algorithms, bench                                                 # noqa: E402
 import settings as cli                                                    # noqa: E402  (the helper below is named settings)
 
 torch.use_deterministic_algorithms(True)
@@ -30,16 +30,16 @@ def net_id(net):
 
 
 def settings(algo, net=None, lr=1e-2, betas=(0.9, 0.95), **kw):
-    """Settings through the real parser, as --algo.<path>=<value> flags: the algorithm, its net, its other settings, and
+    """Settings through the real parser, as algo.<path>=<value> arguments: the algorithm, its net, its other settings, and
     plain constant-rate AdamW (the optimiser's defaults: no decay, no clip)."""
     d = dict(name=algo, **({'net': net} if net else {}), **kw,
              optimizer=dict(name='adamw', lr=lr, betas=list(betas)))
-    return cli.parse([f'--algo.{k}={json.dumps(v)}' for k, v in bench.flat(d).items()])
+    return cli.parse([f'algo.{k}={json.dumps(v)}' for k, v in bench.flat(d).items()])
 
 
 def build(args, seed=0):
     torch.manual_seed(seed)
-    a = cli.build(args)
+    a = algorithms.make(args.device, **args.algo)
     return a.model, a
 
 
@@ -87,13 +87,14 @@ def random_bytes(n, seed=0, vocab=256):
 
 @pytest.fixture
 def datadir(tmp_path):
-    """A small dataset: the first 60 KB of enwik8 if present, else seeded random bytes. Returns the data root."""
-    raw = tmp_path / 'raw.bin'
-    src = os.path.join(ROOT, 'data', 'enwik8', 'enwik8.bin')
-    if os.path.exists(src):
+    """A folder holding a small stream, the file `tiny`: the first 60 KB of enwik8 if present, else seeded random
+    bytes. Returns the folder."""
+    folder = tmp_path / 'data'
+    folder.mkdir()
+    src = os.path.join(ROOT, 'data', 'enwik8')
+    if os.path.isfile(src):
         with open(src, 'rb') as f:
-            raw.write_bytes(f.read(60_000))
+            (folder / 'tiny').write_bytes(f.read(60_000))
     else:
-        raw.write_bytes(bytes(random_bytes(60_000).tolist()))
-    prepare.prepare('tiny', str(raw), root=str(tmp_path / 'data'))
-    return str(tmp_path / 'data')
+        (folder / 'tiny').write_bytes(bytes(random_bytes(60_000).tolist()))
+    return str(folder)

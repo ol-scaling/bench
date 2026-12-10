@@ -7,10 +7,11 @@ and checkpoint.
                   line with where its wall time went (`time`: seconds per phase on the host and the GPU, gpu_busy; metrics.Timer)
     ckpt.pt       everything needed to resume exactly
 """
-import datetime, json, os, platform, shlex, signal, socket, subprocess, sys, tempfile, time
+import datetime, math, os, platform, shlex, signal, socket, subprocess, sys, tempfile, time
+from dataclasses import asdict
 import torch
 import yaml
-import metrics, settings
+import metrics
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 
@@ -57,9 +58,9 @@ def write_yaml(path, d):
 
 
 def record(args, cost, stream):
-    """The parts of run.yaml that follow from the settings: the settings as given and resolved, their costs, the data."""
-    return dict(config=settings.given(args), resolved=settings.resolved(args), cost=cost,
-                data=dict(name=stream.meta['name'], sha256=stream.meta['sha256'], start=stream.start, end=stream.end))
+    """The parts of run.yaml that follow from the settings: the settings, their costs, the data."""
+    return dict(config=asdict(args), cost=cost,
+                data=dict(name=stream.name, sha256=stream.sha256, start=stream.start, end=stream.end))
 
 
 def create(args, command, cost, stream):
@@ -88,13 +89,15 @@ def reopen(args, command, cost, stream):
     with (its commit, clean), unless --allow_dirty; either way the resume and its code are recorded."""
     path = os.path.join(args.resume, 'run.yaml')
     with open(path) as f:
-        run = yaml.load(f, settings.Loader)
+        run = yaml.safe_load(f)
     start = run['commands'][0]['commit']
     state = git_state()
     head, changes, _ = state
     if (head != start or changes) and not args.allow_dirty:
         sys.exit(f'refusing to resume: the code is not commit {start} with a clean tree '
                  '(check it out, or pass --allow_dirty)')
+    if stream.sha256 != run['data']['sha256']:                             # no flag overrides this: it is another run
+        sys.exit(f"refusing to resume: {stream.path} is not the data the run started on (sha256 {run['data']['sha256']})")
     run['commands'].append(invocation(command, args.resume, len(run['commands']), state))
     run.update(record(args, cost, stream))                                 # a resume may have moved the end
     write_yaml(path, run)
@@ -108,15 +111,17 @@ class Run:
 
     Opening a run creates its folder (or, on --resume, reopens it and restores the algorithm, totals and position from
     the checkpoint, dropping log lines written after it). SIGTERM and SIGINT set `stopped`, so the loop ends after the
-    current update and the run is checkpointed as preempted. --diverged_windows logged windows in a row above
-    --diverged_bpb (or one that is NaN) set it too, and the run ends as diverged."""
+    current update and the run is checkpointed as preempted. diverged_windows logged windows in a row above
+    diverged_bpb (or one that is NaN) set it too, and the run ends as diverged."""
 
     def __init__(self, args, algo, stream, argv):
         cost = algo.cost()
         command = shlex.join(['python', 'train.py', *argv])
         self.dir = reopen(args, command, cost, stream) if args.resume else create(args, command, cost, stream)
         self.args, self.algo = args, algo
-        self.log_path, self.ckpt_path = os.path.join(self.dir, 'log.jsonl'), os.path.join(self.dir, 'ckpt.pt')
+        self.logger = metrics.Logger(os.path.join(self.dir, 'log.jsonl'), wandb_project=args.wandb,
+                                     config=dict(asdict(args), cost=cost))
+        self.ckpt_path = os.path.join(self.dir, 'ckpt.pt')
         self.meter = metrics.Meter(cost['flops_per_update'])
         self.pos, self.wall0 = stream.start, 0.0                           # wall time of earlier sessions of this run
         if args.resume:
@@ -149,17 +154,22 @@ class Run:
         self.pos += n
         self.timer.sample()
         if self.meter.bytes >= self.next_log:
-            w = self.log('interval')['bpb_window']
+            window = self.log('interval')['bpb_window']
             self.next_log = self.after(self.args.log_every)
-            bound = self.args.diverged_bpb
-            over = bound and self.meter.bytes >= self.args.diverged_after and w > bound
-            self.bad_windows = self.bad_windows + 1 if over else 0
-            if w != w or self.bad_windows >= self.args.diverged_windows:
+            if self.diverging(window):
                 self.stopped = self.diverged = True
         if self.args.ckpt_every and (self.meter.bytes >= self.next_ck
                                      or time.time() - self.last_ck >= 60 * self.args.ckpt_minutes):
             self.checkpoint()
             self.next_ck = self.after(self.args.ckpt_every)
+
+    def diverging(self, window):
+        """Whether the run has diverged, given the bits per byte of the window just logged: it is NaN, or it is the
+        diverged_windows-th in a row above diverged_bpb (which applies from diverged_after bytes on)."""
+        a = self.args
+        over = bool(a.diverged_bpb) and self.meter.bytes >= a.diverged_after and window > a.diverged_bpb
+        self.bad_windows = self.bad_windows + 1 if over else 0
+        return math.isnan(window) or self.bad_windows >= a.diverged_windows
 
     def finish(self):
         if self.args.ckpt_every:
@@ -176,19 +186,15 @@ class Run:
         with metrics.phase('log'):
             line = self.meter.line(self.wall())                            # waits for the GPU to finish what is queued
             line = dict(kind=kind, **line, **extra, time=self.timer.line())
-            with open(self.log_path, 'a') as f:
-                f.write(json.dumps(line) + '\n')
+            self.logger.write(line)
         return line
 
     def checkpoint(self):
         with metrics.phase('checkpoint'):
-            self.save()
-
-    def save(self):
-        self.last_ck = time.time()
-        torch.save(dict(algo=self.algo.state_dict(), meter=self.meter.state_dict(), pos=self.pos, wall=self.wall(),
-                        rng=torch.get_rng_state()), self.ckpt_path + '.tmp')
-        os.replace(self.ckpt_path + '.tmp', self.ckpt_path)
+            self.last_ck = time.time()
+            torch.save(dict(algo=self.algo.state_dict(), meter=self.meter.state_dict(), pos=self.pos, wall=self.wall(),
+                            rng=torch.get_rng_state()), self.ckpt_path + '.tmp')
+            os.replace(self.ckpt_path + '.tmp', self.ckpt_path)
 
     def restore(self):
         ck = torch.load(self.ckpt_path, weights_only=False)
@@ -196,6 +202,4 @@ class Run:
         self.meter.load_state_dict(ck['meter'])
         self.pos, self.wall0 = ck['pos'], ck['wall']
         torch.set_rng_state(ck['rng'])
-        with open(self.log_path) as f:                                     # drop what was logged after the checkpoint
-            keep = [l for l in map(json.loads, f) if l['bytes'] <= self.meter.bytes and l['kind'] == 'interval']
-        write(self.log_path, ''.join(json.dumps(l) + '\n' for l in keep))
+        self.logger.rewind(self.meter.bytes)                               # drop what was logged after the checkpoint

@@ -28,7 +28,7 @@ from .rtrl import Forward
 
 
 class EProp(Forward):
-    capturable = True                      # its update can be replayed as a CUDA graph (algos/graphed.py)
+    capturable = True                      # its update can be replayed as a CUDA graph (algorithms/graphed.py)
 
     def __init__(self, device: str, **settings):
         """settings: as rtrl.Forward. The net must give owners(), diag_jacobian() and direct_terms(), and name its

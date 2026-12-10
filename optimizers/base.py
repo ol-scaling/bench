@@ -1,7 +1,7 @@
 """What every optimiser shares: its parameters, the learning-rate schedule, gradient clipping, and its carried state.
 
 A subclass gives the update rule (update) and what one update costs (update_flops). The step count is kept twice: t on
-the host (schedules, checkpoints) and t_dev on the device, so that a step captured in a CUDA graph (algos/graphed.py)
+the host (schedules, checkpoints) and t_dev on the device, so that a step captured in a CUDA graph (algorithms/graphed.py)
 still counts; the compiled AdamW kernel reads its bias corrections from t_dev. Updates are written with torch's
 foreach operations (one call over all parameters, as torch.optim does on GPU), so a step costs a handful of kernel
 launches, not a handful per parameter tensor. A schedule depends only on the number of steps taken so far, never on a

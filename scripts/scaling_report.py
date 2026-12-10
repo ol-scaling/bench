@@ -3,7 +3,7 @@
     python scripts/scaling_report.py ROOT/runs [--at 1e5,1e6,1e7,1e8]
 
 A row per run: algorithm, net, parameters, bytes seen, status, and the prequential code length per byte over the first
-D bytes for each data size D reached (the cumulative bpb at the first log line at or past D, less a tenth of a percent: a run ends a few bytes short of its --end). Sorted by algorithm and
+D bytes for each data size D reached (the cumulative bpb at the first log line at or past D, less a tenth of a percent: a run ends a few bytes short of its end). Sorted by algorithm and
 parameters, so the same column read down one algorithm is its size scaling and read across is its data scaling.
 """
 import argparse
@@ -33,7 +33,7 @@ for d in sorted(glob.glob(os.path.join(a.runs, '*'))):
     size = net.get('hidden') or f"L{net['n_layer']}d{net['n_embd']}"
     at = {}
     for D in sizes:
-        hit = next((l for l in log if l['bytes'] >= 0.999 * D), None)      # a run ends a few bytes short of --end
+        hit = next((l for l in log if l['bytes'] >= 0.999 * D), None)      # a run ends a few bytes short of end
         if hit:
             at[D] = hit['area_bits'] / hit['bytes']
     last = log[-1]

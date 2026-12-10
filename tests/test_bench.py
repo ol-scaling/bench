@@ -1,24 +1,17 @@
 """Test 12: the benchmark compares like with like, and shows what makes runs differ.
 
-run.yaml writes out every default (resolved), so a setting given at its default value and one left out resolve the
-same; runs on two streams are ranked apart and neither ranking holds the other's runs; a row shows exactly the settings
-in which its run differs from the others shown, defaults included.
+Runs on two streams are ranked apart and neither ranking holds the other's runs; a row shows exactly the settings in
+which its run differs from the others shown.
 """
 import argparse, os
-import yaml
-import bench, prepare, settings, train
+import bench, train
 
-SMALL = ['--config', 'config/window_backprop_gpt_tiny.yaml', '--algo.net.n_embd', '16', '--algo.net.context', '16',
-         '--algo.next_n', '16', '--log_every', '1000', '--allow_dirty', '--dtype', 'float64']
+SMALL = ['--config', 'config/window_backprop_gpt_tiny.yaml', 'algo.net.n_embd=16', 'algo.net.context=16',
+         'algo.next_n=16', 'log_every=1000', '--allow_dirty', 'dtype=float64']
 
 
 def run(datadir, out, data='tiny', *extra):
-    return train.main(['--data', data, '--data_root', datadir, '--end', '2000', '--out', str(out), *SMALL, *extra])
-
-
-def resolved(d):
-    with open(os.path.join(d, 'run.yaml')) as f:
-        return yaml.safe_load(f)['resolved']
+    return train.main([f'data={os.path.join(datadir, data)}', 'end=2000', f'out={out}', *SMALL, *extra])
 
 
 def report(root, **kw):
@@ -26,18 +19,9 @@ def report(root, **kw):
     bench.report(bench.load(str(root)), argparse.Namespace(**{**args, **kw}))
 
 
-def test_defaults_are_written_out(datadir, tmp_path):
-    left_out = resolved(run(datadir, tmp_path / 'r'))
-    given = resolved(run(datadir, tmp_path / 'r', 'tiny', '--algo.optimizer.eps', '1e-8', '--algo.steps', '1'))
-    assert left_out == given
-    a = left_out['algo']
-    assert a['steps'] == 1 and a['optimizer']['eps'] == 1e-8 and a['optimizer']['clip'] == 1.0
-    assert set(a['net']) == {'name', 'n_layer', 'n_head', 'n_embd', 'context'}
-
-
-def test_rows_show_what_differs_defaults_included(datadir, tmp_path, capsys):
-    run(datadir, tmp_path / 'r')
-    run(datadir, tmp_path / 'r', 'tiny', '--algo.optimizer.eps', '1e-6')     # differs only in a default
+def test_rows_show_what_differs(datadir, tmp_path, capsys):
+    run(datadir, tmp_path / 'r', 'tiny', 'algo.optimizer.eps=1e-8')
+    run(datadir, tmp_path / 'r', 'tiny', 'algo.optimizer.eps=1e-6')
     report(tmp_path / 'r', at_bytes=1000)
     out = capsys.readouterr().out.splitlines()
     rows = out[out.index(next(l for l in out if l.lstrip().startswith('bpb'))) + 1:]
@@ -48,10 +32,8 @@ def test_rows_show_what_differs_defaults_included(datadir, tmp_path, capsys):
 
 
 def test_streams_are_ranked_apart(datadir, tmp_path, capsys):
-    raw = tmp_path / 'other.bin'
-    with open(os.path.join(datadir, 'tiny', 'tiny.bin'), 'rb') as f:
-        raw.write_bytes(f.read()[::-1])                                    # another stream of the same length
-    prepare.prepare('tiny2', str(raw), root=datadir)
+    with open(os.path.join(datadir, 'tiny'), 'rb') as f, open(os.path.join(datadir, 'tiny2'), 'wb') as g:
+        g.write(f.read()[::-1])                                            # another stream of the same length
     a, b = run(datadir, tmp_path / 'r', 'tiny'), run(datadir, tmp_path / 'r', 'tiny2')
     report(tmp_path / 'r', at_bytes=1000)
     out = capsys.readouterr().out
@@ -60,9 +42,3 @@ def test_streams_are_ranked_apart(datadir, tmp_path, capsys):
     ids = [{l.split()[3] for l in blk.splitlines() if l.split()[2:3] == ['done']} for blk in blocks]   # rows' run ids
     assert ids == [{os.path.basename(a)}, {os.path.basename(b)}]
     assert all('1 of 1 runs reached it' in blk for blk in blocks)
-
-
-def test_inherited_defaults_are_written_out_too():
-    """An optimiser's shared settings (schedule, warmup) live in its base class; left out, they still resolve."""
-    a = settings.resolved(settings.parse(['--config', 'config/uoro_rnn256.yaml']))['algo']['optimizer']
-    assert (a['schedule'], a['warmup'], a['weight_decay'], a['eps']) == ('constant', 0, 0.0, 1e-8)

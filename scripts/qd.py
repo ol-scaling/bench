@@ -8,11 +8,11 @@ ROOT holds   todo.txt     one run per line: <weight> <name> <train.py flags...>;
                           (1 = alone, 0.25 = four such runs share a GPU). Shared by the nodes; edited under a lock.
              running/     one JSON per live run (node, gpu, pid, weight, command) and its stdout as <name>.out
              ended.jsonl  one line per run that ended: name, status (done, diverged, failed, lost), bytes, bpb, relaunch
-             runs/        the run folders train.py writes (--out)
+             runs/        the run folders train.py writes (out)
              alive-<node> touched every loop, so a watcher can tell the daemon is up
              run_flags.txt (optional) replaces RUN_FLAGS for every launch from then on
 
-A run that ends `diverged` (train.py's own check, --diverged_bpb) is put back on the to-do list with the learning rate
+A run that ends `diverged` (train.py's own check, diverged_bpb) is put back on the to-do list with the learning rate
 divided by 3, up to 3 times, as <name>-r1, -r2, -r3. A run that ends `failed` (an exception) or `lost` (no final line) is
 recorded and not retried: something is wrong that a smaller step will not fix. GPUs holding a process that is not one of its
 runs (another user's, or another session's) are left alone. Every minute.
@@ -30,8 +30,8 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PYTHON = sys.executable
-RUN_FLAGS = ['--device', 'cuda', '--allow_dirty', '--ckpt_every', '0', '--log_every', '10000',
-             '--diverged_bpb', '8', '--diverged_after', '200000']        # every run of the sweep gets these
+RUN_FLAGS = ['--allow_dirty', 'device=cuda', 'ckpt_every=0', 'log_every=10000',
+             'diverged_bpb=8', 'diverged_after=200000']                  # every run of the sweep gets these
 RETRIES = 3
 
 
@@ -111,16 +111,13 @@ def final(root, name):
 
 
 def lr_third(flags):
-    """The flags with --algo.optimizer.lr divided by 3 (the flag must be there)."""
+    """The arguments with algo.optimizer.lr divided by 3 (it must be among them)."""
     out = list(flags)
     for i, f in enumerate(out):
-        if f == '--algo.optimizer.lr':
-            out[i + 1] = f'{float(out[i + 1]) / 3:.3g}'
+        if f.startswith('algo.optimizer.lr='):
+            out[i] = f'algo.optimizer.lr={float(f.split("=", 1)[1]) / 3:.3g}'
             return out
-        if f.startswith('--algo.optimizer.lr='):
-            out[i] = f'--algo.optimizer.lr={float(f.split("=", 1)[1]) / 3:.3g}'
-            return out
-    raise ValueError('no --algo.optimizer.lr among the flags')
+    raise ValueError('no algo.optimizer.lr among the arguments')
 
 
 def reap(root, node):
@@ -150,7 +147,7 @@ def run_flags(root):
 
 def launch(root, node, gpu, weight, name, flags):
     retries = int(name.rsplit('-r', 1)[1]) if '-r' in name and name.rsplit('-r', 1)[1].isdigit() else 0
-    cmd = [PYTHON, 'train.py', *flags, *run_flags(root), '--out', os.path.join(root, 'runs'), '--name', name]
+    cmd = [PYTHON, 'train.py', *flags, *run_flags(root), f"out={os.path.join(root, 'runs')}", f'name={name}']
     out = open(os.path.join(root, 'running', f'{name}.out'), 'a')
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu))
     p = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,

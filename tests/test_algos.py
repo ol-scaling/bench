@@ -66,7 +66,7 @@ def reference_rnn(m, s):
 
 
 def reference_gpt(m, s, n):
-    """The documented semantics of algos/window_backprop.py: an update of n < k bytes starting at input position p sees
+    """The documented semantics of algorithms/window_backprop.py: an update of n < k bytes starting at input position p sees
     s[max(0, p - (k - n)) : p + n]; n >= k runs consecutive windows of k."""
     k, out, p = m.context, [], 0
     while p + n + 1 <= len(s):
@@ -432,7 +432,7 @@ def test_bptt_matches_plain_tbptt_loop():
 def test_uoro_resets_an_overflowing_sensitivity():
     """When the two UORO vectors are no longer finite, or their product passes CAP, learn resets them to zero, counts
     the reset, and the weights stay finite; otherwise it leaves them alone."""
-    from algos.uoro import CAP
+    from algorithms.uoro import CAP
     a = build(settings('uoro', dict(name='rnn', hidden=8, cell='tanh'), lr=1e-3, next_n=1))[1]
     s = random_bytes(40, seed=3)
     a.predict(s[:1]); a.learn(s[1:2])

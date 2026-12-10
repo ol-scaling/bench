@@ -18,16 +18,16 @@ from data import Stream
 
 
 def args(datadir, out, end, *extra):
-    return ['--data', 'tiny', '--data_root', datadir, '--end', str(end), '--out', str(out), '--allow_dirty',
-            '--dtype', 'float64', '--log_every', '1000', '--ckpt_every', '2000', *extra]
+    return [f"data={os.path.join(datadir, 'tiny')}", f'end={end}', f'out={out}', '--allow_dirty',
+            'dtype=float64', 'log_every=1000', 'ckpt_every=2000', *extra]
 
 
 SMALL = {  # the templates, made small
-    'window_backprop': ['--config', 'config/window_backprop_gpt_tiny.yaml', '--algo.net.n_embd', '16',
-                        '--algo.net.context', '16', '--algo.next_n', '16'],
-    'bptt': ['--config', 'config/bptt_rnn256.yaml', '--algo.net.hidden', '8', '--algo.next_n', '4', '--algo.T', '8'],
-    'rtrl': ['--config', 'config/rtrl_rnn32.yaml', '--algo.net.hidden', '4', '--algo.next_n', '2'],
-    'uoro': ['--config', 'config/uoro_rnn256.yaml', '--algo.net.hidden', '4', '--algo.next_n', '2'],
+    'window_backprop': ['--config', 'config/window_backprop_gpt_tiny.yaml', 'algo.net.n_embd=16',
+                        'algo.net.context=16', 'algo.next_n=16'],
+    'bptt': ['--config', 'config/bptt_rnn256.yaml', 'algo.net.hidden=8', 'algo.next_n=4', 'algo.T=8'],
+    'rtrl': ['--config', 'config/rtrl_rnn32.yaml', 'algo.net.hidden=4', 'algo.next_n=2'],
+    'uoro': ['--config', 'config/uoro_rnn256.yaml', 'algo.net.hidden=4', 'algo.next_n=2'],
 }
 
 
@@ -49,7 +49,7 @@ def run_yaml(d):
 def test_area_is_recomputed_independently(datadir, tmp_path, algo):
     d = train.main(args(datadir, tmp_path / 'runs', 3000, *SMALL[algo]))
     a = settings.parse(['--config', os.path.join(d, 'run.yaml')])
-    s = Stream('tiny', root=datadir, end=3000)
+    s = Stream(os.path.join(datadir, 'tiny'), end=3000)
     stream = torch.from_numpy(np.fromfile(s.path, dtype=np.uint8)[:3000].astype(np.int64))
     _, algo_ = build(a, seed=a.seed)
     logits, y = run_stream(algo_, stream)
@@ -65,13 +65,23 @@ def test_area_is_recomputed_independently(datadir, tmp_path, algo):
 def test_resume_equals_running_straight_through(datadir, tmp_path, algo):
     straight = train.main(args(datadir, tmp_path / 'a', 6000, *SMALL[algo]))
     first = train.main(args(datadir, tmp_path / 'b', 4001, *SMALL[algo]))
-    resumed = train.main(['--resume', first, '--end', '6000', '--allow_dirty'])
+    resumed = train.main(['--resume', first, 'end=6000', '--allow_dirty'])
     assert resumed == first
     assert lines(resumed, 'interval') == lines(straight, 'interval')
     assert lines(resumed)[-1] == lines(straight)[-1]
     run = run_yaml(first)
     assert len(run['commands']) == 2                                       # the start and the resume are both recorded
     assert run['config']['end'] == 6000 and run['data']['end'] == 6000      # and the settings show the new end
+
+
+def test_resume_on_other_data_is_refused(datadir, tmp_path):
+    """The file is named by path only; a resume checks that it is still the file the run started on."""
+    d = train.main(args(datadir, tmp_path / 'r', 2000, *SMALL['window_backprop']))
+    with open(os.path.join(datadir, 'tiny'), 'r+b') as f:
+        f.write(b'changed')
+    with pytest.raises(SystemExit, match='not the data the run started on'):
+        train.main(['--resume', d, 'end=3000', '--allow_dirty'])
+    assert len(run_yaml(d)['commands']) == 1                               # and nothing was recorded
 
 
 def test_signal_stops_cleanly_and_resume_finishes_exactly(datadir, tmp_path):
@@ -142,7 +152,7 @@ def test_starts_only_from_a_clean_commit(datadir, tmp_path):
     subprocess.run(['git', 'apply', os.path.join(allowed.stdout.strip(), 'git.diff')], cwd=clone, check=True)
     for f in ('data.py', 'models/new_net.py'):
         assert (clone / f).read_text() == (repo / f).read_text(), f
-    resume = lambda *extra: subprocess.run([sys.executable, 'train.py', '--resume', d, '--end', '1500', *extra], cwd=repo,
+    resume = lambda *extra: subprocess.run([sys.executable, 'train.py', '--resume', d, 'end=1500', *extra], cwd=repo,
                                            capture_output=True, text=True)
     assert resume().returncode != 0                                        # resume on changed code
     assert resume('--allow_dirty').returncode == 0
@@ -155,7 +165,7 @@ def test_checkpoints_also_follow_the_clock(datadir, tmp_path, monkeypatch):
     save = torch.save
     monkeypatch.setattr(torch, 'save', lambda *a, **kw: (saves.append(1), save(*a, **kw)))
     a = args(datadir, tmp_path / 'r', 1001, *SMALL['window_backprop'])
-    train.main(a + ['--ckpt_every', '1e12', '--ckpt_minutes', '0'])       # by bytes never; by the clock every update
+    train.main(a + ['ckpt_every=1e12', 'ckpt_minutes=0'])       # by bytes never; by the clock every update
     assert len(saves) == 1000 // 16 + 1                                    # each update, and once at the end
 
 
@@ -174,15 +184,15 @@ def test_a_run_killed_without_a_final_line_shows_as_stale(datadir, tmp_path):
 
 def test_no_checkpoints_when_asked(datadir, tmp_path):
     """--ckpt_every 0: no ckpt.pt, not even at the end, and the run still ends with its final line."""
-    d = train.main(args(datadir, tmp_path / 'r', 3000, *SMALL['bptt'], '--ckpt_every', '0', '--ckpt_minutes', '0'))
+    d = train.main(args(datadir, tmp_path / 'r', 3000, *SMALL['bptt'], 'ckpt_every=0', 'ckpt_minutes=0'))
     assert not os.path.exists(os.path.join(d, 'ckpt.pt'))
     assert lines(d)[-1]['status'] == 'done'
 
 
 def test_a_run_above_the_divergence_bound_stops_as_diverged(datadir, tmp_path):
     """With a bound no model gets under, the run stops at the first logged window past --diverged_after, as diverged."""
-    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], '--log_every', '500', '--ckpt_every', '0',
-                        '--diverged_bpb', '0.01', '--diverged_after', '2000'))
+    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], 'log_every=500', 'ckpt_every=0',
+                        'diverged_bpb=0.01', 'diverged_after=2000'))
     log = lines(d)
     assert log[-1]['status'] == 'diverged' and 2000 <= log[-1]['bytes'] < 3000
     assert all(l['bpb_window'] > 0.01 for l in log[:-1]) and len(log) == 5    # 500 .. 2000, then the final line
@@ -190,8 +200,8 @@ def test_a_run_above_the_divergence_bound_stops_as_diverged(datadir, tmp_path):
 
 def test_divergence_needs_the_asked_number_of_bad_windows_in_a_row(datadir, tmp_path):
     """With --diverged_windows 3 the same run lasts two more logged windows before it stops as diverged."""
-    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], '--log_every', '500', '--ckpt_every', '0',
-                        '--diverged_bpb', '0.01', '--diverged_after', '2000', '--diverged_windows', '3'))
+    d = train.main(args(datadir, tmp_path / 'r', 5000, *SMALL['bptt'], 'log_every=500', 'ckpt_every=0',
+                        'diverged_bpb=0.01', 'diverged_after=2000', 'diverged_windows=3'))
     log = lines(d)
     assert log[-1]['status'] == 'diverged' and 3000 <= log[-1]['bytes'] < 4000
     assert len(log) == 7                                                      # 500 .. 3000, then the final line
@@ -213,7 +223,7 @@ def test_log_lines_say_where_the_time_went(datadir, tmp_path):
 
 def test_phases_are_timed_exclusively(monkeypatch):
     clock = iter(range(100))
-    monkeypatch.setattr(metrics.time, 'perf_counter', lambda: float(next(clock)))
+    monkeypatch.setattr(metrics.timer.time, 'perf_counter', lambda: float(next(clock)))
     t = metrics.Timer.active = metrics.Timer('cpu')                         # clock reads 0
     try:
         with metrics.phase('learn'):                                       # 1
@@ -250,12 +260,12 @@ def test_gpu_time_goes_to_the_phase_that_queued_it(monkeypatch):
     """The GPU's time between two phase boundaries goes to the phase between them, whatever the host's clock says;
     unfinished events are left for later, and the log line waits for them; events are reused."""
     clock = iter(range(100))
-    monkeypatch.setattr(metrics.time, 'perf_counter', lambda: float(next(clock)))
+    monkeypatch.setattr(metrics.timer.time, 'perf_counter', lambda: float(next(clock)))
     # GPU reaches: start 0, enter learn 0, enter optimizer 1, exit optimizer 6, exit learn 7, line 8 (host: 0..5)
     FakeEvent.times, FakeEvent.ready, FakeEvent.made = iter([0.0, 0.0, 1.0, 6.0, 7.0, 8.0, 8.5, 9.0, 9.5]), False, 0
-    monkeypatch.setattr(metrics.torch.cuda, 'Event', FakeEvent)
-    monkeypatch.setattr(metrics.torch.cuda, 'current_stream', lambda device: None)
-    monkeypatch.setattr(metrics.torch.cuda, 'utilization', lambda device: 97)
+    monkeypatch.setattr(metrics.timer.torch.cuda, 'Event', FakeEvent)
+    monkeypatch.setattr(metrics.timer.torch.cuda, 'current_stream', lambda device: None)
+    monkeypatch.setattr(metrics.timer.torch.cuda, 'utilization', lambda device: 97)
     t = metrics.Timer.active = metrics.Timer('cuda')
     try:
         with metrics.phase('learn'):
@@ -273,3 +283,59 @@ def test_gpu_time_goes_to_the_phase_that_queued_it(monkeypatch):
         metrics.Timer.active = None
     with metrics.phase('anything'):                                        # no loop: nothing is timed, nothing fails
         pass
+
+
+# ---------------------------------------------------------------- the wandb mirror
+
+class FakeWandb:
+    """Stands in for the wandb module: records what a run sends."""
+
+    def __init__(self):
+        self.inits, self.metrics, self.logged, self.summary, self.finished = [], [], [], {}, []
+
+    def init(self, **kw):
+        self.inits.append(kw)
+        return self
+
+    def define_metric(self, *a, **kw):
+        self.metrics.append((a, kw))
+
+    def log(self, d, step):
+        assert step == d['bytes']                                          # so that wandb drops what a resume repeats
+        self.logged.append(d)
+
+    def finish(self, exit_code=0):
+        self.finished.append(exit_code)
+
+
+def test_wandb_mirrors_the_log_and_changes_nothing(datadir, tmp_path, monkeypatch):
+    """With wandb=<project>, every line of log.jsonl is also sent to wandb (bytes as the x axis, the settings as the
+    config, the run folder's name as the run's), and log.jsonl is that of the same run without it. A resume continues
+    the same wandb run."""
+    fake = FakeWandb()
+    monkeypatch.setitem(sys.modules, 'wandb', fake)
+    plain = train.main(args(datadir, tmp_path / 'a', 3000, *SMALL['bptt']))
+    assert fake.inits == []                                                # off unless asked for
+    d = train.main(args(datadir, tmp_path / 'b', 3000, *SMALL['bptt'], 'wandb=proj'))
+    assert lines(d) == lines(plain)
+    init = fake.inits[0]
+    assert (init['project'], init['id'], init['name'], init['dir']) == ('proj', *[os.path.basename(d)] * 2, os.path.abspath(d))
+    assert init['config']['algo']['T'] == 8 and init['config']['cost']['params'] > 0 and init['resume'] == 'allow'
+    assert fake.metrics == [(('*',), dict(step_metric='bytes'))]
+    with open(os.path.join(d, 'log.jsonl')) as f:
+        written = [json.loads(l) for l in f]
+    assert fake.logged == [{k: v for k, v in l.items() if k not in ('kind', 'status')} for l in written]
+    assert 'learn' in fake.logged[0]['time']['host']                       # the time breakdown goes too, nested
+    assert fake.summary == dict(status='done') and fake.finished == [0]
+    train.main(['--resume', d, 'end=4000', '--allow_dirty'])
+    assert len(fake.inits) == 2 and fake.inits[1]['id'] == init['id'] and fake.finished == [0, 0]
+
+
+def test_wandb_offline_writes_into_the_run_folder(datadir, tmp_path, monkeypatch):
+    """The real wandb, offline: its files land in the run folder, and the run is the same."""
+    monkeypatch.setenv('WANDB_MODE', 'offline')
+    monkeypatch.setenv('WANDB_SILENT', 'true')
+    d = train.main(args(datadir, tmp_path / 'r', 2000, *SMALL['bptt'], 'wandb=proj'))
+    assert glob.glob(os.path.join(d, 'wandb', 'offline-run-*', 'run-*.wandb'))
+    assert lines(d)[-1]['status'] == 'done'
+    assert bench.load(str(tmp_path / 'r'))[0]['status'] == 'done'           # bench reads the folder as before

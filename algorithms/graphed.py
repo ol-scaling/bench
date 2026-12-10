@@ -11,7 +11,7 @@ exception is the order of atomic adds, as in any CUDA run).
 What an algorithm must satisfy to be wrapped (it says so with `capturable = True`):
   - fixed shapes: next_n never changes;
   - every tensor carried between updates is updated in place, never rebound, so its address is what the graph
-    recorded (algos/rtrl.py copies h in place; e-prop's trace and the optimiser's state are in place already);
+    recorded (algorithms/rtrl.py copies h in place; e-prop's trace and the optimiser's state are in place already);
   - nothing in predict or learn waits on the device (.item(), .cpu(), synchronize) or draws random numbers;
   - the optimiser's per-step scalars come from its device step count (AdamW kernel `compiled`) and its schedule is
     constant: a Python number used in a step is frozen at capture.
@@ -27,13 +27,13 @@ class Graphed(Algorithm):
     def __init__(self, inner):
         """inner: a built algorithm, on a CUDA device, with capturable = True."""
         if not getattr(inner, 'capturable', False):
-            raise ValueError(f'{type(inner).__name__} does not declare its update capturable; --graphs needs that')
+            raise ValueError(f'{type(inner).__name__} does not declare its update capturable; graphs=true needs that')
         opt = inner.optimizer
         if opt.schedule != 'constant' or getattr(opt, 'kernel', 'compiled') != 'compiled':
-            raise ValueError('--graphs needs a constant schedule and the compiled AdamW kernel (the defaults): '
+            raise ValueError('graphs=true needs a constant schedule and the compiled AdamW kernel (the defaults): '
                              'the step count must live on the device')
         if not any(p.is_cuda for p in opt.params):
-            raise ValueError('--graphs needs --device cuda')
+            raise ValueError('graphs=true needs device=cuda')
         self.inner = inner
         self.updates = 0
         self.stream = torch.cuda.Stream()                                  # warmup and capture, off the main stream

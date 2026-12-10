@@ -1,21 +1,21 @@
-"""Test 1: the stream hands over every byte exactly once, in order, and the file matches its recorded hash."""
-import os
+"""Test 1: the stream hands over every byte exactly once, in order, and names the file it read by its sha256."""
+import hashlib, os
 import numpy as np
 import pytest
 import torch
 from data import Stream
-from prepare import sha256
 
 
-def test_file_matches_meta(datadir):
-    s = Stream('tiny', root=datadir)
-    assert sha256(os.path.join(datadir, 'tiny', 'tiny.bin')) == s.meta['sha256']
-    assert len(s.bytes) == s.meta['bytes']
+def test_stream_names_its_file(datadir):
+    s = Stream(os.path.join(datadir, 'tiny'))
+    with open(os.path.join(datadir, 'tiny'), 'rb') as f:
+        raw = f.read()
+    assert s.name == 'tiny' and s.sha256 == hashlib.sha256(raw).hexdigest() and len(s.bytes) == len(raw)
 
 
 @pytest.mark.parametrize('sizes', [[1], [7], [1, 5, 64, 3], [1000]])
 def test_blocks_of_any_size_return_the_stream_once(datadir, sizes):
-    s = Stream('tiny', root=datadir, start=10, end=5000)
+    s = Stream(os.path.join(datadir, 'tiny'), start=10, end=5000)
     pos, xs, ys, i = s.start, [], [], 0
     while pos + sizes[i % len(sizes)] + 1 <= s.end:
         n = sizes[i % len(sizes)]
@@ -30,6 +30,6 @@ def test_blocks_of_any_size_return_the_stream_once(datadir, sizes):
 
 
 def test_reading_past_the_end_is_refused(datadir):
-    s = Stream('tiny', root=datadir, end=100)
+    s = Stream(os.path.join(datadir, 'tiny'), end=100)
     with pytest.raises(AssertionError):
         s.get(95, 5)

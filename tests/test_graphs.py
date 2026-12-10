@@ -6,8 +6,8 @@ import os
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')              # deterministic matmuls on CUDA (conftest asks for them)
 import pytest
 import torch
-from conftest import RNN, SPARSE, GRU, net_id, settings, build, random_bytes
-import algos
+from conftest import RNN, SPARSE, net_id, settings, build, random_bytes
+import algorithms
 
 CUDA = pytest.mark.skipif(not torch.cuda.is_available(), reason='no GPU')
 
@@ -32,9 +32,9 @@ def test_graphed_eprop_is_the_eager_eprop(net, T):
         torch.manual_seed(0)
         c = settings('eprop', net, lr=3e-3, next_n=T)
         c.device = 'cuda'
-        a = algos.ALGOS['eprop']('cuda', **{k: v for k, v in c.algo.items() if k != 'name'})
+        a = algorithms.ALGORITHMS['eprop']('cuda', **{k: v for k, v in c.algo.items() if k != 'name'})
         if wrap:
-            a = algos.Graphed(a)
+            a = algorithms.Graphed(a)
         logits = []
         for u in range(40):
             x, y = s[u * T:(u + 1) * T], s[u * T + 1:(u + 1) * T + 1]
@@ -57,10 +57,10 @@ def test_graphs_refuse_a_cpu_run_and_an_uncapturable_algorithm():
     c = settings('eprop', SPARSE, lr=1e-3, next_n=2)
     m, a = build(c)
     with pytest.raises(ValueError, match='cuda'):
-        algos.Graphed(a)
+        algorithms.Graphed(a)
     m, a = build(settings('uoro', RNN, lr=1e-3, next_n=2))
     with pytest.raises(ValueError, match='capturable'):
-        algos.Graphed(a)
+        algorithms.Graphed(a)
 
 
 def test_optimizer_step_count_is_kept_on_the_device_too():
