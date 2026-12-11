@@ -25,10 +25,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - name: tests                        # a failure's last lines are put where they can be read without the log
+      # PyTorch 2.6 has no build for the machine's own Python, so 3.12 is asked for. A failure's last lines are put
+      # where they can be read without the log.
+      - name: tests
         run: |
-          uv run --frozen pytest -q 2>&1 | tee out.txt; code=${PIPESTATUS[0]}
-          if [ $code -ne 0 ]; then echo "::error::$(tail -n 20 out.txt | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; fi
+          uv run --frozen --python 3.12 pytest -q 2>&1 | tee out.txt; code=${PIPESTATUS[0]}
+          if [ $code -ne 0 ]; then
+            echo "::error::$(tail -n 20 out.txt | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          fi
           exit $code
 
   publish:
@@ -40,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run --no-project --with pyyaml==6.0.2 python -m harness.report --out site   # no PyTorch needed
+      - run: uv run --no-project --python 3.12 --with pyyaml==6.0.2 python -m harness.report --out site   # no PyTorch needed
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
