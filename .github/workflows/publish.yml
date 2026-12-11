@@ -25,7 +25,11 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - run: uv run --frozen pytest -q
+      - name: tests                        # a failure's last lines are put where they can be read without the log
+        run: |
+          uv run --frozen pytest -q 2>&1 | tee out.txt; code=${PIPESTATUS[0]}
+          if [ $code -ne 0 ]; then echo "::error::$(tail -n 20 out.txt | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; fi
+          exit $code
 
   publish:
     needs: test
