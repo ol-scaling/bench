@@ -1,3 +1,4 @@
+{"env": {"python": "3.13.9", "torch": "2.6.0+cu124", "device": "cpu", "gpu": null, "platform": "Linux-5.15.0-151-generic-x86_64-with-glibc2.35", "threads": 1}}
 {"bytes": 1, "bits": 7.956896828525534, "flops": 8903680.0}
 {"bytes": 2, "bits": 17.01927886052678, "flops": 17807360.0}
 {"bytes": 3, "bits": 25.96433972433516, "flops": 26711040.0}
@@ -146,4 +147,6 @@
 {"bytes": 70794578, "bits": 93597411.70944616, "flops": 630332268247040.0}
 {"bytes": 79432823, "bits": 104946854.72647315, "flops": 707244437488640.0}
 {"bytes": 89125093, "bits": 117461364.1373322, "flops": 793541308042240.0}
+{"ckpt": {"bytes": 99999744, "sha256": "620d3c39f496cf16c525767e8e25a1fdd866bdf2b7e99e9839e78adf06719356"}}
 {"bytes": 100000000, "bits": 128255093.95773423, "flops": 890368000000000.0}
+{"ckpt": {"bytes": 99999744, "sha256": "620d3c39f496cf16c525767e8e25a1fdd866bdf2b7e99e9839e78adf06719356", "url": "https://huggingface.co/PatrickHua/ol-scaling-ckpts/resolve/main/585d417fa265c4f714a7cca33a7a029afc970cc80c01d19a33bc576326495942/99999744.pt"}}

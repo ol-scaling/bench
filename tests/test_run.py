@@ -3,10 +3,11 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from typing import Optional
 import pytest
 import torch
 import yaml
-from harness import checkpoint, loop
+from harness import checkpoint, loop, remote
 from harness.run import execute, main
 
 LEARNER = '''
@@ -67,9 +68,23 @@ def world(tmp_path: Path) -> tuple[Path, Path, Path]:
 
 
 def go(world: tuple[Path, Path, Path], config: str = 'a', end: int = 1000, seed: int = 0, replay: bool = False,
-       minutes: float = 30.0) -> Path:
+       minutes: float = 30.0, push: Optional[str] = None, pull: bool = False) -> Path:
     folder, dataset_file, data_file = world
-    return execute(folder, config, dataset_file, data_file, end, seed, 'cpu', folder.parent / 'ckpts', minutes, replay)
+    return execute(folder, config, dataset_file, data_file, end, seed, 'cpu', folder.parent / 'ckpts', minutes, replay,
+                   push, pull)
+
+
+@pytest.fixture
+def hub(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A folder standing for Hugging Face: what is sent to a repo lands in it, and its addresses are file:// ones."""
+    def upload(file: Path, repo: str, name: str) -> str:
+        there = tmp_path / 'hub' / repo / name
+        there.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(file, there)
+        return there.as_uri()
+    monkeypatch.setattr(remote, 'upload', upload)
+    monkeypatch.setattr(remote, 'check', lambda repo: None)
+    return tmp_path / 'hub'
 
 
 def fresh(world: tuple[Path, Path, Path], name: str) -> tuple[Path, Path, Path]:
@@ -91,8 +106,23 @@ def starts(monkeypatch: pytest.MonkeyPatch) -> list[int]:
     return seen
 
 
-def log(run_dir: Path) -> list[dict]:
+def events(run_dir: Path) -> list[dict]:
+    """Every line of the log."""
     return [json.loads(l) for l in (run_dir / 'log.jsonl').read_text().splitlines()]
+
+
+def log(run_dir: Path) -> list[dict]:
+    """The score lines of the log."""
+    return [e for e in events(run_dir) if 'bytes' in e]
+
+
+def ckpt_lines(run_dir: Path) -> list[dict]:
+    return [e['ckpt'] for e in events(run_dir) if 'ckpt' in e]
+
+
+def ckpt_files(world: tuple[Path, Path, Path]) -> list[int]:
+    """The bytes at which there are checkpoint files, in order."""
+    return sorted(int(f.stem.rsplit('-', 1)[1]) for f in (world[0].parent / 'ckpts').glob('*.pt'))
 
 
 def test_a_run_writes_its_folder(world: tuple[Path, Path, Path]):
@@ -105,6 +135,7 @@ def test_a_run_writes_its_folder(world: tuple[Path, Path, Path]):
     assert run['config'] == dict(name='a', values=dict(start=1.0)) and run['seed'] == 0
     assert run['dataset']['name'] == 'tiny' and run['dataset']['checked']['bytes'] == 1000
     assert run['cost'] == dict(flops_per_byte=2.0) and run['identity'].startswith(d.name.rsplit('-', 1)[1])
+    assert 'environment' not in run and sorted(f.name for f in d.iterdir()) == ['log.jsonl', 'run.yaml']
 
 
 def test_the_same_run_again_is_the_same_folder_and_log(world: tuple[Path, Path, Path]):
@@ -174,11 +205,10 @@ def test_a_run_is_carried_on_from_its_checkpoint(world: tuple[Path, Path, Path],
     the random draws along the way included."""
     seen = starts(monkeypatch)
     d = go(world, config, end=3000)
-    note = yaml.safe_load((d / 'checkpoint.yaml').read_text())
-    ckpt = world[0].parent / 'ckpts' / f"{yaml.safe_load((d / 'run.yaml').read_text())['identity']}.pt"
-    assert note['bytes'] == 2048 and note['sha256'] == hashlib.sha256(ckpt.read_bytes()).hexdigest()
+    ckpt = world[0].parent / 'ckpts' / f"{yaml.safe_load((d / 'run.yaml').read_text())['identity']}-2048.pt"
+    assert ckpt_lines(d) == [dict(bytes=2048, sha256=hashlib.sha256(ckpt.read_bytes()).hexdigest())]
     assert go(world, config, end=6000) == d and seen == [0, 2048]
-    assert yaml.safe_load((d / 'checkpoint.yaml').read_text())['bytes'] == 5120
+    assert [c['bytes'] for c in ckpt_lines(d)] == [2048, 5120] and ckpt_files(world) == [5120]
     assert log(d) == log(go(fresh(world, 'straight'), config, end=6000))
 
 
@@ -200,12 +230,13 @@ def test_checkpoints_also_follow_the_clock(world: tuple[Path, Path, Path], monke
     saves: list[int] = []
     inner = checkpoint.save
 
-    def spy(file, note, identity, algo, done, total):                      # type: ignore[no-untyped-def]
+    def spy(file, identity, algo, done, total):                            # type: ignore[no-untyped-def]
         saves.append(done)
-        inner(file, note, identity, algo, done, total)
+        return inner(file, identity, algo, done, total)
     monkeypatch.setattr(checkpoint, 'save', spy)
-    go(world, end=3000, minutes=0.0)                                       # so: at every block
-    assert saves == [1024, 2048]
+    d = go(world, end=3000, minutes=0.0)                                   # so: at every block
+    assert saves == [1024, 2048] and [c['bytes'] for c in ckpt_lines(d)] == saves
+    assert ckpt_files(world) == [2048]                                     # the one before it has gone
     go(fresh(world, 'slow'), end=3000)                                     # and by the clock not at all: only the last
     assert saves == [1024, 2048, 2048]
 
@@ -226,7 +257,7 @@ def test_a_submission_without_state_is_run_again(world: tuple[Path, Path, Path],
     (world[0] / 'algorithm.py').write_text(code)
     seen = starts(monkeypatch)
     d = go(world, end=3000)
-    assert not (d / 'checkpoint.yaml').exists() and not (world[0].parent / 'ckpts').exists()
+    assert ckpt_lines(d) == [] and not (world[0].parent / 'ckpts').exists()
     assert go(world, end=6000) == d and seen == [0, 0] and log(d)[-1]['bytes'] > 5000
 
 
@@ -237,3 +268,85 @@ def test_run_yaml_is_written_once(world: tuple[Path, Path, Path], monkeypatch: p
     monkeypatch.setattr('platform.platform', lambda: 'another machine')
     assert go(world, end=6000) == d and go(world, end=6000, replay=True) == d
     assert (d / 'run.yaml').read_text() == before
+
+
+def test_the_log_says_where_it_was_made_once_and_again_when_that_changes(world: tuple[Path, Path, Path],
+                                                                         monkeypatch: pytest.MonkeyPatch):
+    d = go(world, end=1000)
+    first = events(d)
+    assert set(first[0]['env']) == {'python', 'torch', 'device', 'gpu', 'platform', 'threads'}
+    assert sum('env' in e for e in first) == 1
+    go(world, end=3000)                                                    # carried on in the same place: no new line
+    assert sum('env' in e for e in events(d)) == 1
+    monkeypatch.setattr('platform.platform', lambda: 'another machine')
+    go(world, end=3000, replay=True)                                       # elsewhere, but nothing added: no new line
+    assert sum('env' in e for e in events(d)) == 1
+    before = len(events(d))
+    go(world, end=6000)
+    added = events(d)[before:]
+    assert added[0]['env']['platform'] == 'another machine' and sum('env' in e for e in added) == 1
+
+
+def test_the_checkpoint_at_a_rung_is_kept(world: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch):
+    """The rungs are 1000 and 10000 bytes: the checkpoints nearest below them are at 0 (none) and 9216."""
+    seen = starts(monkeypatch)
+    d = go(world, end=10_000, minutes=0.0)
+    assert [c['bytes'] for c in ckpt_lines(d)] == [1024 * k for k in range(1, 10)] and ckpt_files(world) == [9216]
+    d2 = go(fresh(world, 'again'), end=9300)
+    go((d2.parent.parent, world[1], world[2]), end=9900)
+    assert seen == [0, 0, 9216]
+
+
+def test_a_checkpoint_is_sent_and_the_log_says_where(world: tuple[Path, Path, Path], hub: Path):
+    d = go(world, end=3000, push='someone/ckpts')
+    identity = yaml.safe_load((d / 'run.yaml').read_text())['identity']
+    there = hub / 'someone' / 'ckpts' / identity / '2048.pt'
+    digest = hashlib.sha256(there.read_bytes()).hexdigest()
+    assert ckpt_lines(d) == [dict(bytes=2048, sha256=digest), dict(bytes=2048, sha256=digest, url=there.as_uri())]
+    before = (d / 'log.jsonl').read_text()
+    go(world, end=3000, push='someone/ckpts')                              # sent already: nothing more to say
+    assert (d / 'log.jsonl').read_text() == before
+
+
+def test_a_checkpoint_of_an_earlier_sitting_is_sent_later(world: tuple[Path, Path, Path], hub: Path):
+    d = go(world, end=3000)
+    assert not hub.exists()
+    go(world, end=3000, push='someone/ckpts')
+    assert [c.get('url', '')[:5] for c in ckpt_lines(d)] == ['', 'file:']
+
+
+def test_a_run_is_carried_on_from_a_checkpoint_fetched(world: tuple[Path, Path, Path], hub: Path,
+                                                       monkeypatch: pytest.MonkeyPatch):
+    """The checkpoint is nowhere but in the repo it was sent to: with --pull the run starts from it all the same."""
+    seen = starts(monkeypatch)
+    d = go(world, end=3000, push='someone/ckpts')
+    shutil.rmtree(world[0].parent / 'ckpts')
+    assert go(world, end=6000, pull=True) == d and seen == [0, 2048]
+    assert log(d) == log(go(fresh(world, 'straight'), end=6000))
+
+
+def test_without_pull_a_missing_checkpoint_is_not_fetched(world: tuple[Path, Path, Path], hub: Path,
+                                                          monkeypatch: pytest.MonkeyPatch):
+    seen = starts(monkeypatch)
+    go(world, end=3000, push='someone/ckpts')
+    shutil.rmtree(world[0].parent / 'ckpts')
+    go(world, end=6000)
+    assert seen == [0, 0]
+
+
+def test_a_send_that_fails_does_not_stop_the_run(world: tuple[Path, Path, Path], hub: Path,
+                                                 monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    def upload(file: Path, repo: str, name: str) -> str:
+        raise ConnectionError('no network')
+    monkeypatch.setattr(remote, 'upload', upload)
+    d = go(world, end=3000, push='someone/ckpts')
+    assert log(d)[-1]['bytes'] > 2800 and all('url' not in c for c in ckpt_lines(d))
+    assert 'was not sent to someone/ckpts: no network' in capsys.readouterr().err
+
+
+def test_push_without_a_token_stops_before_anything_is_written(world: tuple[Path, Path, Path],
+                                                               monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr('huggingface_hub.get_token', lambda: None)
+    with pytest.raises(SystemExit, match='no Hugging Face token'):
+        go(world, end=3000, push='someone/ckpts')
+    assert not (world[0] / 'runs').exists()

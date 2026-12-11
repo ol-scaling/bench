@@ -21,9 +21,3 @@ dataset:
     sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
 cost:
   flops_per_byte: 1244416.0
-environment:
-  python: 3.13.9
-  torch: 2.6.0+cu124
-  device: cpu
-  gpu: null
-  platform: Linux-5.15.0-151-generic-x86_64-with-glibc2.35

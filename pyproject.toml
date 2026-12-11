@@ -4,8 +4,9 @@ version = "0.1.0"
 description = "A harness for research on online learning rules: each idea a self-contained submission, scored by reading a byte stream once."
 requires-python = ">=3.12"
 dependencies = [
-    "torch==2.6.0",                        # pinned: exact logs and FLOP counts depend on the version
+    "torch==2.6.0", # pinned: exact logs and FLOP counts depend on the version
     "pyyaml==6.0.2",
+    "huggingface-hub==2.7.0", # only the harness uses it: checkpoints sent to a repo there
 ]
 
 [dependency-groups]

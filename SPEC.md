@@ -20,12 +20,11 @@ submissions/
     idea.md                 hypothesis, parent submission, outcome
     configs/<name>.yaml     hyperparameters only
     runs/<dataset>-<config>-s<seed>-<first 8 of the identity>/
-      run.yaml              identity, submission hash, config, dataset, seed, harness version, cost, environment;
+      run.yaml              the recipe: identity, submission hash, config, dataset, seed, harness version, cost;
                             written once, at the run's first start
-      log.jsonl             the result
-      checkpoint.yaml       the bytes the run's checkpoint stands at, and the hash of its file
+      log.jsonl             what happened: the score lines, where they were made, the checkpoints; only added to
 data/<dataset>              the streams; not in git
-ckpts/<identity>.pt         checkpoints; not in git
+ckpts/<identity>-<bytes>.pt checkpoints; not in git
 ```
 
 A run is **submission × config × dataset × seed**, started with
@@ -62,23 +61,40 @@ A run is **submission × config × dataset × seed**, started with
 
 ## Runs
 
-- **Identity.** Hash of the submission's code, the config's values, the dataset's name, the seed, the harness
-  version. Where the run stops is not part of it. The bytes are checked apart from it: before a run, the stream's
-  hash up to the first rung that covers the run must be the one in the dataset file. No clean-commit rule.
-- **Deterministic.** The same identity in the same environment gives the same log, exactly.
-- **Extending.** A longer run is the same run continued, in the same folder, not a new run or a new submission. Its
-  scores at earlier points do not change.
-- **Checkpoints are a cache.** One per run, the latest, at `ckpts/<identity>.pt`, outside git: written at the end of
-  a run and every 30 minutes on the way, always at a multiple of 1024 bytes. It holds the submission's state, the
-  bits so far and the random number generators, so a run carried on gives the log of one that never stopped. With
-  one, a run is carried on from it; without one, or with `--replay`, it is run again from byte 0 and each line must
-  match the log. The run folder's `checkpoint.yaml` holds the file's hash, and a file that does not match is refused.
-  A checkpoint is read as data only (`weights_only`), since it may come from elsewhere. Nothing about checkpoints is
-  in `log.jsonl`. Keeping copies elsewhere (Hugging Face, by identity) is possible and not built.
-- **Another environment.** A replay that does not match exactly is a new run; agreement is judged within seed noise.
-- **Log.** `log.jsonl` is committed. Its points are fixed by the harness, the same byte counts for every run: 20 per
-  factor of ten, each rung's end among them. Each line holds the cumulative bits and FLOPs at exactly that many bytes,
-  so the score over any stretch is a subtraction, and two runs compare point for point.
+- **A run is a recipe applied to a stream from its first byte.** The recipe is the submission's code, the config's
+  values, the dataset, the seed and the harness version; `run.yaml` holds it and is written once. The run's identity
+  is the hash of the recipe. Where the run stops, where it is made and in how many sittings are not part of it.
+- **The same recipe is the same run.** Run again or further, by anyone, anywhere, it is carried on in the same
+  folder; its scores at earlier points do not change. No clean-commit rule.
+- **Anything else is another run.** *Planned:* a run may start from a checkpoint of another (`parent`: that run and
+  the byte), with another config, seed, dataset, or another submission's code if that can load the state. The parent
+  is then part of its recipe. Only runs without a parent are ranked; the others are shown as branches.
+- **The bytes are checked** on every start: the stream's hash up to the first rung that covers the run must be the
+  one in the dataset file.
+- **Deterministic.** The same recipe in the same environment gives the same log, exactly. In another environment
+  (another machine, CPU or GPU, another number of threads) the numbers differ in their last digits and drift apart
+  as the run learns, by about as much as with another seed.
+- **Log.** `log.jsonl` is committed and only ever added to. Three kinds of line:
+  - *score*: `{"bytes", "bits", "flops"}`, the cumulative bits and FLOPs at exactly that many bytes. The points are
+    fixed by the harness, the same for every run: 20 per factor of ten, each rung's end among them. So the score
+    over any stretch is a subtraction, and two runs compare point for point.
+  - *env*: where the lines after it were made (Python, PyTorch, device, threads). At the start, and wherever it
+    changes.
+  - *ckpt*: a checkpoint was written: the bytes it stands at and the hash of its file.
+- **Checkpoints are a cache**, outside git, always at a multiple of 1024 bytes: at the end of a sitting, at each rung
+  (kept), and every 30 minutes on the way (replaced by the next). Each holds the submission's state, the bits so far
+  and the random number generators, so a run carried on gives the log of one that never stopped. With one, a run is
+  carried on from the latest whose file is there; without, or with `--replay`, it is run again from byte 0 and each
+  score line must match the log. A file whose hash is not the one in the log is refused, and it is read as data only
+  (`weights_only`), since it may come from elsewhere.
+- **Checkpoints elsewhere.** With `--push <repo>` the checkpoints at the end of a sitting and at rungs are sent to a
+  Hugging Face model repo, in the background; a send that fails is reported and the run goes on. Once one has
+  arrived, a second ckpt line gives its `url`. Anyone sends to a repo of their own: there is no shared store, and
+  none is needed, since the hash in the log is what a file from anywhere is checked against. With `--pull` a
+  checkpoint missing from the folder is fetched from the address in the log. The token is the Hugging Face library's
+  own (`HF_TOKEN`, or a saved login) and is in no file of this repo.
+- **Another environment.** A replay elsewhere is the same run; it need not match exactly, and agreement is judged
+  within seed noise. The env lines say which part of a log came from where.
 - **Storage.** The run folders are the only record. Any table or index is generated from them and is not committed.
 
 ## Datasets
@@ -168,4 +184,4 @@ A failed check stops the run with a status that says which.
   thread count does not match its log. Proposed: the harness fixes it at one and records it.
 - **A run that diverges** (bits that are infinite or not a number) is not handled: it is logged as it comes.
 - **A run to a length that is not a log point** has no line at its end.
-- **Checkpoints at each rung**, kept as well as the latest, so a long run can be gone back to at 1 MB or 100 MB.
+- **Runs made before checkpoints at rungs were kept** (the first four) have only their last.
