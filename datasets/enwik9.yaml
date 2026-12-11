@@ -1,0 +1,15 @@
+# enwik9: the first 10^9 bytes of the English Wikipedia dump of 3 March 2006, as raw bytes (UTF-8 XML with wiki
+# markup). The file of the Large Text Compression Benchmark and the Hutter Prize. enwik8 is its first 10^8 bytes.
+name: enwik9
+source: https://mattmahoney.net/dc/enwik9.zip        # or enwik8.zip, for the rungs up to 10^8
+
+# A run reads the stream from byte 0 up to a rung. sha256 is of those bytes, so either file serves a rung it covers.
+rungs:
+  - bytes: 1000000
+    sha256: 369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad
+  - bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+  - bytes: 100000000                                 # enwik8
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+  - bytes: 1000000000
+    sha256: 159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc
