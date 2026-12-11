@@ -1,0 +1,44 @@
+# On every push to main: the tests, then the results files (python -m harness.report), published as this repo's
+# pages at https://ol-scaling.github.io/bench/results/. The benchmark page, in ol-scaling.github.io, reads them.
+# Needs, once: Settings > Pages > Source: GitHub Actions.
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:                       # and by hand, from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                               # of two pushes close together, only the later is published
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv run --frozen pytest -q
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --no-project --with pyyaml==6.0.2 python -m harness.report --out site   # no PyTorch needed
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
