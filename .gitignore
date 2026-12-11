@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 runs/
 .ruff_cache/
+ol-bench.github.io/
