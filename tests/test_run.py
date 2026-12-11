@@ -11,7 +11,6 @@ from harness import checkpoint, loop, remote
 from harness.run import execute, main
 
 LEARNER = '''
-import os
 import random
 import torch
 
@@ -27,7 +26,7 @@ class Algorithm:
         elif noise == 'python':
             draw = torch.full((256, 256), random.random(), dtype=torch.float64)
         else:
-            draw = torch.full((256, 256), os.urandom(1)[0] / 255 + os.urandom(1)[0] / 65025, dtype=torch.float64)
+            draw = torch.full((256, 256), torch.seed() % 65025 / 65025, dtype=torch.float64)
         self.table: torch.Tensor = start + draw
         self.last: int = 0
 

@@ -74,11 +74,27 @@ def test_two_submissions_keep_their_own_classes(tmp_path: Path):
 
 @pytest.mark.parametrize('line,name', [('import harness.loop', 'harness'), ('from harness import api', 'harness'),
                                        ('import numpy as np', 'numpy'), ('from . import helper', r'\.'),
-                                       ('from submissions.other import algorithm', 'submissions')])
-def test_a_submission_imports_only_the_standard_library_and_torch(tmp_path: Path, line: str, name: str):
+                                       ('from submissions.other import algorithm', 'submissions'),
+                                       ('import os', 'os'), ('from pathlib import Path', 'pathlib'),
+                                       ('import urllib.request', 'urllib'), ('import subprocess', 'subprocess'),
+                                       ('import multiprocessing', 'multiprocessing'), ('import io, sys', 'io, sys')])
+def test_a_submission_imports_only_torch_and_modules_that_compute(tmp_path: Path, line: str, name: str):
     with pytest.raises(ImportError, match=f'imports {name}'):
         load(write(tmp_path, 'needy', line + '\n' + UNIFORM))
-    load(write(tmp_path, 'fine', 'import math, dataclasses\nimport torch.nn.functional as F\n' + UNIFORM))
+    load(write(tmp_path, 'fine', 'import math, dataclasses, random\nimport torch.nn.functional as F\n' + UNIFORM))
+
+
+@pytest.mark.parametrize('line,name', [('future = open("data/enwik9", "rb").read()', 'open'),
+                                       ('x = eval("1 + 1")', 'eval'), ('os = __import__("os")', '__import__'),
+                                       ('weights = torch.load("weights.pt")', 'load'),
+                                       ('net = torch.hub.load("someone/repo", "net")', 'hub, load'),
+                                       ('import torch.multiprocessing as mp', 'multiprocessing'),
+                                       ('from torch import hub', 'hub'),
+                                       ('from torch.utils.cpp_extension import load_inline', 'cpp_extension')])
+def test_a_submission_may_not_read_files_reach_out_or_start_processes(tmp_path: Path, line: str, name: str):
+    with pytest.raises(ImportError, match=f'uses {name}:'):
+        load(write(tmp_path, 'reaching', line + '\n' + UNIFORM))
+    load(write(tmp_path, 'fine', 'state = dict(load_state_dict=1)\nopened = loaded = saved = 0\n' + UNIFORM))
 
 
 @pytest.mark.parametrize('code,message', [('x = 1\n', 'must define a class called Algorithm'),

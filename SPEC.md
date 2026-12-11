@@ -48,9 +48,15 @@ A run is **submission × config × dataset × seed**, started with
 5. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
    training (DDP): there is no batch to split. A submission may use more devices inside its one process, once the
    harness can name several; it may not start processes of its own.
-6. **Self-contained.** A submission imports Python's standard library and PyTorch, and nothing else: not the harness,
-   not another submission, no other package. Its import statements are checked before it runs. There is no shared
-   library of nets or optimisers. A submission is known by the hash of `algorithm.py`.
+6. **Self-contained.** A submission imports PyTorch and a few standard modules that only compute (`math`, `random`,
+   `typing`, `dataclasses`, `collections`, ...), and nothing else: not the harness, not another submission, no other
+   package, and nothing that reads files, reaches the network or starts processes; nor may it call `open`, `eval`
+   and the like, or `torch.load`, `torch.hub` and the like. So it cannot read the stream it is scored on, or bring
+   in anything made beforehand, except what is written in the file itself. This is held twice: what is written is
+   checked before it runs, and while a submission's code runs the harness refuses the actions themselves (opening
+   the data, the checkpoints or anything in the repo; the network; starting a process), however they are written.
+   So `torch.compile` does not work in a submission. There is no shared library of nets or optimisers. A submission
+   is known by the hash of `algorithm.py`.
 7. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
    parent and naming it in `idea.md`. The diff from the parent is the idea.
 8. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a

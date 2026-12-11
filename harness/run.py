@@ -47,7 +47,7 @@ from typing import Any, Optional, cast
 import torch
 import yaml
 from torch import Tensor
-from harness import VERSION, checkpoint, dataset, loop, remote, submission
+from harness import VERSION, checkpoint, dataset, guard, loop, remote, submission
 from harness.api import Line, Resumable
 
 REPO: Path = Path(__file__).parent.parent
@@ -97,6 +97,7 @@ def execute(folder: Path, config_name: str, dataset_file: Path, data_file: Path,
 
 def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path, end: int, seed: int, device: str,
              ckpts: Path, ckpt_minutes: float, replay: bool, pusher: Optional[remote.Pusher], pull: bool) -> Path:
+    guard.protect(REPO, data_file, ckpts, Path(folder).parent)             # what the submission's code may not open
     sub = submission.load(folder)
     config = sub.config(config_name)
     ds = dataset.read(dataset_file)
@@ -106,6 +107,8 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     log_file = run_dir / 'log.jsonl'
     seed_everything(seed)
     algo = sub.build(device, config)                                       # before anything is written
+    with guard.watch():
+        cost = dict(algo.cost())
     rung = ds.covering(end)
     if not (run_dir / 'run.yaml').exists():                                # written once: a run carried on leaves it
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -114,7 +117,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
             submission=dict(name=sub.name, code=sub.code),
             config=dict(name=config_name, values=config),
             dataset=dict(name=ds.name, checked=dict(bytes=rung.bytes, sha256=rung.sha256)),
-            cost=dict(algo.cost()),
+            cost=cost,
         ), sort_keys=False))
     lines = log_file.read_text().splitlines() if log_file.exists() else []
     events: list[dict[str, Any]] = [json.loads(l) for l in lines]
@@ -172,10 +175,14 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     kept = {r.bytes // loop.BLOCK * loop.BLOCK for r in ds.rungs}          # the checkpoints at rungs stay
 
     def after_block(at: int, bits: Tensor) -> None:
-        nonlocal clock
         due = at == last or at in kept or (at < last and time.time() - clock >= 60 * ckpt_minutes)
         if resumable is None or not due or at % loop.BLOCK:                # never the part block at the end
             return
+        with guard.pause():
+            keep(at, bits, resumable)
+
+    def keep(at: int, bits: Tensor, resumable: Resumable) -> None:
+        nonlocal clock
         digest = checkpoint.save(ckpt_file(at), run_id, resumable, at, bits)
         if saved.get(at) != digest:
             saved[at] = digest
@@ -196,10 +203,12 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
                 sys.exit(f"{run_dir}: this is not the run in the folder. At {line['bytes']} bytes the log has "
                          f"{old[written]} and this run gives {line}")
         else:
-            append(dict(line))
+            with guard.pause():
+                append(dict(line))
         written += 1
 
-    loop.run(algo, data, ds.points(), write, done, total, after_block)
+    with guard.watch():
+        loop.run(algo, data, ds.points(), write, done, total, after_block)
     return run_dir
 
 

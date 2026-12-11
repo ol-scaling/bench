@@ -1,0 +1,7 @@
+layers: 2
+width: 64
+heads: 4
+context: 64
+stride: 64
+lr: 2e-3
+warmup: 100
