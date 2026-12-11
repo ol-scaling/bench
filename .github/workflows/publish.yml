@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run --no-project --python 3.12 --with pyyaml==6.0.2 python -m harness.report --out site   # no PyTorch needed
+      - run: uv run --no-project --python 3.12 --with pyyaml==6.0.2 python -m harness.report --out site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
