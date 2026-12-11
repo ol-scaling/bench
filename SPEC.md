@@ -14,6 +14,8 @@ harness/                    the loop, scoring, run folders, checkpoints, reports
 datasets/                   what a run is scored on, one file each
   enwik9.yaml               the stream (name, source, how it is put together) and its rungs, each with the hash of
                             the bytes up to it
+  automaton.py              makes the streams that are generated, from the recipe in their file
+  <name>.truth.jsonl        of a generated stream: its true bits at every log point
 submissions/
   <name>/                   any name not already taken
     algorithm.py            the idea: implements the API, complete in itself
@@ -80,12 +82,13 @@ A run is **submission × config × dataset × seed**, started with
 - **Deterministic.** The same recipe in the same environment gives the same log, exactly. In another environment
   (another machine, CPU or GPU, another number of threads) the numbers differ in their last digits and drift apart
   as the run learns, by about as much as with another seed.
-- **Log.** `log.jsonl` is committed and only ever added to. Three kinds of line:
+- **Log.** `log.jsonl` is committed and only ever added to. Four kinds of line:
   - *score*: `{"bytes", "bits", "flops"}`, the cumulative bits and FLOPs at exactly that many bytes. The points are
     fixed by the harness, the same for every run: 20 per factor of ten, each rung's end among them. So the score
     over any stretch is a subtraction, and two runs compare point for point.
   - *env*: where the lines after it were made (Python, PyTorch, device, threads). At the start, and wherever it
     changes.
+  - *counted*: the FLOPs the harness counted over one block (see Score).
   - *ckpt*: a checkpoint was written: the bytes it stands at and the hash of its file.
 - **Checkpoints are a cache**, outside git, always at a multiple of 1024 bytes: at the end of a sitting, at each rung
   (kept), and every 30 minutes on the way (replaced by the next). Each holds the submission's state, the bits so far
@@ -114,6 +117,11 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
 - **Collections** (TinyStories, BabyLM) are made into one stream by a recipe the file records: source and version,
   which files, in what order, with what between them. The order is part of the exam: one source after another is a
   shift in the data, interleaved is not, and the two are different datasets.
+- **automaton-20k** is made up: the bytes written by one long walk on a random automaton, drawn from a seed
+  (`datasets/automaton.py`). No model has seen it, so learners that start from scratch and ones that come pretrained
+  can be held against each other on it. Its true probabilities are known, so its file also records the true bits of
+  the stream up to each rung, and `datasets/automaton-20k.truth.jsonl` those at every log point: a run's bits less
+  these are its regret, exactly. Another size or seed is another dataset file with another recipe.
 - **Planned, in this order.** enwik9: markup and language, comparable with compression results. TinyStories: uniform,
   simple text, the stationary case. BabyLM, one source after another: natural language with shifts.
 - **Adding a dataset** is the hosts adding one file. Any existing submission can then be run on it, by anyone; each
@@ -131,6 +139,15 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
 - **Score.** Bits per byte over the first N bytes of the stream, N being a rung.
 - **Compute.** FLOPs per byte, as a submission reports them: an average, since it may not spend the same on every
   byte. Recorded with every run. There is no budget and no cap.
+- **The report can be checked**, now and then, not in every run. With `--count_flops` the harness counts the FLOPs
+  of a sample of a run's blocks: 16 blocks of 1024 bytes in every factor of ten of the stream, the first ten all of
+  them, the rest at places chosen at random that the submission cannot know. It counts every operation PyTorch
+  carries out in `predict()` and `learn()`, the backward pass included: 2 per multiplication and addition of a
+  matrix product or of attention, 1 per element for other arithmetic, nothing for views. Each counted block is a
+  `counted` line in the log, so the count can be held against the report by anyone; a run whose count is more than
+  1.5 times its report is stopped. A submission's author checks a short run; where the cost repeats every so many
+  bytes, a stretch covering a few rounds settles it. Counting changes no number of a run, and makes a counted block
+  several times slower.
 - **The benchmark is a frontier.** At each rung, every run is a point: FLOPs per byte against bits per byte. The
   frontier is the runs no other run beats on both. Where a table wants single numbers, the frontier is read at round
   levels of compute.
@@ -183,9 +200,6 @@ A failed check stops the run with a status that says which.
 
 ## Open decisions
 
-- **Whether the harness counts FLOPs** on a stretch of each run and requires the reported figure to agree. It
-  would allow only PyTorch in a submission, count with compiled code switched off, and need a fast path (a fused or
-  compiled kernel) to give the same predictions as the plain one.
 - **Which runs' logs are committed** when a sweep makes many.
 - **A run that diverges** (bits that are infinite or not a number) is not handled: it is logged as it comes.
 - **A run to a length that is not a log point** has no line at its end.

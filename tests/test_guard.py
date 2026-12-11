@@ -72,4 +72,4 @@ def test_an_honest_run_is_not_disturbed(world: tuple[Path, Path, Path]):
     """The log, the checkpoints and a carried-on run all work with the guard on (they are the harness's own work)."""
     d = go(world, end=3000)
     assert go(world, end=6000) == d and not guard.watching
-    assert yaml.safe_load((d / 'run.yaml').read_text())['cost'] == dict(flops_per_byte=2.0)
+    assert yaml.safe_load((d / 'run.yaml').read_text())['cost'] == dict(flops_per_byte=1300.0)

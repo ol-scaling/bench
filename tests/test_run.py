@@ -44,7 +44,7 @@ class Algorithm:
         self.last = int(byte)
 
     def cost(self) -> dict:
-        return dict(flops_per_byte=2.0)
+        return dict(flops_per_byte=1300.0)                                 # what the harness counts, about
 '''
 RUNGS = [1000, 10_000]
 
@@ -67,10 +67,10 @@ def world(tmp_path: Path) -> tuple[Path, Path, Path]:
 
 
 def go(world: tuple[Path, Path, Path], config: str = 'a', end: int = 1000, seed: int = 0, replay: bool = False,
-       minutes: float = 30.0, push: Optional[str] = None, pull: bool = False) -> Path:
+       minutes: float = 30.0, push: Optional[str] = None, pull: bool = False, count_flops: bool = False) -> Path:
     folder, dataset_file, data_file = world
     return execute(folder, config, dataset_file, data_file, end, seed, 'cpu', folder.parent / 'ckpts', minutes, replay,
-                   push, pull)
+                   push, pull, count_flops)
 
 
 @pytest.fixture
@@ -98,9 +98,10 @@ def starts(monkeypatch: pytest.MonkeyPatch) -> list[int]:
     seen: list[int] = []
     inner = loop.run
 
-    def spy(algo, data, points, write, done=0, total=None, after_block=None):       # type: ignore[no-untyped-def]
+    def spy(algo, data, points, write, done=0, total=None, after_block=None,        # type: ignore[no-untyped-def]
+            before_block=None):
         seen.append(done)
-        inner(algo, data, points, write, done, total, after_block)
+        inner(algo, data, points, write, done, total, after_block, before_block)
     monkeypatch.setattr(loop, 'run', spy)
     return seen
 
@@ -128,12 +129,12 @@ def test_a_run_writes_its_folder(world: tuple[Path, Path, Path]):
     d = go(world)
     assert d.parent == world[0] / 'runs' and d.name.startswith('tiny-a-s0-')
     lines = log(d)
-    assert lines[-1]['bytes'] == 1000 and lines[-1]['flops'] == 2000.0 and 0 < lines[-1]['bits'] < 8000
+    assert lines[-1]['bytes'] == 1000 and lines[-1]['flops'] == 1300000.0 and 0 < lines[-1]['bits'] < 8000
     run = yaml.safe_load((d / 'run.yaml').read_text())
     assert run['submission'] == dict(name='learner', code=hashlib.sha256(LEARNER.encode()).hexdigest())
     assert run['config'] == dict(name='a', values=dict(start=1.0)) and run['seed'] == 0
     assert run['dataset']['name'] == 'tiny' and run['dataset']['checked']['bytes'] == 1000
-    assert run['cost'] == dict(flops_per_byte=2.0) and run['identity'].startswith(d.name.rsplit('-', 1)[1])
+    assert run['cost'] == dict(flops_per_byte=1300.0) and run['identity'].startswith(d.name.rsplit('-', 1)[1])
     assert 'environment' not in run and sorted(f.name for f in d.iterdir()) == ['log.jsonl', 'run.yaml']
 
 

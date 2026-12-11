@@ -36,13 +36,15 @@ def bits(logits: Tensor, y: Tensor) -> Tensor:
 
 
 def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line], None], done: int = 0,
-        total: Optional[Tensor] = None, after_block: Optional[Callable[[int, Tensor], None]] = None) -> None:
+        total: Optional[Tensor] = None, after_block: Optional[Callable[[int, Tensor], None]] = None,
+        before_block: Optional[Callable[[int], None]] = None) -> None:
     """Run algo over data, calling write(line) at each log point.
 
     algo: a submission's algorithm (harness/api.py). data: the stream up to the run's end, a uint8 tensor.
     points: byte counts in rising order; those past the end of data are left out.
     done, total: to carry a run on, the bytes algo has learned already (a multiple of BLOCK) and their bits.
     after_block(done, total): called at the end of every block, where a run may be carried on from.
+    before_block(start): called before every block, with the byte it starts at.
     """
     if done % BLOCK:
         raise ValueError(f'a run is carried on from a multiple of {BLOCK} bytes, not {done}')
@@ -52,6 +54,8 @@ def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line]
     total = total.to(data.device)                                          # bits so far, kept on the device
     predictions = torch.empty(BLOCK, VALUES, dtype=torch.float64, device=data.device)
     for start in range(done, len(data), BLOCK):
+        if before_block is not None:
+            before_block(start)
         block = data[start:start + BLOCK].long()
         for i, byte in enumerate(block):
             logits = algo.predict()

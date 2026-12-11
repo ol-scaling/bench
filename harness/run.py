@@ -2,6 +2,7 @@
 
     python -m harness.run submissions/<name> <config> <dataset> --end 1e6 [--seed 0] [--device cpu] [--data FILE]
                           [--replay] [--ckpts DIR] [--ckpt_minutes 30] [--push HF_REPO] [--pull]
+                          [--count_flops]
 
 It writes submissions/<name>/runs/<run id>/, two files:
 
@@ -11,6 +12,8 @@ It writes submissions/<name>/runs/<run id>/, two files:
                   {"bytes", "bits", "flops"}   the score at a log point (harness/loop.py); up to the run's end
                   {"env": {...}}               where the lines after it were made: python, torch, device, threads.
                                                At the start, and again wherever that changes
+                  {"counted": {"from", "to", "flops"}}  with --count_flops: the FLOPs the harness counted over
+                                               those bytes, one block of a sample (harness/flops.py)
                   {"ckpt": {"bytes", "sha256"}}  a checkpoint was written: where it stands, and its file's hash;
                                                and again with "url" once it has been sent somewhere (--push)
 
@@ -32,6 +35,11 @@ rung of the dataset (these are kept), and every --ckpt_minutes on the way (these
     --push <repo>   send the checkpoints at the end and at rungs to a Hugging Face model repo, in the background, as
                     <identity>/<bytes>.pt; also those of earlier sittings not sent yet (harness/remote.py)
     --pull          where no checkpoint is in the folder, fetch the latest the log gives an address for
+
+    --count_flops   count the FLOPs of a sample of the blocks this sitting adds, to hold against the figure the
+                    submission reports: into the log, a summary at the end, and the run stopped if the count is far
+                    above the report. Off unless asked for: it is for a check now and then, by a submission's
+                    author on a short run (the first ten blocks are all counted) or by someone looking into a run.
 """
 import argparse
 import hashlib
@@ -47,7 +55,7 @@ from typing import Any, Optional, cast
 import torch
 import yaml
 from torch import Tensor
-from harness import VERSION, checkpoint, dataset, guard, loop, remote, submission
+from harness import VERSION, checkpoint, dataset, flops, guard, loop, remote, submission
 from harness.api import Line, Resumable
 
 REPO: Path = Path(__file__).parent.parent
@@ -80,23 +88,25 @@ def environment(device: str) -> dict[str, Any]:
 
 def execute(folder: Path, config_name: str, dataset_file: Path, data_file: Path, end: int, seed: int, device: str,
             ckpts: Path, ckpt_minutes: float = 30.0, replay: bool = False, push: Optional[str] = None,
-            pull: bool = False) -> Path:
+            pull: bool = False, count_flops: bool = False) -> Path:
     """Run the submission in folder to `end` bytes; returns the run's folder. ckpts: the folder of checkpoints.
     replay: from byte 0 even where there is a checkpoint. push: the Hugging Face repo checkpoints are sent to.
-    pull: fetch a checkpoint that is not in ckpts from the address the log gives."""
+    pull: fetch a checkpoint that is not in ckpts from the address the log gives. count_flops: count the FLOPs of a
+    sample of blocks and hold them against the submission's own figure."""
     if push is not None:
         remote.check(push)
     pusher = remote.Pusher(push) if push is not None else None
     try:
         return carry_on(folder, config_name, dataset_file, data_file, end, seed, device, ckpts, ckpt_minutes, replay,
-                        pusher, pull)
+                        pusher, pull, count_flops)
     finally:
         if pusher is not None:
             pusher.close()                                                 # the last checkpoint is on its way
 
 
 def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path, end: int, seed: int, device: str,
-             ckpts: Path, ckpt_minutes: float, replay: bool, pusher: Optional[remote.Pusher], pull: bool) -> Path:
+             ckpts: Path, ckpt_minutes: float, replay: bool, pusher: Optional[remote.Pusher], pull: bool,
+             count_flops: bool) -> Path:
     guard.protect(REPO, data_file, ckpts, Path(folder).parent)             # what the submission's code may not open
     sub = submission.load(folder)
     config = sub.config(config_name)
@@ -108,7 +118,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     seed_everything(seed)
     algo = sub.build(device, config)                                       # before anything is written
     with guard.watch():
-        cost = dict(algo.cost())
+        cost = algo.cost()
     rung = ds.covering(end)
     if not (run_dir / 'run.yaml').exists():                                # written once: a run carried on leaves it
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -117,7 +127,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
             submission=dict(name=sub.name, code=sub.code),
             config=dict(name=config_name, values=config),
             dataset=dict(name=ds.name, checked=dict(bytes=rung.bytes, sha256=rung.sha256)),
-            cost=cost,
+            cost=dict(cost),
         ), sort_keys=False))
     lines = log_file.read_text().splitlines() if log_file.exists() else []
     events: list[dict[str, Any]] = [json.loads(l) for l in lines]
@@ -175,6 +185,9 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     kept = {r.bytes // loop.BLOCK * loop.BLOCK for r in ds.rungs}          # the checkpoints at rungs stay
 
     def after_block(at: int, bits: Tensor) -> None:
+        if meter.on:
+            with guard.pause():
+                record(at)
         due = at == last or at in kept or (at < last and time.time() - clock >= 60 * ckpt_minutes)
         if resumable is None or not due or at % loop.BLOCK:                # never the part block at the end
             return
@@ -196,6 +209,26 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
                 other.unlink()
         clock = time.time()
 
+    reported = cost['flops_per_byte']
+    counted: list[tuple[int, int, int]] = [(c['from'], c['to'], c['flops']) for c in
+                                           (e['counted'] for e in events if 'counted' in e)]
+    covered = old[-1]['bytes'] if old else 0                               # only what is new to the log is counted
+    meter, sampler = flops.Meter(algo), flops.Sampler()
+
+    def before_block(start: int) -> None:
+        meter.on = count_flops and start >= covered and sampler.counts(start // loop.BLOCK)
+
+    def record(at: int) -> None:
+        """The block that ends at byte `at` was counted: into the log, and held against the reported figure."""
+        start = (at - 1) // loop.BLOCK * loop.BLOCK
+        counted.append((start, at, meter.take()))
+        append(dict(counted={'from': start, 'to': at, 'flops': counted[-1][2]}))
+        rate = flops.estimate(counted, at, loop.BLOCK)
+        if rate is not None and len(counted) >= flops.ENOUGH and rate > flops.TOLERANCE * reported:
+            sys.exit(f'{run_dir}: the submission reports {reported:.4g} FLOPs per byte and the harness counted '
+                     f'{rate:.4g} over the first {at} bytes ({len(counted)} blocks): more than {flops.TOLERANCE} '
+                     'times as much')
+
     def write(line: Line) -> None:
         nonlocal written
         if written < len(old):
@@ -208,7 +241,11 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
         written += 1
 
     with guard.watch():
-        loop.run(algo, data, ds.points(), write, done, total, after_block)
+        loop.run(meter if count_flops else algo, data, ds.points(), write, done, total, after_block, before_block)
+    rate = flops.estimate(counted, end, loop.BLOCK)
+    if count_flops and rate is not None:
+        print(f'FLOPs per byte: reported {reported:.4g}, counted {rate:.4g} ({rate / reported:.2f} times) over '
+              f'{len(counted)} blocks of the first {end} bytes', file=sys.stderr)
     return run_dir
 
 
@@ -235,9 +272,10 @@ def main(argv: list[str]) -> Path:
     p.add_argument('--replay', action='store_true', help='from byte 0, even where there is a checkpoint')
     p.add_argument('--push', metavar='HF_REPO', help='send checkpoints to this Hugging Face model repo (user/name)')
     p.add_argument('--pull', action='store_true', help='fetch a checkpoint that is missing from its address in the log')
+    p.add_argument('--count_flops', action='store_true', help='count FLOPs on a sample of blocks, against the report')
     a = p.parse_args(argv)
     return execute(a.submission, a.config, REPO / 'datasets' / f'{a.dataset}.yaml', a.data or REPO / 'data' / a.dataset,
-                   a.end, a.seed, a.device, a.ckpts, a.ckpt_minutes, a.replay, a.push, a.pull)
+                   a.end, a.seed, a.device, a.ckpts, a.ckpt_minutes, a.replay, a.push, a.pull, a.count_flops)
 
 
 if __name__ == '__main__':
