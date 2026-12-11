@@ -1,0 +1,29 @@
+identity: 907e11c7ccf098452278192c68e6d9a73708c67295114b1c86cb7e50a3d8f9b8
+harness: 1
+seed: 0
+submission:
+  name: transformer-pretrain
+  code: 97b5e7dac3e3f434740eba4db3de88313d25fe5090053d19c1483e6a994d41ac
+config:
+  name: tiny
+  values:
+    layers: 2
+    width: 64
+    heads: 4
+    context: 64
+    batch: 8
+    lr: 0.002
+    warmup: 20
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 1244416.0
+environment:
+  python: 3.13.9
+  torch: 2.6.0+cu124
+  device: cpu
+  gpu: null
+  platform: Linux-5.15.0-151-generic-x86_64-with-glibc2.35

@@ -228,3 +228,12 @@ def test_a_submission_without_state_is_run_again(world: tuple[Path, Path, Path],
     d = go(world, end=3000)
     assert not (d / 'checkpoint.yaml').exists() and not (world[0].parent / 'ckpts').exists()
     assert go(world, end=6000) == d and seen == [0, 0] and log(d)[-1]['bytes'] > 5000
+
+
+def test_run_yaml_is_written_once(world: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch):
+    """Carried on, further and in another place: what the run is stays as it was first written."""
+    d = go(world, end=1000)
+    before = (d / 'run.yaml').read_text()
+    monkeypatch.setattr('platform.platform', lambda: 'another machine')
+    assert go(world, end=6000) == d and go(world, end=6000, replay=True) == d
+    assert (d / 'run.yaml').read_text() == before

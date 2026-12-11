@@ -4,12 +4,13 @@ A harness for research on online learning rules. Each idea is one self-contained
 by reading a byte stream once, predicting each byte before learning from it. The harness does the scoring; a submission
 reports its own cost, in FLOPs.
 
-Status: plan. Nothing here is built yet. The previous code is on `main`.
+Status: steps 1 to 3 and 7 of the build order are built, and the first submission (`transformer-pretrain`). The
+previous code is on `main`.
 
 ## Layout
 
 ```
-harness/                    the loop, scoring, timing, run folders, reports; versioned
+harness/                    the loop, scoring, run folders, checkpoints, reports; versioned (`harness.VERSION`)
 datasets/                   what a run is scored on, one file each
   enwik9.yaml               the stream (name, source, how it is put together) and its rungs, each with the hash of
                             the bytes up to it
@@ -18,30 +19,39 @@ submissions/
     algorithm.py            the idea: implements the API, complete in itself
     idea.md                 hypothesis, parent submission, outcome
     configs/<name>.yaml     hyperparameters only
-    runs/<run id>/
-      run.yaml              submission hash, config, dataset, seed, harness version, environment
+    runs/<dataset>-<config>-s<seed>-<first 8 of the identity>/
+      run.yaml              identity, submission hash, config, dataset, seed, harness version, cost, environment;
+                            written once, at the run's first start
       log.jsonl             the result
+      checkpoint.yaml       the bytes the run's checkpoint stands at, and the hash of its file
+data/<dataset>              the streams; not in git
+ckpts/<identity>.pt         checkpoints; not in git
 ```
 
-A run is **submission × config × dataset × seed**. Data files and checkpoints are not in git.
+A run is **submission × config × dataset × seed**, started with
+
+    python -m harness.run submissions/<name> <config> <dataset> --end 1e6 [--seed 0] [--device cuda] [--replay]
 
 ## Submission rules
 
 1. **API.** The harness builds the algorithm as `Algorithm(device, **config)`. Then, for every byte of the stream, it
    calls `predict()`, which returns a score for each of the 256 values the next byte may take, and `learn(byte)`,
-   which gives the byte that came. Also `cost()`, the submission's own estimate of its FLOPs per byte and of the
-   numbers it holds in memory; and `state_dict()` / `load_state_dict()` for resume. It calls nothing else.
+   which gives the byte that came. Also `cost()`, the submission's own estimate of its FLOPs per byte. A submission
+   may also have `state_dict()` / `load_state_dict()`; with them its runs are checkpointed, without them a run is
+   carried on by running it again from byte 0. The harness calls nothing else.
 2. **A byte at a time.** A byte is given only after its prediction is in, so no prediction can use the byte it is
    scored on. When a submission changes its weights (every byte, every 64) is its own business.
 3. **Bytes out, whatever is inside.** A submission may work in tokens, as long as it turns its prediction into one
-   over the next byte; that work counts in its FLOPs. A vocabulary is fixed without the data or learned during the
-   run, never built from the dataset beforehand.
+   over the next byte; that work counts in its FLOPs. A vocabulary is fixed without any data (bytes,
+   characters) or learned during the run from the bytes already seen. Nothing built from data outside the run is
+   allowed: not a vocabulary made from the dataset beforehand, and not one made from other text (GPT-2's, tiktoken's).
 4. **The harness places the run.** It names one device. Bytes arrive on it and predictions come back on it.
 5. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
    training (DDP): there is no batch to split. A submission may use more devices inside its one process, once the
    harness can name several; it may not start processes of its own.
-6. **Self-contained.** A submission imports the platform (Python, PyTorch) and nothing from the repo: not the harness,
-   not another submission. There is no shared library of nets or optimisers.
+6. **Self-contained.** A submission imports Python's standard library and PyTorch, and nothing else: not the harness,
+   not another submission, no other package. Its import statements are checked before it runs. There is no shared
+   library of nets or optimisers. A submission is known by the hash of `algorithm.py`.
 7. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
    parent and naming it in `idea.md`. The diff from the parent is the idea.
 8. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a
@@ -52,13 +62,19 @@ A run is **submission × config × dataset × seed**. Data files and checkpoints
 
 ## Runs
 
-- **Identity.** Hash of the submission's code, the config, the dataset (the hash of the bytes the run reads), the
-  seed, the harness version. No clean-commit rule.
+- **Identity.** Hash of the submission's code, the config's values, the dataset's name, the seed, the harness
+  version. Where the run stops is not part of it. The bytes are checked apart from it: before a run, the stream's
+  hash up to the first rung that covers the run must be the one in the dataset file. No clean-commit rule.
 - **Deterministic.** The same identity in the same environment gives the same log, exactly.
-- **Extending.** A longer run is the same run continued, not a new run or a new submission. Its scores at earlier
-  points do not change.
-- **Checkpoints are a cache.** Kept outside git, by run id. With one, a run resumes; without one, it is replayed from
-  byte 0 and must match its log over the shared part.
+- **Extending.** A longer run is the same run continued, in the same folder, not a new run or a new submission. Its
+  scores at earlier points do not change.
+- **Checkpoints are a cache.** One per run, the latest, at `ckpts/<identity>.pt`, outside git: written at the end of
+  a run and every 30 minutes on the way, always at a multiple of 1024 bytes. It holds the submission's state, the
+  bits so far and the random number generators, so a run carried on gives the log of one that never stopped. With
+  one, a run is carried on from it; without one, or with `--replay`, it is run again from byte 0 and each line must
+  match the log. The run folder's `checkpoint.yaml` holds the file's hash, and a file that does not match is refused.
+  A checkpoint is read as data only (`weights_only`), since it may come from elsewhere. Nothing about checkpoints is
+  in `log.jsonl`. Keeping copies elsewhere (Hugging Face, by identity) is possible and not built.
 - **Another environment.** A replay that does not match exactly is a new run; agreement is judged within seed noise.
 - **Log.** `log.jsonl` is committed. Its points are fixed by the harness, the same byte counts for every run: 20 per
   factor of ten, each rung's end among them. Each line holds the cumulative bits and FLOPs at exactly that many bytes,
@@ -121,8 +137,8 @@ A submission is checked before any scored run, on a short stretch of the real da
 
 - **Causality** needs no check: it holds by how the loop is built. The harness copies each prediction when it is made
   and only then gives the byte.
-- **Determinism.** The harness seeds the run and asks PyTorch for deterministic operations; a submission does not seed
-  itself.
+- **Determinism.** The harness seeds the run (`torch`, `random`) and asks PyTorch for deterministic operations; a
+  submission does not seed itself.
   - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
   - Later: a replay of a run, in the same environment, must match its log over the part they share.
 - **Exact resume.** Stopping and continuing gives the log of a run that never stopped.
@@ -131,14 +147,14 @@ A failed check stops the run with a status that says which.
 
 ## Build order
 
-1. The dataset file for enwik9: its rungs and their hashes.
-2. The loop, scoring and the log at fixed points.
-3. Loading a submission, run identity, run folders.
-4. First submissions, ported from `main` and made self-contained.
+1. The dataset file for enwik9: its rungs and their hashes. *Done; BabyLM 2026 Strict as well.*
+2. The loop, scoring and the log at fixed points. *Done.*
+3. Loading a submission, run identity, run folders. *Done.*
+4. First submissions. *`transformer-pretrain`, the baseline, is written; those from `main` are still to port.*
 5. The checks: determinism in the gate, and a replay against a run's log.
 6. Reports: the frontier per dataset and rung, promotion, lineage; the results files and the action that publishes
    them.
-7. Checkpoint cache, resume and replay.
+7. Checkpoint cache, resume and replay. *Done.*
 8. Executed-code size; then the standalone script of a run (the code that ran, in one file, verified by matching the
    run's log).
 
@@ -148,3 +164,8 @@ A failed check stops the run with a status that says which.
   would allow only PyTorch in a submission, count with compiled code switched off, and need a fast path (a fused or
   compiled kernel) to give the same predictions as the plain one.
 - **Which runs' logs are committed** when a sweep makes many.
+- **Threads.** On a CPU the number of threads changes the results in their last digits, so the same run with another
+  thread count does not match its log. Proposed: the harness fixes it at one and records it.
+- **A run that diverges** (bits that are infinite or not a number) is not handled: it is logged as it comes.
+- **A run to a length that is not a log point** has no line at its end.
+- **Checkpoints at each rung**, kept as well as the latest, so a long run can be gone back to at 1 MB or 100 MB.

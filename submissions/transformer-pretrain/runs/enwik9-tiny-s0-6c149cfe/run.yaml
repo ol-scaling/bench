@@ -1,0 +1,29 @@
+identity: 6c149cfed787175cfbd41346b574353d7f6afbc548c4bae6fc2a547ec7d89ecf
+harness: 1
+seed: 0
+submission:
+  name: transformer-pretrain
+  code: 97b5e7dac3e3f434740eba4db3de88313d25fe5090053d19c1483e6a994d41ac
+config:
+  name: tiny
+  values:
+    layers: 2
+    width: 64
+    heads: 4
+    context: 64
+    batch: 8
+    lr: 0.002
+    warmup: 20
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 1244416.0
+environment:
+  python: 3.13.9
+  torch: 2.6.0+cu124
+  device: cpu
+  gpu: null
+  platform: Linux-5.15.0-151-generic-x86_64-with-glibc2.35

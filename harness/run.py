@@ -5,8 +5,9 @@
 
 It writes submissions/<name>/runs/<run id>/:
 
-    run.yaml          what the run is: the submission and its code's hash, the config and its values, the dataset and
-                      the hash its bytes were checked against, the seed, the harness's version; and where it ran
+    run.yaml          what the run is: the submission and its code's hash, the config and its values, the dataset, the
+                      seed, the harness's version. Written once, when the run is first started, and never again: the
+                      bytes checked and where it ran are those of that first start
     log.jsonl         a line at each of the dataset's log points up to the run's end (harness/loop.py: what it holds)
     checkpoint.yaml   the bytes the run's checkpoint stands at and its file's sha256 (harness/checkpoint.py)
 
@@ -70,8 +71,8 @@ def execute(folder: Path, config_name: str, dataset_file: Path, data_file: Path,
     seed_everything(seed)
     algo = sub.build(device, config)                                       # before anything is written
     rung = ds.covering(end)
-    if not run_dir.exists():
-        run_dir.mkdir(parents=True)
+    if not (run_dir / 'run.yaml').exists():                                # written once: a run carried on leaves it
+        run_dir.mkdir(parents=True, exist_ok=True)
         gpu = torch.cuda.get_device_name(device) if device.startswith('cuda') else None
         (run_dir / 'run.yaml').write_text(yaml.safe_dump(dict(
             identity=run_id, harness=VERSION, seed=seed,
