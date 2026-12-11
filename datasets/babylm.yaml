@@ -1,0 +1,30 @@
+# BabyLM: the 100M-word training set of the 2026 BabyLM challenge (the Strict track), English as a child might meet it.
+# Six sources of plain text, here made one stream, one source after another, so the data shifts at each boundary.
+name: babylm
+source: https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict
+revision: 9e57baaaa91ac3c638746be14d1d5fa6c789f4cf     # the commit of the source the files were taken at
+license: MIT
+
+# The stream is these files, whole, in this order, with nothing between them (each ends with a newline):
+#     cat childes.train.txt bnc_spoken.train.txt ... simple_wiki.train.txt > data/babylm
+# The order is roughly that in which a child meets language: speech to children, then conversation between adults,
+# then film dialogue, then children's books, then an encyclopedia.
+files:                                                 # with the byte each starts at
+  - childes.train.txt                                  #           0   speech to children, transcribed
+  - bnc_spoken.train.txt                               # 152,297,628   conversation
+  - switchboard.train.txt                              # 191,831,942   telephone conversation
+  - open_subtitles.train.txt                           # 193,050,959   film and television subtitles
+  - gutenberg.train.txt                                # 314,238,454   children's books
+  - simple_wiki.train.txt                              # 455,355,011   Simple English Wikipedia
+
+# A run reads the stream from byte 0 up to a rung. sha256 is of those bytes. The first three rungs lie within the first
+# source; only the last, the whole stream, crosses the shifts.
+rungs:
+  - bytes: 1000000
+    sha256: 17a65202dcc51649ba13da14e66a6506b41b22f1c92f01b587277121157dd8bd
+  - bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+  - bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+  - bytes: 543302195                                   # all of it
+    sha256: c0ef603b41d5918c2d2ec5dad98e4d5da3fbe846c4636e4547370e5e253cc99b
