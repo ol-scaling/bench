@@ -1,31 +1,32 @@
-"""The one loop: hand a stream to a submission, and score every prediction before its target is learned from.
+"""The one loop: hand a stream to a submission a byte at a time, and score every prediction before its byte is given.
 
-Each update the submission says how many bytes it wants (next_n), predicts them from the bytes before (predict), and
-only then is given them to learn from (learn). The harness does the scoring, byte by byte, so the log is written at
-exact byte counts (harness/points.py) wherever they fall in an update.
+For each byte the submission predicts (predict) and is then given the byte (learn). It never holds a byte it has yet to
+predict, so a prediction cannot use its own answer. The harness does the scoring, so the log is written at exact byte
+counts (harness/points.py).
 
 What a log line counts, after `bytes` bytes of the stream:
 
-    bits      the length of a code for those bytes: 8 for the first, which nothing predicts, then -log2 of the
-              probability the submission gave each byte before seeing it
-    flops     the FLOPs spent predicting and learning them: the FLOPs per update the submission reports, by the byte
+    bits      the length of a code for those bytes: -log2 of the probability the submission gave each one before
+              seeing it, added up
+    flops     the FLOPs spent on them: the FLOPs per byte the submission reports, times the bytes
 
-A run reads only the bytes up to its end. When the last update would reach past it, the bytes that are missing are
-given as zeros, their predictions are not scored, and the submission does not learn from that update.
+The harness keeps its own work per byte small: it copies each prediction as it is made (so nothing the submission does
+later can change it), and works out code lengths a block of bytes at a time. It waits for the device only to write a
+line.
 """
 import math
 from collections.abc import Callable
-from typing import Optional
 import torch
 import torch.nn.functional as F
 from torch import Tensor
 from harness.api import Algorithm, Line
 
-FIRST_BYTE_BITS: float = 8.0                                               # byte 0 has no prediction: 256 equal chances
+BLOCK: int = 1024                                                          # bytes scored at a time
+VALUES: int = 256                                                          # what a byte may be
 
 
 def bits(logits: Tensor, y: Tensor) -> Tensor:
-    """The code length of each target in y (n,) under logits (n, 256), in bits: (n,), float64."""
+    """The code length of each byte in y (n,) under logits (n, 256), in bits: (n,), float64."""
     return F.cross_entropy(logits.double(), y, reduction='none') / math.log(2)
 
 
@@ -35,32 +36,20 @@ def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line]
     algo: a submission's algorithm (harness/api.py). data: the stream up to the run's end, a uint8 tensor.
     points: byte counts in rising order; those past the end of data are left out.
     """
-    end, flops_per_update = len(data), algo.cost()['flops_per_update']
-    points = [p for p in points if p <= end]
-    done = 1                                                               # bytes coded so far: byte 0, at 8 bits
-    total = torch.tensor(FIRST_BYTE_BITS, dtype=torch.float64, device=data.device)
-    flops = 0.0
-
-    def log(until: int, per_byte: Optional[Tensor] = None, n: int = 1) -> None:
-        """Write the points up to `until` bytes. per_byte: the bits of the bytes after `done`, n of them an update."""
-        while points and points[0] <= until:
+    flops_per_byte = algo.cost()['flops_per_byte']
+    points = [p for p in points if p <= len(data)]
+    total = torch.zeros((), dtype=torch.float64, device=data.device)       # bits so far, kept on the device
+    predictions = torch.empty(BLOCK, VALUES, dtype=torch.float64, device=data.device)
+    for start in range(0, len(data), BLOCK):
+        block = data[start:start + BLOCK].long()
+        for i, byte in enumerate(block):
+            logits = algo.predict()
+            if logits.shape != (VALUES,):
+                raise ValueError(f'predict must return logits of shape ({VALUES},), not {tuple(logits.shape)}')
+            predictions[i].copy_(logits)                                   # fixed now, before the byte is given
+            algo.learn(byte)
+        per_byte = bits(predictions[:len(block)], block)
+        while points and points[0] <= start + len(block):
             p = points.pop(0)
-            extra = per_byte[:p - done].sum() if per_byte is not None else 0.0
-            write(Line(bytes=p, bits=float(total + extra), flops=flops + flops_per_update * (p - done) / n))
-
-    log(done)
-    while done < end:
-        n = algo.next_n()
-        m = min(n, end - done)                                             # targets that are in the data
-        chunk = data[done - 1:done + m].long()                             # the byte before, then the m targets
-        if m < n:
-            chunk = F.pad(chunk, (0, n - m))                               # the end is inside this update: zeros after
-        x, y = chunk[:-1], chunk[1:]
-        logits = algo.predict(x)
-        per_byte = bits(logits, y)[:m]                                     # scored before the submission learns from y
-        log(done + m, per_byte, n)
-        if m < n:
-            break                                                          # the end fell inside this update
-        algo.learn(y)
-        total, flops = total + per_byte.sum(), flops + flops_per_update
-        done += n
+            write(Line(bytes=p, bits=float(total + per_byte[:p - start].sum()), flops=flops_per_byte * p))
+        total = total + per_byte.sum()

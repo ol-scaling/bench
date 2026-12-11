@@ -27,21 +27,27 @@ A run is **submission × config × dataset × seed**. Data files and checkpoints
 
 ## Submission rules
 
-1. **API.** The harness builds the algorithm as `Algorithm(device, **config)`, then calls `next_n()`, `predict(x)`,
-   `learn(y)`; `cost()`, the submission's own estimate of its FLOPs per update and of the numbers it holds in memory;
-   and `state_dict()` / `load_state_dict()` for resume. It calls nothing else.
-2. **The harness places the run.** It names one device. Inputs arrive on it and predictions come back on it.
-3. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
+1. **API.** The harness builds the algorithm as `Algorithm(device, **config)`. Then, for every byte of the stream, it
+   calls `predict()`, which returns a score for each of the 256 values the next byte may take, and `learn(byte)`,
+   which gives the byte that came. Also `cost()`, the submission's own estimate of its FLOPs per byte and of the
+   numbers it holds in memory; and `state_dict()` / `load_state_dict()` for resume. It calls nothing else.
+2. **A byte at a time.** A byte is given only after its prediction is in, so no prediction can use the byte it is
+   scored on. When a submission changes its weights (every byte, every 64) is its own business.
+3. **Bytes out, whatever is inside.** A submission may work in tokens, as long as it turns its prediction into one
+   over the next byte; that work counts in its FLOPs. A vocabulary is fixed without the data or learned during the
+   run, never built from the dataset beforehand.
+4. **The harness places the run.** It names one device. Bytes arrive on it and predictions come back on it.
+5. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
    training (DDP): there is no batch to split. A submission may use more devices inside its one process, once the
    harness can name several; it may not start processes of its own.
-4. **Self-contained.** A submission imports the platform (Python, PyTorch) and nothing from the repo: not the harness,
+6. **Self-contained.** A submission imports the platform (Python, PyTorch) and nothing from the repo: not the harness,
    not another submission. There is no shared library of nets or optimisers.
-5. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
+7. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
    parent and naming it in `idea.md`. The diff from the parent is the idea.
-6. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a
+8. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a
    config. Different code is a fork.
-7. **Append-only.** Configs and runs are added, never changed once a run uses them.
-8. **Nothing depends on the end.** No setting may use the total length of a run, so a run's first N bytes are the same
+9. **Append-only.** Configs and runs are added, never changed once a run uses them.
+10. **Nothing depends on the end.** No setting may use the total length of a run, so a run's first N bytes are the same
    however long it goes on.
 
 ## Runs
@@ -55,10 +61,8 @@ A run is **submission × config × dataset × seed**. Data files and checkpoints
   byte 0 and must match its log over the shared part.
 - **Another environment.** A replay that does not match exactly is a new run; agreement is judged within seed noise.
 - **Log.** `log.jsonl` is committed. Its points are fixed by the harness, the same byte counts for every run: 20 per
-  factor of ten, each rung's end among them. The harness scores every byte itself, so a line is written at its exact
-  byte count wherever that falls in a submission's update. Each line holds the cumulative bits, so the score over any
-  stretch is a subtraction, and two runs compare point for point. FLOPs at a point inside an update are prorated by
-  bytes; checkpoints are taken between updates.
+  factor of ten, each rung's end among them. Each line holds the cumulative bits and FLOPs at exactly that many bytes,
+  so the score over any stretch is a subtraction, and two runs compare point for point.
 - **Storage.** The run folders are the only record. Any table or index is generated from them and is not committed.
 
 ## Datasets
@@ -87,8 +91,8 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
 ## Score
 
 - **Score.** Bits per byte over the first N bytes of the stream, N being a rung.
-- **Compute.** FLOPs per byte: the FLOPs per update a submission reports, over the bytes per update. Recorded with
-  every run. There is no budget and no cap.
+- **Compute.** FLOPs per byte, as a submission reports them: an average, since it may not spend the same on every
+  byte. Recorded with every run. There is no budget and no cap.
 - **The benchmark is a frontier.** At each rung, every run is a point: FLOPs per byte against bits per byte. The
   frontier is the runs no other run beats on both. Where a table wants single numbers, the frontier is read at round
   levels of compute.
@@ -111,13 +115,19 @@ The benchmark page is a static site in another repo. It holds no data: it reads 
 - This needs this repo to be public. A browser cannot list folders or read many files from a repo, which is why the
   page reads generated files and not the run folders themselves.
 
-## Gate
+## Checks
 
-Before any scored run, the harness checks a submission for:
+A submission is checked before any scored run, on a short stretch of the real dataset with the real config (the gate).
 
-- **Causality.** Changing later inputs does not change earlier predictions.
-- **Determinism.** Same seed, same log.
+- **Causality** needs no check: it holds by how the loop is built. The harness copies each prediction when it is made
+  and only then gives the byte.
+- **Determinism.** The harness seeds the run and asks PyTorch for deterministic operations; a submission does not seed
+  itself.
+  - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
+  - Later: a replay of a run, in the same environment, must match its log over the part they share.
 - **Exact resume.** Stopping and continuing gives the log of a run that never stopped.
+
+A failed check stops the run with a status that says which.
 
 ## Build order
 
@@ -125,7 +135,7 @@ Before any scored run, the harness checks a submission for:
 2. The loop, scoring and the log at fixed points.
 3. Loading a submission, run identity, run folders.
 4. First submissions, ported from `main` and made self-contained.
-5. The gate.
+5. The checks: determinism in the gate, and a replay against a run's log.
 6. Reports: the frontier per dataset and rung, promotion, lineage; the results files and the action that publishes
    them.
 7. Checkpoint cache, resume and replay.
@@ -134,7 +144,7 @@ Before any scored run, the harness checks a submission for:
 
 ## Open decisions
 
-- **Whether the harness counts FLOPs** on a few updates of each run and requires the reported figure to agree. It
+- **Whether the harness counts FLOPs** on a stretch of each run and requires the reported figure to agree. It
   would allow only PyTorch in a submission, count with compiled code switched off, and need a fast path (a fused or
   compiled kernel) to give the same predictions as the plain one.
 - **Which runs' logs are committed** when a sweep makes many.
