@@ -1,0 +1,7 @@
+layers: 3
+width: 96
+heads: 4
+context: 96
+batch: 16
+lr: 1e-3
+warmup: 20
