@@ -350,3 +350,9 @@ def test_push_without_a_token_stops_before_anything_is_written(world: tuple[Path
     with pytest.raises(SystemExit, match='no Hugging Face token'):
         go(world, end=3000, push='someone/ckpts')
     assert not (world[0] / 'runs').exists()
+
+
+def test_a_run_has_one_thread_whatever_the_machine_offers(world: tuple[Path, Path, Path]):
+    torch.set_num_threads(4)
+    d = go(world)
+    assert torch.get_num_threads() == 1 and events(d)[0]['env']['threads'] == 1

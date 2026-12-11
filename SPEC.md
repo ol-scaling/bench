@@ -153,8 +153,9 @@ A submission is checked before any scored run, on a short stretch of the real da
 
 - **Causality** needs no check: it holds by how the loop is built. The harness copies each prediction when it is made
   and only then gives the byte.
-- **Determinism.** The harness seeds the run (`torch`, `random`) and asks PyTorch for deterministic operations; a
-  submission does not seed itself.
+- **Determinism.** The harness seeds the run (`torch`, `random`), asks PyTorch for deterministic operations and gives
+  it one CPU thread (with more, results differ in their last digits from one thread count to another); a submission
+  does not seed itself.
   - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
   - Later: a replay of a run, in the same environment, must match its log over the part they share.
 - **Exact resume.** Stopping and continuing gives the log of a run that never stopped.
@@ -180,8 +181,6 @@ A failed check stops the run with a status that says which.
   would allow only PyTorch in a submission, count with compiled code switched off, and need a fast path (a fused or
   compiled kernel) to give the same predictions as the plain one.
 - **Which runs' logs are committed** when a sweep makes many.
-- **Threads.** On a CPU the number of threads changes the results in their last digits, so the same run with another
-  thread count does not match its log. Proposed: the harness fixes it at one and records it.
 - **A run that diverges** (bits that are infinite or not a number) is not handled: it is logged as it comes.
 - **A run to a length that is not a log point** has no line at its end.
 - **Runs made before checkpoints at rungs were kept** (the first four) have only their last.

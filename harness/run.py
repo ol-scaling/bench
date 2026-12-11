@@ -51,6 +51,7 @@ from harness import VERSION, checkpoint, dataset, loop, remote, submission
 from harness.api import Line, Resumable
 
 REPO: Path = Path(__file__).parent.parent
+THREADS: int = 1                                                           # of a CPU, for PyTorch's arithmetic
 
 
 def identity(code: str, config: dict[str, Any], dataset_name: str, seed: int) -> str:
@@ -60,9 +61,12 @@ def identity(code: str, config: dict[str, Any], dataset_name: str, seed: int) ->
 
 
 def seed_everything(seed: int) -> None:
-    """The same draws every time: a submission takes its randomness from torch or random, and does not seed them."""
+    """The same draws every time: a submission takes its randomness from torch or random, and does not seed them.
+    And the same arithmetic: with more threads a sum is added up in another order, and comes out different in its last
+    digits, so a run would match its log only where it had the same number of them."""
     os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')            # what CUDA needs to be deterministic
     torch.use_deterministic_algorithms(True)
+    torch.set_num_threads(THREADS)
     torch.manual_seed(seed)
     random.seed(seed)
 
