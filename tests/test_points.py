@@ -26,7 +26,7 @@ def test_twenty_points_per_factor_of_ten():
 
 def test_every_rung_is_a_point():
     assert set(ENWIK9) <= set(log_points(ENWIK9))
-    odd = [10 ** 6, 2_200_000_000]                                         # a stream that does not end on a power of ten
+    odd = [10 ** 6, 2_200_000_000]                                         # a stream not ending on a power of ten
     p = log_points(odd)
     assert p[-1] == 2_200_000_000 and 10 ** 6 in p and 10 ** 9 in p
 

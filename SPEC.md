@@ -27,17 +27,21 @@ A run is **submission × config × dataset × seed**. Data files and checkpoints
 
 ## Submission rules
 
-1. **API.** `next_n()`, `predict(x)`, `learn(y)`; `cost()`, the submission's own estimate of its FLOPs per update
-   and of the numbers it holds in memory; and `state_dict()` / `load_state_dict()` for resume. The harness calls
-   nothing else.
-2. **Self-contained.** A submission imports the platform (Python, PyTorch) and nothing from the repo: not the harness,
+1. **API.** The harness builds the algorithm as `Algorithm(device, **config)`, then calls `next_n()`, `predict(x)`,
+   `learn(y)`; `cost()`, the submission's own estimate of its FLOPs per update and of the numbers it holds in memory;
+   and `state_dict()` / `load_state_dict()` for resume. It calls nothing else.
+2. **The harness places the run.** It names one device. Inputs arrive on it and predictions come back on it.
+3. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
+   training (DDP): there is no batch to split. A submission may use more devices inside its one process, once the
+   harness can name several; it may not start processes of its own.
+4. **Self-contained.** A submission imports the platform (Python, PyTorch) and nothing from the repo: not the harness,
    not another submission. There is no shared library of nets or optimisers.
-3. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
+5. **Fork, don't edit.** `algorithm.py` is frozen at its first run. Different code is a new submission, copied from its
    parent and naming it in `idea.md`. The diff from the parent is the idea.
-4. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a
+6. **Code or config.** Different numbers (size, learning rate, a choice between options the file already has) are a
    config. Different code is a fork.
-5. **Append-only.** Configs and runs are added, never changed once a run uses them.
-6. **Nothing depends on the end.** No setting may use the total length of a run, so a run's first N bytes are the same
+7. **Append-only.** Configs and runs are added, never changed once a run uses them.
+8. **Nothing depends on the end.** No setting may use the total length of a run, so a run's first N bytes are the same
    however long it goes on.
 
 ## Runs
