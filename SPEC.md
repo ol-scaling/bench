@@ -5,7 +5,7 @@ by reading a byte stream once, predicting each byte before learning from it. The
 reports its own cost, in FLOPs.
 
 Status: steps 1 to 3 and 7 of the build order are built, and the first submission (`transformer-pretrain`). The
-previous code is on `main`.
+previous code is at `PatrickHua/online-rnn-bench`.
 
 ## Layout
 
@@ -193,7 +193,7 @@ A failed check stops the run with a status that says which.
 4. First submissions. *`transformer-pretrain`, the baseline, is written; those from `main` are still to port.*
 5. The checks: determinism in the gate, and a replay against a run's log.
 6. Reports: the frontier per dataset and rung, promotion, lineage; the results files and the action that publishes
-   them.
+   them. *The frontier and the results files are done (`python -m harness.report`).*
 7. Checkpoint cache, resume and replay. *Done.*
 8. Executed-code size; then the standalone script of a run (the code that ran, in one file, verified by matching the
    run's log).
