@@ -1,0 +1,18 @@
+[project]
+name = "ol-bench"
+version = "0.1.0"
+description = "A harness for research on online learning rules: each idea a self-contained submission, scored by reading a byte stream once."
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.6.0",                        # pinned: exact logs and FLOP counts depend on the version
+    "pyyaml==6.0.2",
+]
+
+[dependency-groups]
+dev = [                                    # installed by `uv sync` unless --no-dev
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]                         # tests import harness from the repo's root
