@@ -114,6 +114,20 @@ def test_a_longer_run_starts_with_a_shorter_one():
     assert short == long[:len(short)] and short[-1]['bytes'] == 1000
 
 
+def test_a_run_carried_on_gives_the_same_log_exactly():
+    """Stopped at the end of a block and carried on with the bits so far: the lines of a run that never stopped."""
+    data, points = stream(5000), log_points([5000])
+    whole = lines(Counts(), data, points)
+    algo, first, at = Counts(), [], []
+    run(algo, data[:2048], points, first.append, after_block=lambda done, total: at.append((done, total)))
+    assert [done for done, _ in at] == [1024, 2048]
+    rest: list[Line] = []
+    run(algo, data, points, rest.append, done=2048, total=at[-1][1])
+    assert first + rest == whole
+    with pytest.raises(ValueError, match='multiple of 1024'):
+        run(Counts(), data, points, rest.append, done=1000)
+
+
 def test_the_block_does_not_change_the_log(monkeypatch: pytest.MonkeyPatch):
     data, points = stream(700), log_points([700])
     whole = lines(Counts(), data, points)

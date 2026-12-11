@@ -13,9 +13,14 @@ What a log line counts, after `bytes` bytes of the stream:
 The harness keeps its own work per byte small: it copies each prediction as it is made (so nothing the submission does
 later can change it), and works out code lengths a block of bytes at a time. It waits for the device only to write a
 line.
+
+Blocks start at multiples of BLOCK bytes of the stream, and a run is carried on only from the end of one. So the bytes
+are added up in the same groups whether a run goes straight through or stops and goes on, and the log is the same to
+the last digit.
 """
 import math
 from collections.abc import Callable
+from typing import Optional
 import torch
 import torch.nn.functional as F
 from torch import Tensor
@@ -30,17 +35,23 @@ def bits(logits: Tensor, y: Tensor) -> Tensor:
     return F.cross_entropy(logits.double(), y, reduction='none') / math.log(2)
 
 
-def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line], None]) -> None:
+def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line], None], done: int = 0,
+        total: Optional[Tensor] = None, after_block: Optional[Callable[[int, Tensor], None]] = None) -> None:
     """Run algo over data, calling write(line) at each log point.
 
     algo: a submission's algorithm (harness/api.py). data: the stream up to the run's end, a uint8 tensor.
     points: byte counts in rising order; those past the end of data are left out.
+    done, total: to carry a run on, the bytes algo has learned already (a multiple of BLOCK) and their bits.
+    after_block(done, total): called at the end of every block, where a run may be carried on from.
     """
+    if done % BLOCK:
+        raise ValueError(f'a run is carried on from a multiple of {BLOCK} bytes, not {done}')
     flops_per_byte = algo.cost()['flops_per_byte']
-    points = [p for p in points if p <= len(data)]
-    total = torch.zeros((), dtype=torch.float64, device=data.device)       # bits so far, kept on the device
+    points = [p for p in points if done < p <= len(data)]
+    total = torch.zeros((), dtype=torch.float64) if total is None else total
+    total = total.to(data.device)                                          # bits so far, kept on the device
     predictions = torch.empty(BLOCK, VALUES, dtype=torch.float64, device=data.device)
-    for start in range(0, len(data), BLOCK):
+    for start in range(done, len(data), BLOCK):
         block = data[start:start + BLOCK].long()
         for i, byte in enumerate(block):
             logits = algo.predict()
@@ -53,3 +64,5 @@ def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line]
             p = points.pop(0)
             write(Line(bytes=p, bits=float(total + per_byte[:p - start].sum()), flops=flops_per_byte * p))
         total = total + per_byte.sum()
+        if after_block is not None:
+            after_block(start + len(block), total)
