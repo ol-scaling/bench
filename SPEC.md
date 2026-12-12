@@ -168,7 +168,10 @@ The benchmark page is a static site in another repo. It holds no data: it reads 
 
 ## Checks
 
-A submission is checked before any scored run, on a short stretch of the real dataset with the real config (the gate).
+A submission is checked before any scored run, on a short stretch of the real dataset with the real config (the gate):
+`python -m harness.check submissions/<name> <config> <dataset>`. It runs the first 100 kB four times, on copies of
+the submission, so it leaves no run behind, and says for each check whether it passed: the run gets to the end;
+determinism; exact resume; the FLOPs counted against those reported.
 
 - **Causality** needs no check: it holds by how the loop is built. The harness copies each prediction when it is made
   and only then gives the byte.
@@ -177,7 +180,11 @@ A submission is checked before any scored run, on a short stretch of the real da
   does not seed itself.
   - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
   - Later: a replay of a run, in the same environment, must match its log over the part they share.
-- **Exact resume.** Stopping and continuing gives the log of a run that never stopped.
+- **Exact resume.** Stopping and continuing gives the log of a run that never stopped. In the gate: the stretch is
+  run in two sittings, stopped half way, and its log must be that of the run that never stopped. A submission
+  without `state_dict` has nothing to check here.
+- **FLOPs.** In the gate: the stretch is run with FLOPs counted (see Score). The log must be unchanged, and the
+  count no more than 1.5 times the report.
 - **Divergence.** A byte given a code length that is infinite or not a number ends the run: the total could never
   be finite again. The log points before that byte are written, then a `diverged` line; no checkpoint is kept of
   the block it happened in. The run is not started again, since the same recipe would do the same: another config
@@ -191,7 +198,8 @@ A failed check stops the run with a status that says which.
 2. The loop, scoring and the log at fixed points. *Done.*
 3. Loading a submission, run identity, run folders. *Done.*
 4. First submissions. *`transformer-pretrain`, the baseline, is written; those from `main` are still to port.*
-5. The checks: determinism in the gate, and a replay against a run's log.
+5. The checks: determinism in the gate, and a replay against a run's log. *The gate is done
+   (`python -m harness.check`).*
 6. Reports: the frontier per dataset and rung, promotion, lineage; the results files and the action that publishes
    them. *The frontier and the results files are done (`python -m harness.report`).*
 7. Checkpoint cache, resume and replay. *Done.*

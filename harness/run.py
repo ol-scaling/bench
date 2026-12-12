@@ -8,7 +8,9 @@ It writes submissions/<name>/runs/<run id>/, two files:
 
     run.yaml    the recipe, what the run is: the submission and its code's hash, the config and its values, the
                 dataset, the seed, the harness's version. Written once, when the run is first started, never again
-    log.jsonl   what happened, only ever added to. Three kinds of line:
+    log.jsonl   what happened, only ever added to. Five kinds of line:
+                  {"diverged": {"bytes"}}      the run ended: a byte after those was given a code length that is
+                                               not a finite number (harness/loop.py). Such a run is not started again
                   {"bytes", "bits", "flops"}   the score at a log point (harness/loop.py); up to the run's end
                   {"env": {...}}               where the lines after it were made: python, torch, device, threads.
                                                At the start, and again wherever that changes
