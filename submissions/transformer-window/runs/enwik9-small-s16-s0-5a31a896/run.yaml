@@ -1,0 +1,23 @@
+identity: 5a31a89666b2e2ae2df063b329251b3e02426800b6805cad2a743161da5e0df4
+harness: 1
+seed: 0
+submission:
+  name: transformer-window
+  code: ce56bef9c2928f08e8add0c84959be63e06b4b50c3bf03777be7e5e8e89dd1a9
+config:
+  name: small-s16
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 16
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 51093504.0

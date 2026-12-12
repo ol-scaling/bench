@@ -1,0 +1,23 @@
+identity: 187e74f7823f9dcabbfc5ab2e859dfaff8f2c46820488d0c58c9e8a53678d43f
+harness: 1
+seed: 0
+submission:
+  name: transformer-window
+  code: ce56bef9c2928f08e8add0c84959be63e06b4b50c3bf03777be7e5e8e89dd1a9
+config:
+  name: small-s128
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 128
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 9702400.0

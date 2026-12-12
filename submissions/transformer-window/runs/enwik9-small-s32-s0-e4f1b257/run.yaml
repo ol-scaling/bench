@@ -1,0 +1,23 @@
+identity: e4f1b257e7a757c1368556db10cc17f5d188b8473a939ad6178b9c66961a548b
+harness: 1
+seed: 0
+submission:
+  name: transformer-window
+  code: ce56bef9c2928f08e8add0c84959be63e06b4b50c3bf03777be7e5e8e89dd1a9
+config:
+  name: small-s32
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 32
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 26456064.0
