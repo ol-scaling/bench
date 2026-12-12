@@ -1,0 +1,9 @@
+hidden: 256
+cell: gru
+every: 64
+lr: 1e-3
+beta1: 0.9
+beta2: 0.95
+weight_decay: 0.1
+warmup: 100
+clip: 1.0

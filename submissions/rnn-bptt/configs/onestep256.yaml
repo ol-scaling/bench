@@ -1,0 +1,9 @@
+hidden: 256
+cell: tanh
+every: 1
+lr: 3e-4
+beta1: 0.0
+beta2: 0.99995
+weight_decay: 0.0
+warmup: 0
+clip: 1.0
