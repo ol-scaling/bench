@@ -13,9 +13,13 @@ included, as PyTorch reports them one by one.
     matrix products, convolutions   PyTorch's own formulas (torch.utils.flop_counter): 2 per multiplication and
                                     addition, so 2 m n p for an m x n matrix times an n x p one
     attention                       the same formulas: its two products, scores and mixing
+    a matrix times a vector, a dot  2 per multiplication and addition as well (PyTorch has no formula for these)
+    a product with a sparse matrix  2 per stored value of the sparse matrix, times the columns of the other
     views (reshape, transpose, ...) nothing: no arithmetic
-    everything else                 1 per element of the largest tensor it reads or writes: elementwise arithmetic,
-                                    sums, norms, lookups, copies
+    picking out, writing in place   1 per element picked out or written, not per element of what it was picked
+                                    from: a row of a table looked up or added to costs the row, not the table
+    everything else                 1 per element of the largest tensor it reads or writes (of a sparse one, its
+                                    stored values): elementwise arithmetic, sums, norms, copies
 With a submission's imports limited to PyTorch and modules that only compute, there is no cheap way to do arithmetic
 that is not seen here. Python's own arithmetic is not seen; it is too slow to matter.
 
@@ -42,6 +46,13 @@ FREE: frozenset[str] = frozenset({'_unsafe_view', 'reshape', '_reshape_alias', '
                                   'contiguous', 'lift_fresh', 'requires_grad_', 'size', 'dim', 'numel'})
 
 
+VECTOR: frozenset[str] = frozenset({'mv', 'addmv', 'dot', 'vdot'})         # products PyTorch has no formula for
+PRODUCTS: frozenset[str] = VECTOR | {'mm', 'addmm', 'matmul', 'bmm', '_sparse_mm', '_sparse_addmm'}
+PICKS: frozenset[str] = frozenset({'embedding', 'index', 'index_select', 'gather', 'take', 'take_along_dim'})
+WRITES: frozenset[str] = frozenset({'index_add_', 'index_put_', 'index_copy_', 'index_fill_', 'scatter_',
+                                    'scatter_add_', 'scatter_reduce_', 'put_'})     # in place: the rest is untouched
+
+
 def tensors(value: Any) -> list[Tensor]:
     if isinstance(value, Tensor):
         return [value]
@@ -50,9 +61,28 @@ def tensors(value: Any) -> list[Tensor]:
     return []
 
 
+def sparse(t: Tensor) -> bool:
+    return t.layout != torch.strided
+
+
+def size(t: Tensor) -> int:
+    """The numbers a tensor holds: its elements, or of a sparse one its stored values."""
+    return int(t._nnz()) if sparse(t) else t.numel()
+
+
 def cost(func: Any, args: tuple[Any, ...], kwargs: dict[str, Any], out: Any) -> int:
     """The FLOPs of one operation PyTorch carried out."""
     name = func._schema.name.split('::')[-1]
+    given = tensors(args) + tensors(list(kwargs.values()))
+    if name in PRODUCTS and any(sparse(t) for t in given):                 # each stored value meets a row of the other
+        columns = max((t.shape[-1] for t in given if not sparse(t) and t.dim() == 2), default=1)
+        return 2 * sum(size(t) for t in given if sparse(t)) * columns
+    if name in VECTOR:                                                     # the matrix, or of two vectors the one
+        return 2 * max(t.numel() for t in given)
+    if name in PICKS:
+        return max((t.numel() for t in tensors(out)), default=0)
+    if name in WRITES:                                                     # what is written, not what it is written to
+        return max((t.numel() for t in tensors(args[1:]) + tensors(list(kwargs.values()))), default=0)
     if func._overloadpacket in flop_counter.flop_registry:
         return int(flop_counter.flop_registry[func._overloadpacket](*args, **kwargs, out_val=out))
     if 'scaled_dot_product' in name:
@@ -62,7 +92,7 @@ def cost(func: Any, args: tuple[Any, ...], kwargs: dict[str, Any], out: Any) -> 
         return int(flop_counter.sdpa_flop_count(*shapes[:3]))              # query, key, value
     if func.is_view or name in FREE:
         return 0
-    return max((t.numel() for t in tensors(args) + tensors(list(kwargs.values())) + tensors(out)), default=0)
+    return max((size(t) for t in given + tensors(out)), default=0)
 
 
 class Counter(TorchDispatchMode):

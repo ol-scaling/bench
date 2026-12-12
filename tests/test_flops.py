@@ -38,6 +38,37 @@ def test_other_arithmetic_counts_one_per_element_and_views_nothing():
     assert count(lambda: torch.nn.Embedding(256, 64)(torch.zeros(8, dtype=torch.long))) >= 8 * 64
 
 
+def test_a_product_with_a_vector_counts_two_per_multiplication_and_addition() -> None:
+    a, h, bias = torch.randn(32, 64), torch.randn(64), torch.randn(32)
+    assert count(lambda: a @ h) == 2 * 32 * 64 and count(lambda: torch.addmv(bias, a, h)) == 2 * 32 * 64
+    assert count(lambda: h @ h) == 2 * 64
+
+
+def test_the_products_of_recurrent_rules_count_as_matrix_products() -> None:
+    step, carried, h = torch.randn(32, 32), torch.randn(32, 500), torch.randn(32)      # 500 weights, 32 units
+    assert count(lambda: torch.einsum('ij,jp->ip', step, carried)) == 2 * 32 * 32 * 500
+    assert count(lambda: torch.einsum('i,ip->p', h, carried)) == 2 * 32 * 500
+    assert count(lambda: torch.outer(h, h)) == 32 * 32                     # no additions: one per element
+
+
+def test_picking_out_and_writing_in_place_count_what_is_moved_not_the_whole() -> None:
+    table, row, h = torch.randn(256, 64), torch.randn(1, 64), torch.randn(32)
+    one, two, fan_in = torch.tensor([7]), torch.tensor([7, 9]), torch.zeros(32, 8, dtype=torch.long)
+    assert count(lambda: F.embedding(one, table)) == 64
+    assert count(lambda: table.index_select(0, two)) == 2 * 64
+    assert count(lambda: h[fan_in]) == 32 * 8                              # each unit reads 8 others
+    assert count(lambda: table.index_add_(0, one, row)) == 64
+    assert count(lambda: table.index_add(0, one, row)) == 256 * 64         # not in place: a new table
+
+
+def test_a_product_with_a_sparse_matrix_counts_its_stored_values() -> None:
+    dense = torch.randn(32, 32) * (torch.rand(32, 32) < 0.25)
+    matrix, stored, other = dense.to_sparse(), int((dense != 0).sum()), torch.randn(32, 3)
+    product = count(lambda: torch.sparse.mm(matrix, other))
+    assert 2 * stored * 3 <= product <= 2 * stored * 3 + 32 * 3            # and the result it is added into, made
+    assert count(lambda: matrix * 2.0) == stored
+
+
 def test_each_factor_of_ten_has_its_blocks_counted_at_random():
     sampler = flops.Sampler()
     chosen = [b for b in range(10_000) if sampler.counts(b)]
