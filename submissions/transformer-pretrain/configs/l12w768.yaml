@@ -1,0 +1,8 @@
+layers: 12
+width: 768
+heads: 12
+context: 256
+batch: 1
+lr: 3e-5
+warmup: 100
+weight_decay: 0.1

@@ -23,3 +23,8 @@ long ones.
 `tiny`, which changes its weights every 512 bytes, is ahead on the short rungs; `small`, every 2048, overtakes it by
 100 MB. Both are still improving at the end. Run on one CPU core: a GPU is 5 to 7 times slower at this size, a byte
 at a time.
+
+**Large configs.** `l6w384`, `l8w512`, `l10w640` and `l12w768` (layers, width) are the sizes where a GPU is the
+faster. Their settings are the best the earlier code's sweep found on enwik9 at 100 MB: one row of 256 bytes a
+change (`batch: 1`), weight decay 0.1, lr 1e-4 (3e-5 for the largest). There they reached 1.86, 1.80, 1.78 and 1.75
+bits per byte. Not run here yet.
