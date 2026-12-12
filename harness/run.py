@@ -135,6 +135,10 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     saved: dict[int, str] = {e['ckpt']['bytes']: e['ckpt']['sha256'] for e in events if 'ckpt' in e}
     urls: dict[int, str] = {e['ckpt']['bytes']: e['ckpt']['url'] for e in events
                             if 'url' in e.get('ckpt', {}) and e['ckpt']['sha256'] == saved[e['ckpt']['bytes']]}
+    ended: Optional[int] = next((e['diverged']['bytes'] for e in events if 'diverged' in e), None)
+    if ended is not None and end > ended and not replay:
+        sys.exit(f'{run_dir}: this run diverged after {ended} bytes, and the same recipe would again. Another config '
+                 'or seed is another run; --replay runs this one again from byte 0')
     lock = threading.Lock()                                                # the log is also written to after a send
     here = environment(device)
     logged_env: Optional[dict[str, Any]] = next((e['env'] for e in reversed(events) if 'env' in e), None)
@@ -240,8 +244,13 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
                 append(dict(line))
         written += 1
 
-    with guard.watch():
-        loop.run(meter if count_flops else algo, data, ds.points(), write, done, total, after_block, before_block)
+    try:
+        with guard.watch():
+            loop.run(meter if count_flops else algo, data, ds.points(), write, done, total, after_block, before_block)
+    except loop.Diverged as stop:                                          # into the log, and the run ends here
+        if ended != stop.bytes:
+            append(dict(diverged=dict(bytes=stop.bytes)))
+        sys.exit(f'{run_dir}: diverged: {stop}. The log ends there')
     rate = flops.estimate(counted, end, loop.BLOCK)
     if count_flops and rate is not None:
         print(f'FLOPs per byte: reported {reported:.4g}, counted {rate:.4g} ({rate / reported:.2f} times) over '

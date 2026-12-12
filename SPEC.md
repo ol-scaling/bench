@@ -82,7 +82,7 @@ A run is **submission × config × dataset × seed**, started with
 - **Deterministic.** The same recipe in the same environment gives the same log, exactly. In another environment
   (another machine, CPU or GPU, another number of threads) the numbers differ in their last digits and drift apart
   as the run learns, by about as much as with another seed.
-- **Log.** `log.jsonl` is committed and only ever added to. Four kinds of line:
+- **Log.** `log.jsonl` is committed and only ever added to. Five kinds of line:
   - *score*: `{"bytes", "bits", "flops"}`, the cumulative bits and FLOPs at exactly that many bytes. The points are
     fixed by the harness, the same for every run: 20 per factor of ten, each rung's end among them. So the score
     over any stretch is a subtraction, and two runs compare point for point.
@@ -90,6 +90,7 @@ A run is **submission × config × dataset × seed**, started with
     changes.
   - *counted*: the FLOPs the harness counted over one block (see Score).
   - *ckpt*: a checkpoint was written: the bytes it stands at and the hash of its file.
+  - *diverged*: the run ended here: the bytes it scored before one whose code length was not a finite number.
 - **Checkpoints are a cache**, outside git, always at a multiple of 1024 bytes: at the end of a sitting, at each rung
   (kept), and every 30 minutes on the way (replaced by the next). Each holds the submission's state, the bits so far
   and the random number generators, so a run carried on gives the log of one that never stopped. With one, a run is
@@ -182,6 +183,10 @@ A submission is checked before any scored run, on a short stretch of the real da
   - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
   - Later: a replay of a run, in the same environment, must match its log over the part they share.
 - **Exact resume.** Stopping and continuing gives the log of a run that never stopped.
+- **Divergence.** A byte given a code length that is infinite or not a number ends the run: the total could never
+  be finite again. The log points before that byte are written, then a `diverged` line; no checkpoint is kept of
+  the block it happened in. The run is not started again, since the same recipe would do the same: another config
+  or seed is another run. In a report it is listed as diverged and has points only at the rungs it reached.
 
 A failed check stops the run with a status that says which.
 
@@ -201,6 +206,5 @@ A failed check stops the run with a status that says which.
 ## Open decisions
 
 - **Which runs' logs are committed** when a sweep makes many.
-- **A run that diverges** (bits that are infinite or not a number) is not handled: it is logged as it comes.
 - **A run to a length that is not a log point** has no line at its end.
 - **Runs made before checkpoints at rungs were kept** (the first four) have only their last.

@@ -29,7 +29,7 @@ def read_run(folder: Path, repo: Path) -> Json:
     """One run, from its folder: the recipe of run.yaml and the score lines of log.jsonl as three columns."""
     with open(folder / 'run.yaml') as f:
         recipe = yaml.safe_load(f)
-    at, bits, flops, urls = [], [], [], {}
+    at, bits, flops, urls, diverged = [], [], [], {}, None
     with open(folder / 'log.jsonl') as f:
         for text in f:
             line = json.loads(text)
@@ -39,6 +39,8 @@ def read_run(folder: Path, repo: Path) -> Json:
                 flops.append(finite(float(line['flops'])))
             elif 'url' in line.get('ckpt', {}):
                 urls[int(line['ckpt']['bytes'])] = str(line['ckpt']['url'])
+            elif 'diverged' in line:
+                diverged = int(line['diverged']['bytes'])
     return {
         'identity': recipe['identity'],
         'folder': folder.relative_to(repo).as_posix(),
@@ -50,6 +52,7 @@ def read_run(folder: Path, repo: Path) -> Json:
         'harness': recipe['harness'],
         'dataset': recipe['dataset']['name'],
         'ranked': 'parent' not in recipe,                                  # a run carried on from another is a branch
+        'diverged': diverged,                                              # the bytes it scored before it did, or None
         'ckpts': [{'bytes': b, 'url': urls[b]} for b in sorted(urls)],
         'curve': {'bytes': at, 'bits': bits, 'flops': flops},
     }
@@ -147,7 +150,8 @@ def short(n: float) -> str:
 
 
 def table(results: dict[str, Json]) -> str:
-    """The points of every dataset at every rung that has any, as text; a star marks the frontier."""
+    """The points of every dataset at every rung that has any, as text; a star marks the frontier. Then the runs
+    that diverged."""
     lines = []
     for name, result in results.items():
         for rung, found in result['points'].items():
@@ -157,7 +161,11 @@ def table(results: dict[str, Json]) -> str:
                 lines += [f"  {'*' if p['frontier'] else ' '} {p['bits_per_byte']:<9.4f}  "
                           f"{short(p['flops_per_byte']):<10}  {p['seeds']:<5}  {p['submission']}, {p['config']}"
                           for p in found]
-    return '\n'.join(lines[1:])
+    lines.append('')
+    for result in results.values():
+        lines += [f"diverged after {short(run['diverged'])}B: {run['folder']}"
+                  for run in result['runs'] if run['diverged'] is not None]
+    return '\n'.join(lines[1:]).rstrip()
 
 
 def main() -> None:

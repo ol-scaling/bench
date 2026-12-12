@@ -18,9 +18,12 @@ import torch
 class Algorithm:
     """Counts how often each byte follows each byte, from a random start. noise: where the start is drawn from; `wild`
     draws from the machine instead, so no two runs agree. jitter: fresh draws, from torch and from random, added to
-    every prediction."""
-    def __init__(self, device: str, *, start: float = 1.0, noise: str = 'torch', jitter: float = 0.0) -> None:
+    every prediction. blowup: after so many bytes, every prediction is not a number."""
+    def __init__(self, device: str, *, start: float = 1.0, noise: str = 'torch', jitter: float = 0.0,
+                 blowup: int = -1) -> None:
         self.jitter: float = jitter
+        self.blowup: int = blowup
+        self.seen: int = 0
         if noise == 'torch':
             draw = torch.rand(256, 256, dtype=torch.float64)
         elif noise == 'python':
@@ -31,15 +34,18 @@ class Algorithm:
         self.last: int = 0
 
     def predict(self) -> torch.Tensor:
+        if self.seen == self.blowup:
+            return torch.full((256,), float('nan'), dtype=torch.float64)
         return self.table[self.last].log() + self.jitter * (torch.rand(256, dtype=torch.float64) + random.random())
 
     def state_dict(self) -> dict:
-        return dict(table=self.table, last=self.last)
+        return dict(table=self.table, last=self.last, seen=self.seen)
 
     def load_state_dict(self, state: dict) -> None:
-        self.table, self.last = state['table'], state['last']
+        self.table, self.last, self.seen = state['table'], state['last'], state['seen']
 
     def learn(self, byte: torch.Tensor) -> None:
+        self.seen += 1
         self.table[self.last, byte] += 1
         self.last = int(byte)
 
@@ -56,7 +62,7 @@ def world(tmp_path: Path) -> tuple[Path, Path, Path]:
     (folder / 'configs').mkdir(parents=True)
     (folder / 'algorithm.py').write_text(LEARNER)
     configs = dict(a='start: 1.0\n', b='start: 2.0\n', python='noise: python\n', wild='noise: wild\n',
-                   jitter='jitter: 0.5\n')
+                   jitter='jitter: 0.5\n', blowup='blowup: 1500\n')
     for name, text in configs.items():
         (folder / 'configs' / f'{name}.yaml').write_text(text)
     raw = bytes(torch.randint(0, 4, (RUNGS[-1],), generator=torch.Generator().manual_seed(0)).tolist())
@@ -356,3 +362,27 @@ def test_a_run_has_one_thread_whatever_the_machine_offers(world: tuple[Path, Pat
     torch.set_num_threads(4)
     d = go(world)
     assert torch.get_num_threads() == 1 and events(d)[0]['env']['threads'] == 1
+
+
+def test_a_run_that_diverges_is_stopped_and_its_log_says_where(world: tuple[Path, Path, Path]) -> None:
+    with pytest.raises(SystemExit, match='diverged'):
+        go(world, 'blowup', end=10_000)
+    [run_dir] = (world[0] / 'runs').iterdir()
+    assert events(run_dir)[-1] == {'diverged': {'bytes': 1500}}
+    assert log(run_dir)[-1]['bytes'] == 1412                               # the last log point before byte 1501
+    assert all(e['bytes'] <= 1024 for e in ckpt_lines(run_dir))            # nothing kept of the block it broke in
+
+
+def test_a_run_that_diverged_is_not_started_again(world: tuple[Path, Path, Path],
+                                                  monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(SystemExit):
+        go(world, 'blowup', end=10_000)
+    [run_dir] = (world[0] / 'runs').iterdir()
+    before, seen = events(run_dir), starts(monkeypatch)
+    with pytest.raises(SystemExit, match='diverged after 1500 bytes'):
+        go(world, 'blowup', end=10_000)
+    assert seen == [] and events(run_dir) == before
+    assert go(world, 'blowup', end=1000) == run_dir                        # up to where it was fine, it is the run
+    with pytest.raises(SystemExit, match='diverged'):
+        go(world, 'blowup', end=10_000, replay=True)                       # again from byte 0: the same, to the line
+    assert events(run_dir) == before

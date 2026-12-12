@@ -112,3 +112,15 @@ def test_a_run_on_a_dataset_without_a_file_is_refused(tmp_path: Path) -> None:
 
 def test_it_needs_no_pytorch() -> None:
     assert 'torch' not in Path(report.__file__).read_text().replace('PyTorch', '')
+
+
+def test_a_run_that_diverged_says_so_and_has_no_point_past_it(tmp_path: Path) -> None:
+    dataset(tmp_path)
+    identity = run(tmp_path, 'a', 'tiny', bits=3.0, flops=100.0)
+    with open(tmp_path / 'submissions' / 'a' / 'runs' / identity / 'log.jsonl', 'a') as f:
+        f.write(json.dumps({'diverged': {'bytes': 1500}}) + '\n')
+    run(tmp_path, 'b', 'tiny', bits=3.0, flops=100.0)
+    results = report.report(tmp_path)
+    assert [r['diverged'] for r in results['toy']['runs']] == [1500, None]
+    assert len(points(tmp_path)) == 2 and points(tmp_path, 10 * RUNG) == []
+    assert f'diverged after 1.5 kB: submissions/a/runs/{identity}' in report.table(results)

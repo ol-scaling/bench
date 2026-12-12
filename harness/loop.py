@@ -11,8 +11,10 @@ What a log line counts, after `bytes` bytes of the stream:
     flops     the FLOPs spent on them: the FLOPs per byte the submission reports, times the bytes
 
 The harness keeps its own work per byte small: it copies each prediction as it is made (so nothing the submission does
-later can change it), and works out code lengths a block of bytes at a time. It waits for the device only to write a
-line.
+later can change it), and works out code lengths a block of bytes at a time. It waits for the device once a block.
+
+A run that diverges is stopped. A code length that is infinite or not a number can never be made up for: the total
+stays so for good. So at the first byte with one the loop raises Diverged, having written the log points before it.
 
 Blocks start at multiples of BLOCK bytes of the stream, and a run is carried on only from the end of one. So the bytes
 are added up in the same groups whether a run goes straight through or stops and goes on, and the log is the same to
@@ -35,6 +37,13 @@ def bits(logits: Tensor, y: Tensor) -> Tensor:
     return F.cross_entropy(logits.double(), y, reduction='none') / math.log(2)
 
 
+class Diverged(Exception):
+    """A byte was given a code length that is infinite or not a number. bytes: how many were scored before it."""
+    def __init__(self, scored: int) -> None:
+        super().__init__(f'the code length of byte {scored + 1} is infinite or not a number')
+        self.bytes: int = scored
+
+
 def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line], None], done: int = 0,
         total: Optional[Tensor] = None, after_block: Optional[Callable[[int, Tensor], None]] = None,
         before_block: Optional[Callable[[int], None]] = None) -> None:
@@ -44,6 +53,7 @@ def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line]
     points: byte counts in rising order; those past the end of data are left out.
     done, total: to carry a run on, the bytes algo has learned already (a multiple of BLOCK) and their bits.
     after_block(done, total): called at the end of every block, where a run may be carried on from.
+    Raises Diverged at the first byte whose code length is not a finite number; its block has no after_block.
     before_block(start): called before every block, with the byte it starts at.
     """
     if done % BLOCK:
@@ -64,9 +74,13 @@ def run(algo: Algorithm, data: Tensor, points: list[int], write: Callable[[Line]
             predictions[i].copy_(logits)                                   # fixed now, before the byte is given
             algo.learn(byte)
         per_byte = bits(predictions[:len(block)], block)
-        while points and points[0] <= start + len(block):
+        finite = torch.isfinite(per_byte)
+        good = len(block) if bool(finite.all()) else int((~finite).nonzero()[0])     # bytes before the first bad one
+        while points and points[0] <= start + good:
             p = points.pop(0)
             write(Line(bytes=p, bits=float(total + per_byte[:p - start].sum()), flops=flops_per_byte * p))
+        if good < len(block):
+            raise Diverged(start + good)
         total = total + per_byte.sum()
         if after_block is not None:
             after_block(start + len(block), total)

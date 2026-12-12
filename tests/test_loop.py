@@ -5,7 +5,7 @@ import torch
 from torch import Tensor
 from harness import loop
 from harness.api import Algorithm, Cost, Line
-from harness.loop import bits, run
+from harness.loop import Diverged, bits, run
 from harness.points import log_points
 
 
@@ -151,3 +151,35 @@ def test_a_prediction_of_the_wrong_shape_is_refused(shape: tuple[int, ...]):
 def test_bits_are_code_lengths():
     logits = torch.log(torch.tensor([[0.5, 0.25, 0.25] + [0.0] * 253] * 2))
     assert bits(logits, torch.tensor([0, 1])).tolist() == pytest.approx([1.0, 2.0])
+
+
+class Breaks(Counts):
+    """Counts, until it has learned `at` bytes: from then on its predictions are `bad` (not a number, or a certain
+    wrong answer, whose code length is infinite)."""
+    def __init__(self, at: int, bad: float) -> None:
+        super().__init__()
+        self.at, self.bad, self.seen = at, bad, 0
+
+    def predict(self) -> Tensor:
+        if self.seen < self.at:
+            return super().predict()
+        out = torch.full((256,), self.bad, dtype=torch.float64)
+        out[255] = 0.0                                                     # the stream never has this byte
+        return out
+
+    def learn(self, byte: Tensor) -> None:
+        self.seen += 1
+        super().learn(byte)
+
+
+@pytest.mark.parametrize('bad', [float('nan'), float('-inf')])
+def test_a_code_length_that_is_not_finite_stops_the_run_there(bad: float) -> None:
+    data = stream(3000)
+    out: list[Line] = []
+    blocks: list[int] = []
+    with pytest.raises(Diverged) as stop:
+        run(Breaks(1500, bad), data, [1000, 1500, 1501, 2000], out.append, after_block=lambda at, _: blocks.append(at))
+    assert stop.value.bytes == 1500                                        # scored before it
+    assert [line['bytes'] for line in out] == [1000, 1500]                 # the points up to it, and none after
+    assert out == lines(Counts(), data[:1500], [1000, 1500])               # and they are a sound run's
+    assert blocks == [1024]                                                # not the block it broke in
