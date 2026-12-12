@@ -124,3 +124,14 @@ def test_a_run_that_diverged_says_so_and_has_no_point_past_it(tmp_path: Path) ->
     assert [r['diverged'] for r in results['toy']['runs']] == [1500, None]
     assert len(points(tmp_path)) == 2 and points(tmp_path, 10 * RUNG) == []
     assert f'diverged after 1.5 kB: submissions/a/runs/{identity}' in report.table(results)
+
+
+def test_a_point_says_how_many_of_its_seeds_diverged_before_the_rung(tmp_path: Path) -> None:
+    dataset(tmp_path)
+    identity = run(tmp_path, 'a', 'tiny', bits=3.0, flops=100.0, seed=0)   # reaches the first rung, then diverges
+    with open(tmp_path / 'submissions' / 'a' / 'runs' / identity / 'log.jsonl', 'a') as f:
+        f.write(json.dumps({'diverged': {'bytes': 1500}}) + '\n')
+    run(tmp_path, 'a', 'tiny', bits=2.0, flops=100.0, seed=1, end=10 * RUNG)
+    [early], [late] = points(tmp_path), points(tmp_path, 10 * RUNG)
+    assert (early['seeds'], early['diverged']) == (1, 0)                   # it had not diverged yet
+    assert (late['seeds'], late['diverged'], late['bits_per_byte']) == (1, 1, 2.0)

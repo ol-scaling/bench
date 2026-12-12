@@ -88,20 +88,26 @@ def at_rung(run: Json, rung: int) -> tuple[float, float] | None:
 def points(runs: list[Json], rung: int) -> list[Json]:
     """The points of one dataset at one rung, cheapest first. A point is the ranked runs that differ only in their
     seed, at the mean of their scores. `frontier` marks those no other point beats: none is at most as costly and
-    at most as many bits, and better in one."""
+    at most as many bits, and better in one. `diverged` is how many more of its seeds diverged before the rung: the
+    mean is then of those that did not, and flatters the point."""
     groups: dict[str, list[tuple[Json, tuple[float, float]]]] = defaultdict(list)
+    lost: dict[str, int] = defaultdict(int)
     for run in runs:
         score = at_rung(run, rung)
+        same = json.dumps([run['submission'], run['code'], run['config'], run['values'], run['harness']],
+                          sort_keys=True)
         if run['ranked'] and score is not None:
-            same = [run['submission'], run['code'], run['config'], run['values'], run['harness']]
-            groups[json.dumps(same, sort_keys=True)].append((run, score))
+            groups[same].append((run, score))
+        elif run['ranked'] and run['diverged'] is not None and run['diverged'] < rung:
+            lost[same] += 1
     found: list[Json] = []
-    for group in groups.values():
+    for same, group in groups.items():
         first = group[0][0]
         found.append({
             'submission': first['submission'],
             'config': first['config'],
             'seeds': len(group),
+            'diverged': lost[same],
             'runs': [run['identity'] for run, _ in group],
             'bits_per_byte': sum(s[0] for _, s in group) / len(group),
             'flops_per_byte': sum(s[1] for _, s in group) / len(group),

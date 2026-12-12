@@ -14,8 +14,6 @@ harness/                    the loop, scoring, run folders, checkpoints, reports
 datasets/                   what a run is scored on, one file each
   enwik9.yaml               the stream (name, source, how it is put together) and its rungs, each with the hash of
                             the bytes up to it
-  automaton.py              makes the streams that are generated, from the recipe in their file
-  <name>.truth.jsonl        of a generated stream: its true bits at every log point
 submissions/
   <name>/                   any name not already taken
     algorithm.py            the idea: implements the API, complete in itself
@@ -118,11 +116,8 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
 - **Collections** (TinyStories, BabyLM) are made into one stream by a recipe the file records: source and version,
   which files, in what order, with what between them. The order is part of the exam: one source after another is a
   shift in the data, interleaved is not, and the two are different datasets.
-- **automaton-20k** is made up: the bytes written by one long walk on a random automaton, drawn from a seed
-  (`datasets/automaton.py`). No model has seen it, so learners that start from scratch and ones that come pretrained
-  can be held against each other on it. Its true probabilities are known, so its file also records the true bits of
-  the stream up to each rung, and `datasets/automaton-20k.truth.jsonl` those at every log point: a run's bits less
-  these are its regret, exactly. Another size or seed is another dataset file with another recipe.
+- **Generated datasets** (streams made up by a generator, whose true probabilities are known) are set aside on the
+  branch `generated-datasets`.
 - **Planned, in this order.** enwik9: markup and language, comparable with compression results. TinyStories: uniform,
   simple text, the stationary case. BabyLM, one source after another: natural language with shifts.
 - **Adding a dataset** is the hosts adding one file. Any existing submission can then be run on it, by anyone; each
