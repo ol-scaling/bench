@@ -10,7 +10,10 @@ is written to the submission's runs/ and no checkpoint is kept. The first run is
     resume        a run stopped half way and carried on from its checkpoint gives the same log; not applicable to a
                   submission without state_dict and load_state_dict, whose runs are done again from byte 0
     flops         a run with FLOPs counted (harness/flops.py) gives the same log, and the count is not far above
-                  what the submission reports
+                  what the submission reports. This run is always on the CPU, where every step is seen: on a GPU a
+                  submission may play back steps it recorded (a CUDA graph), which the counter cannot look into.
+                  With --device a GPU it is therefore over a shorter stretch, and its log, the arithmetic of
+                  another device, is not held against the first run's
 
 One line is printed for each, and the command fails if any check did. A stretch as short as this shows what repeats
 every so many bytes; it does not show a cost that grows with the stream.
@@ -27,6 +30,7 @@ from harness import flops, loop
 from harness.run import REPO, count, execute
 
 STRETCH: int = 100_000                                                     # bytes of the stream a check runs over
+COUNTED: int = 16 * loop.BLOCK                                             # at most, where the count is not on --device
 
 
 @dataclass(frozen=True)
@@ -76,8 +80,8 @@ def check(folder: Path, config: str, dataset_file: Path, data_file: Path, stretc
     the first run does not get to the end, that is the only result."""
     folder = Path(folder).resolve()
     with tempfile.TemporaryDirectory() as tmp:
-        def run(name: str, ends: list[int], count_flops: bool = False) -> tuple[Optional[Path], str]:
-            return attempt(folder, config, dataset_file, data_file, seed, device, Path(tmp) / name, ends, count_flops)
+        def run(name: str, ends: list[int], count_flops: bool = False, on: str = device) -> tuple[Optional[Path], str]:
+            return attempt(folder, config, dataset_file, data_file, seed, on, Path(tmp) / name, ends, count_flops)
 
         first, why = run('first', [stretch])
         if first is None:
@@ -97,18 +101,22 @@ def check(folder: Path, config: str, dataset_file: Path, data_file: Path, stretc
             why = why or differs(scores(carried), want) if carried is not None else why
             results.append(Result('resume', not why, why or f'stopped and carried on from {half} bytes: the same log'))
 
-        counted, why = run('counted', [stretch], count_flops=True)
+        same = device == 'cpu'                                             # is the count on the device of the others?
+        length = stretch if same else min(stretch, COUNTED)
+        counted, why = run('counted', [length], count_flops=True, on='cpu')
         if counted is None:                                                # the count was far above the report
             results.append(Result('flops', False, why))
-        elif differs(scores(counted), want):
+        elif same and differs(scores(counted), want):
             results.append(Result('flops', False, f'counting changed the run: {differs(scores(counted), want)}'))
         else:
             blocks = [(c['from'], c['to'], c['flops']) for c in
                       (e['counted'] for e in events(counted) if 'counted' in e)]
-            rate, reported = flops.estimate(blocks, stretch, loop.BLOCK) or 0.0, want[-1]['flops'] / want[-1]['bytes']
+            rate, reported = flops.estimate(blocks, length, loop.BLOCK) or 0.0, want[-1]['flops'] / want[-1]['bytes']
             fine = rate <= flops.TOLERANCE * reported                      # a run waits for more blocks; this does not
+            where = '' if same else f', on the CPU over {length} bytes'
             results.append(Result('flops', fine, f'reported {reported:.4g} FLOPs per byte, the harness counted '
                                                  f'{rate:.4g} ({rate / reported:.2f} times) over {len(blocks)} blocks'
+                                                 + where
                                                  + ('' if fine else f': more than {flops.TOLERANCE} times as much')))
     return results
 

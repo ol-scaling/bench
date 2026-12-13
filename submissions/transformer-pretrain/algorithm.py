@@ -10,6 +10,10 @@ While bytes are gathered the weights stand still and are only read: each byte is
 at most `context` of them. What the layers worked out for those bytes is kept (keys and values), so a prediction costs
 one byte's pass, not a pass over them all. When `context` bytes are held, or the weights have just changed, the
 later half of them is read again from position 0 and the rest dropped.
+
+On a GPU the pass for one byte is recorded once, as a CUDA graph, and played back for each byte: one instruction to
+the GPU in place of one for each of its hundred or so steps, which is where the time went. It is the same arithmetic,
+and about three times as fast. On a CPU nothing is recorded.
 """
 from typing import Any, Optional
 import torch
@@ -44,6 +48,18 @@ class Block(nn.Module):
         x = x + self.out(mixed.transpose(1, 2).reshape(rows, n, width))
         return x + self.down(F.gelu(self.up(self.norm2(x))))
 
+    def one(self, x: Tensor, keys: Tensor, values: Tensor, pos: Tensor, seen: Tensor) -> Tensor:
+        """The same for one byte, with nothing whose size depends on how many bytes are held, so that the steps can
+        be recorded once and played back. x: (1, width). pos: (1,), the byte's place. seen: (1, context), the
+        places held, this one included; the rest of keys and values is left over from before and not looked at."""
+        heads, width = self.heads, x.shape[-1]
+        q, k, v = self.qkv(self.norm1(x)).view(3, heads, 1, width // heads)
+        keys.index_copy_(1, pos, k)
+        values.index_copy_(1, pos, v)
+        mixed = F.scaled_dot_product_attention(q[None], keys[None], values[None], attn_mask=seen)
+        x = x + self.out(mixed.reshape(1, width))
+        return x + self.down(F.gelu(self.up(self.norm2(x))))
+
 
 class Transformer(nn.Module):
     def __init__(self, layers: int, width: int, heads: int, context: int) -> None:
@@ -63,10 +79,11 @@ class Transformer(nn.Module):
 
 class Algorithm:
     """layers, width, heads, context: the transformer. batch: rows of `context` bytes per change of the weights.
-    lr, weight_decay: AdamW's. warmup: the changes over which lr rises from 0. clip: the gradient's largest norm."""
+    lr, weight_decay: AdamW's. warmup: the changes over which lr rises from 0. clip: the gradient's largest norm.
+    graph: on a GPU, record the pass for one byte and play it back."""
     def __init__(self, device: str, *, layers: int = 4, width: int = 128, heads: int = 4, context: int = 128,
                  batch: int = 16, lr: float = 1e-3, warmup: int = 20, weight_decay: float = 0.0,
-                 clip: float = 1.0) -> None:
+                 clip: float = 1.0, graph: bool = True) -> None:
         self.layers, self.width, self.context, self.batch = layers, width, context, batch
         self.lr, self.warmup, self.clip = lr, warmup, clip
         self.half: int = context // 2                                      # the bytes read again when the rest go
@@ -82,14 +99,41 @@ class Algorithm:
         self.values: Tensor = torch.zeros_like(self.keys)
         self.at: int = 0
         self.logits: Tensor = torch.zeros(VALUES, device=device)
+        # What the recording reads and writes is always the same memory: the byte (tok), its place (pos), the keys
+        # and values, the weights, and the scores (logits). So none of these is ever put in another's place.
+        self.tok: Tensor = torch.zeros(1, dtype=torch.long, device=device)
+        self.pos: Tensor = torch.zeros(1, dtype=torch.long, device=device)
+        self.places: Tensor = torch.arange(context, device=device)
+        self.recorded: Optional[torch.cuda.CUDAGraph] = None
+        if graph and device.startswith('cuda'):
+            with torch.no_grad():
+                for _ in range(3):                                         # as PyTorch asks, before recording
+                    self.one()
+                self.recorded = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(self.recorded):
+                    self.one()
         self.read(self.stream[:1])
+
+    def one(self) -> None:
+        """The byte in tok, at place pos, after those held: its scores into logits."""
+        m = self.model
+        x = m.byte(self.tok) + m.place(self.pos)
+        seen = (self.places <= self.pos)[None]
+        for i, block in enumerate(m.blocks):
+            x = block.one(x, self.keys[i], self.values[i], self.pos, seen)
+        self.logits.copy_(m.head(m.norm(x))[0])
 
     @torch.no_grad()
     def read(self, tokens: Tensor) -> None:
         """Take in the bytes that came, (n,), after those held; leaves the prediction of the byte after them."""
         n = len(tokens)
         self.recent[self.at:self.at + n] = tokens
-        self.logits = self.model(tokens[None], (self.keys, self.values), self.at)[0, -1]
+        if n == 1 and self.recorded is not None:
+            self.tok.copy_(tokens)
+            self.pos.fill_(self.at)
+            self.recorded.replay()
+        else:
+            self.logits.copy_(self.model(tokens[None], (self.keys, self.values), self.at)[0, -1])
         self.at += n
 
     def predict(self) -> Tensor:
@@ -146,4 +190,4 @@ class Algorithm:
         self.optimizer.load_state_dict(state['optimizer'])
         self.updates, self.filled, self.at = state['updates'], state['filled'], state['at']
         for name in ('stream', 'recent', 'keys', 'values', 'logits'):
-            setattr(self, name, state[name].to(self.stream.device))
+            getattr(self, name).copy_(state[name])                         # into the memory the recording uses

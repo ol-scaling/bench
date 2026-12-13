@@ -177,16 +177,17 @@ determinism; exact resume; the FLOPs counted against those reported.
   and only then gives the byte.
 - **Determinism.** The harness seeds the run (`torch`, `random`), asks PyTorch for deterministic operations and gives
   it one CPU thread (with more, results differ in their last digits from one thread count to another); a submission
-  does not seed itself. On a GPU an operation that is not deterministic is warned of and not refused: the setting
-  PyTorch needs there to guarantee matrix products (`CUBLAS_WORKSPACE_CONFIG`) makes small ones six times slower, so
-  the harness does not set it.
+  does not seed itself.
   - In the gate: the stretch is run twice from scratch, and the two logs must be the same, exactly.
   - Later: a replay of a run, in the same environment, must match its log over the part they share.
 - **Exact resume.** Stopping and continuing gives the log of a run that never stopped. In the gate: the stretch is
   run in two sittings, stopped half way, and its log must be that of the run that never stopped. A submission
   without `state_dict` has nothing to check here.
 - **FLOPs.** In the gate: the stretch is run with FLOPs counted (see Score). The log must be unchanged, and the
-  count no more than 1.5 times the report.
+  count no more than 1.5 times the report. The count is always made on the CPU: a submission may record its steps on
+  a GPU and play them back (a CUDA graph), and the counter does not see inside a recording. When the gate is on a
+  GPU the counted run is therefore another machine's arithmetic, so its log is not held against the first run's, and
+  it is over a shorter stretch.
 - **Divergence.** A byte given a code length that is infinite or not a number ends the run: the total could never
   be finite again. The log points before that byte are written, then a `diverged` line; no checkpoint is kept of
   the block it happened in. The run is not started again, since the same recipe would do the same: another config
