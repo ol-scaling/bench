@@ -46,7 +46,6 @@ rung of the dataset (these are kept), and every --ckpt_minutes on the way (these
 import argparse
 import hashlib
 import json
-import os
 import platform
 import random
 import sys
@@ -70,12 +69,16 @@ def identity(code: str, config: dict[str, Any], dataset_name: str, seed: int) ->
     return hashlib.sha256(json.dumps(what, sort_keys=True).encode()).hexdigest()
 
 
-def seed_everything(seed: int) -> None:
+def seed_everything(seed: int, device: str) -> None:
     """The same draws every time: a submission takes its randomness from torch or random, and does not seed them.
     And the same arithmetic: with more threads a sum is added up in another order, and comes out different in its last
-    digits, so a run would match its log only where it had the same number of them."""
-    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')            # what CUDA needs to be deterministic
-    torch.use_deterministic_algorithms(True)
+    digits, so a run would match its log only where it had the same number of them.
+
+    On a CPU an operation that is not deterministic is refused. On a GPU it is only warned of: PyTorch refuses matrix
+    products there unless CUBLAS_WORKSPACE_CONFIG is set, and with it set a small product takes six times as long
+    (180 against 30 microseconds on an A40), which a net read a byte at a time is made of. So it is left as it is
+    found: set it yourself for the guarantee. The gate's second run is what shows a GPU run to repeat."""
+    torch.use_deterministic_algorithms(True, warn_only=device != 'cpu')
     torch.set_num_threads(THREADS)
     torch.manual_seed(seed)
     random.seed(seed)
@@ -117,7 +120,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     run_id = identity(sub.code, config, ds.name, seed)
     run_dir = sub.folder / 'runs' / f'{ds.name}-{config_name}-s{seed}-{run_id[:8]}'
     log_file = run_dir / 'log.jsonl'
-    seed_everything(seed)
+    seed_everything(seed, device)
     algo = sub.build(device, config)                                       # before anything is written
     with guard.watch():
         cost = algo.cost()
