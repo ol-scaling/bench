@@ -4,8 +4,10 @@
     python -m harness.report --out site      and the results files the benchmark page reads, under site/results/
 
 The results files are generated and never committed: index.json lists the datasets, <dataset>.json holds every run
-on it (its recipe and its curve) and the points at each rung. FORMAT is raised when a page reading them would have to
-change. Nothing here needs PyTorch, so it runs in seconds wherever the repo is checked out.
+on it (its recipe and its curve), the points at each rung, and the dataset's reference scores (other people's numbers
+and compressors measured here, from datasets/<name>.yaml; shown beside the points, never ranked). FORMAT is raised
+when a page reading them would have to change. Nothing here needs PyTorch, so it runs in seconds wherever the repo is
+checked out.
 """
 import argparse
 import json
@@ -16,6 +18,8 @@ from typing import Any
 import yaml
 
 FORMAT: int = 1
+KINDS: tuple[str, ...] = ('measured', 'compressor', 'offline', 'human')    # of reference score: see SPEC, Datasets
+FIELDS: tuple[str, ...] = ('name', 'kind', 'bytes', 'bits_per_byte', 'flops_per_byte', 'note', 'source')
 REPO: Path = Path(__file__).resolve().parent.parent
 Json = dict[str, Any]
 
@@ -63,14 +67,63 @@ def read_runs(repo: Path) -> list[Json]:
     return [read_run(f.parent, repo) for f in sorted(repo.glob('submissions/*/runs/*/run.yaml'))]
 
 
-def read_datasets(repo: Path) -> dict[str, list[Json]]:
-    """The rungs of each dataset, by its name: their bytes, and their true bits where the dataset knows them."""
+def span(value: Any, what: str) -> float | list[float]:
+    """A reference's figure as the yaml gives it: one number, or a low and a high one."""
+    if isinstance(value, (int, float)) and math.isfinite(value):
+        return float(value)
+    if (isinstance(value, list) and len(value) == 2 and all(isinstance(v, (int, float)) for v in value)
+            and value[0] <= value[1] and math.isfinite(value[1])):
+        return [float(value[0]), float(value[1])]
+    raise ValueError(f'{what} must be a number or a low and a high one, not {value!r}')
+
+
+def read_reference(entry: Json, rungs: list[int], where: str) -> Json:
+    """One reference score of a dataset, checked: a number from outside the run folders, shown beside the points and
+    never ranked with them. `bytes` is the rung it is a score at; one without it is not a score at any rung (what a
+    person needs, say) and is shown at all of them. `flops_per_byte` is there only where it is known."""
+    what = f"{where}: the reference {entry.get('name')!r}"
+    for key in ('name', 'kind', 'bits_per_byte', 'note', 'source'):
+        if key not in entry:
+            raise ValueError(f'{what} has no {key}')
+    unknown = sorted(set(entry) - set(FIELDS))
+    if unknown:
+        raise ValueError(f"{what} has {', '.join(unknown)}; a reference has {', '.join(FIELDS)}")
+    if entry['kind'] not in KINDS:
+        raise ValueError(f"{what} is of kind {entry['kind']!r}; the kinds are {', '.join(KINDS)}")
+    if entry.get('bytes') is not None and entry['bytes'] not in rungs:
+        raise ValueError(f"{what} is at {entry['bytes']} bytes, which is not a rung")
+    flops = entry.get('flops_per_byte')
+    return {
+        'name': str(entry['name']), 'kind': entry['kind'], 'bytes': entry.get('bytes'),
+        'bits_per_byte': span(entry['bits_per_byte'], f"{what}'s bits_per_byte"),
+        'flops_per_byte': None if flops is None else span(flops, f"{what}'s flops_per_byte"),
+        'note': ' '.join(str(entry['note']).split()), 'source': str(entry['source']),
+    }
+
+
+def read_datasets(repo: Path) -> dict[str, Json]:
+    """Each dataset, by its name: its rungs (their bytes, and their true bits where the dataset knows them) and its
+    reference scores."""
     found = {}
     for file in sorted(repo.glob('datasets/*.yaml')):
         with open(file) as f:
             d = yaml.safe_load(f)
-        found[str(d['name'])] = [{k: r[k] for k in ('bytes', 'bits') if k in r} for r in d['rungs']]
+        rungs = [{k: r[k] for k in ('bytes', 'bits') if k in r} for r in d['rungs']]
+        at = [r['bytes'] for r in rungs]
+        references = [read_reference(e, at, file.name) for e in d.get('references') or []]
+        found[str(d['name'])] = {'rungs': rungs, 'references': references}
     return found
+
+
+def lowest(reference: Json) -> float:
+    """A reference's bits per byte, or the low end of them."""
+    bits = reference['bits_per_byte']
+    return float(bits[0] if isinstance(bits, list) else bits)
+
+
+def references_at(result: Json, rung: int) -> list[Json]:
+    """The references of a dataset that are shown at a rung, fewest bits first."""
+    return sorted((r for r in result['references'] if r['bytes'] in (None, rung)), key=lowest)
 
 
 def at_rung(run: Json, rung: int) -> tuple[float, float] | None:
@@ -121,17 +174,19 @@ def points(runs: list[Json], rung: int) -> list[Json]:
 
 
 def report(repo: Path) -> dict[str, Json]:
-    """The results of each dataset that has runs, by its name: its rungs, its runs and the points at each rung."""
+    """The results of each dataset that has runs, by its name: its rungs, its runs, the points at each rung and its
+    reference scores."""
     datasets, runs = read_datasets(repo), read_runs(repo)
     for run in runs:
         if run['dataset'] not in datasets:
             raise ValueError(f"{run['folder']} is on {run['dataset']}, which has no file in datasets/")
     results = {}
-    for name, rungs in datasets.items():
+    for name, dataset in datasets.items():
         mine = [run for run in runs if run['dataset'] == name]
         if mine:
-            at = {str(r['bytes']): points(mine, r['bytes']) for r in rungs}
-            results[name] = {'format': FORMAT, 'dataset': name, 'rungs': rungs, 'runs': mine, 'points': at}
+            at = {str(r['bytes']): points(mine, r['bytes']) for r in dataset['rungs']}
+            results[name] = {'format': FORMAT, 'dataset': name, 'rungs': dataset['rungs'], 'runs': mine,
+                             'points': at, 'references': dataset['references']}
     return results
 
 
@@ -155,9 +210,18 @@ def short(n: float) -> str:
     return f'{n:.3g}'
 
 
+def figure(value: float | list[float] | None, one: str) -> str:
+    """A reference's figure as text: a number in the format `one`, a low and a high one, or a dash where unknown."""
+    if value is None:
+        return '-'
+    if isinstance(value, list):
+        return f'{value[0]:.3g} to {value[1]:.3g}'
+    return format(value, one)
+
+
 def table(results: dict[str, Json]) -> str:
-    """The points of every dataset at every rung that has any, as text; a star marks the frontier. Then the runs
-    that diverged."""
+    """The points of every dataset at every rung that has any, as text; a star marks the frontier. Under them the
+    reference scores shown at that rung, which are not points. Then the runs that diverged."""
     lines = []
     for name, result in results.items():
         for rung, found in result['points'].items():
@@ -167,6 +231,8 @@ def table(results: dict[str, Json]) -> str:
                 lines += [f"  {'*' if p['frontier'] else ' '} {p['bits_per_byte']:<9.4f}  "
                           f"{short(p['flops_per_byte']):<10}  {p['seeds']:<5}  {p['submission']}, {p['config']}"
                           for p in found]
+                lines += [f"    {figure(r['bits_per_byte'], '.4f'):<9}  {figure(r['flops_per_byte'], '.3g'):<10}  "
+                          f"reference ({r['kind']}): {r['name']}" for r in references_at(result, int(rung))]
     lines.append('')
     for result in results.values():
         lines += [f"diverged after {short(run['diverged'])}B: {run['folder']}"

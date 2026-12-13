@@ -13,3 +13,75 @@ rungs:
     sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
   - bytes: 1000000000
     sha256: 159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc
+
+# Reference scores: numbers from outside the run folders, shown beside the points of a rung and never ranked with them
+# (SPEC, Datasets). `bytes` is the rung a score is at. The kinds:
+#   measured     a compressor run here on the rung's bytes alone (python -m harness.reference enwik9)
+#   compressor   a published compressed size of enwik8 or enwik9; bits per byte are 8 x that size / the rung's bytes
+#   offline      a published score that is not comparable: several passes, or text held back
+# The published sizes are those of the Large Text Compression Benchmark's table as read on 12 December 2026. A program
+# that brings knowledge from before does not count and is not listed: a dictionary of English, weights trained
+# beforehand, anything made for this file. That leaves out every entry above nncp on that table (the smallest enwik9
+# there, 88,866,386 bytes, carries a transformer taught beforehand) and cmix, which comes with a dictionary.
+references:
+  # Measured, as the script printed them. Where the benchmark's table has the same program its size agrees: bzip2 to
+  # the byte at both rungs (29,008,758 and 253,977,891), xz -9e to the byte at 10^8 (24,831,648).
+  - {name: gzip -9, kind: measured, bytes: 1000000, bits_per_byte: 2.8463, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000 bytes alone: 355791 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 1000000, bits_per_byte: 2.2506, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000 bytes alone: 281323 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 1000000, bits_per_byte: 2.3259, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000 bytes alone: 290732 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 10000000, bits_per_byte: 2.9508, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 10000000 bytes alone: 3688458 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 10000000, bits_per_byte: 2.3328, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 10000000 bytes alone: 2916026 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 10000000, bits_per_byte: 2.1762, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 10000000 bytes alone: 2720256 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 100000000, bits_per_byte: 2.9181, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 100000000 bytes alone: 36475804 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 100000000, bits_per_byte: 2.3207, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 100000000 bytes alone: 29008758 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 100000000, bits_per_byte: 1.9865, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 100000000 bytes alone: 24831648 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 1000000000, bits_per_byte: 2.5823, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000000 bytes alone: 322789242 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 1000000000, bits_per_byte: 2.0318, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000000 bytes alone: 253977891 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 1000000000, bits_per_byte: 1.6942, source: python -m harness.reference enwik9,
+     note: "Python's own, on the first 1000000000 bytes alone: 211776220 bytes out."}
+  - name: nncp v3.2
+    kind: compressor
+    bytes: 100000000
+    bits_per_byte: 1.1932                              # 14,915,298 bytes
+    note: The smallest on the benchmark's table that brings nothing from before. A transformer that learns as it
+      reads, from no weights; the nearest thing there to a submission. It does read the file once beforehand, to
+      make the dictionary of words it then reads in, which a submission may not.
+    source: https://mattmahoney.net/dc/text.html
+  - name: ppmd J1
+    kind: compressor
+    bytes: 100000000
+    bits_per_byte: 1.7111                              # 21,388,296 bytes, with -o10 -m256
+    note: Prediction by partial matching, from the ten bytes before. One pass, nothing from outside the stream.
+    source: https://mattmahoney.net/dc/text.html
+  - name: Transformer-XL, 24 layers
+    kind: offline
+    bytes: 100000000
+    bits_per_byte: 0.99
+    note: Bits per byte on the last 5 MB of enwik8, after many passes over the first 90 MB (Dai et al. 2019). Not a
+      score in this benchmark's sense; listed because it is the number most often quoted for this text.
+    source: https://arxiv.org/abs/1901.02860
+  - name: nncp v3.2
+    kind: compressor
+    bytes: 1000000000
+    bits_per_byte: 0.8531                              # 106,632,363 bytes
+    note: The smallest on the benchmark's table that brings nothing from before. A transformer that learns as it
+      reads, from no weights; the nearest thing there to a submission. It does read the file once beforehand, to
+      make the dictionary of words it then reads in, which a submission may not.
+    source: https://mattmahoney.net/dc/text.html
+  - name: ppmd J1
+    kind: compressor
+    bytes: 1000000000
+    bits_per_byte: 1.4717                              # 183,964,915 bytes, with -o10 -m256
+    note: Prediction by partial matching, from the ten bytes before. One pass, nothing from outside the stream.
+    source: https://mattmahoney.net/dc/text.html

@@ -12,8 +12,8 @@ previous code is at `PatrickHua/online-rnn-bench`.
 ```
 harness/                    the loop, scoring, run folders, checkpoints, reports; versioned (`harness.VERSION`)
 datasets/                   what a run is scored on, one file each
-  enwik9.yaml               the stream (name, source, how it is put together) and its rungs, each with the hash of
-                            the bytes up to it
+  enwik9.yaml               the stream (name, source, how it is put together), its rungs, each with the hash of
+                            the bytes up to it, and reference scores from outside the runs
 submissions/
   <name>/                   any name not already taken
     algorithm.py            the idea: implements the API, complete in itself
@@ -129,6 +129,17 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
 - **Every run starts from scratch.** Transfer between datasets is a dataset whose stream is one after another.
 - **Other people's numbers.** Published results on these texts that come from several passes, tokens or held-out sets
   are not comparable with a score here.
+- **Reference scores.** A dataset file may list numbers from outside the run folders, under `references:`, each with
+  what it is and where it is from. They are shown beside the points of a rung, for scale; none is a point and none is
+  ranked. There are four kinds. *Measured*: a standard compressor run here on the rung's bytes alone
+  (`python -m harness.reference <dataset>`); it reads once and has nothing from outside, so it is within the rules.
+  *Compressor*: a published compressed size (the Large Text Compression Benchmark's, for enwik9). It is scored as a
+  run is, bits over the first N bytes from nothing. A program that brings knowledge from before does not count and is
+  not listed: a dictionary, weights trained beforehand, anything made for the file. One that reads the file itself
+  before coding it may be listed, and its entry says so. *Offline*: a number that is not comparable, listed and not
+  drawn. *Human*: what a person needs, in bits per byte and in FLOPs per byte, both known only within a range; the
+  entry holds the arithmetic, and is at the rung its figures are for. A compressor has no FLOPs per byte, its work
+  being mostly not floating point, so it is a line across the plot and not a point on it.
 
 ## Score
 

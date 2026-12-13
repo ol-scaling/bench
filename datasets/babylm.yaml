@@ -28,3 +28,55 @@ rungs:
     sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
   - bytes: 543302195                                   # all of it
     sha256: c0ef603b41d5918c2d2ec5dad98e4d5da3fbe846c4636e4547370e5e253cc99b
+
+# Reference scores: numbers from outside the run folders, shown beside the points of a rung and never ranked with them
+# (SPEC, Datasets). `bytes` is the rung a score is at; one without it is shown at every rung. The kinds:
+#   measured     a compressor run here on the rung's bytes alone (python -m harness.reference babylm)
+#   human        what a person needs, in bits and in compute, as far as either is known
+references:
+  # A person. Bits: Shannon's bounds, 0.6 and 1.3 bits a letter with the 100 letters before it in view. Compute, per
+  # byte of this stream: what a brain spends in a second, 10^13 to 10^17 FLOPs, times the seconds of life a byte
+  # stands for. The stream is the words a child has met by the age of 13, so that is
+  #     13 years x 31,557,600 s / 543,302,195 bytes = 0.755 s a byte,
+  # sleep and everything else included, as a submission's replay is included in its FLOPs.
+  # It is at the last rung only. The stretches before it are speech to children, which repeats far more than the prose
+  # the people guessed at, so a learner is inside these bounds there long before it has learned what they had.
+  - name: a person
+    kind: human
+    bytes: 543302195
+    bits_per_byte: [0.6, 1.3]
+    flops_per_byte: [7.6e+12, 7.6e+16]
+    note: Bits are the bounds Shannon found in 1951, from people guessing the next letter of English prose with the
+      100 letters before it in view; Cover and King's bets in 1978 gave about 1.3. They were not measured on this
+      text, which has capitals and punctuation where theirs had 26 letters and the space, and the people were
+      adults, who have read more than this stream holds. They are also what a person scores once the learning is
+      done, where a run's score at a rung is its average over every byte up to it, the early ones it knew nothing
+      for included; so they are a floor for the end of a curve and not a mark for a point to reach. Compute is 10^13 to 10^17 FLOP/s for a brain (Carlsmith
+      2020) times 0.76 seconds a byte; the stream stands for the words a child meets by the age of 13 (BabyLM, after
+      Gilkerson et al. 2017).
+    source: https://doi.org/10.1002/j.1538-7305.1951.tb01366.x
+  # Measured, as the script printed them.
+  - {name: gzip -9, kind: measured, bytes: 1000000, bits_per_byte: 2.0614, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 1000000 bytes alone: 257672 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 1000000, bits_per_byte: 1.5707, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 1000000 bytes alone: 196336 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 1000000, bits_per_byte: 1.7007, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 1000000 bytes alone: 212592 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 10000000, bits_per_byte: 2.184, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 10000000 bytes alone: 2729988 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 10000000, bits_per_byte: 1.6011, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 10000000 bytes alone: 2001401 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 10000000, bits_per_byte: 1.6421, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 10000000 bytes alone: 2052656 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 100000000, bits_per_byte: 2.1044, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 100000000 bytes alone: 26305332 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 100000000, bits_per_byte: 1.5298, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 100000000 bytes alone: 19122977 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 100000000, bits_per_byte: 1.4366, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 100000000 bytes alone: 17957012 bytes out."}
+  - {name: gzip -9, kind: measured, bytes: 543302195, bits_per_byte: 2.6611, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 543302195 bytes alone: 180724408 bytes out."}
+  - {name: bzip2 -9, kind: measured, bytes: 543302195, bits_per_byte: 2.0046, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 543302195 bytes alone: 136140879 bytes out."}
+  - {name: xz -9e, kind: measured, bytes: 543302195, bits_per_byte: 1.8397, source: python -m harness.reference babylm,
+     note: "Python's own, on the first 543302195 bytes alone: 124942448 bytes out."}

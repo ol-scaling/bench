@@ -9,10 +9,17 @@ from harness import report
 RUNG: int = 1000
 
 
-def dataset(repo: Path, name: str = 'toy') -> None:
+def dataset(repo: Path, name: str = 'toy', references: list[dict[str, Any]] | None = None) -> None:
     (repo / 'datasets').mkdir(exist_ok=True)
     rungs = [{'bytes': RUNG, 'sha256': 'x', 'bits': 500.0}, {'bytes': 10 * RUNG, 'sha256': 'y'}]
-    (repo / 'datasets' / f'{name}.yaml').write_text(yaml.safe_dump({'name': name, 'source': 's', 'rungs': rungs}))
+    d = {'name': name, 'source': 's', 'rungs': rungs, **({} if references is None else {'references': references})}
+    (repo / 'datasets' / f'{name}.yaml').write_text(yaml.safe_dump(d))
+
+
+def reference(**more: Any) -> dict[str, Any]:
+    """A reference entry as a dataset's yaml holds one: a compressor's published score at the first rung."""
+    return {'name': 'zip', 'kind': 'compressor', 'bytes': RUNG, 'bits_per_byte': 2.5, 'note': 'a  note\nof two lines',
+            'source': 'https://somewhere', **more}
 
 
 def run(repo: Path, submission: str, config: str, bits: float, flops: float, seed: int = 0, end: int = RUNG,
@@ -135,3 +142,44 @@ def test_a_point_says_how_many_of_its_seeds_diverged_before_the_rung(tmp_path: P
     [early], [late] = points(tmp_path), points(tmp_path, 10 * RUNG)
     assert (early['seeds'], early['diverged']) == (1, 0)                   # it had not diverged yet
     assert (late['seeds'], late['diverged'], late['bits_per_byte']) == (1, 1, 2.0)
+
+
+def test_references_are_listed_with_the_dataset_and_are_not_points(tmp_path: Path) -> None:
+    human = reference(name='human', kind='human', bytes=None, bits_per_byte=[0.6, 1.3], flops_per_byte=[1e12, 1e16])
+    dataset(tmp_path, references=[reference(), human])
+    run(tmp_path, 'a', 'tiny', bits=3.0, flops=100.0, end=10 * RUNG)
+    result = report.report(tmp_path)['toy']
+    assert result['references'] == [
+        {'name': 'zip', 'kind': 'compressor', 'bytes': RUNG, 'bits_per_byte': 2.5, 'flops_per_byte': None,
+         'note': 'a note of two lines', 'source': 'https://somewhere'},
+        {'name': 'human', 'kind': 'human', 'bytes': None, 'bits_per_byte': [0.6, 1.3],
+         'flops_per_byte': [1e12, 1e16], 'note': 'a note of two lines', 'source': 'https://somewhere'}]
+    assert len(points(tmp_path, 10 * RUNG)) == 1                           # the run alone: a reference is no point
+    assert [r['name'] for r in report.references_at(result, RUNG)] == ['human', 'zip']        # fewest bits first
+    assert [r['name'] for r in report.references_at(result, 10 * RUNG)] == ['human']         # one with no rung: at all
+    text = report.table({'toy': result})
+    assert '0.6 to 1.3  1e+12 to 1e+16  reference (human): human' in text
+    assert 'reference (compressor): zip' not in text                       # its rung has no point, so is not printed
+
+
+def test_a_dataset_without_references_has_none(tmp_path: Path) -> None:
+    dataset(tmp_path)
+    run(tmp_path, 'a', 'tiny', bits=3.0, flops=100.0)
+    assert report.report(tmp_path)['toy']['references'] == []
+
+
+@pytest.mark.parametrize('wrong, said', [
+    ({'kind': 'guess'}, 'kind'), ({'bytes': 7}, 'not a rung'), ({'byte': RUNG}, 'has byte; a reference has'),
+    ({'bits_per_byte': [2.0, 1.0]}, 'low and a high'), ({'bits_per_byte': 'two'}, 'low and a high'), ({'flops_per_byte': float('inf')}, 'low and a high')])
+def test_a_reference_that_is_not_in_order_is_refused(tmp_path: Path, wrong: dict[str, Any], said: str) -> None:
+    dataset(tmp_path, references=[reference(**wrong)])
+    with pytest.raises(ValueError, match=said):
+        report.report(tmp_path)
+
+
+def test_a_reference_must_say_where_it_is_from(tmp_path: Path) -> None:
+    entry = reference()
+    del entry['source']
+    dataset(tmp_path, references=[entry])
+    with pytest.raises(ValueError, match='no source'):
+        report.report(tmp_path)
