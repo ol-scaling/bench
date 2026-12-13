@@ -1,0 +1,12 @@
+layers: 4
+width: 128
+heads: 4
+context: 128
+stride: 32
+local: 128
+encoder: 1
+decoder: 0
+tokenizer: bpe
+rate: 4
+lr: 1e-3
+warmup: 100
