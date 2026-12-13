@@ -1,0 +1,24 @@
+identity: a53d59117057afc4c556d5e08d2eea5ff9ce67010b0acf5064699aba98a4715e
+harness: 1
+seed: 0
+submission:
+  name: rnn-snap
+  code: 599538893ea706cd12a1c3dc66829a17a18966f9bd8a01d7b278835328c44449
+config:
+  name: sparse1k-f8
+  values:
+    hidden: 1024
+    fan_in: 8
+    every: 1
+    lr: 0.001
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+cost:
+  flops_per_byte: 15656816.0

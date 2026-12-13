@@ -1,0 +1,24 @@
+identity: 0d14cef835ab969c7e1753769d7cdd160f8eb3e38796db5bb02ed76d400a91bc
+harness: 1
+seed: 0
+submission:
+  name: rnn-snap
+  code: 599538893ea706cd12a1c3dc66829a17a18966f9bd8a01d7b278835328c44449
+config:
+  name: sparse1k-f8
+  values:
+    hidden: 1024
+    fan_in: 8
+    every: 1
+    lr: 0.001
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 15656816.0
