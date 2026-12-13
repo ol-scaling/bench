@@ -1,0 +1,25 @@
+identity: 47226b8fa4a6ae860beb2e0a5d6e28b786b9d8e7ec3292d399153f0342ae788c
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt
+  code: a8289cca04803015a28263c5ce76c75d8411df55ec7540cd7e212da8c625c5b2
+config:
+  name: onestep256
+  values:
+    hidden: 256
+    cell: tanh
+    every: 1
+    lr: 0.0003
+    beta1: 0.0
+    beta2: 0.99995
+    weight_decay: 0.0
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 2494464.0

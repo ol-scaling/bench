@@ -1,0 +1,25 @@
+identity: dda905b30540570348f9ab38bea8bb360f4fdb4f995ec36d687af3bec5508a30
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt
+  code: a8289cca04803015a28263c5ce76c75d8411df55ec7540cd7e212da8c625c5b2
+config:
+  name: gru256
+  values:
+    hidden: 256
+    cell: gru
+    every: 64
+    lr: 0.001
+    beta1: 0.9
+    beta2: 0.95
+    weight_decay: 0.1
+    warmup: 100
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 2023552.0

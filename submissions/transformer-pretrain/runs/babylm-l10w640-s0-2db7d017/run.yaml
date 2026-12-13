@@ -1,0 +1,24 @@
+identity: 2db7d017813dd8cc84945179e8b1ad89cfb91438034e97a31526b318355d04a3
+harness: 1
+seed: 0
+submission:
+  name: transformer-pretrain
+  code: 97b5e7dac3e3f434740eba4db3de88313d25fe5090053d19c1483e6a994d41ac
+config:
+  name: l10w640
+  values:
+    layers: 10
+    width: 640
+    heads: 10
+    context: 256
+    batch: 1
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 559715840.0

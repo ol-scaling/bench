@@ -1,0 +1,23 @@
+identity: 280c94dea290f6996406511f07322c48d35c64cb57d36d5775b33aac2ac6ac54
+harness: 1
+seed: 1
+submission:
+  name: transformer-pretrain
+  code: 97b5e7dac3e3f434740eba4db3de88313d25fe5090053d19c1483e6a994d41ac
+config:
+  name: small
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    batch: 16
+    lr: 0.001
+    warmup: 20
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 8903680.0

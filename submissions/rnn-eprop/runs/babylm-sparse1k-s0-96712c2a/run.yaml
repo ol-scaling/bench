@@ -1,0 +1,24 @@
+identity: 96712c2a2aa13ed1fbd84aaf6e13454d65dec8d9dfc399a0a916b153bad7f292
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop
+  code: 6ce517754a8de63dbbab307d9f175f0395f0b9f8071878e1dc0eb39e625d46ac
+config:
+  name: sparse1k
+  values:
+    hidden: 1024
+    fan_in: 64
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 2409088.0
