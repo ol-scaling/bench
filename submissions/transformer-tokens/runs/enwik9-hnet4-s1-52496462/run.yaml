@@ -1,0 +1,29 @@
+identity: 5249646290cae7c3b41880c55688c9a1e6d92bb0229504426ee6bb1ad9fe4904
+harness: 1
+seed: 1
+submission:
+  name: transformer-tokens
+  code: bd119bf347b5e7f2de275c25094c2ca0afafa19d0ff5ee825e6f4d06f4976552
+config:
+  name: hnet4
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 32
+    local: 128
+    encoder: 1
+    decoder: 0
+    tokenizer: hnet
+    rate: 4
+    ratio: 1.0
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 14595840.0

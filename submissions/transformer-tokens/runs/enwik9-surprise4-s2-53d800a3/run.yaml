@@ -1,0 +1,28 @@
+identity: 53d800a30370b61938b568ce5dec5ed1f30d0c27a5ed02b79d3a1b957c780af4
+harness: 1
+seed: 2
+submission:
+  name: transformer-tokens
+  code: bd119bf347b5e7f2de275c25094c2ca0afafa19d0ff5ee825e6f4d06f4976552
+config:
+  name: surprise4
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 32
+    local: 128
+    encoder: 1
+    decoder: 0
+    tokenizer: surprise
+    rate: 4
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 13612800.0

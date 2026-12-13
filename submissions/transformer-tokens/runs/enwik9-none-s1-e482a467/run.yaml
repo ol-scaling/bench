@@ -1,0 +1,27 @@
+identity: e482a46731678acfe4e3cf436689b4879c01c5fedb704d5ededc3754970f1a25
+harness: 1
+seed: 1
+submission:
+  name: transformer-tokens
+  code: bd119bf347b5e7f2de275c25094c2ca0afafa19d0ff5ee825e6f4d06f4976552
+config:
+  name: none
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 32
+    local: 128
+    encoder: 1
+    decoder: 0
+    tokenizer: none
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 33807360.0

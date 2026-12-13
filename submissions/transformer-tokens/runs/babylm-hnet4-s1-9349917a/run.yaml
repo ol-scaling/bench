@@ -1,0 +1,29 @@
+identity: 9349917af187fae1b9d3a06b1ef238c9d35dc45fe20aa9e6e57c0282d1d7ff85
+harness: 1
+seed: 1
+submission:
+  name: transformer-tokens
+  code: bd119bf347b5e7f2de275c25094c2ca0afafa19d0ff5ee825e6f4d06f4976552
+config:
+  name: hnet4
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 32
+    local: 128
+    encoder: 1
+    decoder: 0
+    tokenizer: hnet
+    rate: 4
+    ratio: 1.0
+    lr: 0.001
+    warmup: 100
+dataset:
+  name: babylm
+  checked:
+    bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+cost:
+  flops_per_byte: 14595840.0
