@@ -170,7 +170,8 @@ def test_a_dataset_without_references_has_none(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize('wrong, said', [
     ({'kind': 'guess'}, 'kind'), ({'bytes': 7}, 'not a rung'), ({'byte': RUNG}, 'has byte; a reference has'),
-    ({'bits_per_byte': [2.0, 1.0]}, 'low and a high'), ({'bits_per_byte': 'two'}, 'low and a high'), ({'flops_per_byte': float('inf')}, 'low and a high')])
+    ({'bits_per_byte': [2.0, 1.0]}, 'low and a high'), ({'bits_per_byte': 'two'}, 'low and a high'),
+    ({'flops_per_byte': float('inf')}, 'low and a high')])
 def test_a_reference_that_is_not_in_order_is_refused(tmp_path: Path, wrong: dict[str, Any], said: str) -> None:
     dataset(tmp_path, references=[reference(**wrong)])
     with pytest.raises(ValueError, match=said):
