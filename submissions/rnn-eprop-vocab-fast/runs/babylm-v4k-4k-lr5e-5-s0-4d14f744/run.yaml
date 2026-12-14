@@ -1,0 +1,31 @@
+identity: 4d14f744f9a5bf8206b59956c4f0adabb987ea7a706027d952ce7d79e0f2df4d
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-vocab-fast
+  code: e71943e13e9018865abf0f40a74d5955993158b484153b55ce130c7740464041
+config:
+  name: v4k-4k-lr5e-5
+  values:
+    vocabulary: 4096
+    hidden: 4096
+    fan_in: 128
+    rank: 256
+    every: 16
+    keep: 32
+    grow: 256
+    merges: 4
+    longest: 16
+    rate: 2.5
+    lr: 5.0e-05
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 7263027.2
