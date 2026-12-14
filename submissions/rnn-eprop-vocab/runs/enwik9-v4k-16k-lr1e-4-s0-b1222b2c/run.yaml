@@ -1,0 +1,31 @@
+identity: b1222b2c37e90a8da7836454ed6fe5ef1aa733386e965f321750095a0920d994
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-vocab
+  code: 49fe8f79964e9d4a4b2a2336c512731f9f5ddbe780c39d71e718d246d10204a9
+config:
+  name: v4k-16k-lr1e-4
+  values:
+    vocabulary: 4096
+    hidden: 16384
+    fan_in: 256
+    rank: 256
+    every: 16
+    keep: 32
+    grow: 256
+    merges: 4
+    longest: 16
+    rate: 2.5
+    lr: 0.0001
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 27162214.4
