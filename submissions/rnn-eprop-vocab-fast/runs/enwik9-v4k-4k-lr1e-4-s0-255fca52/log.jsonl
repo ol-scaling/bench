@@ -154,3 +154,5 @@
 {"bytes": 89125093, "bits": 188375465.2896705, "flops": 647317974661529.6}
 {"ckpt": {"bytes": 99999744, "sha256": "dd1df09f19521ccfedd773a80474ccfceb1d8e5277badaa267a97e2db8a183db"}}
 {"bytes": 100000000, "bits": 209921169.29328975, "flops": 726302720000000.0}
+{"env": {"python": "3.11.4", "torch": "2.6.0+cu124", "device": "cuda", "gpu": "NVIDIA A40", "platform": "Linux-5.4.0-196-generic-x86_64-with-glibc2.31", "threads": 1}}
+{"ckpt": {"bytes": 32653312, "sha256": "664c8cabb44a057f7e98a6b617738c0e3dcefa1f27a04a96c20efd2a73920c92"}}

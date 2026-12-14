@@ -18,7 +18,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |
 | Several learning rates, Bayesian weights | `rnn-eprop-mix` | mixed | beats its best member, not a wider net |
-| E-prop on tokens it makes itself, online | `rnn-eprop-vocab` | works | faster; better at 10 MB at its own rate |
+| E-prop on tokens it makes itself, online | `rnn-eprop-vocab`, `-fast` | works | 4k: half the time, 0.04-0.08 better |
 
 ## Open: other ways to learn a recurrent net online
 
