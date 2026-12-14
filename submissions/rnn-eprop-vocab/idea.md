@@ -73,5 +73,4 @@ than that without anything from outside the run.
 
 **Not done.** One seed; the table above stops at 10 MB.
 `cost()` is read once, with a fixed guess of the bytes a token, so the FLOPs
-gate fails early in a run, while tokens are still single bytes. No `state_dict`, so a run cannot be carried on.
-The step is not recorded as a CUDA graph.
+gate fails early in a run, while tokens are still single bytes. The step is not recorded as a CUDA graph.

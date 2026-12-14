@@ -21,11 +21,11 @@ Q. A table of thousands of rows has no trace for every row: the traces of the la
 rows read are kept (older ones have mostly died away), and AdamW changes those rows of E only.
 
 The weights change once every `every` tokens, by one step of AdamW on those tokens' losses. Nothing uses autograd.
-Nothing is recorded for the GPU yet, and a run cannot be carried on from a checkpoint.
+Nothing is recorded for the GPU yet.
 """
 import heapq
 import math
-from typing import Optional
+from typing import Any, Optional
 import torch
 from torch import Tensor
 
@@ -221,3 +221,30 @@ class Algorithm:
         changed = n * k + n + n * r + r * V + V + self.keep * n
         token = 7 * n * k + 4 * n * self.keep + 6 * (n * r + r * V) + 8 * changed / self.every
         return dict(flops_per_byte=token / self.rate)
+
+    def state_dict(self) -> dict[str, Any]:
+        """Everything a run is carried on from. The tokens' bytes are kept as text, a byte the character of the same
+        number; the counts of pairs as a list, in the order they were first seen, which decides between equals."""
+        return dict(weights=self.weights, first=self.first, second=self.second, updates=self.updates, idx=self.idx,
+                    eW=self.eW, eb=self.eb, kept_rows=self.kept_rows, kept=self.kept, h=self.h,
+                    states=self.states, befores=self.befores, rows=self.rows, scores=self.scores, used=self.used,
+                    came=self.came, pieces=[piece.decode('latin-1') for piece in self.pieces[BYTES:]],
+                    stands=self.stands, pairs=[[first, second, count] for (first, second), count in self.pairs.items()],
+                    last=self.last, seen=self.seen)
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        device = self.h.device
+        for name in ('weights', 'first', 'second'):
+            for held, saved in zip(getattr(self, name), state[name]):
+                held.copy_(saved)
+        for name in ('idx', 'eW', 'eb', 'kept_rows', 'kept', 'h', 'stands'):
+            setattr(self, name, state[name].to(device))
+        own = self.idx == torch.arange(self.hidden, device=device)[:, None]
+        self.own_column, self.reads_itself = own.float().argmax(1)[:, None], own.any(1).float()
+        for name in ('states', 'befores', 'scores'):
+            setattr(self, name, [held.to(device) for held in state[name]])
+        self.updates, self.last, self.seen = state['updates'], state['last'], state['seen']
+        self.rows, self.used, self.came = list(state['rows']), list(state['used']), list(state['came'])
+        self.pieces = [bytes([b]) for b in range(BYTES)] + [piece.encode('latin-1') for piece in state['pieces']]
+        self.known = set(self.pieces)
+        self.pairs = {(int(first), int(second)): float(count) for first, second, count in state['pairs']}
