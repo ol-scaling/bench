@@ -13,10 +13,12 @@ import hashlib
 import os
 import random
 from pathlib import Path
+from typing import Optional
 import torch
 from torch import Tensor
 from harness import guard
 from harness.api import Resumable
+from harness.vocabulary import Vocabulary
 
 
 def sha256(file: Path) -> str:
@@ -27,23 +29,28 @@ def sha256(file: Path) -> str:
     return h.hexdigest()
 
 
-def save(file: Path, identity: str, algo: Resumable, done: int, total: Tensor) -> str:
-    """Write the checkpoint of run `identity` at `done` bytes to file; returns the file's sha256."""
+def save(file: Path, identity: str, algo: Resumable, done: int, total: Tensor,
+         vocabulary: Optional[Vocabulary] = None) -> str:
+    """Write the checkpoint of run `identity` at `done` bytes to file; returns the file's sha256. vocabulary: the
+    tokens of an algorithm that works in tokens, which the harness keeps."""
     file.parent.mkdir(parents=True, exist_ok=True)
     cuda = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []
     with guard.watch():
         held = algo.state_dict()
     state = dict(identity=identity, done=done, total=total.cpu(), algo=held,
                  torch_rng=torch.get_rng_state(), cuda_rng=cuda, python_rng=random.getstate())
+    if vocabulary is not None:
+        state['vocabulary'] = vocabulary.state_dict()
     tmp = file.with_suffix('.tmp')
     torch.save(state, tmp)
     os.replace(tmp, file)                                                  # whole, or the one before
     return sha256(file)
 
 
-def load(file: Path, expected: str, identity: str, algo: Resumable) -> tuple[int, Tensor]:
-    """Put algo and the random number generators where the checkpoint left them; returns the bytes done and their
-    bits. expected: the sha256 the run's log gives for this file."""
+def load(file: Path, expected: str, identity: str, algo: Resumable,
+         vocabulary: Optional[Vocabulary] = None) -> tuple[int, Tensor]:
+    """Put algo, its tokens if it works in tokens, and the random number generators where the checkpoint left them;
+    returns the bytes done and their bits. expected: the sha256 the run's log gives for this file."""
     if sha256(file) != expected:
         raise ValueError(f'{file} is not the checkpoint the run\'s log describes; remove it to run again from an '
                          'earlier one, or from the first byte')
@@ -52,6 +59,8 @@ def load(file: Path, expected: str, identity: str, algo: Resumable) -> tuple[int
         raise ValueError(f'{file} is a checkpoint of another run')
     with guard.watch():
         algo.load_state_dict(state['algo'])
+    if vocabulary is not None:
+        vocabulary.load_state_dict(state['vocabulary'])
     torch.set_rng_state(state['torch_rng'])
     if state['cuda_rng']:
         torch.cuda.set_rng_state_all(state['cuda_rng'])

@@ -59,6 +59,7 @@ import yaml
 from torch import Tensor
 from harness import VERSION, checkpoint, dataset, flops, guard, loop, remote, submission
 from harness.api import Line, Resumable
+from harness.vocabulary import Vocabulary
 
 REPO: Path = Path(__file__).parent.parent
 THREADS: int = 1                                                           # of a CPU, for PyTorch's arithmetic
@@ -121,6 +122,10 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     algo = sub.build(device, config)                                       # before anything is written
     with guard.watch():
         cost = algo.cost()
+    declared = getattr(algo, 'vocabulary', None)                           # one that works in tokens says how many
+    if declared is not None and (not isinstance(declared, int) or isinstance(declared, bool)):
+        sys.exit(f'{folder}: vocabulary must be a whole number, the most tokens there will be, not {declared!r}')
+    tokens: Optional[Vocabulary] = None if declared is None else Vocabulary(declared)
     rung = ds.covering(end)
     if not (run_dir / 'run.yaml').exists():                                # written once: a run carried on leaves it
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -185,7 +190,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
     if resumable is not None and held and not replay:
         if held[0] > end:
             return run_dir                                                 # the run has been further than this already
-        done, total = checkpoint.load(ckpt_file(held[0]), saved[held[0]], run_id, resumable)
+        done, total = checkpoint.load(ckpt_file(held[0]), saved[held[0]], run_id, resumable, tokens)
     written = sum(l['bytes'] <= done for l in old)                         # the lines the checkpoint stands for
     last, clock = end // loop.BLOCK * loop.BLOCK, time.time()              # last: where the run can be carried on from
     kept = {r.bytes // loop.BLOCK * loop.BLOCK for r in ds.rungs}          # the checkpoints at rungs stay
@@ -202,7 +207,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
 
     def keep(at: int, bits: Tensor, resumable: Resumable) -> None:
         nonlocal clock
-        digest = checkpoint.save(ckpt_file(at), run_id, resumable, at, bits)
+        digest = checkpoint.save(ckpt_file(at), run_id, resumable, at, bits, tokens)
         if saved.get(at) != digest:
             saved[at] = digest
             urls.pop(at, None)
@@ -248,7 +253,8 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
 
     try:
         with guard.watch():
-            loop.run(meter if count_flops else algo, data, ds.points(), write, done, total, after_block, before_block)
+            loop.run(meter if count_flops else algo, data, ds.points(), write, done, total, after_block, before_block,
+                     tokens)
     except loop.Diverged as stop:                                          # into the log, and the run ends here
         if ended != stop.bytes:
             append(dict(diverged=dict(bytes=stop.bytes)))

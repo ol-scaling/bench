@@ -1,0 +1,9 @@
+hidden: 1024
+fan_in: 64
+lrs: [3e-3]
+share: 1e-3
+every: 16
+beta1: 0.9
+beta2: 0.999
+warmup: 0
+clip: 1.0

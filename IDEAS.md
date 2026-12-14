@@ -1,0 +1,55 @@
+# Ideas
+
+What has been tried and what has not, kept so that the search stays wide. An idea becomes a submission
+(`submissions/<name>/`, see SPEC.md); its `idea.md` holds the detail and the outcome, and this file only one line
+and a state. Add to it freely; when an idea is tried, move it up and say in a few words how it went.
+
+States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, worse than what it was tried against),
+**open** (not tried).
+
+## Tried
+
+| Idea | Submission | State | In a few words |
+|---|---|---|---|
+| Transformer, backprop on a window | `transformer-pretrain`, `-window` | works | best score a byte; dearest |
+| Transformer on tokens or chunks | `transformer-tokens`, `-chunks` | behind | 0.6 bits behind the plain one |
+| Recurrent net, backprop through a short past | `rnn-bptt` | mixed | small nets only |
+| Recurrent net, e-prop, wide and sparse | `rnn-eprop` | works | cheapest a byte; to 32768 units |
+| SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
+| E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |
+| Several learning rates, Bayesian weights | `rnn-eprop-mix` | mixed | beats its best member, not a wider net |
+| E-prop on tokens it makes itself, online | `rnn-eprop-vocab` | works | faster; better at 10 MB at its own rate |
+
+## Open: other ways to learn a recurrent net online
+
+- UORO (unbiased, noisy) and exact RTRL at a small size: the two ends of the line e-prop and SnAp-2 sit on. Both
+  were in the earlier code.
+- A gated cell (GRU, LSTM) under e-prop: e-prop is weakest at remembering far back, which is what gates are for.
+- Two recurrent nets, a slow one over a fast one (several timescales).
+- A tokenizer that keeps changing: tokens redefined or dropped as the stream changes (the API allows it;
+  `rnn-eprop-vocab` stops once its vocabulary is full).
+- The learning rate tuned as the run goes (the mixture shows choosing it online works; the token runs show it moves
+  the score more than anything else tried).
+
+## Open: other models
+
+- State-space and linear recurrences with a diagonal recurrent part (Mamba-like): there e-prop's trace is exact.
+- Fast weights or a Hebbian memory beside a recurrent net: a short memory that needs no gradient through time.
+- Context mixing and PPM (cmix, PAQ) as submissions: online learners by design, the strongest known at 1 to 10 MB.
+  Today they are only reference scores.
+- Nearest earlier contexts looked up in the stream itself (a cache or retrieval model), alone or mixed with a net.
+- Shallower and wider transformers at the same cost.
+
+## Open: other ways to learn, whatever the model
+
+- Replay: learning again from stretches of the stream kept in memory, the FLOPs counted. The plainest lever on how
+  much is learned from each byte.
+- Rules with no backward pass (target propagation, forward-forward, predictive coding).
+- Several learners or seeds in one process, to fill a GPU a small net leaves idle.
+
+## Open questions
+
+- Why the chunked transformer is far behind the plain one.
+- How much of a run's time is the harness's setting for exact repeats (deterministic mode, the cuBLAS workspace):
+  measured at 4096 units, about 1.7 times; whether a submission can avoid the slow operations.
+- Whether 32768 units need a learning rate of their own (at 100 MB they barely beat 16384).

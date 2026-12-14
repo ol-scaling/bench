@@ -38,6 +38,7 @@ from torch import Tensor
 from torch.utils import flop_counter
 from torch.utils._python_dispatch import TorchDispatchMode
 from harness.api import Algorithm, Cost
+from harness.vocabulary import Change
 
 PER_DECADE: int = 16                                                       # blocks counted per factor of ten
 TOLERANCE: float = 1.5                                                     # counted / reported above this stops a run
@@ -121,11 +122,11 @@ class Meter:
         with self.counter:
             return self.algo.predict()
 
-    def learn(self, byte: Tensor) -> None:
+    def learn(self, token: Tensor) -> Optional[list[Change]]:
         if not self.on:
-            return self.algo.learn(byte)
+            return self.algo.learn(token)
         with self.counter:
-            self.algo.learn(byte)
+            return self.algo.learn(token)
 
     def cost(self) -> Cost:
         return self.algo.cost()

@@ -44,6 +44,20 @@ A run is **submission × config × dataset × seed**, started with
    over the next byte; that work counts in its FLOPs. A vocabulary is fixed without any data (bytes,
    characters) or learned during the run from the bytes already seen. Nothing built from data outside the run is
    allowed: not a vocabulary made from the dataset beforehand, and not one made from other text (GPT-2's, tiktoken's).
+
+   **Or tokens out.** A submission may instead predict tokens of its own and be given tokens: the same two calls,
+   with the bytes as the first 256 tokens (a submission in bytes is one that makes no others). It declares
+   `vocabulary`, a whole number, the most tokens it will ever have; `predict()` then returns a score for each of
+   them, and `learn(token)` is given the token that came. Tokens 0 to 255 are the single bytes, always, and at first
+   there are no others. `learn` may return changes to the rest, a list of `(token, bytes)`: from the next token on
+   that token stands for those bytes (2 to 64 of them, which no other token stands for), whatever it stood for
+   before; `(token, None)`: for nothing. So the vocabulary is learned during the run, from tokens that have passed.
+   The harness keeps the list and finds the token that comes, the longest one the bytes ahead start with: the
+   looking ahead is the harness's, never the submission's, and a token is given only after its prediction is in. A
+   score counts among the tokens there are; the bits are -log2 of the probability given to each token that came,
+   and their total is the length of a code for the bytes, as with bytes, so the two kinds of run are compared in
+   bits per byte. A token does not run over a log point or the end of a block of 1024 bytes. A submission that
+   declares no vocabulary works in bytes, and nothing changes for it.
 4. **The harness places the run.** It names one device. Bytes arrive on it and predictions come back on it.
 5. **One process, one stream.** A run is a single process reading a single stream in order. There is no data-parallel
    training (DDP): there is no batch to split. A submission may use more devices inside its one process, once the

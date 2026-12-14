@@ -105,9 +105,9 @@ def starts(monkeypatch: pytest.MonkeyPatch) -> list[int]:
     inner = loop.run
 
     def spy(algo, data, points, write, done=0, total=None, after_block=None,        # type: ignore[no-untyped-def]
-            before_block=None):
+            before_block=None, vocabulary=None):
         seen.append(done)
-        inner(algo, data, points, write, done, total, after_block, before_block)
+        inner(algo, data, points, write, done, total, after_block, before_block, vocabulary)
     monkeypatch.setattr(loop, 'run', spy)
     return seen
 
@@ -236,9 +236,9 @@ def test_checkpoints_also_follow_the_clock(world: tuple[Path, Path, Path], monke
     saves: list[int] = []
     inner = checkpoint.save
 
-    def spy(file, identity, algo, done, total):                            # type: ignore[no-untyped-def]
+    def spy(file, identity, algo, done, total, vocabulary=None):           # type: ignore[no-untyped-def]
         saves.append(done)
-        return inner(file, identity, algo, done, total)
+        return inner(file, identity, algo, done, total, vocabulary)
     monkeypatch.setattr(checkpoint, 'save', spy)
     d = go(world, end=3000, minutes=0.0)                                   # so: at every block
     assert saves == [1024, 2048] and [c['bytes'] for c in ckpt_lines(d)] == saves
@@ -386,3 +386,67 @@ def test_a_run_that_diverged_is_not_started_again(world: tuple[Path, Path, Path]
     with pytest.raises(SystemExit, match='diverged'):
         go(world, 'blowup', end=10_000, replay=True)                       # again from byte 0: the same, to the line
     assert events(run_dir) == before
+
+
+TOKENS = '''
+import torch
+
+
+class Algorithm:
+    """Works in tokens: counts how often each follows each, and makes a token of two that came one after the other
+    three times. made: the tokens it has made, which a test reads."""
+    vocabulary = 300
+
+    def __init__(self, device: str, *, start: float = 1.0) -> None:
+        self.table: torch.Tensor = torch.full((300, 300), start, dtype=torch.float64)
+        self.pieces: list[str] = [chr(b) for b in range(256)]
+        self.met: dict[str, int] = {}
+        self.last: int = 0
+
+    def predict(self) -> torch.Tensor:
+        return self.table[self.last].log()
+
+    def learn(self, token: torch.Tensor):
+        whole = self.pieces[self.last] + self.pieces[int(token)]
+        self.table[self.last, token] += 1
+        self.last = int(token)
+        self.met[whole] = self.met.get(whole, 0) + 1
+        if self.met[whole] == 3 and len(self.pieces) < 300 and whole not in self.pieces:
+            self.pieces.append(whole)
+            return [(len(self.pieces) - 1, whole.encode('latin-1'))]
+
+    def state_dict(self) -> dict:
+        return dict(table=self.table, pieces=self.pieces, met=self.met, last=self.last)
+
+    def load_state_dict(self, state: dict) -> None:
+        self.table, self.pieces, self.met, self.last = state['table'], state['pieces'], state['met'], state['last']
+
+    def cost(self) -> dict:
+        return dict(flops_per_byte=1300.0)
+'''
+
+
+def test_a_run_in_tokens_is_carried_on_with_its_tokens(world: tuple[Path, Path, Path],
+                                                       monkeypatch: pytest.MonkeyPatch) -> None:
+    """To 3000, then on to 6000 from the checkpoint at 2048, which holds the tokens made by then: the log of a run
+    that went straight to 6000."""
+    (world[0] / 'algorithm.py').write_text(TOKENS)
+    seen = starts(monkeypatch)
+    d = go(world, end=3000)
+    identity = yaml.safe_load((d / 'run.yaml').read_text())['identity']
+    held = torch.load(world[0].parent / 'ckpts' / f'{identity}-2048.pt', weights_only=True)['vocabulary']
+    assert held['size'] == 300 and len(held['pieces']) > 10
+    assert go(world, end=6000) == d and seen == [0, 2048]
+    assert log(d) == log(go(fresh(world, 'straight'), end=6000)) and log(d)[-1]['bytes'] > 5000
+
+
+def test_the_count_of_flops_passes_on_the_changes_to_the_tokens(world: tuple[Path, Path, Path]) -> None:
+    (world[0] / 'algorithm.py').write_text(TOKENS)
+    assert log(go(world, end=3000, count_flops=True)) == log(go(fresh(world, 'plain'), end=3000))
+
+
+def test_a_vocabulary_that_is_not_a_number_is_refused(world: tuple[Path, Path, Path]) -> None:
+    (world[0] / 'algorithm.py').write_text(TOKENS.replace('vocabulary = 300', "vocabulary = 'gpt2'"))
+    with pytest.raises(SystemExit, match='vocabulary must be a whole number'):
+        go(world)
+    assert not (world[0] / 'runs').exists()
