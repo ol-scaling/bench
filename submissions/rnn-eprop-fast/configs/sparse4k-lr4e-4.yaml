@@ -1,0 +1,8 @@
+hidden: 4096
+fan_in: 128
+every: 16
+lr: 4e-4
+beta1: 0.9
+beta2: 0.999
+warmup: 0
+clip: 1.0
