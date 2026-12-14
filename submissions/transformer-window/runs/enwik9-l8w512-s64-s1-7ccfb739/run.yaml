@@ -1,0 +1,24 @@
+identity: 7ccfb7398241ca4b734e7221fbf152cbe11ee673518f5d5741d6e5990ff8ee46
+harness: 1
+seed: 1
+submission:
+  name: transformer-window
+  code: 288d96923b31a2145dcdba346868cb11dc159d9cac1036337b308e1d54465a25
+config:
+  name: l8w512-s64
+  values:
+    layers: 8
+    width: 512
+    heads: 8
+    context: 256
+    stride: 64
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 788889600.0

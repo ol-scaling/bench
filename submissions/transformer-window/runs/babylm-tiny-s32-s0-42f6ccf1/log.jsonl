@@ -166,6 +166,3 @@
 {"bytes": 89125093, "bits": 132155047.023102, "flops": 175363958988288.0}
 {"ckpt": {"bytes": 91049984, "sha256": "d0f992673736ece82ccb280a16770de4eccfd4a1d14d230f6c80954b0ef237c1"}}
 {"ckpt": {"bytes": 97292288, "sha256": "32740da4e5f340a674956597d4fb29a07282cb291ff586debd319a37d7165ed4"}}
-{"ckpt": {"bytes": 99999744, "sha256": "0642babf1cc1d760210a5eb9b22fc0fdcecb383ee4937b22d0b342958871619f"}}
-{"bytes": 100000000, "bits": 146115288.5187895, "flops": 196761600000000.0}
-{"ckpt": {"bytes": 99999744, "sha256": "0642babf1cc1d760210a5eb9b22fc0fdcecb383ee4937b22d0b342958871619f", "url": "https://huggingface.co/PatrickHua/ol-scaling-ckpts/resolve/main/42f6ccf1812c3dabc84bafc06b9a9918f8c6efadc4aa16a1b8fecba0f1ce0243/99999744.pt"}}

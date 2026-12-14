@@ -1,0 +1,24 @@
+identity: 16ef0608a394f0fb384f72c8ab9523233e1d1749633d9dd42cf61cf2d4843f71
+harness: 1
+seed: 1
+submission:
+  name: transformer-window
+  code: 288d96923b31a2145dcdba346868cb11dc159d9cac1036337b308e1d54465a25
+config:
+  name: l8w512-s64
+  values:
+    layers: 8
+    width: 512
+    heads: 8
+    context: 256
+    stride: 64
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+dataset:
+  name: babylm
+  checked:
+    bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+cost:
+  flops_per_byte: 788889600.0
