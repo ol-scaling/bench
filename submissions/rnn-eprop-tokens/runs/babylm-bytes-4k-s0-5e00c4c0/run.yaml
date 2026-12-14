@@ -1,0 +1,31 @@
+identity: 5e00c4c0baba0da9c1b2b8e96c109fa907f9ec3af46855d7896aa1131fe2d6a4
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-tokens
+  code: cec28759d417d34c7f60119bfeeea37753f52ab8c098a6a3ef68e57b4a719dbd
+config:
+  name: bytes-4k
+  values:
+    hidden: 4096
+    fan_in: 128
+    lr: 5.0e-05
+    byte_hidden: 1024
+    byte_fan_in: 64
+    byte_lr: 0.0003
+    every: 16
+    keep: 32
+    vocabulary: bytes
+    longest: 24
+    rate: 1.0
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+cost:
+  flops_per_byte: 14076416.0

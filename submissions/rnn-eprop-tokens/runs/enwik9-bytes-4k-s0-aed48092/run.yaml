@@ -1,0 +1,31 @@
+identity: aed48092665c1b379726692b1edaa08ce66daf5bc79db8386c77d40c134c6325
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-tokens
+  code: cec28759d417d34c7f60119bfeeea37753f52ab8c098a6a3ef68e57b4a719dbd
+config:
+  name: bytes-4k
+  values:
+    hidden: 4096
+    fan_in: 128
+    lr: 5.0e-05
+    byte_hidden: 1024
+    byte_fan_in: 64
+    byte_lr: 0.0003
+    every: 16
+    keep: 32
+    vocabulary: bytes
+    longest: 24
+    rate: 1.0
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 14076416.0

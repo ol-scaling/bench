@@ -1,0 +1,31 @@
+identity: 8f9ce5546ef20f5073caa0103f45658b3be10c5804f8fa23c013059be718a62a
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-tokens
+  code: 957af1d57436603bcb0695cfd23396ffaab44865695789a42bee1213d3196b96
+config:
+  name: gpt2-4k
+  values:
+    hidden: 4096
+    fan_in: 128
+    lr: 5.0e-05
+    byte_hidden: 1024
+    byte_fan_in: 64
+    byte_lr: 0.0003
+    every: 16
+    keep: 32
+    vocabulary: gpt2
+    longest: 24
+    rate: 2.6
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 1000000
+    sha256: 369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad
+cost:
+  flops_per_byte: 7623640.615384615
