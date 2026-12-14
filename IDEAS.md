@@ -25,6 +25,9 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 - UORO (unbiased, noisy) and exact RTRL at a small size: the two ends of the line e-prop and SnAp-2 sit on. Both
   were in the earlier code.
 - A gated cell (GRU, LSTM) under e-prop: e-prop is weakest at remembering far back, which is what gates are for.
+- Several steps of the net for each token, as a looped transformer goes round its layers: the recurrent net turns
+  over a few times on a token before it predicts, instead of once. More computation a token from the same weights,
+  which tokens of several bytes may want.
 - Two recurrent nets, a slow one over a fast one (several timescales).
 - A tokenizer that keeps changing: tokens redefined or dropped as the stream changes (the API allows it;
   `rnn-eprop-vocab` stops once its vocabulary is full).
@@ -42,8 +45,6 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 
 ## Open: other ways to learn, whatever the model
 
-- Replay: learning again from stretches of the stream kept in memory, the FLOPs counted. The plainest lever on how
-  much is learned from each byte.
 - Rules with no backward pass (target propagation, forward-forward, predictive coding).
 - Several learners or seeds in one process, to fill a GPU a small net leaves idle.
 

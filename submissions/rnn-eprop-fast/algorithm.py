@@ -33,8 +33,12 @@ This is rnn-eprop with its work recorded. A small net's byte is a dozen small op
 goes into issuing them from Python one by one, the GPU waiting in between. So on a GPU the operations of one byte
 (the state moved on, kept, and the next scores) are recorded once as a CUDA graph and played back with one call a
 byte, and so are those of a change of the weights, AdamW written out among them. The arithmetic is rnn-eprop's. A
-recording holds the memory it was made on, so the state, the weights, the byte and the place are fixed tensors
-written in place, and a checkpoint is copied into them.
+recording holds the memory it was made on, so the state, the weights and the byte are fixed tensors written in
+place, and a checkpoint is copied into them.
+
+There is a recording for each of the `every` places a byte's state is kept in, and not one that is told the place:
+a write to a place given as a tensor is one the harness's setting for exact repeats makes slow (about twelve times,
+and the byte's work nearly three), where a write to a fixed place is a plain copy.
 """
 import math
 from typing import Any
@@ -104,45 +108,46 @@ class Algorithm:
         self.scores: Tensor = torch.zeros(T, VALUES, device=device)
         self.came: Tensor = torch.zeros(T, dtype=torch.long, device=device)
         self.at: int = 0                                                   # the place being filled
-        # What one byte's work reads and writes, at fixed places in memory: the byte, its place, the scores.
+        # What one byte's work reads and writes, at fixed places in memory: the byte and the scores.
         self.byte: Tensor = torch.full((1,), START, dtype=torch.long, device=device)
-        self.place: Tensor = torch.zeros(1, dtype=torch.long, device=device)
         self.logits: Tensor = torch.zeros(VALUES, device=device)
-        self.recorded: Any = None                                          # one byte's work; a change of the weights
-        self.recorded_change: Any = None
+        self.recorded: list[Any] = []                                      # one byte's work, for each place
+        self.recorded_change: Any = None                                   # a change of the weights
         if graph and torch.device(device).type == 'cuda':
             # Each is run first (its setting up is not recorded) and then recorded. With a step of size 0 the
             # weights stay as they are; what the trial runs did to the rest is put back to 0.
-            for work in (self.one, self.change):
+            for place in range(T):
                 for _ in range(3):
-                    work()
-            self.recorded, self.recorded_change = torch.cuda.CUDAGraph(), torch.cuda.CUDAGraph()
-            with torch.cuda.graph(self.recorded):
-                self.one()
+                    self.one(place)
+                self.recorded.append(torch.cuda.CUDAGraph())
+                with torch.cuda.graph(self.recorded[place]):
+                    self.one(place)
+            for _ in range(3):
+                self.change()
+            self.recorded_change = torch.cuda.CUDAGraph()
             with torch.cuda.graph(self.recorded_change):
                 self.change()
             for held in (self.h, self.before, self.after, self.scores, *self.traces, *self.first, *self.second):
                 held.zero_()
         self.step(torch.tensor(START, device=device))
 
-    def one(self) -> None:
-        """Move the state on by the byte in `byte`, into the place in `place`, and score the next byte from it."""
-        self.before.index_copy_(0, self.place, self.h[None])
+    def one(self, place: int) -> None:
+        """Move the state on by the byte in `byte`, into `place`, and score the next byte from it."""
+        self.before[place].copy_(self.h)
         self.h.copy_(torch.tanh(self.E.index_select(0, self.byte)[0] + (self.W * self.h[self.idx]).sum(1) + self.b))
-        self.read.index_copy_(0, self.place, self.byte)
-        self.after.index_copy_(0, self.place, self.h[None])
+        self.read[place].copy_(self.byte[0])
+        self.after[place].copy_(self.h)
         self.logits.copy_(self.h @ self.Wo + self.bo)
-        self.scores.index_copy_(0, self.place, self.logits[None])
+        self.scores[place].copy_(self.logits)
 
     def step(self, byte: Tensor) -> None:
         """Move the state on by a byte, into place `at`; the scores for the byte after it are then in `logits`.
         They are made here and not in predict: the weights do not change between the two."""
         self.byte.copy_(byte)                                              # not fill_, which waits for the GPU
-        self.place.fill_(self.at)
-        if self.recorded is None:
-            self.one()
+        if self.recorded:
+            self.recorded[self.at].replay()
         else:
-            self.recorded.replay()
+            self.one(self.at)
 
     def predict(self) -> Tensor:
         return self.logits
