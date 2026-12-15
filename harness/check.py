@@ -112,7 +112,7 @@ def check(folder: Path, config: str, dataset_file: Path, data_file: Path, stretc
             blocks = [(c['from'], c['to'], c['flops']) for c in
                       (e['counted'] for e in events(counted) if 'counted' in e)]
             rate, reported = flops.estimate(blocks, length, loop.BLOCK) or 0.0, want[-1]['flops'] / want[-1]['bytes']
-            fine = rate <= flops.TOLERANCE * reported                      # a run waits for more blocks; this does not
+            fine = rate <= flops.TOLERANCE * reported                      # a run waits for flops.FROM; this does not
             where = '' if same else f', on the CPU over {length} bytes'
             results.append(Result('flops', fine, f'reported {reported:.4g} FLOPs per byte, the harness counted '
                                                  f'{rate:.4g} ({rate / reported:.2f} times) over {len(blocks)} blocks'

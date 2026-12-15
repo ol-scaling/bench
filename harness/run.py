@@ -39,9 +39,10 @@ rung of the dataset (these are kept), and every --ckpt_minutes on the way (these
     --pull          where no checkpoint is in the folder, fetch the latest the log gives an address for
 
     --count_flops   count the FLOPs of a sample of the blocks this sitting adds, to hold against the figure the
-                    submission reports: into the log, a summary at the end, and the run stopped if the count is far
-                    above the report. Off unless asked for: it is for a check now and then, by a submission's
-                    author on a short run (the first ten blocks are all counted) or by someone looking into a run.
+                    submission reports: into the log, a summary at the end, and the run stopped if, from its
+                    first megabyte on, the count so far is far above the report. Off unless asked for: it is
+                    for a check now and then, by a submission's author on a short run (the first ten blocks are
+                    all counted) or by someone looking into a run.
 """
 import argparse
 import hashlib
@@ -235,7 +236,7 @@ def carry_on(folder: Path, config_name: str, dataset_file: Path, data_file: Path
         counted.append((start, at, meter.take()))
         append(dict(counted={'from': start, 'to': at, 'flops': counted[-1][2]}))
         rate = flops.estimate(counted, at, loop.BLOCK)
-        if rate is not None and len(counted) >= flops.ENOUGH and rate > flops.TOLERANCE * reported:
+        if rate is not None and at >= flops.FROM and rate > flops.TOLERANCE * reported:
             sys.exit(f'{run_dir}: the submission reports {reported:.4g} FLOPs per byte and the harness counted '
                      f'{rate:.4g} over the first {at} bytes ({len(counted)} blocks): more than {flops.TOLERANCE} '
                      'times as much')

@@ -166,9 +166,10 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
   carries out in `predict()` and `learn()`, the backward pass included: 2 per multiplication and addition of a
   matrix product or of attention, 1 per element for other arithmetic, nothing for views. Each counted block is a
   `counted` line in the log, so the count can be held against the report by anyone; a run whose count is more than
-  1.5 times its report is stopped. A submission's author checks a short run; where the cost repeats every so many
-  bytes, a stretch covering a few rounds settles it. Counting changes no number of a run, and makes a counted block
-  several times slower.
+  1.5 times its report is stopped. The report is an average over a run, so a run is held to it from its first
+  megabyte on and not before: it may cost more at its start than later. A submission's author checks a short run;
+  where the cost repeats every so many bytes, a stretch covering a few rounds settles it. Counting changes no
+  number of a run, and makes a counted block several times slower.
 - **The benchmark is a frontier.** At each rung, every run is a point: FLOPs per byte against bits per byte. The
   frontier is the runs no other run beats on both. Where a table wants single numbers, the frontier is read at round
   levels of compute.

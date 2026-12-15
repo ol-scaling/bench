@@ -2,7 +2,9 @@
 
 A submission reports its own FLOPs per byte (cost()). When asked to (--count_flops), the harness counts them on some
 blocks of the run and keeps the counts in the run's log (its `counted` lines), so the two can be compared by anyone;
-a run whose count is far above its report is stopped. It is a check for now and then, not part of every run: a
+a run whose count is far above its report is stopped, from FROM bytes on: the report is an average over a run, and
+a run may cost more at its start (tokens not made yet, a warm-up) than it does later. It is a check for now and
+then, not part of every run: a
 submission's author runs a short stretch with it, and so can anyone who doubts a figure. Where every byte costs the
 same, or the cost repeats every so many bytes (a change of the weights every 2048), a stretch that covers a few
 rounds settles it: the first ten blocks are all counted. Counting does not change a run's numbers. It makes a block
@@ -42,7 +44,7 @@ from harness.vocabulary import Change
 
 PER_DECADE: int = 16                                                       # blocks counted per factor of ten
 TOLERANCE: float = 1.5                                                     # counted / reported above this stops a run
-ENOUGH: int = 8                                                            # counted blocks before a run is stopped
+FROM: int = 1_000_000                                                      # bytes before a run can be stopped
 FREE: frozenset[str] = frozenset({'_unsafe_view', 'reshape', '_reshape_alias', 'alias', 'detach', 'detach_',
                                   'contiguous', 'lift_fresh', 'requires_grad_', 'size', 'dim', 'numel'})
 

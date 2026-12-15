@@ -119,10 +119,13 @@ def test_what_is_in_the_log_already_is_not_counted_again(world: tuple[Path, Path
     assert [c['from'] for c in counted_lines(d)] == [0, 1024, 2048, 3072, 4096, 5120]
 
 
-def test_a_run_that_reports_far_too_little_is_stopped(world: tuple[Path, Path, Path]):
+def test_a_run_that_reports_far_too_little_is_stopped(world: tuple[Path, Path, Path],
+                                                      monkeypatch: pytest.MonkeyPatch) -> None:
     code = (world[0] / 'algorithm.py').read_text().replace('flops_per_byte=1300.0', 'flops_per_byte=300.0')
     (world[0] / 'algorithm.py').write_text(code)
+    assert log(go(fresh(world, 'early'), end=10_000, count_flops=True))[-1]['bytes'] == 10_000  # before flops.FROM
+    monkeypatch.setattr(flops, 'FROM', 8192)
     with pytest.raises(SystemExit, match='reports 300 FLOPs per byte and the harness counted 1.*8 blocks'):
         go(world, end=10_000, count_flops=True)
-    assert log(go(fresh(world, 'short'), end=7000, count_flops=True))[-1]['bytes'] > 6000      # too few to judge by
+    assert log(go(fresh(world, 'short'), end=7000, count_flops=True))[-1]['bytes'] > 6000      # too short to judge
     assert log(go(fresh(world, 'unasked'), end=10_000))[-1]['bytes'] == 10_000                 # and not asked
