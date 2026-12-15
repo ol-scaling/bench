@@ -1,0 +1,24 @@
+identity: 80cdd3098a7c8da1e6845d3a51e209268bfe346fc8977a2de25dcf189282fd6a
+harness: 1
+seed: 1
+submission:
+  name: transformer-pretrain
+  code: c2b6d7ce8940c2e5979f1c80d71900bed62a987f050e0f171e9c44485a72dc01
+config:
+  name: l6w384
+  values:
+    layers: 6
+    width: 384
+    heads: 6
+    context: 256
+    batch: 1
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 124073472.0
