@@ -1,0 +1,29 @@
+identity: d1f217a9098d434e27651e2ac3b327ee3e2982a53f851fc27b38681dec1db988
+harness: 1
+seed: 0
+submission:
+  name: transformer-chunks
+  code: 6c903b5cae752bf26321a12bba9ec5a3528de0527f00a6ce3de649ebda7f17ac
+config:
+  name: l8w512-none
+  values:
+    layers: 8
+    width: 512
+    heads: 8
+    context: 256
+    stride: 64
+    local: 256
+    local_heads: 4
+    encoder: 1
+    decoder: 0
+    tokenizer: none
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+dataset:
+  name: babylm
+  checked:
+    bytes: 10000000
+    sha256: 3af970d589e34f7717451b20a9af4ebd027d46e5808a628a19112aa19dd8ba03
+cost:
+  flops_per_byte: 820254720.0
