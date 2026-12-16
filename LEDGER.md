@@ -212,6 +212,15 @@ units, fan-in 128, 12 layers, fan_below 64; second seeds of five decay runs.
 the schedule's shape does not matter. Rung 4: the token net with 512 kept rows ends 1 GB of enwik9 at 1.675,
 against 1.710 without them and 1.827 for bytes (`sparse4k`), all at 4096 units.
 
+16 Dec, 13:20. `rnn-eprop-stack-sf`, second round, at 3.16 MB and 7.9 MB: lr 1e-3 2.775 and 2.687, lr 3e-3
+3.140 and 3.078 (both stopped: lose; the falling rate has 2.384 at 3.16 MB and 2.239 at 10), lr 1e-3 at beta1
+0.5 2.417 and 2.393 (in range early, then flat, as a constant 1e-3 would be). A higher rate does not help and
+less of the average does: what Schedule-Free improves is the average x, and the stream is scored at y, which
+is where the gradient and the traces are. Left to run to 10 MB for the record: beta1 0.5, and r 2. Second seed
+of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB). Fan-in 64, four layers: 1.980 at 79 MB. The page reads
+the published results and shows `rnn-eprop-stack` and `-decay` (checked in enwik9.json). Next step: loops, the
+same weights applied several times a byte; the literature is being read first.
+
 16 Dec, 12:30. Rung 1, `rnn-eprop-stack-sf` `l4-1k-lr6e-4`: 2.770 at 3.16 MB and 2.606 at 10 MB, against 2.384
 and 2.239 for the falling rate and 2.447 and 2.275 for constant 3e-4. Lose, by 0.33; stopped, and `l4-1k-lr3e-4`
 with it (3.05 at 1.6 MB). At AdamW's rates the average holds the scored point back. Its authors' default rate is

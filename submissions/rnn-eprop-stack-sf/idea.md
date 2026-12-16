@@ -45,3 +45,9 @@ the falling rate and 2.447 and 2.275 for the constant one; stopped, and `l4-1k-l
 the average holds the scored point back. The authors' default rate is 2.5e-3, about ten times AdamW's, so the
 second round is `l4-1k-lr1e-3`, `l4-1k-lr3e-3`, `l4-1k-lr1e-3-b50` (y nearer z) and `l4-1k-lr1e-3-r2` (late
 changes count more in the average). `l4-1k-lr6e-4-b95` was not run.
+
+Second round, at 3.16 MB and 7.9 MB: lr 1e-3 2.775 and 2.687; lr 3e-3 3.140 and 3.078 (both stopped); lr 1e-3
+at beta1 0.5 2.417 and 2.393, in range early and then flat, as a constant rate of 1e-3 would be. A higher rate
+does not help, and the nearer y is to z the better it scores. What the method improves is the average x; a
+stream is scored at y, where the gradient and the traces are, and y is either held back by the average (beta1
+0.9) or as noisy as z (beta1 0.5). The hypothesis looks false for a net scored as it learns.
