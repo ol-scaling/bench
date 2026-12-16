@@ -212,6 +212,18 @@ units, fan-in 128, 12 layers, fan_below 64; second seeds of five decay runs.
 the schedule's shape does not matter. Rung 4: the token net with 512 kept rows ends 1 GB of enwik9 at 1.675,
 against 1.710 without them and 1.827 for bytes (`sparse4k`), all at 4096 units.
 
+16 Dec, 12:30. Rung 1, `rnn-eprop-stack-sf` `l4-1k-lr6e-4`: 2.770 at 3.16 MB and 2.606 at 10 MB, against 2.384
+and 2.239 for the falling rate and 2.447 and 2.275 for constant 3e-4. Lose, by 0.33; stopped, and `l4-1k-lr3e-4`
+with it (3.05 at 1.6 MB). At AdamW's rates the average holds the scored point back. Its authors' default rate is
+2.5e-3, so queued in their place: lr 1e-3, lr 3e-3, lr 1e-3 at beta1 0.5 (y nearer z), lr 1e-3 with r 2 (late
+changes count more); `l4-1k-lr6e-4-b95` not run. Rung 2: `l2-1k-lr6e-4-d1m` 2.149 at 100 MB against 2.159 at
+constant rate: two layers gain 0.010 from the fall, four gain 0.097. Second seed of `l4-1k-lr6e-4-d1m`: 2.053 at
+71 MB (seed 0: 2.052). Still running, against `l4-1k` d1m at the same bytes (2.078 at 50 MB, 2.052 at 71):
+fan-in 64 2.012 and 1.990 (9.3 M FLOPs); 2048 units 2.034 and 2.004 to 2.005 on both schedules (11.5 M);
+8 layers d3m 2.021 at 50 MB (9.9 M), d1m 2.051; 6 layers 2.048. `l4-1k-lr6e-4-d300k` 2.090 at 50 MB, 0.012
+behind d1m: lose, stopped. Babylm at 50 MB: `l4-1k-lr6e-4-d1m` 1.368 (two layers at constant rate 1.457); at
+32 MB `l1-1k-f256-lr3e-4-d3m` 1.505 against `g1k-f256` 1.577.
+
 16 Dec, 11:20. New submission `rnn-eprop-stack-sf`: the stack under Schedule-Free AdamW, scored at y. Its step
 agrees with the authors' optimizer to 4e-16 and with the parent to the bit at beta1 0; the gate passes on CPU
 and GPU. Rung 1 queued, 4 layers of 1024: lr 3e-4, 6e-4, 1e-3 at beta1 0.9, and 6e-4 at beta1 0.95, warmup

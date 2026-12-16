@@ -40,4 +40,8 @@ without warmup, `r` 0 and 1, beta1 0.9 and 0.95), and the x their `eval()` gives
 our y and z. With `beta1: 0` the scores over 2000 bytes are the parent's to the bit. `harness.check` passes on CPU
 and GPU.
 
-**Outcome.** Not yet.
+**Outcome.** Not good so far. `l4-1k-lr6e-4`: 2.770 at 3.16 MB and 2.606 at 10 MB, against 2.384 and 2.239 for
+the falling rate and 2.447 and 2.275 for the constant one; stopped, and `l4-1k-lr3e-4` with it. At AdamW's rates
+the average holds the scored point back. The authors' default rate is 2.5e-3, about ten times AdamW's, so the
+second round is `l4-1k-lr1e-3`, `l4-1k-lr3e-3`, `l4-1k-lr1e-3-b50` (y nearer z) and `l4-1k-lr1e-3-r2` (late
+changes count more in the average). `l4-1k-lr6e-4-b95` was not run.
