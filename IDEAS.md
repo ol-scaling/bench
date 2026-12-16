@@ -14,6 +14,23 @@
 5. You don't need both datasets for both experiments. I would prioritize the enwik9 then babylm. Run babyLM only when we confirmed the gain on enwik and run it as confirmation.
 6. If you want to execuate an idea, make sure you have enough research around that -- prior works, papers, code. Make sure you are not executing from memory if it is an established method.
 7. Commit and push both the submission and the github page once an idea is verified.
+8. Check once in a while to see if there's room for infra improvement.
+
+
+
+## Scale things up
+Right now the per step gpu memory is low. We need to figure out a way to scale things up which includes -- depth (stacking more layers) -- width (adding more dimensions) -- loops (more iterations per token)
+
+Another direction is to see if initial sparse connections affect things. What type of random graph affect scores. For this we need to think about how the human brain connects. Does it connect locally? globally? a bit of both?
+
+Keep in mind that the human / animal brains have billions to trillions of neurons while our largest recurrent model uses 4096 units.
+
+If you met undesired results, before giving up, check the details such as lr, or add thing to stablize such as skip connections or layer norm. The devil is in the details.
+
+How the neurons connect in the brain? Perhaps some inspiration can be found over there given that we are using a biologically plausible algorithm.
+
+
+
 
 
 
@@ -53,8 +70,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |
-| Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.33 behind at 10 MB |
-| The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | open | queued 16 Dec |
+| Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.14 to 0.33 behind at 10 MB |
+| The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | open | running since 16 Dec |
 
 ## Open: other ways to learn a recurrent net online
 
@@ -96,7 +113,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
   - Schedule-Free AdamW (arXiv 2405.15682): Adam's memory, no horizon. Its gradients are taken at one point (y)
     and its model is another (the average x); online, the scored model is y, so score y. The average is over the
     whole past (weight about 1/t), which may lag on a stream that drifts: try its `r` of 1 or more. Needs warmup;
-    its paper moved beta1 to 0.95 to 0.98 where 0.9 blew up.
+    its paper moved beta1 to 0.95 to 0.98 where 0.9 blew up. Tried as `rnn-eprop-stack-sf`: behind.
   - Mechanic (arXiv 2306.00144): a learned scale on any base optimizer; the scale can fall as well as rise, and the
     scored model is the trained one. One more copy of the weights.
   - Not Prodigy or D-Adaptation (arXiv 2306.06101, 2301.07733): their step estimate can only grow, and ours must

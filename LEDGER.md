@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 14:30. Rung 2: second seed of `l1-1k-f32-lr6e-4-d10m` 2.189 at 100 MB (seed 0: 2.190; constant 2.216).
+`rnn-eprop-stack-loop` at 3.16 MB: tied 2.491, tied with the byte put in 2.508, untied with the byte put in
+2.389; the untied stack 2.384, two untied layers 2.512. So far the looped net is where two layers are, as the
+literature says, and the byte put in changes nothing. `l4-1k-f64-fb64-lr3e-4-d1m`: 2.168 at 10 MB, the same as
+fan_below 32. Verdicts at 10 MB.
+
 16 Dec, 13:40. Rung 2, enwik9 at 100 MB. Second seed of `l4-1k-lr6e-4-d1m`: 2.024 (seed 0: 2.023); the win
 over constant 3e-4 (2.120) holds on two seeds. `l4-2k-lr3e-4-d3m` (11.5 M FLOPs): 1.973, against 2.116 for the
 same net at constant rate and 2.025 for 1024 units on the same schedule: win; width pays under the falling
