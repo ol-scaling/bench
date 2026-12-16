@@ -60,6 +60,15 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
   Done: 2.381 at 100 MB against 2.385 for lr 3e-4, level. The control at 100 MB is 2.381, and the gated net's
   2.216 beats it by 0.165. The projection had said -0.073 for lr 1e-4 against lr 3e-4; it came to -0.004.
 
+## Stacked gated layers (`rnn-eprop-stack`), lr 3e-4, 1024 units a layer
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | | queued | judged at 10 MB, runs on to 100 |
+| 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | | queued | the same |
+| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | | queued | the same |
+| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | queued | the same |
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |

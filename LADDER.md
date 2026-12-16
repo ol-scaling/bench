@@ -74,6 +74,11 @@ under 0.02 needs a second seed before it counts.
 
 ## The GPUs
 
+- No GPU of ours stands idle. The queue always holds more lines than there are GPUs free: the next idea's batch
+  first, then second seeds and controls at the next rung as backlog. A freed GPU takes the first line.
+- A run may be started with rung 2's length. It is judged at 10 MB as rung 1 and stopped there if it loses; if it
+  passes it runs on without a restart.
+- A new submission is built on the fastest version of its parent (the recorded, `-fast` ones), never the slow one.
 - At least two thirds of the GPUs on rungs 1 and 2; at most a third on rungs 3 and 4.
 - A new idea starts with at most 4 configs on rung 1. More only after one of them has won.
 - enwik9 first. babylm is rung 3 and nothing else.
