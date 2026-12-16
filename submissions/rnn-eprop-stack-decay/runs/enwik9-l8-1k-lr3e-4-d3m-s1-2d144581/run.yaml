@@ -1,23 +1,23 @@
-identity: be8f8493f1ff0739bfcfcb1b168eb304fab50f6c2d887ce562b2f8bed2aaba0b
+identity: 2d144581da825846167fbb0ff948f72e7625ee6d850cd0b736947dc627a463a1
 harness: 1
-seed: 0
+seed: 1
 submission:
   name: rnn-eprop-stack-decay
   code: 8e454eeafb1063044455d7908665572fa719babf97399d1a3d89b5756c0f96d7
 config:
-  name: l4-1k-f64-fb64-lr3e-4-d1m
+  name: l8-1k-lr3e-4-d3m
   values:
     hidden: 1024
-    layers: 4
-    fan_in: 64
-    fan_below: 64
+    layers: 8
+    fan_in: 32
+    fan_below: 32
     read_all: false
     gate_bias: 0.0
     every: 16
     lr: 0.0003
     beta1: 0.9
     beta2: 0.999
-    decay: 1000000
+    decay: 3000000
     warmup: 0
     clip: 1.0
 dataset:
@@ -26,4 +26,4 @@ dataset:
     bytes: 100000000
     sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
 cost:
-  flops_per_byte: 9343104.0
+  flops_per_byte: 9937024.0

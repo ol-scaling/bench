@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 15:30. **Correction.** `l4-1k-f64-lr3e-4-d1m` reads 64 units of its own layer and 64 of the layer
+below, not 64 and 32 as every entry above took it to (so does `rnn-eprop-stack` `l4-1k-f64-top`; `l4-1k-f16-top`
+reads 16 and 16). `l4-1k-f64-fb64-lr3e-4-d1m` was therefore the same run again: stopped, config and log removed.
+Which of the two fan-ins pays is not known; `l4-1k-f64-fb32` and `l4-1k-f32-fb64` are started to say. The
+configs that read 64 of their own layer and 32 below are `l8-1k-f64-lr3e-4-d3m`, `l4-2k-f64-lr3e-4-d3m` and
+`l4-1k-f128-lr3e-4-d1m` (128 and 32), and none of them won.
+
+Rung 2, enwik9 at 100 MB: `l4-1k-f64-lr3e-4-d1m` (64 and 64, 9.3 M FLOPs) **1.964**, against 2.023 for 32 and
+32 (5.7 M) and 1.973 for 2048 units (11.5 M): win, the best 100 MB score. Promoted to babylm and to 1 GB.
+Rung 3, babylm at 100 MB: `l1-1k-f256-lr3e-4-d3m` 1.436 against `g1k-f256` 1.504: the falling rate is confirmed
+on one layer, by 0.068. Rung 1, `rnn-eprop-stack-loop`, at 3.16 and 10 MB: tied 2.491 and 2.339; tied with
+the byte put in 2.508 and 2.353; untied with the byte put in 2.389 and 2.239; controls: 4 untied layers 2.384
+and 2.239, 2 untied layers 2.512 and 2.376. The looped net loses to the stack at equal compute by 0.100 and
+beats two layers of the same weights by 0.037, as the literature has it; the byte put in does nothing, tied
+or not (both stopped, and `l8-1k-tie-inject`, 2.601 at 3.16 MB). `l4-1k-tie` runs on as the equal-weights
+record, with `l4-1k-tie-lr3e-4` (the tied weights get the sum of three turns' gradients) and `l8-1k-tie`.
+Stopped as losers: `l8-1k-f64-lr3e-4-d3m` (2.183 at 20 MB, 8 layers of fan-in 32 2.121), `l4-1k-f128-lr3e-4-d1m`
+(2.099 at 32 MB, behind 64 and 64 at 2.056), `l12-1k-lr3e-4-d3m` (2.949 at 3.16 MB, 8 layers 2.457: twelve
+layers do not get going; a skip connection or a norm is the thing to try). Queued besides: 6 and 8 layers at 64
+and 64, 4 layers of 4096, 64 and 64 from 6e-4, `l4-2k-lr3e-4-d3m` on babylm.
+
 16 Dec, 14:30. Rung 2: second seed of `l1-1k-f32-lr6e-4-d10m` 2.189 at 100 MB (seed 0: 2.190; constant 2.216).
 `rnn-eprop-stack-loop` at 3.16 MB: tied 2.491, tied with the byte put in 2.508, untied with the byte put in
 2.389; the untied stack 2.384, two untied layers 2.512. So far the looped net is where two layers are, as the

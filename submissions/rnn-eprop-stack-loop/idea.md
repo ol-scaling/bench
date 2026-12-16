@@ -46,4 +46,18 @@ The last is against `rnn-eprop-stack-decay` `l8-1k-lr3e-4-d3m` (2.215 at 10 MB).
 the four settings of the two switches. With both off the scores over 2000 bytes are the parent's to the bit.
 `harness.check` passes on CPU and GPU.
 
-**Outcome.** Not yet.
+**Outcome.** As the literature has it, so far. Enwik9, seed 0:
+
+| Arm | 3.16 MB | 10 MB |
+|---|---|---|
+| untied, 4 layers | 2.384 | 2.239 |
+| untied, 2 layers | 2.512 | 2.376 |
+| `l4-1k-tie` | 2.491 | 2.339 |
+| `l4-1k-tie-inject` | 2.508 | 2.353 |
+| `l4-1k-inject` | 2.389 | 2.239 |
+
+The looped net loses to the stack at equal compute by 0.100 and beats two layers of the same weights by 0.037.
+Putting the byte in does nothing, tied or untied: a turn here already reads the turn under it at the current
+byte. Both `inject` arms stopped, and `l8-1k-tie-inject` (2.601 at 3.16 MB). Still running: `l4-1k-tie` to
+100 MB, `l4-1k-tie-lr3e-4` (the tied weights get the sum of three turns' gradients, so a lower rate may suit
+them), `l8-1k-tie`.
