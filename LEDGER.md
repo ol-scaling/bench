@@ -111,6 +111,12 @@ Constant lr 3e-4 stalls the deeper stacks: `l4-1k-f64-top` stood at 2.208, 2.209
 0.086 ahead of `sparse4k`. `l8-1k-f32-top` is level with 4 layers at 22 MB. More controls at 100 MB: `g1k-f256`
 2.249 (worse than fan-in 32), `g4k-f32-lr3e-4` 2.190. The plain 4096-unit net ends 1 GB at 1.827.
 
+16 Dec, 02:30. `g4k-f128` seed 1 ends 100 MB at 2.138 (seed 0: 2.140), `sparse4k` 2.174: a win by 0.035 on two
+seeds, at 15.9 M FLOPs against 11.6 M. `g2k-f128` 2.236. Stopped, constant rate and behind `l4-1k-f32-top` at more
+FLOPs: `l2-2k-f32-top` (+0.075 at 45 MB) and `l2-4k-f32-top` (2.297 at 28 MB). `l4-2k-f32-top` leads 4 layers of
+1024 by 0.008 at 45 MB, from 0.022 at 3 MB: width buys little here. Rung 3 so far, babylm at 20 MB:
+`l2-1k-f32-top` 1.592, `g1k-f96` 1.647.
+
 The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
 is theirs; their layers also have a skip connection and a layer norm, ours not yet.
 
@@ -134,6 +140,23 @@ should be while the rate has hardly fallen; `l4-1k-lr6e-4-d1m` 0.038 ahead at 6 
 6e-4 stalled. One gated layer, `l1-1k-f256-lr3e-4-d3m` against `g1k-f256`: -0.021, -0.048, -0.074 at 3, 6, 13 MB.
 So the falling rate helps one layer too, and every comparison made so far at one constant rate carries the rate in
 it. Queued under the same schedule (d3m): 1, 2, 4 and 8 layers of 1024, 4 of 2048, and one layer of 2048 and 4096.
+
+16 Dec, 02:30, gaps to the same net at constant lr 3e-4, at 10, 14 and 20 MB:
+
+| Config | 10 MB | 14 MB | 20 MB |
+|---|---|---|---|
+| `l4-1k-lr3e-4-d3m` | -0.013 | -0.024 | -0.035 (2.176 / 2.211) |
+| `l4-1k-lr6e-4-d1m` | -0.035 | -0.038 | -0.044 (2.167 / 2.211) |
+| `l4-1k-lr3e-4-d10m` | -0.013 | -0.020 | |
+| `l4-1k-lr1e-3-d300k` | -0.035 | -0.038 | |
+| constant lr 1e-4 | +0.142 | +0.101 | +0.064 |
+| one layer, fan-in 256, d3m, against `g1k-f256` | -0.067 | -0.078 | -0.085 (-0.090 at 45 MB) |
+| one layer, fan-in 32, d3m, against `g1k-f32` | +0.030 | +0.037 | |
+
+The falling rate helps the 4-layer net more each MB, and a higher start with an earlier fall is the best so far.
+It is not a gain everywhere: one layer at fan-in 32 is worse with it, one at fan-in 256 far better. So the rate
+a net wants depends on how much each unit reads (the same step on every weight moves a unit's input by more when
+it reads more), and the fan-in curve measured at one constant rate (above) is not a fair one.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
