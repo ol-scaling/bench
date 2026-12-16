@@ -12,7 +12,7 @@ count. FLOPs are millions a byte. Verdicts: `win` (go up a rung), `level`, `lose
 |---|---|---|---|---|---|---|
 | 15 Dec | `g1k-f32`, 2.6 M | `sparse1k`, 2.4 M | 1 | 2.500 / 2.576 | win | rung 2 |
 | 15 Dec | `g1k-f32-b2` (gate bias 2) | `g1k-f32` | 1 | 2.551 / 2.500 | lose | dropped |
-| 15 Dec | `g1k-f32` | `sparse1k` | 2 | at 50 MB 2.292 / 2.432 | running | to 100 MB; control's lr to be swept |
+| 15 Dec | `g1k-f32` | `sparse1k` | 2 | 2.216 / 2.385 | win | rung 3 queued; control at lr 1e-4 still running |
 | 15 Dec | `g1k-f32`, babylm, 10 MB | `sparse1k` | 3 (early) | 1.713 / 1.751 | win at 10 MB | 100 MB after rung 2 |
 | 15 Dec | `g4k-f64` (lr 5e-5), 12.2 M | `sparse4k-lr1e-4`, 11.6 M | 1 | 2.547 / 2.392 | lose | stopped at 40 MB |
 | 15 Dec | `g4k-f64-lr1e-4` | same | 1 | 2.426 / 2.392 (2 seeds) | lose | redone below: win |
@@ -51,11 +51,13 @@ The 1024-unit sweep, 15 Dec, to check that the win does not rest on an unswept c
 The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the gap is -0.027 at 3.16 MB and
 -0.077 at 10 MB, projected -0.176 at 100 MB; seen -0.121 at 32 MB and -0.160 at 79 MB (2.240 / 2.400).
 
-- Seeds of the control differ by 0.011 here, ten times what 4096 units showed. Seeds 1 and 2 of `g1k-f32` queued.
+- Seeds of the control differ by 0.011 here, ten times what 4096 units showed. `g1k-f32`, seeds 0 to 2: 2.500,
+  2.502, 2.509.
 - `g1k-f32-lr6e-4` passes rung 1 against the control (projected -0.14); queued to 100 MB. Against `g1k-f32` at
   lr 3e-4 its lead is shrinking (-0.062, then -0.030), so it may not be the better of the two at 100 MB.
 - `sparse1k-lr1e-4` is behind lr 3e-4 but closing (+0.161, then +0.083; projected -0.073), so the control at 100 MB
   may be lr 1e-4, not 3e-4. Queued to 100 MB; rung 2 for the gated net is judged against the better of the two.
+  At 45 MB it is 2.468 against 2.443 for lr 3e-4, still closing, and 0.16 behind the gated net either way.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
