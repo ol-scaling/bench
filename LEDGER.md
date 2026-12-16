@@ -37,6 +37,11 @@ lr 5e-5; `sparse8k` for 8192 units). The rows above keep the old verdicts, by sc
 | `g4k-f16-lr1e-4` | +0.142 | +0.119 | +0.074 | lose, stopped | |
 | `g8k-f64-lr1e-4`, against `sparse8k` | +0.011 | +0.032 | +0.074 | lose, stopped | |
 
+Rung 2, 15 Dec: `g4k-f64-lr1e-4` ends 100 MB at 2.176 against 2.174: level, dropped (the projection had said
+-0.033). `g4k-f128` is 0.035 ahead at 89 MB (2.153 / 2.187), at 15.9 M FLOPs against 11.6 M; seed 1 running.
+`g1k-f32-lr6e-4` is behind lr 3e-4 at 89 MB (2.252 / 2.231), as projected. `g2k-f64-lr1e-4`, 6.1 M: 2.491 at
+10 MB, behind `g1k-f32-lr6e-4` (2.470) at 2.3 times its FLOPs; no 2048-unit plain control; dropped.
+
 So the two runs left going are no longer an exception: they pass rung 1 by the new rule, and the five stopped ones
 fail it by both rules. The projection overshot for both that passed (seen at 32 MB: about a quarter of the way).
 
@@ -64,10 +69,13 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
 |---|---|---|---|---|---|---|
-| 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | | queued | judged at 10 MB, runs on to 100 |
-| 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | | queued | the same |
-| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | | queued | the same |
-| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | queued | the same |
+| 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | at 4 MB 2.532 / 2.538 | running | judged at 10 MB, runs on to 100 |
+| 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | | running | the same |
+| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | | running (node14) | the same |
+| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | the same |
+
+Beside it, the fan-in of one gated layer of 1024 units at lr 3e-4 (`g1k-f32`, `-f64`, `-f96`, `-f128`, `-f256`):
+at 4 MB `g1k-f96` is 2.538 against 2.633 for `g1k-f32`, so what a unit reads matters more than was tried so far.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
