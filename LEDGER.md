@@ -40,9 +40,22 @@ lr 5e-5; `sparse8k` for 8192 units). The rows above keep the old verdicts, by sc
 So the two runs left going are no longer an exception: they pass rung 1 by the new rule, and the five stopped ones
 fail it by both rules. The projection overshot for both that passed (seen at 32 MB: about a quarter of the way).
 
-What the 1024-unit win rests on: one control config whose learning rate was never swept. Running since 15 Dec, all
-at rung 1: `sparse1k` at lr 1e-4 and 6e-4, the gated net at the same two, and seeds 0 to 2 of the control at
-lr 3e-4. The win stands only if the best gated config beats the best control config by more than the threshold.
+The 1024-unit sweep, 15 Dec, to check that the win does not rest on an unswept control. All 10 MB of enwik9.
+
+| Learning rate | `sparse1k`, 2.4 M | `g1k-f32`, 2.6 M |
+|---|---|---|
+| 1e-4 | 2.659 | 2.673 |
+| 3e-4 | 2.576, 2.565, 2.571 (seeds 0 to 2) | 2.500 |
+| 6e-4 | 2.700 | 2.470 |
+
+The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the gap is -0.027 at 3.16 MB and
+-0.077 at 10 MB, projected -0.176 at 100 MB; seen -0.121 at 32 MB and -0.160 at 79 MB (2.240 / 2.400).
+
+- Seeds of the control differ by 0.011 here, ten times what 4096 units showed. Seeds 1 and 2 of `g1k-f32` queued.
+- `g1k-f32-lr6e-4` passes rung 1 against the control (projected -0.14); queued to 100 MB. Against `g1k-f32` at
+  lr 3e-4 its lead is shrinking (-0.062, then -0.030), so it may not be the better of the two at 100 MB.
+- `sparse1k-lr1e-4` is behind lr 3e-4 but closing (+0.161, then +0.083; projected -0.073), so the control at 100 MB
+  may be lr 1e-4, not 3e-4. Queued to 100 MB; rung 2 for the gated net is judged against the better of the two.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 

@@ -69,6 +69,9 @@ each loss by under 0.01 and between two widths.
 seeds of a gated config differ by 0.001 at 10 MB. So seeds move a score by about 0.001, and 0.005 is five times
 that. A difference under the threshold is `level`, not a win: drop, or rerun with a second seed if it matters.
 
+At 1024 units seeds move more: three seeds of `sparse1k` give 2.565, 2.571, 2.576 at 10 MB. There, a difference
+under 0.02 needs a second seed before it counts.
+
 ## The GPUs
 
 - At least two thirds of the GPUs on rungs 1 and 2; at most a third on rungs 3 and 4.
