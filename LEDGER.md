@@ -74,14 +74,25 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
 | 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | 2.275 / 2.446; s1 2.277 / 2.444 | win | on to 100 MB |
 | 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | 2.434 / 2.446 | win, small | on to 100 MB |
 | 15 Dec | `l4-2k-f32-top`, 11.5 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | 2.254 / 2.446 | win | on to 100 MB |
-| 15 Dec | `l8-1k-f32-top`, 9.9 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | at 6 MB 2.333 / 2.523 | running (node14) | judged at 10 MB |
-| 15 Dec | `l4-1k-f64-top`, 9.3 M | `g2k-f128`, 7.9 M | 1 | at 6 MB 2.277 / 2.478 | running | judged at 10 MB |
+| 15 Dec | `l8-1k-f32-top`, 9.9 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | 2.255 / 2.446 | win | on to 100 MB |
+| 15 Dec | `l4-1k-f64-top`, 9.3 M | `g2k-f128`, 7.9 M | 1 | 2.236 / 2.457 | win | on to 100 MB |
+| 15 Dec | `l6-1k-f32-top`, `l4-1k-f16-top`, `l4-1k-f32-top-e4` (a step every 4 bytes) | to be matched | 1 | | queued | |
 | 15 Dec | `l4-4k-f32-top`, `l8-2k-f32-top`, `l2-2k-f32-top`, `l2-4k-f32-top` | to be matched | 1 | | queued | size |
 | 15 Dec | `l4-1k-f32-top` at lr 1e-4 and 6e-4 | lr 3e-4 | 1 | | queued | learning rate |
 
 At 40 MB the two-layer nets hold their gaps: top 2.248 / 2.303, all 2.271 / 2.288. A caution for the four-layer
 net: against the plain 8192-unit net (`sparse8k`, 31 M FLOPs) it is 0.107 ahead at 10 MB and 0.062 at 18 MB, so
 part of its lead is a fast start; 100 MB decides (`sparse8k` 2.068, `sparse16k` 2.033 there).
+
+15 Dec, 23:30. The caution holds. `l4-1k-f32-top` against plain nets at their 100 MB learning rate (5e-5), at
+10, 18 and 32 MB: `sparse4k` (11.6 M) -0.164, -0.135, -0.108; `sparse8k` -0.107, -0.062, -0.020. Its matched
+gated controls run at lr 3e-4 like itself and do not close (`g1k-f256`: -0.171, -0.193, -0.184), so the stack's gain
+over one gated layer is real, and what is open is the learning rate: lr 3e-4 starts fast and is caught. The stack at
+lr 1e-4 is 0.142 behind lr 3e-4 at 10 MB, from 0.289 at 3.16 MB; both run to 100 MB. Rung 2 for the stack is judged
+against the best plain or gated net at its FLOPs at 100 MB, not only its matched gated control.
+
+Fan-in of one gated layer: `g1k-f96` ends 100 MB at 2.205 against 2.216 for `g1k-f32`; a gap of 0.103 at 3.16 MB
+is 0.011 at 100 MB. More read speeds the start and buys little at the end.
 
 The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
 is theirs; their layers also have a skip connection and a layer norm, ours not yet.
