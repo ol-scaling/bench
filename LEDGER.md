@@ -92,7 +92,17 @@ lr 1e-4 is 0.142 behind lr 3e-4 at 10 MB, from 0.289 at 3.16 MB; both run to 100
 against the best plain or gated net at its FLOPs at 100 MB, not only its matched gated control.
 
 Fan-in of one gated layer: `g1k-f96` ends 100 MB at 2.205 against 2.216 for `g1k-f32`; a gap of 0.103 at 3.16 MB
-is 0.011 at 100 MB. More read speeds the start and buys little at the end.
+is 0.011 at 100 MB. More read speeds the start and buys little at the end. The whole curve at 100 MB: fan-in 32
+2.216, 64 2.213, 96 2.205, 128 2.212. Width does more: `g2k-f32` 2.183 (5.2 M FLOPs).
+
+16 Dec, 00:30. At constant lr 3e-4 the stack is not stable everywhere:
+- `l4-1k-f32` (scores from all layers) diverged at 29.9 MB; the harness ended it. Not rerun: it was the weak variant.
+- `l4-1k-f32-top-lr6e-4` stalled (2.394 at 9 MB, 2.393 at 13 MB; lr 3e-4 is 2.254 there). Stopped: lose.
+- `l4-1k-f32-top-lr1e-4` is closing on lr 3e-4: +0.289, +0.157, +0.064 at 3, 9, 20 MB.
+- `l4-1k-f32-top` at 40 MB: 2.161, level with `sparse8k` (2.165, 31 M FLOPs), 0.097 ahead of `sparse4k` (11.6 M).
+- `l2-1k-f32-top` at 79 MB: 2.179 / 2.228 for `g1k-f96`; 0.014 ahead of `sparse4k` at a third of its FLOPs.
+- Size at 9 MB against `l4-1k-f32-top` (2.285): `l8-2k-f32-top` 2.224, `l4-4k-f32-top` 2.263, `l2-2k-f32-top` 2.394.
+  Depth does more than width.
 
 The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
 is theirs; their layers also have a skip connection and a layer norm, ours not yet.
