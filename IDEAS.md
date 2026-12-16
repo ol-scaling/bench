@@ -51,6 +51,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Several learning rates, Bayesian weights | `rnn-eprop-mix` | mixed | beats its best member, not a wider net |
 | E-prop on tokens it makes itself, online | `rnn-eprop-vocab`, `-fast` | works | 4k: half the time, 0.04-0.08 better |
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
+| Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
+| A learning rate that falls as it reads | `rnn-eprop-stack-decay` | open | running; helps one layer too, early |
 
 ## Open: other ways to learn a recurrent net online
 
@@ -77,6 +79,19 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 
 ## Open: other ways to learn, whatever the model
 
+- An optimizer that sets its own step, once `rnn-eprop-stack-decay` says what a good schedule is worth. Read from
+  the papers and their code on 16 Dec 2026:
+  - Schedule-Free AdamW (arXiv 2405.15682): Adam's memory, no horizon. Its gradients are taken at one point (y)
+    and its model is another (the average x); online, the scored model is y, so score y. The average is over the
+    whole past (weight about 1/t), which may lag on a stream that drifts: try its `r` of 1 or more. Needs warmup;
+    its paper moved beta1 to 0.95 to 0.98 where 0.9 blew up.
+  - Mechanic (arXiv 2306.00144): a learned scale on any base optimizer; the scale can fall as well as rise, and the
+    scored model is the trained one. One more copy of the weights.
+  - Not Prodigy or D-Adaptation (arXiv 2306.06101, 2301.07733): their step estimate can only grow, and ours must
+    fall.
+  - For a stream: IDBD (Sutton 1992) and its kin set a step for each weight by a meta-gradient; the streaming-RL
+    work (arXiv 2410.14606, current version) bounds each coordinate's step by a leaky maximum of past updates, a
+    possible replacement for clipping by the norm.
 - Rules with no backward pass (target propagation, forward-forward, predictive coding).
 - Several learners or seeds in one process, to fill a GPU a small net leaves idle.
 
