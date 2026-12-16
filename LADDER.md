@@ -57,7 +57,7 @@ each loss by under 0.01 and between two widths.
 
 | Size | Control | At 3.16 MB | At 10 MB | At 100 MB |
 |---|---|---|---|---|
-| 1024 units, 2.4 M FLOPs | `rnn-eprop` `sparse1k` (lr 3e-4; sweep running) | 2.687 | 2.576 | 2.385 |
+| 1024 units, 2.4 M FLOPs | `rnn-eprop` `sparse1k` (lr 3e-4; lr 1e-4 ends level, 2.381) | 2.687 | 2.576 | 2.385 |
 | 4096 units, 11.6 M FLOPs | `rnn-eprop-fast` `sparse4k` (lr 5e-5) | 2.647 | 2.439 | 2.174 |
 | 8192 units, 31.1 M FLOPs | `rnn-eprop` `sparse8k` | 2.618 | 2.382 | 2.068 |
 | 4096 units, on tokens, 7.3 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-lr1e-4` | 2.577 | 2.394 | 2.099 |

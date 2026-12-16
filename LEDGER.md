@@ -13,7 +13,7 @@ count. FLOPs are millions a byte. Verdicts: `win` (go up a rung), `level`, `lose
 | 15 Dec | `g1k-f32`, 2.6 M | `sparse1k`, 2.4 M | 1 | 2.500 / 2.576 | win | rung 2 |
 | 15 Dec | `g1k-f32-b2` (gate bias 2) | `g1k-f32` | 1 | 2.551 / 2.500 | lose | dropped |
 | 15 Dec | `g1k-f32` | `sparse1k` | 2 | 2.216 / 2.385 | win | rung 3 queued; control at lr 1e-4 still running |
-| 15 Dec | `g1k-f32`, babylm, 10 MB | `sparse1k` | 3 (early) | 1.713 / 1.751 | win at 10 MB | 100 MB after rung 2 |
+| 15 Dec | `g1k-f32`, babylm | `sparse1k` | 3 | at 32 MB 1.564 / 1.632 | running | to 100 MB; control 1.580 there |
 | 15 Dec | `g4k-f64` (lr 5e-5), 12.2 M | `sparse4k-lr1e-4`, 11.6 M | 1 | 2.547 / 2.392 | lose | stopped at 40 MB |
 | 15 Dec | `g4k-f64-lr1e-4` | same | 1 | 2.426 / 2.392 (2 seeds) | lose | redone below: win |
 | 15 Dec | `g4k-f64-lr2e-4` | same | 1 | 2.400 / 2.392 (2 seeds) | lose | stopped at 32 MB |
@@ -22,7 +22,7 @@ count. FLOPs are millions a byte. Verdicts: `win` (go up a rung), `level`, `lose
 | 15 Dec | `g4k-f16-lr1e-4`, 9.4 M | same | 1 | 2.558 / 2.392 | lose | stopped at 25 MB |
 | 15 Dec | `g8k-f64` (lr 5e-5), 24.4 M | no 8k control at 10 MB yet | 1 | 2.494 | lose (worse than 4k control) | stopped |
 | 15 Dec | `g8k-f64-lr1e-4`, 24.4 M (HAIC) | same | 1 | 2.414 | lose (worse than 4k control) | stopped |
-| 15 Dec | `g16k-f64`, 48.8 M (node14) | `sparse16k` | 1 | at 7 MB 2.720 | running | judge at 10 MB |
+| 15 Dec | `g16k-f64`, 48.8 M (node14) | `sparse16k`, 62.1 M | 1 | 2.636 / 2.383; projected +0.22 | lose | stopped at 28 MB |
 
 Rung 1 redone, 15 Dec, after the ladder changed to judge the projected gap against the 100 MB control (`sparse4k`,
 lr 5e-5; `sparse8k` for 8192 units). The rows above keep the old verdicts, by score at 10 MB against `sparse4k-lr1e-4`.
@@ -57,7 +57,8 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
   lr 3e-4 its lead is shrinking (-0.062, then -0.030), so it may not be the better of the two at 100 MB.
 - `sparse1k-lr1e-4` is behind lr 3e-4 but closing (+0.161, then +0.083; projected -0.073), so the control at 100 MB
   may be lr 1e-4, not 3e-4. Queued to 100 MB; rung 2 for the gated net is judged against the better of the two.
-  At 45 MB it is 2.468 against 2.443 for lr 3e-4, still closing, and 0.16 behind the gated net either way.
+  Done: 2.381 at 100 MB against 2.385 for lr 3e-4, level. The control at 100 MB is 2.381, and the gated net's
+  2.216 beats it by 0.165. The projection had said -0.073 for lr 1e-4 against lr 3e-4; it came to -0.004.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 

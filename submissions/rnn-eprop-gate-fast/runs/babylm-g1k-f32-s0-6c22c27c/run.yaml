@@ -1,0 +1,25 @@
+identity: 6c22c27c2d33a43e19fef2215f922e84ee1b6b62856f6e786c0c216ea89da2bf
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-gate-fast
+  code: aa2d7131be224aa2af592c085485f09e6eec55ec0d7603c186889f7761d50c1c
+config:
+  name: g1k-f32
+  values:
+    hidden: 1024
+    fan_in: 32
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 2589824.0
