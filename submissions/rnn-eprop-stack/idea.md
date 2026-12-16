@@ -35,8 +35,8 @@ a three-layer net equal autograd's to 1e-17, with the scores read from all layer
 on a CPU for `l1-1k-f32`, `l4-1k-f32` and `l2-1k-f32-top` (runs, determinism, resume, FLOPs counted 1.03 to 1.04
 times the report).
 
-**Against the paper (read 15 Dec 2026: arXiv 2305.15947 v2 and its code, `NicolasZucchet/Online-learning-LR-dependencies`).**
-The same: the error a layer receives is the current byte's only, passed down at the current byte (their section
+**Against the paper** (read 15 Dec 2026: arXiv 2305.15947 v2 and its code,
+`NicolasZucchet/Online-learning-LR-dependencies`). The same: the error a layer receives is the current byte's only, passed down at the current byte (their section
 3.2: "we approximate the error signal each layer receives by delta_t^l ~ d L_t / d h_t^l ... the only source of
 approximation"), exact for the top layer and biased under it; the loss is read from the top layer only. Different
 here:

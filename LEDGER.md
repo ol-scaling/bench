@@ -13,7 +13,7 @@ count. FLOPs are millions a byte. Verdicts: `win` (go up a rung), `level`, `lose
 | 15 Dec | `g1k-f32`, 2.6 M | `sparse1k`, 2.4 M | 1 | 2.500 / 2.576 | win | rung 2 |
 | 15 Dec | `g1k-f32-b2` (gate bias 2) | `g1k-f32` | 1 | 2.551 / 2.500 | lose | dropped |
 | 15 Dec | `g1k-f32` | `sparse1k` | 2 | 2.216 / 2.385 | win | rung 3 queued; control at lr 1e-4 still running |
-| 15 Dec | `g1k-f32`, babylm | `sparse1k` | 3 | at 32 MB 1.564 / 1.632 | running | to 100 MB; control 1.580 there |
+| 15 Dec | `g1k-f32`, babylm | `sparse1k` | 3 | 1.473 / 1.580 | win, confirmed | 1 GB of enwik9 running |
 | 15 Dec | `g4k-f64` (lr 5e-5), 12.2 M | `sparse4k-lr1e-4`, 11.6 M | 1 | 2.547 / 2.392 | lose | stopped at 40 MB |
 | 15 Dec | `g4k-f64-lr1e-4` | same | 1 | 2.426 / 2.392 (2 seeds) | lose | redone below: win |
 | 15 Dec | `g4k-f64-lr2e-4` | same | 1 | 2.400 / 2.392 (2 seeds) | lose | stopped at 32 MB |
@@ -71,11 +71,17 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
 |---|---|---|---|---|---|---|
 | 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | 2.405 / 2.449; s1 2.402 / 2.455; projected -0.15 | win | on to 100 MB |
 | 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | 2.436 / 2.451; s1 2.441 / 2.458; projected -0.03 | win, small | on to 100 MB |
-| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | at 7 MB 2.321 / 2.466 | running (node14) | judged at 10 MB |
-| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | at 5 MB 2.523 / 2.539 | running (node14) | the same |
-| 15 Dec | `l8-1k-f32-top`, 9.9 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | follow-up: deeper |
-| 15 Dec | `l4-2k-f32-top`, 11.5 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | follow-up: wider layers |
-| 15 Dec | `l4-1k-f64-top`, 9.3 M | `g2k-f128`, 7.9 M; `g4k-f32-lr3e-4` | 1 | | queued | follow-up: more read |
+| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | 2.275 / 2.446; s1 2.277 / 2.444 | win | on to 100 MB |
+| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | 2.434 / 2.446 | win, small | on to 100 MB |
+| 15 Dec | `l4-2k-f32-top`, 11.5 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | 2.254 / 2.446 | win | on to 100 MB |
+| 15 Dec | `l8-1k-f32-top`, 9.9 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | at 6 MB 2.333 / 2.523 | running (node14) | judged at 10 MB |
+| 15 Dec | `l4-1k-f64-top`, 9.3 M | `g2k-f128`, 7.9 M | 1 | at 6 MB 2.277 / 2.478 | running | judged at 10 MB |
+| 15 Dec | `l4-4k-f32-top`, `l8-2k-f32-top`, `l2-2k-f32-top`, `l2-4k-f32-top` | to be matched | 1 | | queued | size |
+| 15 Dec | `l4-1k-f32-top` at lr 1e-4 and 6e-4 | lr 3e-4 | 1 | | queued | learning rate |
+
+At 40 MB the two-layer nets hold their gaps: top 2.248 / 2.303, all 2.271 / 2.288. A caution for the four-layer
+net: against the plain 8192-unit net (`sparse8k`, 31 M FLOPs) it is 0.107 ahead at 10 MB and 0.062 at 18 MB, so
+part of its lead is a fast start; 100 MB decides (`sparse8k` 2.068, `sparse16k` 2.033 there).
 
 The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
 is theirs; their layers also have a skip connection and a layer norm, ours not yet.
@@ -113,4 +119,5 @@ to 2048 they buy 0.016 for twice the FLOPs, and there is no control at 22 M FLOP
 ## Closed
 
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
-finished at 100 MB: `transformer-pretrain` `l10w640`, 1.678 enwik9, 1.101 babylm.
+finished at 100 MB: `transformer-pretrain` `l10w640`, 1.678 enwik9, 1.101 babylm. The last two runs, `l12w768`,
+ended at 1.731 and 1.134: no better.

@@ -1,0 +1,25 @@
+identity: 339ae656655f82fecc1898dd57f12203e15e7eb54e870bd65af25227c840e263
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-gate-fast
+  code: aa2d7131be224aa2af592c085485f09e6eec55ec0d7603c186889f7761d50c1c
+config:
+  name: g2k-f128
+  values:
+    hidden: 2048
+    fan_in: 128
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 7932032.0
