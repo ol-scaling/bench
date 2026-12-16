@@ -167,6 +167,16 @@ getting worse (+0.030 at 10 MB, +0.073 at 50; stopped: lose), 2 layers level (+0
 more a net computes a byte, the lower the rate it wants. Queued: 6 and 8 layers and fan-in 64 on the d1m schedule,
 a second seed of `l4-1k-lr6e-4-d1m`, and one layer of fan-in 32 starting at 6e-4.
 
+16 Dec, 04:30. Rung 2: `l1-1k-f256-lr3e-4-d3m` ends 100 MB at 2.151, against 2.249 for the same net at constant
+3e-4 (`g1k-f256`): win by 0.098, and 0.008 under two layers at constant rate (2.159, at 3.6 M FLOPs against 5.8 M).
+Four layers at 40 MB: d1m 2.099, d3m 2.103, d10m 2.109, constant 3e-4 2.161, constant 1e-4 2.161 (and 2.103 at
+63 MB against 2.140: the low constant rate is 0.037 ahead of 3e-4 and still gaining). Rung 1 under d3m: 8 layers
+2.215 at 10 MB against 2.255 constant (win, -0.040); 4 layers of 2048 2.224 against 2.254 (win, -0.030). Losers,
+stopped: `l1-2k-f32-lr3e-4-d3m` (+0.027 at 40 MB and growing), `l2-1k-lr3e-4-d3m` (+0.009 at 50 MB), and at
+constant rate `l4-4k-f32-top` (behind `l4-2k` by 0.019 at twice the FLOPs), `l8-2k-f32-top` and `l8-1k-f32-top`
+(both stalled near 2.20). Queued: the d1m schedule for 2 layers, fan-in 256, 4 and 8 layers of 2048; d300k from
+6e-4; `l4-1k-lr6e-4-d1m` on babylm ahead of its rung 2 verdict.
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
