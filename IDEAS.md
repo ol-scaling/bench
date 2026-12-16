@@ -53,7 +53,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |
-| Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | open | queued 16 Dec |
+| Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.33 behind at 10 MB |
+| The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | open | queued 16 Dec |
 
 ## Open: other ways to learn a recurrent net online
 
@@ -62,7 +63,17 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 - A gated cell (GRU, LSTM) under e-prop: e-prop is weakest at remembering far back, which is what gates are for.
 - Several steps of the net for each token, as a looped transformer goes round its layers: the recurrent net turns
   over a few times on a token before it predicts, instead of once. More computation a token from the same weights,
-  which tokens of several bytes may want.
+  which tokens of several bytes may want. Read on 16 Dec 2026 (papers, and code where given):
+  - The input is put in again at every turn; without it a looped net does not train (DEQ, arXiv 1909.01377;
+    Yang et al., 2311.12424; TRM, 2510.04871; Schwethelm et al., 2604.21106). Adding it is enough.
+  - The gradient goes through every turn of the current step: cutting it to the last turn cost TRM 31 points.
+  - 2 to 4 turns; Ouro (2510.25741) was unstable at 8.
+  - At equal compute a looped language model loses to an untied stack by 0.03 to 0.12 nats, and wins at equal
+    weights (2604.21106, 2602.16490); it wins at equal compute only on reasoning tasks. Graves's adaptive
+    computation time (1603.08983) gave no gain on Hutter-prize bytes. So the fair test has three arms: K tied
+    turns, K untied layers (equal compute), one layer (equal weights).
+  - Nothing found on several turns a step under RTRL or e-prop. Our stack with its layers' weights tied is the
+    looped net; each level then still needs its own traces.
 - Two recurrent nets, a slow one over a fast one (several timescales).
 - A tokenizer that keeps changing: tokens redefined or dropped as the stream changes (the API allows it;
   `rnn-eprop-vocab` stops once its vocabulary is full).

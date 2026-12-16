@@ -217,9 +217,17 @@ against 1.710 without them and 1.827 for bytes (`sparse4k`), all at 4096 units.
 0.5 2.417 and 2.393 (in range early, then flat, as a constant 1e-3 would be). A higher rate does not help and
 less of the average does: what Schedule-Free improves is the average x, and the stream is scored at y, which
 is where the gradient and the traces are. Left to run to 10 MB for the record: beta1 0.5, and r 2. Second seed
-of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB). Fan-in 64, four layers: 1.980 at 79 MB. The page reads
-the published results and shows `rnn-eprop-stack` and `-decay` (checked in enwik9.json). Next step: loops, the
-same weights applied several times a byte; the literature is being read first.
+of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB). Fan-in 64, four layers: 1.980
+at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
+enwik9.json).
+
+16 Dec, 14:10. New submission `rnn-eprop-stack-loop`: the stack with its upper layers tied (a looped net), and
+a switch that puts the byte into every layer; the literature read first (IDEAS.md, its idea.md). Gradients agree
+with autograd to 3e-16 in all four settings; switches off, the parent to the bit; the gate passes on CPU and
+GPU. Rung 1 queued, 1024 units on the d1m schedule: `l4-1k-tie` (5.6 M FLOPs), `l4-1k-tie-inject` and
+`l4-1k-inject` (6.4 M), `l8-1k-tie-inject` (d3m). Controls: 4 untied layers 2.239 at 10 MB and 2.023 at 100 MB
+(equal compute), 2 untied layers 2.376 and 2.149 (equal weights). The literature says a looped language model
+loses at equal compute.
 
 16 Dec, 12:30. Rung 1, `rnn-eprop-stack-sf` `l4-1k-lr6e-4`: 2.770 at 3.16 MB and 2.606 at 10 MB, against 2.384
 and 2.239 for the falling rate and 2.447 and 2.275 for constant 3e-4. Lose, by 0.33; stopped, and `l4-1k-lr3e-4`
