@@ -69,10 +69,16 @@ The win stands: best against best, 2.470 against 2.565 to 2.576. At lr 3e-4 the 
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
 |---|---|---|---|---|---|---|
-| 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | at 4 MB 2.532 / 2.538 | running | judged at 10 MB, runs on to 100 |
-| 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | | running | the same |
-| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | | running (node14) | the same |
-| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | the same |
+| 15 Dec | `l2-1k-f32-top`, 3.64 M | `g1k-f96`, 3.51 M | 1 | 2.405 / 2.449; s1 2.402 / 2.455; projected -0.15 | win | on to 100 MB |
+| 15 Dec | `l2-1k-f32`, 5.34 M | `g2k-f32`, 5.18 M | 1 | 2.436 / 2.451; s1 2.441 / 2.458; projected -0.03 | win, small | on to 100 MB |
+| 15 Dec | `l4-1k-f32-top`, 5.74 M | `g1k-f256`, 5.80 M | 1 | at 7 MB 2.321 / 2.466 | running (node14) | judged at 10 MB |
+| 15 Dec | `l4-1k-f32`, 10.85 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | at 5 MB 2.523 / 2.539 | running (node14) | the same |
+| 15 Dec | `l8-1k-f32-top`, 9.9 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | follow-up: deeper |
+| 15 Dec | `l4-2k-f32-top`, 11.5 M | `g4k-f32-lr3e-4`, 10.36 M | 1 | | running (node14) | follow-up: wider layers |
+| 15 Dec | `l4-1k-f64-top`, 9.3 M | `g2k-f128`, 7.9 M; `g4k-f32-lr3e-4` | 1 | | queued | follow-up: more read |
+
+The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
+is theirs; their layers also have a skip connection and a layer norm, ours not yet.
 
 Beside it, the fan-in of one gated layer of 1024 units at lr 3e-4 (`g1k-f32`, `-f64`, `-f96`, `-f128`, `-f256`):
 at 4 MB `g1k-f96` is 2.538 against 2.633 for `g1k-f32`, so what a unit reads matters more than was tried so far.
