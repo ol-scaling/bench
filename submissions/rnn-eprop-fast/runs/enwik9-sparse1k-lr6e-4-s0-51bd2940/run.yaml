@@ -1,0 +1,24 @@
+identity: 51bd29409f71b254d11550dd54b99fd9c1d6bd8c54e133f029fe03c9f2505f86
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-fast
+  code: f9965c7b919fefbd252a449fa697c5d3543f13100c51de20a9cfd83f927c9cc4
+config:
+  name: sparse1k-lr6e-4
+  values:
+    hidden: 1024
+    fan_in: 64
+    every: 16
+    lr: 0.0006
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 2409088.0
