@@ -158,6 +158,15 @@ It is not a gain everywhere: one layer at fan-in 32 is worse with it, one at fan
 a net wants depends on how much each unit reads (the same step on every weight moves a unit's input by more when
 it reads more), and the fan-in curve measured at one constant rate (above) is not a fair one.
 
+16 Dec, 03:30. `l4-1k-lr6e-4-d1m` at 32 MB: 2.126, against 2.181 at constant 3e-4, 2.201 at constant 1e-4 and
+2.201 for `sparse8k`. The gap to the constant rates widens (-0.035, -0.044, -0.055 at 10, 20, 32 MB); the lead over
+`sparse8k` narrows more slowly than before (-0.142, -0.098, -0.075). Constant 1e-4 has passed constant 3e-4
+(2.128 / 2.148 at 50 MB). By depth, d3m against the same net at constant 3e-4: 1 layer of fan-in 32 worse and
+getting worse (+0.030 at 10 MB, +0.073 at 50; stopped: lose), 2 layers level (+0.004 at 20 MB), 4 layers better
+(-0.035 at 20 MB), 1 layer of 4096 better (-0.030 at 20 MB), 1 layer of fan-in 256 better (-0.095 at 71 MB). The
+more a net computes a byte, the lower the rate it wants. Queued: 6 and 8 layers and fan-in 64 on the d1m schedule,
+a second seed of `l4-1k-lr6e-4-d1m`, and one layer of fan-in 32 starting at 6e-4.
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
@@ -183,7 +192,9 @@ to 2048 they buy 0.016 for twice the FLOPs, and there is no control at 22 M FLOP
 | Date | Experiment | Rung | Result | Next |
 |---|---|---|---|---|
 | 15 Dec | `sparse4k`, enwik9 to 1 GB | 4 | at 708 MB 1.798 | ends about 16 Dec |
-| 15 Dec | `sparse4k`, the whole of babylm | 4 | at 447 MB 1.796 | ends about 16 Dec |
+| 15 Dec | `sparse4k`, the whole of babylm | 4 | 1.846 | done 16 Dec |
+| 16 Dec | `sparse4k`, enwik9, 1 GB | 4 | 1.827 | done |
+| 16 Dec | tokens, 512 kept rows, the whole of babylm | 4 | 1.736, against 1.846 for bytes | win by 0.110 |
 
 ## Closed
 
