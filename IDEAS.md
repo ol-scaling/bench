@@ -1,5 +1,36 @@
 # Ideas
 
+
+
+
+
+
+
+## In general
+1. we want methods that are principled. no replay method is more principled then with replay
+2. we would like to have more data efficiency by using more compute per token. Methods that we haven't tried are scaling up the recurrent net layers. Looped networks (as an implicit cot)... If you were to try this, make sure you are up to date with current literatures.
+3. no need to explore the overexplored directions such as transformer or replay
+4. In principle, we can consider 1. better learning rule 2. sample efficient optimizer 3. scalable neural arch 4. scaling up.
+5. You don't need both datasets for both experiments. I would prioritize the enwik9 then babylm. Run babyLM only when we confirmed the gain on enwik and run it as confirmation.
+6. If you want to execuate an idea, make sure you have enough research around that -- prior works, papers, code. Make sure you are not executing from memory if it is an established method.
+7. Commit and push both the submission and the github page once an idea is verified.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 What has been tried and what has not, kept so that the search stays wide. An idea becomes a submission
 (`submissions/<name>/`, see SPEC.md); its `idea.md` holds the detail and the outcome, and this file only one line
 and a state. Add to it freely; when an idea is tried, move it up and say in a few words how it went.
@@ -19,6 +50,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |
 | Several learning rates, Bayesian weights | `rnn-eprop-mix` | mixed | beats its best member, not a wider net |
 | E-prop on tokens it makes itself, online | `rnn-eprop-vocab`, `-fast` | works | 4k: half the time, 0.04-0.08 better |
+| A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 
 ## Open: other ways to learn a recurrent net online
 
@@ -54,3 +86,4 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 - How much of a run's time is the harness's setting for exact repeats (deterministic mode, the cuBLAS workspace):
   measured at 4096 units, about 1.7 times; whether a submission can avoid the slow operations.
 - Whether 32768 units need a learning rate of their own (at 100 MB they barely beat 16384).
+
