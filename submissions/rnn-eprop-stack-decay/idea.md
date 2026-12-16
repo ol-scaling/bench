@@ -27,4 +27,20 @@ compared under the same schedule.
 
 This is the prerequisite for an optimizer that sets its own step: it says how much a good schedule is worth.
 
-**Outcome.** Not yet.
+**Outcome.** It works, and more the deeper the net. Enwik9 at 100 MB, 4 layers of 1024 units (5.7 M FLOPs a
+byte), seed 0:
+
+| Rate | bits/byte |
+|---|---|
+| constant 3e-4 (the parent) | 2.120 |
+| constant 1e-4 | 2.052 |
+| 3e-4, d10m | 2.026 |
+| 3e-4, d3m | 2.025 |
+| 6e-4, d1m | 2.023 |
+| 1e-3, d300k | 2.023 |
+
+The four schedules end within 0.003 of each other, 0.028 under the best constant rate tried and 0.097 under the
+parent's. One layer gains less: fan-in 32 2.190 against 2.216 (and only with the slow fall, d10m; d1m loses,
+2.267), 4096 units 2.168 against 2.190, fan-in 256 2.151 against 2.249. The hypothesis held: the constant rate
+was what stalled the deep stacks, and under a falling one more depth and more fan-in pay again (runs in
+LEDGER.md). Not yet known: 1 GB, babylm, second seeds at 100 MB.

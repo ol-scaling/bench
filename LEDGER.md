@@ -177,6 +177,37 @@ constant rate `l4-4k-f32-top` (behind `l4-2k` by 0.019 at twice the FLOPs), `l8-
 (both stalled near 2.20). Queued: the d1m schedule for 2 layers, fan-in 256, 4 and 8 layers of 2048; d300k from
 6e-4; `l4-1k-lr6e-4-d1m` on babylm ahead of its rung 2 verdict.
 
+16 Dec, 11:10. No check ran from 05:15 to 10:50 (the session stood still); the queue was empty from 07:26 and
+three GPUs of node1 and node2 idle from about 09:30. Rung 2, enwik9 at 100 MB, seed 0:
+
+| Net | FLOPs/byte | Rate | 100 MB | Against |
+|---|---|---|---|---|
+| 4 layers of 1024, fan-in 32 | 5.7 M | 6e-4, d1m | **2.023** | constant 3e-4 2.120, constant 1e-4 2.052 |
+| the same | 5.7 M | 1e-3, d300k | 2.023 | |
+| the same | 5.7 M | 3e-4, d3m | 2.025 | |
+| the same | 5.7 M | 3e-4, d10m | 2.026 | |
+| 1 layer of 1024, fan-in 32 | 2.6 M | 6e-4, d10m | 2.190 | constant 3e-4 2.216 (`g1k-f32`); d1m 2.267: lose |
+| 1 layer of 4096, fan-in 32 | 10.4 M | 3e-4, d3m | 2.168 | constant 3e-4 2.190 (`g4k-f32-lr3e-4`) |
+| 4 layers of 2048, constant 3e-4 | 11.5 M | none | 2.116 | 4 layers of 1024 constant 2.120: width bought nothing |
+
+Win, by 0.097 over the same net at 3e-4 and by 0.028 over it at 1e-4. The four schedules end within 0.003 of
+each other: that the rate falls matters, how it falls hardly does. At 5.7 M FLOPs the net is under every other
+net at 100 MB: `sparse8k` 2.068, `sparse4k` 2.174 (11.6 M), the token net 2.059 (10.8 M) and 2.043 (22.1 M).
+The thin layer wants the slow fall (d10m), not the fast one. Second seed of d1m: 2.080 at 50 MB (seed 0: 2.078).
+Still running under the falling rate, at the same byte counts as `l4-1k` (2.126 at 32 MB, 2.078 at 50):
+fan-in 64 2.056 and 2.012 (9.3 M FLOPs); 8 layers d3m 2.073 at 32 MB (9.9 M); 6 layers d1m 2.097 at 32 MB;
+4 layers of 2048 2.034 at 50 MB (11.5 M). Depth and fan-in both pay once the rate falls; at a constant rate
+neither did.
+
+Rung 3, babylm at 100 MB: `l2-1k-f32-top` 1.436 against `g1k-f96` 1.463 at the same FLOPs: the stack is
+confirmed, by 0.027 (0.046 on enwik9). `l4-1k-lr6e-4-d1m` on babylm: 1.376 at 45 MB.
+
+`g1k-f32` to 1 GB at constant 3e-4 diverged at 345 MB (2.105 at 316 MB): not requeued; a constant rate does not
+last a long stream. Stopped as losers: `l4-1k-f32-top-e4` (stuck at 2.43), `l4-1k-f16-top` (2.163 at 50 MB,
+behind fan-in 32 at constant rate), `l6-1k-f32-top` (stalled at 2.165). Started: `l4-1k-lr6e-4-d1m` to 1 GB
+(rung 4); `l1-1k-f256-lr3e-4-d3m` and its control `g1k-f256` on babylm; fan-in 64 on 8 layers and on 2048
+units, fan-in 128, 12 layers, fan_below 64; second seeds of five decay runs.
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
