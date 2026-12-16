@@ -221,7 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
-16 Dec, 14:10. New submission `rnn-eprop-stack-loop`: the stack with its upper layers tied (a looped net), and
+16 Dec, 13:40. Rung 2, enwik9 at 100 MB. Second seed of `l4-1k-lr6e-4-d1m`: 2.024 (seed 0: 2.023); the win
+over constant 3e-4 (2.120) holds on two seeds. `l4-2k-lr3e-4-d3m` (11.5 M FLOPs): 1.973, against 2.116 for the
+same net at constant rate and 2.025 for 1024 units on the same schedule: win; width pays under the falling
+rate, where at a constant rate it bought 0.004. Rung 1, Schedule-Free: beta1 0.5 2.383 at 10 MB (+0.144 on the
+falling rate, and growing), r 2 2.932 at 3.16 MB: lose, both stopped; the submission is closed as behind.
+`l4-2k-f64-lr3e-4-d3m`: 2.132 at 20 MB against 2.136 for fan-in 32 at 2048 units, at more FLOPs: level, stopped
+(fan-in 64 pays at 1024 units, 2.094 against 2.167 at 20 MB, not at 2048). `l8-1k-f64-lr3e-4-d3m`: 2.294 at
+10 MB against 2.215 for fan-in 32, the gap closing (0.122 at 3.16 MB): kept by the projection.
+
+16 Dec, 13:35. New submission `rnn-eprop-stack-loop`: the stack with its upper layers tied (a looped net), and
 a switch that puts the byte into every layer; the literature read first (IDEAS.md, its idea.md). Gradients agree
 with autograd to 3e-16 in all four settings; switches off, the parent to the bit; the gate passes on CPU and
 GPU. Rung 1 queued, 1024 units on the d1m schedule: `l4-1k-tie` (5.6 M FLOPs), `l4-1k-tie-inject` and

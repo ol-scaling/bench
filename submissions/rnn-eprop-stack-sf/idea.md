@@ -51,3 +51,6 @@ at beta1 0.5 2.417 and 2.393, in range early and then flat, as a constant rate o
 does not help, and the nearer y is to z the better it scores. What the method improves is the average x; a
 stream is scored at y, where the gradient and the traces are, and y is either held back by the average (beta1
 0.9) or as noisy as z (beta1 0.5). The hypothesis looks false for a net scored as it learns.
+
+At the verdict: beta1 0.5 2.383 at 10 MB (the falling rate 2.239), r 2 2.932 at 3.16 MB. All six configs lose
+rung 1; closed as behind.
