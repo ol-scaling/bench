@@ -7,27 +7,61 @@ this file; `LEDGER.md` records each step taken on it.
 
 | Rung | Run | Goes up if |
 |---|---|---|
-| 1 | 10 MB of enwik9 | it beats its control at 10 MB by more than the threshold |
-| 2 | 100 MB of enwik9 | it still beats its control at 100 MB by more than the threshold |
+| 1 | 10 MB of enwik9 | its projected gap to the control at 100 MB is a win (see below) |
+| 2 | 100 MB of enwik9 | it beats its control at 100 MB by more than the threshold |
 | 3 | 100 MB of babylm | the same there: the confirmation |
 | 4 | 1 GB of enwik9, the whole of babylm | only the best one or two configs of a submission |
 
 A run that fails its rung is stopped and marked `lose` in the ledger. A run already past its rung's length when the
 verdict is `lose` is stopped too: the GPU is worth more to the next idea.
 
+## Rung 1 judges the trend, not the score
+
+Rung 1 asks one question: will this beat the control at 100 MB? The score at 10 MB answers it badly, because a
+net with a lower learning rate or more capacity starts behind and catches up. So rung 1 projects the gap:
+
+    gap = experiment - control, in bits a byte, at the same byte count
+    projected gap at 100 MB = gap at 10 MB + 2 x (gap at 10 MB - gap at 3.16 MB)
+
+(the gap moves about in a line against the log of the bytes read; 3.16 to 10 MB is half a decade and 10 to 100 MB
+a whole one, hence the 2). It goes up if the projected gap is a win by more than the threshold.
+
+Measured on the 17 recurrent runs that have reached 100 MB of enwik9, every ordered pair as experiment and control
+(272 pairs, 130 of them wins at 100 MB):
+
+| Rule at 10 MB | Wins at 100 MB it keeps | Of what it passes, wins |
+|---|---|---|
+| ahead by the threshold at 10 MB | 101 of 130 | 77% |
+| not behind by 0.02 at 10 MB | 108 of 130 | 71% |
+| ahead over 5 to 10 MB only | 109 of 130 | 84% |
+| projected gap | 121 of 130 | 92% |
+
+Where the experiment has the lower learning rate, the score at 10 MB throws away 25 of 76 wins; the projection, 1.
+On babylm the same order holds (76 against 88 of 98). What this does not show: the 17 runs are the ones that were
+let run, and the pairs share runs. The projection also overshoots for the slowest starters, so rung 2 still decides.
+`local/ladder_rules.py` (not in the repo) redoes the table as runs land.
+
+## The two datasets
+
+They agree, so babylm stays a confirmation. Same config on both, recurrent nets: rank correlation 0.90 to 0.96 at
+10 MB and at 100 MB. Of 131 pairs that enwik9 calls a win at 100 MB, babylm calls 123 a win, 5 level and 3 a loss,
+each loss by under 0.01 and between two widths.
+
 ## The control
 
-- The control is the best known config of the parent at the same FLOPs a byte (within 10%), tuned at the rung's
-  length. A learning rate tuned at 100 MB is not a control at 10 MB.
-- Controls at 10 MB of enwik9, to be kept up to date here:
+- The control is the best known config of the parent at the same FLOPs a byte (within 10%) at the length the rung
+  judges: 100 MB for rungs 1 and 2. Its curve at 3.16 and 10 MB is what rung 1 projects against.
+- A new idea runs rung 1 at the control's learning rate first; a higher one flatters the start and loses later
+  (`sparse4k` at lr 1e-4 is 0.047 ahead of lr 5e-5 at 10 MB and 0.037 behind at 100 MB).
+- Controls on enwik9, to be kept up to date here:
 
-| Size | Control | Bits a byte at 10 MB |
-|---|---|---|
-| 1024 units, 2.4 M FLOPs | `rnn-eprop` `sparse1k` (lr 3e-4; its learning rate not yet swept) | 2.576 |
-| 4096 units, 11.6 M FLOPs | `rnn-eprop-fast` `sparse4k-lr1e-4` | 2.392 |
-| 4096 units, on tokens, 7.3 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-lr2e-4` | 2.316 |
-
-At 100 MB the 4096-unit controls are `sparse4k` (lr 5e-5), 2.174, and `v4k-4k-lr1e-4`, 2.099.
+| Size | Control | At 3.16 MB | At 10 MB | At 100 MB |
+|---|---|---|---|---|
+| 1024 units, 2.4 M FLOPs | `rnn-eprop` `sparse1k` (lr 3e-4; sweep running) | 2.687 | 2.576 | 2.385 |
+| 4096 units, 11.6 M FLOPs | `rnn-eprop-fast` `sparse4k` (lr 5e-5) | 2.647 | 2.439 | 2.174 |
+| 8192 units, 31.1 M FLOPs | `rnn-eprop` `sparse8k` | 2.618 | 2.382 | 2.068 |
+| 4096 units, on tokens, 7.3 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-lr1e-4` | 2.577 | 2.394 | 2.099 |
+| the same, 512 kept rows, 10.8 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-k512-lr1e-4` | 2.542 | 2.350 | 2.059 |
 
 ## The threshold
 
