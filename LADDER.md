@@ -41,6 +41,12 @@ On babylm the same order holds (76 against 88 of 98). What this does not show: t
 let run, and the pairs share runs. The projection also overshoots for the slowest starters, so rung 2 still decides.
 `local/ladder_rules.py` (not in the repo) redoes the table as runs land.
 
+Redone 16 Dec with 29 runs (812 pairs, 390 wins): the score at 10 MB keeps 323 of 390 (83% of its passes win),
+the projection 351 (88%), the loss over 5 to 10 MB only 348 (88%). So the projection still beats the score, by
+less than the first 17 runs said, and no better than the plain loss over the last half of the rung. Three times it
+has also named a size that did not come (-0.033, -0.073, and the stack against the plain nets). Use it to order
+runs, not to promise a gap; a run that passes either the projection or the 5 to 10 MB loss goes up.
+
 ## The two datasets
 
 They agree, so babylm stays a confirmation. Same config on both, recurrent nets: rank correlation 0.90 to 0.96 at

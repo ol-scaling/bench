@@ -1,0 +1,13 @@
+hidden: 1024
+layers: 2
+fan_in: 32
+fan_below: 32
+read_all: false
+gate_bias: 0.0
+every: 16
+lr: 3e-4
+beta1: 0.9
+beta2: 0.999
+decay: 3000000
+warmup: 0
+clip: 1.0

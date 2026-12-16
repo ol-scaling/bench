@@ -60,4 +60,12 @@ score still improves to 4 layers. Recurrent Trace Units (arXiv 2409.01449) names
 | `l4-1k-f32` | `g4k-f32-lr3e-4` | 2.589 / 2.607 | | 5 MB: 2.523 / 2.539 |
 
 Depth helps where the scores are read from the top only, and more with 4 layers than with 2; reading the scores
-from every layer leaves little of it. Nothing has reached 100 MB yet.
+from every layer leaves little of it.
+
+**At 100 MB (16 Dec 2026).** `l2-1k-f32-top` 2.159, `g1k-f96` 2.205: 0.046 better than one layer at the same FLOPs,
+and better than the plain 4096-unit net (2.174) at a third of its FLOPs.
+
+**What goes wrong at a constant rate.** At lr 3e-4 the deeper stacks slow down or stop: `l4-1k-f32` (scores from
+all layers) diverged at 29.9 MB, `l4-1k-f32-top-lr6e-4` and `l4-1k-f64-top` stood still from about 10 and 22 MB,
+and `l4-1k-f32-top`, 0.17 ahead of the plain 8192-unit net at 3 MB, is passed by it at 50 MB. `rnn-eprop-stack-decay`
+is the same net with a rate that falls as it reads.

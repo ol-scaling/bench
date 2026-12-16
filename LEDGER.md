@@ -104,6 +104,13 @@ is 0.011 at 100 MB. More read speeds the start and buys little at the end. The w
 - Size at 9 MB against `l4-1k-f32-top` (2.285): `l8-2k-f32-top` 2.224, `l4-4k-f32-top` 2.263, `l2-2k-f32-top` 2.394.
   Depth does more than width.
 
+16 Dec, 01:15. Rung 2: `l2-1k-f32-top` ends 100 MB at 2.159, its control `g1k-f96` at 2.205: win by 0.046, and
+0.015 under `sparse4k` (2.174) at a third of its FLOPs. Rung 3 queued (babylm, with `g1k-f96` there).
+Constant lr 3e-4 stalls the deeper stacks: `l4-1k-f64-top` stood at 2.208, 2.209 from 22 to 32 MB (stopped: lose);
+`l4-1k-f32-top` slows (2.181 at 32 MB, 2.147 at 50) and `sparse8k` passes it at 50 MB (2.137), though it stays
+0.086 ahead of `sparse4k`. `l8-1k-f32-top` is level with 4 layers at 22 MB. More controls at 100 MB: `g1k-f256`
+2.249 (worse than fan-in 32), `g4k-f32-lr3e-4` 2.190. The plain 4096-unit net ends 1 GB at 1.827.
+
 The rule was checked against Zucchet et al.'s paper and code on 15 Dec (see the idea's note): the error passed down
 is theirs; their layers also have a skip connection and a layer norm, ours not yet.
 
@@ -121,6 +128,12 @@ at 4 MB `g1k-f96` is 2.538 against 2.633 for `g1k-f32`, so what a unit reads mat
 | 16 Dec | `l1-1k-f256-lr3e-4-d3m`: one gated layer, same schedule | `g1k-f256` | control | | queued | to 100 MB |
 
 Here rung 1 is not a gate: the question is the score at 100 MB, so all run on unless one diverges.
+
+16 Dec, 01:15, first numbers (gap to the same net at constant lr 3e-4): `l4-1k-lr3e-4-d3m` level to 6 MB, as it
+should be while the rate has hardly fallen; `l4-1k-lr6e-4-d1m` 0.038 ahead at 6 MB and not stalled, where constant
+6e-4 stalled. One gated layer, `l1-1k-f256-lr3e-4-d3m` against `g1k-f256`: -0.021, -0.048, -0.074 at 3, 6, 13 MB.
+So the falling rate helps one layer too, and every comparison made so far at one constant rate carries the rate in
+it. Queued under the same schedule (d3m): 1, 2, 4 and 8 layers of 1024, 4 of 2048, and one layer of 2048 and 4096.
 
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
