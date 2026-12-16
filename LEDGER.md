@@ -208,6 +208,11 @@ behind fan-in 32 at constant rate), `l6-1k-f32-top` (stalled at 2.165). Started:
 (rung 4); `l1-1k-f256-lr3e-4-d3m` and its control `g1k-f256` on babylm; fan-in 64 on 8 layers and on 2048
 units, fan-in 128, 12 layers, fan_below 64; second seeds of five decay runs.
 
+16 Dec, 11:50. New submission `rnn-eprop-stack-sf`: the stack under Schedule-Free AdamW, scored at y. Its step
+agrees with the authors' optimizer to 4e-16 and with the parent to the bit at beta1 0; the gate passes on CPU
+and GPU. Rung 1 queued, 4 layers of 1024: lr 3e-4, 6e-4, 1e-3 at beta1 0.9, and 6e-4 at beta1 0.95, warmup
+1000 changes. Controls: `l4-1k-lr6e-4-d1m` (2.239 at 10 MB, 2.023 at 100 MB), constant 3e-4 (2.275, 2.120).
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |

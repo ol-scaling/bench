@@ -53,6 +53,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |
+| Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | open | queued 16 Dec |
 
 ## Open: other ways to learn a recurrent net online
 
