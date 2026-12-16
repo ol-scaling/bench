@@ -100,6 +100,18 @@ is theirs; their layers also have a skip connection and a layer norm, ours not y
 Beside it, the fan-in of one gated layer of 1024 units at lr 3e-4 (`g1k-f32`, `-f64`, `-f96`, `-f128`, `-f256`):
 at 4 MB `g1k-f96` is 2.538 against 2.633 for `g1k-f32`, so what a unit reads matters more than was tried so far.
 
+## A falling learning rate (`rnn-eprop-stack-decay`): lr / sqrt(1 + bytes / decay), 4 layers of 1024, top
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 16 Dec | `l4-1k-lr3e-4-d3m` (5e-5 by 100 MB) | `l4-1k-f32-top` at lr 3e-4 and 1e-4 | 1 | | queued | to 100 MB |
+| 16 Dec | `l4-1k-lr6e-4-d1m` (6e-5 by 100 MB) | the same | 1 | | queued | to 100 MB |
+| 16 Dec | `l4-1k-lr3e-4-d10m` (9e-5 by 100 MB) | the same | 1 | | queued | to 100 MB |
+| 16 Dec | `l4-1k-lr1e-3-d300k` (5.5e-5 by 100 MB) | the same | 1 | | queued | to 100 MB |
+| 16 Dec | `l1-1k-f256-lr3e-4-d3m`: one gated layer, same schedule | `g1k-f256` | control | | queued | to 100 MB |
+
+Here rung 1 is not a gate: the question is the score at 100 MB, so all run on unless one diverges.
+
 ## Token net (`rnn-eprop-vocab-fast`), 4096 units unless said
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
