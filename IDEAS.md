@@ -15,8 +15,7 @@
 6. If you want to execuate an idea, make sure you have enough research around that -- prior works, papers, code. Make sure you are not executing from memory if it is an established method.
 7. Commit and push both the submission and the github page once an idea is verified.
 8. Check once in a while to see if there's room for infra improvement.
-9. If a change is shown promising, try to upgrade all future experiments as well. The tokenizer is a must.
-
+9. If a change is shown promising, try to upgrade all future experiments as well.
 
 
 ## Scale things up
