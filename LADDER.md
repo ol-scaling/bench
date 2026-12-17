@@ -47,6 +47,10 @@ less than the first 17 runs said, and no better than the plain loss over the las
 has also named a size that did not come (-0.033, -0.073, and the stack against the plain nets). Use it to order
 runs, not to promise a gap; a run that passes either the projection or the 5 to 10 MB loss goes up.
 
+Redone 16 Dec, evening, with 49 runs (2352 pairs, 1144 wins): the score at 10 MB keeps 993 (87% of its passes
+win), the projection 1004 (87%), the loss over 5 to 10 MB 1035 (90%). The loss over 5 to 10 MB is now the best
+single rule; the projection is kept as the second way up.
+
 ## The two datasets
 
 They agree, so babylm stays a confirmation. Same config on both, recurrent nets: rank correlation 0.90 to 0.96 at
@@ -68,6 +72,10 @@ each loss by under 0.01 and between two widths.
 | 8192 units, 31.1 M FLOPs | `rnn-eprop` `sparse8k` | 2.618 | 2.382 | 2.068 |
 | 4096 units, on tokens, 7.3 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-lr1e-4` | 2.577 | 2.394 | 2.099 |
 | the same, 512 kept rows, 10.8 M FLOPs | `rnn-eprop-vocab-fast` `v4k-4k-k512-lr1e-4` | 2.542 | 2.350 | 2.059 |
+| 4 layers of 1024, 5.7 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-lr6e-4-d1m` | 2.384 | 2.239 | 2.023 |
+| 6 layers of 1024, 7.8 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-lr6e-4-d1m` | 2.358 | 2.209 | 1.991 |
+| 4 layers reading 64 and 64, 9.3 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f64-lr3e-4-d1m` | 2.347 | 2.168 | 1.964 |
+| 8 layers of 1024, 9.9 M FLOPs | `rnn-eprop-stack-decay` `l8-1k-lr3e-4-d3m` | 2.457 | 2.215 | 1.964 |
 
 ## The threshold
 

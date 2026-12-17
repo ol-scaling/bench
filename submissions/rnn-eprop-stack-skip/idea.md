@@ -34,4 +34,17 @@ The sum and the norm cost about 12 operations a unit a layer, under 1% of the ne
 the four settings of the two switches. With both off the scores over 2000 bytes are the parent's to the bit.
 `harness.check` passes on CPU and GPU.
 
-**Outcome.** Not yet.
+**Outcome.** At 10 MB of enwik9 (16 Dec, seed 0; the loss over 5 to 10 MB alone in the last column):
+
+| Config | FLOPs | 3.16 MB | 10 MB | 5 to 10 MB | Its control | Verdict |
+|---|---|---|---|---|---|---|
+| `l12-1k-skip-norm` | 14.3 M | 2.350 | 2.163 | 2.056 | 2.949 at 3.16 MB | 12 layers now train |
+| `l8-1k-skip-norm` | 10.0 M | 2.375 | 2.187 | 2.078 | 2.457, 2.215, 2.082 | a faster start, then level |
+| `l8-1k-skip` | 10.0 M | 2.460 | 2.242 | 2.115 | 2.457, 2.215, 2.082 | lose, stopped |
+| `l4-1k-skip-norm` | 5.8 M | 2.470 | 2.275 | 2.160 | 2.384, 2.239, 2.154 | behind, closing |
+
+The first half of the hypothesis holds: with the sum and the norm 12 layers train, and they are ahead of 8
+(2.056 against 2.078 over 5 to 10 MB). The sum alone does nothing; it is the norm that helps. At 8 layers the
+gain is at the start (0.082 at 3.16 MB) and is gone by 10 MB. But depth is not the best use of the FLOPs here:
+6 plain layers that each read 64 units of their own layer and 64 below (`rnn-eprop-stack-decay`
+`l6-1k-f64-lr3e-4-d1m`, 13.5 M) are at 2.118 at 10 MB, 0.045 ahead of the 12 layers. Not yet known: 100 MB.

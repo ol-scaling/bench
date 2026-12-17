@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 21:30. Rung 2: `l8-1k-lr6e-4-d1m` (9.9 M FLOPs) 1.989 at 100 MB, against 1.964 for the same 8 layers on
+lr 3e-4 d3m: lose; its second seed stopped at 35 MB (2.101 at 32 MB, seed 0 2.103). Eight layers want the slower
+schedule, four did not care. Second seed of `l8-1k-lr3e-4-d3m` at 32 MB: 2.075 (seed 0: 2.073).
+Rung 1, `rnn-eprop-stack-skip`, seed 0, at 3.16 and 10 MB, then the loss over 5 to 10 MB alone:
+
+| Experiment | FLOPs | 3.16 MB | 10 MB | 5 to 10 MB | Control | Its numbers | Verdict |
+|---|---|---|---|---|---|---|---|
+| `l12-1k-skip-norm` | 14.3 M | 2.350 | 2.163 | 2.056 | `l8-1k-lr3e-4-d3m`, 9.9 M | 2.457, 2.215, 2.082 | ahead, at 1.4 times the FLOPs |
+| the same | | | | | `l6-1k-f64-lr3e-4-d1m`, 13.5 M | 2.319, 2.118, 2.006 | 0.045 behind at matched FLOPs |
+| `l8-1k-skip-norm` | 10.0 M | 2.375 | 2.187 | 2.078 | `l8-1k-lr3e-4-d3m` | as above | level (0.004 over 5 to 10 MB) |
+| `l4-1k-skip-norm` | 5.8 M | 2.470 | 2.275 | 2.160 | `l4-1k-lr6e-4-d1m`, 5.7 M | 2.384, 2.239, 2.154 | behind, closing: projection passes |
+| `l8-1k-skip` | 10.0 M | 2.460 | 2.242 | 2.115 | `l8-1k-lr3e-4-d3m` | as above | lose (stopped 20:30) |
+
+So the skip and the norm let 12 layers train (plain, 12 layers stood at 2.949 at 3.16 MB), and 12 beat 8; but
+at the same FLOPs 6 layers reading 64 and 64 are well ahead. The three skip-norm runs go on to 30 MB.
+Reading from below, 4 layers at 3.16 MB: 32 own and 128 below (11.0 M) 2.282, against 2.347 for 64 and 64
+(9.3 M) and 2.384 for 32 and 64 (7.5 M); 16 and 64 (6.6 M) 2.430. Queued: `l4-1k-f32-fb256-lr3e-4-d1m`,
+`l8-1k-f32-fb128-lr3e-4-d3m`. Babylm, `l4-1k-f64-lr3e-4-d1m` at 50 MB: 1.322 (32 and 32: 1.368 there).
+`local/ladder_rules.py` redone with 49 runs (2352 pairs, 1144 wins): the score at 10 MB keeps 993 (87% of its
+passes win), the projection 1004 (87%), the loss over 5 to 10 MB 1035 (90%).
+
 16 Dec, 20:30. Rung 2: `l8-1k-lr3e-4-d3m` (32 and 32, 9.9 M FLOPs) 1.964 at 100 MB, against 2.025 for 4 layers
 on the same schedule: win, and level with 4 layers reading 64 and 64 (1.964, 9.3 M). Rung 1,
 `rnn-eprop-stack-skip`, at 3.16 and 10 MB against the plain 8 layers (2.457, 2.215): `l8-1k-skip-norm` 2.375,
