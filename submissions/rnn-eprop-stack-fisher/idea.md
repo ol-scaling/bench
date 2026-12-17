@@ -80,6 +80,9 @@ Enwik9, seed 0, 17 Dec. All four lose at rung 1; stopped at or before 11 MB.
   behind from there, by 0.039 at 3.16 MB and 0.063 at 10 MB, at 1.37 times the FLOPs. Half the rate starts far
   behind and closes (0.138, then 0.097), projected still behind; three times the rate diverges.
 - So the diagonal natural gradient is behind AdamW here, as the short-stream papers found for the diagonal
-  filters. What is not separated: the drawn label from the missing root (`l4-1k-f64-nr-d1e-8-lr2e-7`, no root on
-  the gradient of the byte that came, at the parent's cost, is queued for that), and whether a rate that falls
-  more slowly would hold the early lead. Not tried: the quasi-diagonal form, a low-rank part, a Kalman readout.
+  filters.
+- The two dials apart: `l4-1k-f64-nr-d1e-8-lr2e-7`, no root on the gradient of the byte that came (9.3 M), gives
+  2.616, 2.374, 2.210 at 1, 3.16 and 10 MB: behind the parent by 0.042 at 10 MB, and ahead of the same setting
+  with the drawn byte (2.231) at less cost. So the drawn label buys nothing here beyond the first megabyte; the
+  loss comes from taking the root off.
+- Not tried: a rate that falls more slowly, the quasi-diagonal form, a low-rank part, a Kalman readout.

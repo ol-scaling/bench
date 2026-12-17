@@ -51,6 +51,10 @@ Redone 16 Dec, evening, with 49 runs (2352 pairs, 1144 wins): the score at 10 MB
 win), the projection 1004 (87%), the loss over 5 to 10 MB 1035 (90%). The loss over 5 to 10 MB is now the best
 single rule; the projection is kept as the second way up.
 
+Redone 17 Dec with 54 runs (2862 pairs, 1399 wins): the score at 10 MB keeps 1237 (89% of its passes win), the
+projection 1247 (88%), the loss over 5 to 10 MB 1279 (92%). The same order. A miss of all three on 17 Dec: 4
+layers with skip and norm, 0.036 behind at 10 MB and projected level, won at 100 MB by 0.018.
+
 ## The two datasets
 
 They agree, so babylm stays a confirmation. Same config on both, recurrent nets: rank correlation 0.90 to 0.96 at
@@ -76,6 +80,11 @@ each loss by under 0.01 and between two widths.
 | 6 layers of 1024, 7.8 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-lr6e-4-d1m` | 2.358 | 2.209 | 1.991 |
 | 4 layers reading 64 and 64, 9.3 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f64-lr3e-4-d1m` | 2.347 | 2.168 | 1.964 |
 | 8 layers of 1024, 9.9 M FLOPs | `rnn-eprop-stack-decay` `l8-1k-lr3e-4-d3m` | 2.457 | 2.215 | 1.964 |
+| 4 layers, skip and norm, 5.8 M FLOPs | `rnn-eprop-stack-skip` `l4-1k-skip-norm` | 2.470 | 2.275 | 2.005 |
+| 4 layers reading 16 and 64, 6.6 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f16-fb64-lr3e-4-d1m` | 2.430 | 2.229 | 1.999 |
+| 4 layers reading 32 and 64, 7.5 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb64-lr3e-4-d1m` | | | 1.983 |
+| 4 layers reading 32 and 128, 11.0 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb128-lr3e-4-d1m` | 2.282 | 2.104 | 1.902 |
+| 6 layers reading 64 and 64, 13.5 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-f64-lr3e-4-d1m` | 2.319 | 2.118 | 1.910 |
 
 ## The threshold
 

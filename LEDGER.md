@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 09:30. Research tick. Enwik9, seed 0. Rung 2: `l4-1k-f32-fb128-lr3e-4-d1m` (11.0 M) ends 100 MB at
+1.902, against 1.964 for 64 and 64 (9.3 M): win by 0.062, queued on babylm (rung 3). It also beats 6 layers of
+64 and 64 (13.5 M, 1.910) at fewer FLOPs, so the 6 layers get no babylm run: reads from below pay more than
+depth. Rung 1, at 3.16 and 10 MB: `rnn-eprop-stack-skip` `l4-1k-f64-skip-norm` (9.4 M) 2.326, 2.152, against
+2.347, 2.168 plain (9.3 M): ahead by 0.021 then 0.016, projected 0.006 ahead: passes, runs on.
+`rnn-eprop-stack-fisher` `l4-1k-f64-nr-d1e-8-lr2e-7` (no root, the byte that came, 9.3 M) 2.374, 2.210, against
+2.347, 2.168: behind by 0.027 then 0.042: lose, stopped at 11 MB. With the drawn byte it was 2.386, 2.231 at 12.7
+M, so the drawn label adds cost and nothing else; the loss is the missing root. Second seed of 256 below: 2.181,
+2.017 (seed 0: 2.179, 2.015). Running: 256 below 1.869 at 50 MB, 6 layers reading 128 below 1.883 there
+(behind by 0.014 at 16.7 M against 18.1 M); 512 below 1.928 at 18 MB; skip and norm on 256 below 2.175 at
+3.16 MB (plain 2.179); `l8-1k-skip-norm` 1.977 at 71 MB (plain 1.996). Babylm at 50 MB: `l4-2k-lr3e-4-d3m`
+1.341. `local/ladder_rules.py` redone with 54 runs: see LADDER.md.
+The step: width against reads at matched FLOPs, the comparison the 4096-unit run lacked (it read 32 and 32).
+New configs `l4-2k-f32-fb128-lr3e-4-d1m` and `l4-2k-f32-fb256-lr3e-4-d1m`: 2048 units with the reads that won at
+1024. Controls: `l4-1k-f32-fb256` (18.1 M) and `l4-1k-f32-fb512` (32.3 M).
+
 17 Dec, 08:30. Enwik9. Rung 2: second seed of `l8-1k-lr3e-4-d3m` (9.9 M) ends 100 MB at 1.966 (seed 0: 1.964):
 the seeds agree. At 3.16 MB, seed 0: skip and norm on 64 and 64 2.326 (plain 2.347); on 256 below 2.175 (plain
 2.179; its second seed 2.181); `rnn-eprop-stack-fisher` no root on the byte that came 2.374 (drawn: 2.386;
