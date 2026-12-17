@@ -71,7 +71,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |
 | Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.14 to 0.33 behind at 10 MB |
-| The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | open | running since 16 Dec |
+| The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | behind | 0.10 behind the stack at 10 MB |
+| A skip round each layer and a norm after it | `rnn-eprop-stack-skip` | open | queued 16 Dec, for 12 layers |
 
 ## Open: other ways to learn a recurrent net online
 

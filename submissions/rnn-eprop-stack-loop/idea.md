@@ -61,3 +61,8 @@ Putting the byte in does nothing, tied or untied: a turn here already reads the 
 byte. Both `inject` arms stopped, and `l8-1k-tie-inject` (2.601 at 3.16 MB). Still running: `l4-1k-tie` to
 100 MB, `l4-1k-tie-lr3e-4` (the tied weights get the sum of three turns' gradients, so a lower rate may suit
 them), `l8-1k-tie`.
+
+Later: `l4-1k-tie-lr3e-4` 2.380 at 10 MB, behind the tied net at 6e-4 (2.339); `l8-1k-tie` 2.402 at 10 MB,
+behind 8 untied layers (2.215) and behind 3 tied turns: more turns of the same weights do worse. Both stopped.
+`l4-1k-tie` at 40 MB: 2.183, the stack 2.099. The hypothesis from the literature holds: between two layers and
+the stack, and so of no use where FLOPs are what is counted.

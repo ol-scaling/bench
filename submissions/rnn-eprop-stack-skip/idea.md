@@ -1,0 +1,37 @@
+# rnn-eprop-stack-skip
+
+**Parent:** `rnn-eprop-stack-decay`. The same net, rule and falling rate; with `skip` and `norm` off it is the
+parent to the bit.
+
+**Idea.** Under the falling rate depth pays up to 8 layers (2.215 at 10 MB against 2.261 for 4, on the same
+schedule) and then stops: 12 layers are at 2.949 at 3.16 MB where 8 are at 2.457. Each layer reads only 32 units
+of the one below, through a tanh and a gate, so what the top layer sees of the byte has been through every
+layer under it, and the error it sends down has been through every layer too. The usual cure is a path round
+each layer. Here a layer hands up, in place of its state h,
+
+    y = norm(h + y of the layer below)
+
+which is the wiring of Zucchet et al.'s layers (arXiv 2305.15947; read in their code, `online_lru/layers.py`:
+`inputs + layer(inputs)`, then a layer norm, the norm after the sum by default). Ours has no learned gain in the
+norm and no extra nonlinearity after the layer. A layer keeps its own h through time and its traces are of h; y
+is made anew at each byte and the error goes down through it at the current byte, exactly.
+
+**Hypothesis.** With the path round each layer, 12 layers train and beat 8; at 8 layers it is no worse than the
+parent. The norm is tested apart from the sum: without it y grows with depth (it is a sum of states).
+
+**Control.** `rnn-eprop-stack-decay` at the same layers, units, fan-ins (32 and 32) and schedule. Enwik9:
+
+| Config | Control | Control at 3.16 MB | at 10 MB |
+|---|---|---|---|
+| `l12-1k-skip-norm` | `l12-1k-lr3e-4-d3m` | 2.949 | stopped at 7.9 MB, 2.58 |
+| `l8-1k-skip-norm` | `l8-1k-lr3e-4-d3m` | 2.457 | 2.215 |
+| `l8-1k-skip` | `l8-1k-lr3e-4-d3m` | 2.457 | 2.215 |
+| `l4-1k-skip-norm` | `l4-1k-lr6e-4-d1m` | 2.384 | 2.239 |
+
+The sum and the norm cost about 12 operations a unit a layer, under 1% of the net's FLOPs.
+
+**Checked.** One byte's gradient in every weight, from a random state, agrees with autograd to 4e-16 for each of
+the four settings of the two switches. With both off the scores over 2000 bytes are the parent's to the bit.
+`harness.check` passes on CPU and GPU.
+
+**Outcome.** Not yet.

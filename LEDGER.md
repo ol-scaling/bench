@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 17:40. Rung 1, enwik9, against `l4-1k-lr6e-4-d1m` (32 and 32: 2.384 at 3.16 MB, 2.239 at 10 MB) unless
+said. `l4-1k-f32-fb64-lr3e-4-d1m`: 2.384, 2.195: win (-0.044, and 64 and 64 is 2.168). `l4-1k-f64-fb32`: 2.441,
+2.249: level, the gap closing; kept. `l6-1k-f64-lr3e-4-d1m` (64 and 64): 2.319, 2.118, against 2.168 for 4
+layers of the same: win, the best 10 MB score. `rnn-eprop-stack-loop` `l8-1k-tie`: 2.615, 2.402, against 2.215
+for 8 untied layers and 2.339 for 3 tied turns: lose, stopped; more turns of the same weights do worse, not
+better. `l4-1k-tie` at 40 MB 2.183, the stack 2.099.
+
+New submission `rnn-eprop-stack-skip`: a layer hands up norm(h + what the layer below handed up), as in Zucchet
+et al.'s layers (read in their code). Gradients agree with autograd to 4e-16 in all four settings of the two
+switches; both off, the parent to the bit; the gate passes on CPU and GPU. Rung 1 queued: `l12-1k-skip-norm`
+(12 plain layers did not get going: 2.949 at 3.16 MB), `l8-1k-skip-norm`, `l8-1k-skip`, `l4-1k-skip-norm`;
+controls are the plain stacks on the same schedules. Also queued: fan_below 128 with fan-in 32, and fan-in 16
+with fan_below 64 (if the read from below is what pays, the read of its own layer can shrink).
+
 16 Dec, 16:30. Rung 3, babylm at 100 MB: `l4-1k-lr6e-4-d1m` **1.355**, against 1.436 for one layer at the same
 FLOPs and schedule (`l1-1k-f256-lr3e-4-d3m`), 1.436 for two layers at constant rate, 1.487 for `sparse4k`
 (lr 1e-4, 11.6 M FLOPs): the stack under the falling rate is confirmed, by 0.081. Which fan-in pays, at 3.16 and
