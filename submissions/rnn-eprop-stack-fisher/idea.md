@@ -62,4 +62,24 @@ runs, and one saved and reloaded: the same to the bit. `python -m harness.check`
 
 ## Outcome
 
-Pending.
+Enwik9, seed 0, 17 Dec. All four lose at rung 1; stopped at or before 11 MB.
+
+| Config | FLOPs | 1 MB | 3.16 MB | 10 MB | Behind the same net at 10 MB |
+|---|---|---|---|---|---|
+| the parent, `l4-1k-f64-lr3e-4-d1m` | 9.3 M | 2.572 | 2.347 | 2.168 | |
+| the parent reading 128 below | 11.0 M | 2.513 | 2.282 | 2.104 | |
+| `l4-1k-f64-s` (the root kept) | 12.7 M | diverged at 200 kB | | | |
+| `l4-1k-f64-s-nr-d1e-8-lr2e-7` | 12.7 M | 2.551 | 2.386 | 2.231 | 0.063 |
+| `l4-1k-f64-s-nr-d1e-8-lr1e-7` | 12.7 M | 2.759 | 2.485 | 2.265 | 0.097 |
+| `l4-1k-f64-s-nr-d1e-7-lr2e-7` | 12.7 M | 2.994 | 2.600 | 2.393 at 7 MB | |
+
+- The model's Fisher under AdamW's root does not survive: after a stretch the model was sure of (2.03 bits a
+  byte over 112 to 158 kB) the loss went to 12.7. A likely cause, not checked: there the drawn byte is the likely
+  one, the second moment goes to nothing, and the next surprising byte is divided by it.
+- Without the root the best setting is ahead of the parent for the first megabyte (2.551 against 2.572) and
+  behind from there, by 0.039 at 3.16 MB and 0.063 at 10 MB, at 1.37 times the FLOPs. Half the rate starts far
+  behind and closes (0.138, then 0.097), projected still behind; three times the rate diverges.
+- So the diagonal natural gradient is behind AdamW here, as the short-stream papers found for the diagonal
+  filters. What is not separated: the drawn label from the missing root (`l4-1k-f64-nr-d1e-8-lr2e-7`, no root on
+  the gradient of the byte that came, at the parent's cost, is queued for that), and whether a rate that falls
+  more slowly would hold the early lead. Not tried: the quasi-diagonal form, a low-rank part, a Kalman readout.

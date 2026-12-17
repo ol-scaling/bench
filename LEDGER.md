@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 07:30. Enwik9, seed 0. Rung 2, at 100 MB: `l4-1k-f16-fb64-lr3e-4-d1m` (16 own, 64 below, 6.6 M) 1.999,
+against 2.023 for 32 and 32 (5.7 M) and 1.983 for 32 and 64 (7.5 M): win over 32 and 32 by 0.024, on the line
+between the two, no babylm run of its own. `l6-1k-f64-lr3e-4-d1m` (13.5 M) 1.910, against 1.964 for 4 layers of
+the same reads (9.3 M): ahead by 0.054, but 4 layers reading 128 below (11.0 M) are at 1.912 at 89 MB: not
+promoted until that run ends.
+Rung 1, `rnn-eprop-stack-fisher` (12.7 M), at 3.16 and 10 MB, against the parent on the same net (9.3 M: 2.347,
+2.168) and 128 below (11.0 M: 2.282, 2.104): no root, `damp` 1e-8, lr 2e-7 2.386, 2.231, behind by 0.039 then
+0.063; lr 1e-7 2.485, 2.265, behind by 0.138 then 0.097, projected 0.015 behind; `damp` 1e-7, lr 2e-7 2.600 at
+3.16 MB, behind by 0.253. All lose, stopped at 11, 11 and 7 MB. With the divergence under the root, the
+submission is behind at every setting tried.
+Queued: `rnn-eprop-stack-skip` `l4-1k-f32-fb256-skip-norm` and `l4-1k-f64-skip-norm` (skip and norm, which won at
+100 MB on 32 and 32, on the wider reads; controls the plain runs of the same reads, 18.1 M and 9.3 M); a second
+seed of `l4-1k-skip-norm`; `rnn-eprop-stack-fisher` `l4-1k-f64-nr-d1e-8-lr2e-7` (no root, the byte that came:
+which of the two dials costs). Second seed of `l4-1k-f32-fb256-lr3e-4-d1m` started.
+
 17 Dec, 06:30. Enwik9, seed 0. Rung 2: `rnn-eprop-stack-skip` `l4-1k-skip-norm` (5.8 M) ends 100 MB at 2.005,
 against 2.023 for the plain 4 layers (`l4-1k-lr6e-4-d1m`, 5.7 M): win by 0.018; it was 0.036 behind at 10 MB and
 its projection then said level. Queued on babylm (rung 3). Rung 1: `l4-1k-f32-fb512-lr3e-4-d1m` (32.3 M) 2.129,
