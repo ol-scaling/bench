@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 14:30. Seed 0. Rung 2, enwik9 at 100 MB: `rnn-eprop-stack-skip` `l8-1k-skip-norm` (10.0 M) 1.948, against
+1.964 and 1.966 for the two seeds of the plain 8 layers (9.9 M): win by 0.016, queued on babylm (rung 3).
+Rung 3, babylm at 100 MB: `l4-2k-lr3e-4-d3m` (2048 units, 11.5 M) 1.326, against 1.355 for 1024 units reading 32
+and 32 (5.7 M) and 1.315 for 64 and 64 (9.3 M): as on enwik9 (1.973 against 2.023 and 1.964), width is behind
+wider reads at fewer FLOPs.
+Rung 1, `rnn-eprop-stack-vocab`, enwik9, at 3.16 and 10 MB: `v4k-l4-1k-f64-lr3e-4` (7.1 M) 2.510, 2.289, against
+the byte stack's 2.347, 2.168 on the same reads (9.3 M): behind by 0.163 then 0.121, projected 0.037 behind;
+against the byte stack at its own cost (32 and 64, 7.5 M: 2.384, 2.195) behind by 0.126 then 0.094, projected
+0.030 behind: lose, stopped at 18 MB. `v4k-l4-1k-f32-fb128-lr3e-4` (7.8 M) 2.440, 2.231: 0.058 under the last at
+10 MB, so wider reads pay under tokens as under bytes, and behind the bytes all the same: stopped at 14 MB.
+`-lr1e-4` 2.800 at 3.16 MB: lose, stopped. `-lr6e-4` 2.404 at 3.16 MB, 0.106 under lr 3e-4 and 0.020 behind the
+byte stack of its cost: the rate decides again, runs on. Queued on that: `v4k-l4-1k-f64-lr1e-3` and
+`v4k-l4-1k-f32-fb128-lr6e-4`. Beside these the token net of one layer (`rnn-eprop-vocab-fast`, 10.8 M) has
+2.542, 2.350: the stack is ahead of it on tokens by 0.06 at two thirds of the FLOPs.
+
 17 Dec, 13:40. Enwik9, seed 0. `rnn-eprop-stack-skip` `l4-1k-f32-fb256-skip-norm` (18.2 M) at 32 MB, the point
 set for it: 1.916, against 1.910 plain (18.1 M); behind by 0.006 at 10, 20 and 32 MB alike, not closing: lose,
 stopped. So skip and norm help the narrow reads (32 and 32: ahead by 0.018 at 100 MB; 64 and 64: 1.988 against
