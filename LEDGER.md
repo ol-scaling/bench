@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 05:45. Research tick. Rung 1, enwik9, seed 0, at 3.16 and 10 MB: `l4-1k-f16-fb256-lr3e-4-d1m` (16 own,
+256 below, 17.2 M) 2.199, 2.027, against 2.179, 2.015 for 32 own (18.1 M): behind by 0.020 then 0.012, projected
+0.004 ahead: level, stopped at 10 MB. So the own reads can go from 32 to 16 for 5% of the FLOPs and about 0.01.
+Second seeds at 10 MB: `l4-1k-f32-fb128-lr3e-4-d1m` 2.099 (seed 0: 2.104), `l6-1k-f64-lr3e-4-d1m` 2.119 (2.118):
+they agree, stopped at 18 and 14 MB to make room. Running: 512 below (32.3 M) 2.129 at 3.16 MB (256 below:
+2.179); 6 layers reading 128 below 1.923 at 32 MB (4 layers reading 256: 1.910, the gap 0.031, 0.017, 0.014,
+0.013 from 3.16 MB on); babylm at 20 MB: `l8-1k-lr3e-4-d3m` 1.485, `l4-2k-lr3e-4-d3m` 1.471.
+New submission `rnn-eprop-stack-fisher` (the Kalman / natural-gradient step of the research order, as a
+diagonal): the parent `rnn-eprop-stack-decay` with AdamW's second moment made of the gradient for a byte drawn
+from the model's own prediction (`sampled`, a second pass down the layers: 12.7 M FLOPs against 9.3 M), and
+with the root taken off the divisor (`root: false`, a damping `damp` in its place). Read first: no paper tests
+a Kalman or natural-gradient step against Adam on a recurrent net over a long stream; on short streams the true
+Fisher beats the empirical one and the diagonal is the weakest of the family. Checked: both dials off is the
+parent to the bit; with the drawn bytes replaced by the ones that came, also to the bit; the draws follow the
+model's chances; a reloaded run goes on the same; gate ok on CPU and GPU. Over the first 40 kB: parent 4.020;
+`sampled` with the root 4.292; no root at `damp` 1e-8, lr 6e-8 4.827, 2e-7 3.934, 6e-7 diverges (15.2). Queued
+at the head: `l4-1k-f64-s`, `-s-nr-d1e-8-lr2e-7`, `-s-nr-d1e-8-lr1e-7`, `-s-nr-d1e-7-lr2e-7`. Controls: 64 and 64
+(9.3 M) 2.347, 2.168; 128 below (11.0 M) 2.282, 2.104; 6 layers (13.5 M) 2.319, 2.118.
+
 17 Dec, 03:30. Rung 1, `rnn-eprop-stack-trace`, enwik9, seed 0, 9.3 M, at 3.16 and 10 MB, against the control
 `l4-1k-f64-lr3e-4-d1m` (2.347, 2.168): `keep` 0.9 2.353, 2.178, behind by 0.006 then 0.010; 0.5 2.366, 2.206,
 behind by 0.019 then 0.038; 0 2.378, 2.228, behind by 0.031 then 0.060; 0 at lr 6e-4 2.391, 2.307, behind by

@@ -1,0 +1,65 @@
+# rnn-eprop-stack-fisher
+
+**Parent:** `rnn-eprop-stack-decay`. The same net, rule and falling rate; with both dials off it is the parent to
+the bit.
+
+**Idea.** The Kalman / natural-gradient step of the research order, in its cheapest form: a diagonal one. AdamW
+divides each weight's gradient by the root of a running mean of that gradient squared, with the byte that came.
+The extended Kalman filter and natural gradient divide by the Fisher: the same mean, but with the next byte drawn
+from the model's own prediction, and with no root. Two dials:
+
+- `sampled`: for each byte held a byte is drawn from the scores the model gave, the gradient of its loss is made
+  by a second pass down the layers (the traces are shared), and the second moment is made of that gradient.
+- `root: false`: the step is `lr * m / (v + damp)` in place of `lr * m / (sqrt(v) + eps)`. With lr falling this
+  is a diagonal Kalman filter with fading memory; `damp` is the prior's precision.
+
+**What is known** (read 17 Dec 2026; the papers' text, by an agent, not their code):
+
+- Ollivier, "Online natural gradient as a Kalman filter" (arXiv 1703.00209): the extended Kalman filter on the
+  weights is natural gradient with step 1/t, exactly; a constant step is a filter with fading memory. This holds
+  for the Fisher with the label drawn from the model, not for the squared gradient of the label that came.
+- Ollivier et al., NoBackTrack (arXiv 1507.07680): an approximate RTRL with a quasi-diagonal Kalman step on
+  characters, online. The Kalman step made it stable; truncated backprop still beat it. No Adam in the comparison.
+- Marceau-Caron and Ollivier (arXiv 1602.08007): the diagonal with one drawn label is close to the exact Fisher;
+  the squared gradient of the label that came is poor at the start. Mini-batches, several epochs, no Adam.
+- Jones, Chang and Murphy, BONG (arXiv 2405.19681), and Chang et al., LO-FI (arXiv 2305.19535): on short streams
+  (thousands of examples, small MLPs) the true Fisher beats the empirical one, and the diagonal filters are the
+  least sample-efficient of the family; a low-rank part helps, at about 100 times AdamW's cost at rank 10.
+- LoKO (arXiv 2410.11551): a diagonal Kalman step at batch size 1 beats AdamW on images and loses on all six
+  language tasks.
+- Nothing found that tests any of these against Adam with a recurrent net on a long stream read once.
+
+So the evidence is mixed, and the diagonal is the weakest member; it is tried first because it is the only one
+within a small multiple of AdamW's cost.
+
+**Hypothesis.** `sampled` with the root kept is level with the parent or a little ahead: late in the stream the
+two second moments agree where the model is calibrated. Without the root the step sizes spread over orders of
+magnitude (the second moment's 10th to 99th percentile spans 1e-10 to 1e-5 on the first 12 kB), so it will be
+decided by `damp`; a win of more than 0.01 at 10 MB at any of the three settings would be a surprise worth a
+proper sweep.
+
+**Control.** The second pass costs: 12.7 M FLOPs a byte against the parent's 9.3 M on the same net. Controls from
+`rnn-eprop-stack-decay`, enwik9, at 3.16 and 10 MB: `l4-1k-f64-lr3e-4-d1m` (the same net, 9.3 M) 2.347, 2.168;
+`l4-1k-f32-fb128-lr3e-4-d1m` (11.0 M) 2.282, 2.104; `l6-1k-f64-lr3e-4-d1m` (13.5 M) 2.319, 2.118. A win has to
+beat the 11.0 M one.
+
+**Configs.** 4 layers of 1024 reading 64 and 64, lr falling with decay 1e6.
+
+- `l4-1k-f64-s`: `sampled`, the root kept, the control's lr 3e-4.
+- `l4-1k-f64-s-nr-d1e-7-lr2e-7`: no root, `damp` 1e-7; lr set so that the largest step a weight can take (where
+  its second moment equals `damp`) is the parent's 3e-4.
+- `l4-1k-f64-s-nr-d1e-8-lr2e-7`: `damp` 1e-8, the largest step about three times the parent's.
+- `l4-1k-f64-s-nr-d1e-8-lr1e-7`: the same at half that rate.
+
+The rates were placed by a look at the first 40 kB of enwik9 (bits a byte over them): the parent 4.020;
+`sampled` with the root 4.292; no root, `damp` 1e-8: lr 6e-8 4.827, lr 2e-7 3.934, lr 6e-7 15.2 (it diverges);
+`damp` 1e-7, lr 2e-7 4.784. So lr 6e-8 was dropped as too slow and lr 6e-7 as unstable; the window is narrow.
+
+**Checks.** Both dials off against the parent over 2000 bytes: the same to the bit. `sampled` with the drawn
+bytes replaced by the bytes that came: the same to the bit, so the second pass gives the parent's gradient for
+the labels it is handed. The draws against the model's chances over 20000 draws: largest difference 0.006. Two
+runs, and one saved and reloaded: the same to the bit. `python -m harness.check` on CPU and GPU.
+
+## Outcome
+
+Pending.
