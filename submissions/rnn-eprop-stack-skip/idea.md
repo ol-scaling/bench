@@ -48,3 +48,9 @@ The first half of the hypothesis holds: with the sum and the norm 12 layers trai
 gain is at the start (0.082 at 3.16 MB) and is gone by 10 MB. But depth is not the best use of the FLOPs here:
 6 plain layers that each read 64 units of their own layer and 64 below (`rnn-eprop-stack-decay`
 `l6-1k-f64-lr3e-4-d1m`, 13.5 M) are at 2.118 at 10 MB, 0.045 ahead of the 12 layers. Not yet known: 100 MB.
+
+At 100 MB (17 Dec, seed 0): `l4-1k-skip-norm` ends at 2.005, against 2.023 for the plain 4 layers
+(`rnn-eprop-stack-decay` `l4-1k-lr6e-4-d1m`, 5.7 M): ahead by 0.018, after being 0.036 behind at 10 MB and level
+at 32 MB. So "behind, closing" became a win, and the verdict at 10 MB would have dropped it. Its babylm run is
+queued. `l8-1k-skip-norm` is at 2.005 at 50 MB (plain 8 layers, seed 1: 2.023). `l12-1k-skip-norm` was stopped
+at 22 MB, 0.041 behind 6 plain layers reading 64 and 64 at about the same FLOPs.

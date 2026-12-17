@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 06:30. Enwik9, seed 0. Rung 2: `rnn-eprop-stack-skip` `l4-1k-skip-norm` (5.8 M) ends 100 MB at 2.005,
+against 2.023 for the plain 4 layers (`l4-1k-lr6e-4-d1m`, 5.7 M): win by 0.018; it was 0.036 behind at 10 MB and
+its projection then said level. Queued on babylm (rung 3). Rung 1: `l4-1k-f32-fb512-lr3e-4-d1m` (32.3 M) 2.129,
+1.978 at 3.16 and 10 MB, against 2.179, 2.015 for 256 below (18.1 M): ahead by 0.050 then 0.037, projected 0.011
+ahead at 1.8 times the FLOPs; no stack at its cost to compare with: runs on. 256 below at 50 MB: 1.869 (128
+below 1.948, 64 and 64 2.012). `rnn-eprop-stack-fisher`, no root, at 1 and 3.16 MB, against 2.572, 2.347 for the
+parent on the same net (9.3 M) and 2.513, 2.282 for 128 below (11.0 M): `damp` 1e-8 lr 2e-7 2.551, 2.386; lr
+1e-7 2.759, 2.485. Ahead at 1 MB, behind by 3.16 MB; verdicts at 10 MB.
+
 17 Dec, 06:00. `rnn-eprop-stack-fisher` `l4-1k-f64-s` (`sampled`, the root kept, lr 3e-4) diverged: 3.28 bits a
 byte over 80 to 112 kB, 2.03 over the next stretch (a repetitive one), then 12.7 over 158 to 224 kB; 6.395 over
 the first 316 kB. Stopped: lose. A likely cause, not checked: where the model is sure, the drawn byte is the

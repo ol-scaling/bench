@@ -78,7 +78,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |
 | Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.14 to 0.33 behind at 10 MB |
 | The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | behind | 0.10 behind the stack at 10 MB |
-| A skip round each layer and a norm after it | `rnn-eprop-stack-skip` | mixed | 12 layers train; level at 8 |
+| A skip round each layer and a norm after it | `rnn-eprop-stack-skip` | works | 4 layers at 100 MB: 2.005, plain 2.023 |
 | Units on a ring, part of each unit's reads its neighbours | `rnn-eprop-stack-wire` | behind | level to half local, worse beyond |
 | A dial on how much past a weight's trace keeps | `rnn-eprop-stack-trace` | behind | no trace: 0.060 behind at 10 MB |
 | The optimizer's second moment from the model's own Fisher; no root | `rnn-eprop-stack-fisher` | open | running |
