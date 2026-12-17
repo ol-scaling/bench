@@ -152,8 +152,12 @@ A dataset file is the exam; a submission cannot change it. The hosts decide whic
   not listed: a dictionary, weights trained beforehand, anything made for the file. One that reads the file itself
   before coding it may be listed, and its entry says so. *Offline*: a number that is not comparable, listed and not
   drawn. *Human*: what a person needs, in bits per byte and in FLOPs per byte, both known only within a range; the
-  entry holds the arithmetic, and is at the rung its figures are for. A compressor has no FLOPs per byte, its work
-  being mostly not floating point, so it is a line across the plot and not a point on it.
+  entry holds the arithmetic, and is at the rung its figures are for. A compressor's work is mostly not floating
+  point, so it has no FLOPs per byte in a run's sense. Where its entry has a figure it is an estimate, a low and a
+  high one, in machine operations worked out from its time (or, for one that is a neural net, from its size and
+  its passes), with the arithmetic in the dataset file. It is there to say how many powers of ten away the thing
+  is, and no more. On the plot a compressor is a line across; with the compute axis run out to the references it
+  is a bar at its place, from the low figure to the high one.
 
 ## Score
 

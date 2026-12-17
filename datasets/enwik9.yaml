@@ -26,43 +26,55 @@ rungs:
 references:
   # Measured, as the script printed them. Where the benchmark's table has the same program its size agrees: bzip2 to
   # the byte at both rungs (29,008,758 and 253,977,891), xz -9e to the byte at 10^8 (24,831,648).
+  # flops_per_byte of these is an estimate, and in machine operations, not FLOPs: a compressor does almost no floating
+  # point. Each was timed on one core of an AMD EPYC 7352 (process time, 16 December 2026): gzip 62, 67, 67 ns a byte
+  # at 10^6, 10^7, 10^8 bytes; bzip2 79, 78, 78; xz 315, 552, 901. The low figure takes the clock at 2.3 GHz and half
+  # an operation a cycle, the high one 3.2 GHz and two: 1.15 to 6.4 operations a nanosecond. 10^9 has 10^8's figure.
   - {name: gzip -9, kind: measured, bytes: 1000000, bits_per_byte: 2.8463, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000 bytes alone: 355791 bytes out."}
+     flops_per_byte: [71, 400], note: "Python's own, on the first 1000000 bytes alone: 355791 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 1000000, bits_per_byte: 2.2506, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000 bytes alone: 281323 bytes out."}
+     flops_per_byte: [91, 510], note: "Python's own, on the first 1000000 bytes alone: 281323 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 1000000, bits_per_byte: 2.3259, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000 bytes alone: 290732 bytes out."}
+     flops_per_byte: [360, 2000], note: "Python's own, on the first 1000000 bytes alone: 290732 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 10000000, bits_per_byte: 2.9508, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 10000000 bytes alone: 3688458 bytes out."}
+     flops_per_byte: [77, 430], note: "Python's own, on the first 10000000 bytes alone: 3688458 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 10000000, bits_per_byte: 2.3328, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 10000000 bytes alone: 2916026 bytes out."}
+     flops_per_byte: [90, 500], note: "Python's own, on the first 10000000 bytes alone: 2916026 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 10000000, bits_per_byte: 2.1762, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 10000000 bytes alone: 2720256 bytes out."}
+     flops_per_byte: [630, 3500], note: "Python's own, on the first 10000000 bytes alone: 2720256 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 100000000, bits_per_byte: 2.9181, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 100000000 bytes alone: 36475804 bytes out."}
+     flops_per_byte: [77, 430], note: "Python's own, on the first 100000000 bytes alone: 36475804 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 100000000, bits_per_byte: 2.3207, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 100000000 bytes alone: 29008758 bytes out."}
+     flops_per_byte: [90, 500], note: "Python's own, on the first 100000000 bytes alone: 29008758 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 100000000, bits_per_byte: 1.9865, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 100000000 bytes alone: 24831648 bytes out."}
+     flops_per_byte: [1000, 5800], note: "Python's own, on the first 100000000 bytes alone: 24831648 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 1000000000, bits_per_byte: 2.5823, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000000 bytes alone: 322789242 bytes out."}
+     flops_per_byte: [77, 430], note: "Python's own, on the first 1000000000 bytes alone: 322789242 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 1000000000, bits_per_byte: 2.0318, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000000 bytes alone: 253977891 bytes out."}
+     flops_per_byte: [90, 500], note: "Python's own, on the first 1000000000 bytes alone: 253977891 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 1000000000, bits_per_byte: 1.6942, source: python -m harness.reference enwik9,
-     note: "Python's own, on the first 1000000000 bytes alone: 211776220 bytes out."}
+     flops_per_byte: [1000, 5800], note: "Python's own, on the first 1000000000 bytes alone: 211776220 bytes out."}
   - name: nncp v3.2
     kind: compressor
     bytes: 100000000
     bits_per_byte: 1.1932                              # 14,915,298 bytes
+    flops_per_byte: [2.0e+10, 4.0e+10]
     note: The smallest on the benchmark's table that brings nothing from before. A transformer that learns as it
       reads, from no weights; the nearest thing there to a submission. It does read the file once beforehand, to
-      make the dictionary of words it then reads in, which a submission may not.
+      make the dictionary of words it then reads in, which a submission may not. Compute is an estimate. Its code
+      (nncp.c of 2024-06-05) has 20 layers of width 1024, about 280 M weights, so about 1.7 x 10^9 FLOPs a symbol
+      for one pass there and back; it goes over the last 15 M symbols again after every block of 100 k or 500 k,
+      some 35 to 45 passes a symbol, at 2.5 to 3.5 bytes a symbol (not published; assumed). The high end is its
+      time, 13.2 hours on an RTX 4090, at that card's full 8 x 10^13 FLOP/s.
     source: https://mattmahoney.net/dc/text.html
   - name: ppmd J1
     kind: compressor
     bytes: 100000000
     bits_per_byte: 1.7111                              # 21,388,296 bytes, with -o10 -m256
+    flops_per_byte: [960, 3900]
     note: Prediction by partial matching, from the ten bytes before. One pass, nothing from outside the stream.
+      Compute is an estimate, in machine operations and not FLOPs. The benchmark timed it at 880 ns a byte on an
+      Athlon-64 at 2.188 GHz, 1900 cycles a byte, taken as half to twice that many operations.
     source: https://mattmahoney.net/dc/text.html
   - name: Transformer-XL, 24 layers
     kind: offline
@@ -75,13 +87,21 @@ references:
     kind: compressor
     bytes: 1000000000
     bits_per_byte: 0.8531                              # 106,632,363 bytes
+    flops_per_byte: [6.0e+9, 2.0e+10]
     note: The smallest on the benchmark's table that brings nothing from before. A transformer that learns as it
       reads, from no weights; the nearest thing there to a submission. It does read the file once beforehand, to
-      make the dictionary of words it then reads in, which a submission may not.
+      make the dictionary of words it then reads in, which a submission may not. Compute is an estimate. Its code
+      (nncp.c of 2024-06-05) has 20 layers of width 1024, about 310 M weights, so about 1.8 x 10^9 FLOPs a symbol
+      for one pass there and back; it goes over the last 7.5 M symbols again after every block of 500 k, 16
+      passes a symbol in all, at 3 to 5 bytes a symbol (not published; assumed). The high end is its time, 2.8
+      days on an RTX 4090, at that card's full 8 x 10^13 FLOP/s.
     source: https://mattmahoney.net/dc/text.html
   - name: ppmd J1
     kind: compressor
     bytes: 1000000000
     bits_per_byte: 1.4717                              # 183,964,915 bytes, with -o10 -m256
+    flops_per_byte: [960, 3900]
     note: Prediction by partial matching, from the ten bytes before. One pass, nothing from outside the stream.
+      Compute is an estimate, in machine operations and not FLOPs. The benchmark timed it at 880 ns a byte on an
+      Athlon-64 at 2.188 GHz, 1900 cycles a byte, taken as half to twice that many operations.
     source: https://mattmahoney.net/dc/text.html

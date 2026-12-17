@@ -55,28 +55,32 @@ references:
       2020) times 0.76 seconds a byte; the stream stands for the words a child meets by the age of 13 (BabyLM, after
       Gilkerson et al. 2017).
     source: https://doi.org/10.1002/j.1538-7305.1951.tb01366.x
-  # Measured, as the script printed them.
+  # Measured, as the script printed them. flops_per_byte of these is an estimate, and in machine operations, not FLOPs:
+  # a compressor does almost no floating point. Each was timed on one core of an AMD EPYC 7352 (process time, 16
+  # December 2026): gzip 109, 106, 106 ns a byte at 10^6, 10^7, 10^8 bytes; bzip2 86, 82, 82; xz 356, 562, 809. The low
+  # figure takes the clock at 2.3 GHz and half an operation a cycle, the high one 3.2 GHz and two: 1.15 to 6.4
+  # operations a nanosecond. The last rung has 10^8's figure.
   - {name: gzip -9, kind: measured, bytes: 1000000, bits_per_byte: 2.0614, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 1000000 bytes alone: 257672 bytes out."}
+     flops_per_byte: [130, 700], note: "Python's own, on the first 1000000 bytes alone: 257672 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 1000000, bits_per_byte: 1.5707, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 1000000 bytes alone: 196336 bytes out."}
+     flops_per_byte: [99, 550], note: "Python's own, on the first 1000000 bytes alone: 196336 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 1000000, bits_per_byte: 1.7007, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 1000000 bytes alone: 212592 bytes out."}
+     flops_per_byte: [410, 2300], note: "Python's own, on the first 1000000 bytes alone: 212592 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 10000000, bits_per_byte: 2.184, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 10000000 bytes alone: 2729988 bytes out."}
+     flops_per_byte: [120, 680], note: "Python's own, on the first 10000000 bytes alone: 2729988 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 10000000, bits_per_byte: 1.6011, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 10000000 bytes alone: 2001401 bytes out."}
+     flops_per_byte: [94, 520], note: "Python's own, on the first 10000000 bytes alone: 2001401 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 10000000, bits_per_byte: 1.6421, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 10000000 bytes alone: 2052656 bytes out."}
+     flops_per_byte: [650, 3600], note: "Python's own, on the first 10000000 bytes alone: 2052656 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 100000000, bits_per_byte: 2.1044, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 100000000 bytes alone: 26305332 bytes out."}
+     flops_per_byte: [120, 680], note: "Python's own, on the first 100000000 bytes alone: 26305332 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 100000000, bits_per_byte: 1.5298, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 100000000 bytes alone: 19122977 bytes out."}
+     flops_per_byte: [94, 520], note: "Python's own, on the first 100000000 bytes alone: 19122977 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 100000000, bits_per_byte: 1.4366, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 100000000 bytes alone: 17957012 bytes out."}
+     flops_per_byte: [930, 5200], note: "Python's own, on the first 100000000 bytes alone: 17957012 bytes out."}
   - {name: gzip -9, kind: measured, bytes: 543302195, bits_per_byte: 2.6611, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 543302195 bytes alone: 180724408 bytes out."}
+     flops_per_byte: [120, 680], note: "Python's own, on the first 543302195 bytes alone: 180724408 bytes out."}
   - {name: bzip2 -9, kind: measured, bytes: 543302195, bits_per_byte: 2.0046, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 543302195 bytes alone: 136140879 bytes out."}
+     flops_per_byte: [94, 520], note: "Python's own, on the first 543302195 bytes alone: 136140879 bytes out."}
   - {name: xz -9e, kind: measured, bytes: 543302195, bits_per_byte: 1.8397, source: python -m harness.reference babylm,
-     note: "Python's own, on the first 543302195 bytes alone: 124942448 bytes out."}
+     flops_per_byte: [930, 5200], note: "Python's own, on the first 543302195 bytes alone: 124942448 bytes out."}
