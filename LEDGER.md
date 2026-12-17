@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 20:30. Rung 2: `l8-1k-lr3e-4-d3m` (32 and 32, 9.9 M FLOPs) 1.964 at 100 MB, against 2.025 for 4 layers
+on the same schedule: win, and level with 4 layers reading 64 and 64 (1.964, 9.3 M). Rung 1,
+`rnn-eprop-stack-skip`, at 3.16 and 10 MB against the plain 8 layers (2.457, 2.215): `l8-1k-skip-norm` 2.375,
+2.187, ahead by 0.082 then 0.028, so the plain stack is catching up: kept to 30 MB before a verdict;
+`l8-1k-skip` 2.460, 2.242: lose, stopped. The skip alone does nothing; the norm speeds the start.
+`l12-1k-skip-norm` 2.350 at 3.16 MB and 2.177 at 8.9 MB, ahead of 8 layers with the same. `l4-1k-skip-norm`
+2.470 at 3.16 MB, behind the plain 4 layers (2.384). Running, at 32 MB: `l6-1k-f64-lr3e-4-d1m` 2.000 (4 layers
+of 64 and 64: 2.056); `l4-1k-f32-fb64` 2.076 and `l4-1k-f64-fb32` 2.123 (32 and 32: 2.126).
+
 16 Dec, 18:30. Rung 2: `l6-1k-lr6e-4-d1m` (7.8 M FLOPs) 1.991 at 100 MB, against 2.023 for 4 layers: win.
 Rung 1 at 3.16 and 10 MB: `l8-1k-f64-fb64-lr3e-4-d3m` 2.410, 2.169 against 2.457, 2.215 for 32 and 32: win;
 `l4-4k-lr3e-4-d3m` 2.420, 2.207 against 2.425, 2.224 for 2048 units: win, small; `l4-1k-f64-lr6e-4-d1m` 2.329,
