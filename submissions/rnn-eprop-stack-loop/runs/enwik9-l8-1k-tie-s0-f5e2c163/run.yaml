@@ -1,0 +1,31 @@
+identity: f5e2c16373a7dddc7b23b06fbeed7b42b57b86c0752a5bd53b3df9c9ea3b8490
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-loop
+  code: 529d6ec1b9dee90b37d825a45a44411e42555b8ff5682f5300dc6aa846d1d5ec
+config:
+  name: l8-1k-tie
+  values:
+    hidden: 1024
+    layers: 8
+    fan_in: 32
+    fan_below: 32
+    tie: true
+    inject: false
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 3000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 9537664.0

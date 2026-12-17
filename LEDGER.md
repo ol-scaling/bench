@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 16:30. Rung 3, babylm at 100 MB: `l4-1k-lr6e-4-d1m` **1.355**, against 1.436 for one layer at the same
+FLOPs and schedule (`l1-1k-f256-lr3e-4-d3m`), 1.436 for two layers at constant rate, 1.487 for `sparse4k`
+(lr 1e-4, 11.6 M FLOPs): the stack under the falling rate is confirmed, by 0.081. Which fan-in pays, at 3.16 and
+10 MB (32 and 32: 2.384, 2.239; 64 and 64: 2.347, 2.168): 64 of its own layer and 32 below 2.441 and 2.249,
+no better than 32 and 32; 32 of its own and 64 below 2.384 and 2.208 at 8.9 MB. It is the read from the layer
+below that pays. `l4-1k-tie-lr3e-4`: 2.380 at 10 MB, behind `l4-1k-tie` (2.339): lose, stopped; the tied net at
+32 MB 2.213, the stack 2.126, two layers 2.259.
+
 16 Dec, 15:30. **Correction.** `l4-1k-f64-lr3e-4-d1m` reads 64 units of its own layer and 64 of the layer
 below, not 64 and 32 as every entry above took it to (so does `rnn-eprop-stack` `l4-1k-f64-top`; `l4-1k-f16-top`
 reads 16 and 16). `l4-1k-f64-fb64-lr3e-4-d1m` was therefore the same run again: stopped, config and log removed.
