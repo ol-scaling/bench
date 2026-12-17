@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 00:05. No new verdicts; all 16 GPUs busy, 8 lines queued. Seed 0, enwik9. At 20 MB: half local 2.097
+(random wiring 2.094, level); 12 layers with skip and norm 2.080 (14.3 M; 6 layers of 64 and 64: 2.039 at
+13.5 M, still behind). At 32 MB: 16 own and 64 below 2.099 (6.6 M), against 2.126 for 32 and 32 (5.7 M),
+ahead by 0.027. `l6-1k-f32-fb128-lr3e-4-d1m` (16.7 M) started 23:32: 2.453 at 1 MB. The 1 GB runs: 64 and 64
+at 178 MB 1.929; 32 and 32 at 141 MB 1.999. Babylm, 64 and 64: 1.330 at 79 MB.
+
 16 Dec, 23:35. Rung 1, `rnn-eprop-stack-wire`, seed 0, 9.3 M FLOPs, at 3.16 and 10 MB, against the random
 wiring (`l4-1k-f64-lr3e-4-d1m`: 2.347, 2.168): a quarter local 2.340, 2.164, level; half local 2.342, 2.170,
 level; four fifths local 2.369, 2.194, behind by 0.026: lose, stopped. So up to half the reads can be
