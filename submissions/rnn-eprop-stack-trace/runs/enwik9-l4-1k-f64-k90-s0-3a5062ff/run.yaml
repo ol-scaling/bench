@@ -1,0 +1,30 @@
+identity: 3a5062ffe3a09c5b988fe7e6e06ab6de6718eb9d2117cc72429d9de22809fdd4
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-trace
+  code: 1a31e84dc77d89ee650ddc718396a27941c7d6513a56c6f9fa58b16bef5cfee1
+config:
+  name: l4-1k-f64-k90
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    keep: 0.9
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 9343104.0

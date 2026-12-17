@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 02:30. Rung 2, enwik9, seed 0: `l4-1k-f32-fb64-lr3e-4-d1m` (32 own, 64 below, 7.5 M) ends 100 MB at
+1.983, against 2.023 for 32 and 32 (5.7 M) and 1.964 for 64 and 64 (9.3 M): win over 32 and 32 by 0.040; it
+lies on the line between the two, so no babylm run of its own. Rung 3, babylm at 100 MB:
+`l4-1k-f64-lr3e-4-d1m` 1.315, against 1.355 for 32 and 32: confirmed, by 0.040 (0.059 on enwik9).
+`rnn-eprop-stack-trace` at 3.16 MB, against the control's 2.347: `keep` 0.9 2.353, 0.5 2.366, 0 2.378, 0 at
+lr 6e-4 2.391. In order, and small: no trace at all costs 0.031 so far. Verdicts at 10 MB.
+Running: 6 layers of 64 and 64 1.934 at 71 MB (4 layers: 1.990); 16 own and 64 below 2.051 at 50 MB (32 and
+32: 2.078); 64 and 64 to 1 GB 1.925 at 200 MB.
+
 17 Dec, 02:00. Research tick. Enwik9, seed 0. `rnn-eprop-stack-wire` closed, against the random wiring
 (`l4-1k-f64-lr3e-4-d1m`, 9.3 M: 2.347, 2.168, 2.094, 2.056 at 3.16, 10, 20, 32 MB): the lattice 2.415, 2.231,
 behind by 0.063 at 10 MB: lose, stopped. Half local 2.060 at 32 MB and a quarter local 2.090 at 20 MB: level,
