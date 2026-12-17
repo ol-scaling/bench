@@ -221,6 +221,33 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 11:40. The user's order for the next steps: read the two papers; no traces with wider reads at matched
+FLOPs; a truncated-BPTT control of the stack; the associative memory layer.
+Read in full (by an agent): "Streaming Recurrent Memory" (arXiv 2610.34833): a matrix memory with frozen random
+writes and learned reads and decay, every model trained by one step, no baseline trained with traces; Adamax
+with beta1 0 as its optimizer. The paper under the title in IDEAS.md is He and Lin (arXiv 2006.15078, a
+workshop paper, nothing usable without replay); the one with the content is Bornschein, Li and Hutter (arXiv
+2210.07931): forward calibration (one learned scale on the scores, stepped on each byte's loss before the
+weights) gave 2 to 2.6%, measured with replay on.
+New submission `rnn-eprop-stack-onestep`: the parent without traces, the gradient through the current step only.
+Checked against `rnn-eprop-stack-trace` `keep` 0 over 3000 bytes: 2.7e-7 in single precision, 5.6e-16 in
+double; gate ok on CPU and GPU. As the harness counts, leaving the traces out saves 2 of 13 n K a byte, about
+15% of the FLOPs (7.9 M against 9.3 M on 64 and 64), not half. So the matched comparison is mostly known
+already: no traces on 64 and 64 (7.9 M) gave 2.228 at 10 MB, against 2.195 for the traced 32 and 64 (7.5 M).
+Queued to close it: `l4-1k-f32-fb128` (9.9 M), control the traced 64 and 64 (9.3 M: 2.347, 2.168).
+
+17 Dec, 11:00. Staleness measured (the question in IDEAS.md), on a CPU, `rnn-eprop-stack-decay`, 4 layers reading
+32 and 32, the first 300 kB of enwik9 at 256 units and 120 kB at 1024. At a checkpoint every 8192 bytes the
+traces and the state the run carries are compared with the same made again over the last 2048 bytes with the
+weights of the moment held fixed (from zero traces; over 1024 bytes they come out the same to 4 places). At the
+rate we run (3e-4, falling): traces' cosine 1.0000, top layer's state off by 0.3 to 1.3%, the next update's
+gradient cosine 1.0000 and the same size, no loss in the next 16 or 256 bytes (under 0.0003 bits either way).
+At constant 1e-3: state off by 1 to 2.6%, gradient cosine 0.9999 or more. At constant 3e-3, where the run is
+itself worse: state off by 4 to 8%, gradient cosine 0.997 to 0.9995, growing along the stream. So at our rates
+the carried traces and state give the gradient fresh ones would. Not measured: the sum of the small errors over
+many updates, anything past 300 kB, and the error e-prop makes by leaving out the paths between units, which
+is not staleness.
+
 17 Dec, 09:35. Rung 1, enwik9, seed 0: `rnn-eprop-stack-skip` `l4-1k-f32-fb256-skip-norm` (18.2 M) 2.175, 2.021
 at 3.16 and 10 MB, against 2.179, 2.015 plain (18.1 M): ahead by 0.004 then behind by 0.006, projected 0.026
 behind. Not stopped: the same change on 32 and 32 was 0.036 behind at 10 MB and won at 100 MB, so as for the
