@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 09:35. Rung 1, enwik9, seed 0: `rnn-eprop-stack-skip` `l4-1k-f32-fb256-skip-norm` (18.2 M) 2.175, 2.021
+at 3.16 and 10 MB, against 2.179, 2.015 plain (18.1 M): ahead by 0.004 then behind by 0.006, projected 0.026
+behind. Not stopped: the same change on 32 and 32 was 0.036 behind at 10 MB and won at 100 MB, so as for the
+other skip runs its verdict is read at 32 MB (plain: 1.910). 512 below 1.911 at 20 MB (256 below: 1.945).
+
 17 Dec, 09:30. Research tick. Enwik9, seed 0. Rung 2: `l4-1k-f32-fb128-lr3e-4-d1m` (11.0 M) ends 100 MB at
 1.902, against 1.964 for 64 and 64 (9.3 M): win by 0.062, queued on babylm (rung 3). It also beats 6 layers of
 64 and 64 (13.5 M, 1.910) at fewer FLOPs, so the 6 layers get no babylm run: reads from below pay more than
