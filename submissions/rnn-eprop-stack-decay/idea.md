@@ -43,4 +43,22 @@ The four schedules end within 0.003 of each other, 0.028 under the best constant
 parent's. One layer gains less: fan-in 32 2.190 against 2.216 (and only with the slow fall, d10m; d1m loses,
 2.267), 4096 units 2.168 against 2.190, fan-in 256 2.151 against 2.249. The hypothesis held: the constant rate
 was what stalled the deep stacks, and under a falling one more depth and more fan-in pay again (runs in
-LEDGER.md). Not yet known: 1 GB, babylm, second seeds at 100 MB.
+LEDGER.md).
+
+Since then (16 Dec, enwik9 at 100 MB, one seed unless said):
+
+| Config | Net | FLOPs a byte | bits/byte |
+|---|---|---|---|
+| `l2-1k-lr6e-4-d1m` | 2 layers | 3.6 M | 2.149 |
+| `l4-1k-lr6e-4-d1m` | 4 layers | 5.7 M | 2.024 (two seeds) |
+| `l6-1k-lr6e-4-d1m` | 6 layers | 7.8 M | 1.991 |
+| `l4-1k-f64-lr3e-4-d1m` | 4 layers, each unit reading 64 of its own layer and 64 below | 9.3 M | 1.964 |
+| `l8-1k-lr3e-4-d3m` | 8 layers | 9.9 M | 1.964 |
+| `l8-1k-lr6e-4-d1m` | 8 layers, the faster fall | 9.9 M | 1.989 |
+| `l4-2k-lr3e-4-d3m` | 4 layers of 2048 | 11.5 M | 1.973 |
+
+Depth pays up to 8 layers, and 8 want the slower fall; 12 plain layers do not train (see `rnn-eprop-stack-skip`).
+Of the two fan-ins it is the reads from the layer below that pay: at 50 MB, 32 own and 64 below 2.031, 64 own and
+32 below 2.074, 64 and 64 2.012, 32 and 32 2.078. Width pays least for its FLOPs. Babylm at 100 MB confirms the
+4 layers: 1.355, against 1.436 for one layer at the same FLOPs and 1.439 for `rnn-eprop` `sparse4k` at twice
+them. Not yet known: 1 GB (two runs going), more than 64 reads below, babylm for the deeper nets.
