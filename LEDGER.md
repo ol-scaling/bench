@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 12:30. Enwik9. Rung 2: second seed of `l2-1k-lr6e-4-d1m` (3.6 M) ends 100 MB at 2.148 (seed 0: 2.149).
+Rung 1, seed 0, at 3.16 and 10 MB: `l4-2k-f32-fb256-lr3e-4-d1m` (2048 units, 36.2 M) 2.172, 1.999, against
+2.129, 1.978 for 1024 units reading 512 below (32.3 M): behind by 0.043 then 0.021, projected 0.023 ahead at
+12% more FLOPs: passes on the projection, runs on; against 1024 units reading 256 below (18.1 M: 2.179, 2.015)
+it is ahead by 0.016 at twice the FLOPs. Running: skip and norm on 64 and 64 2.033 at 32 MB (plain 2.056, ahead
+by 0.023); on 256 below 1.951 at 20 MB (plain 1.945); its second seed on 32 and 32 2.122 at 32 MB (seed 0:
+2.126); `rnn-eprop-stack-onestep` `l4-1k-f32-fb128` 2.328 at 3.16 MB (traced 64 and 64: 2.347); 6 layers reading
+128 below 1.862 at 71 MB (4 layers reading 256: 1.848); babylm at 50 MB: skip and norm 1.370 (plain: 1.376 at
+45 MB).
+
 17 Dec, 11:40. The user's order for the next steps: read the two papers; no traces with wider reads at matched
 FLOPs; a truncated-BPTT control of the stack; the associative memory layer.
 Read in full (by an agent): "Streaming Recurrent Memory" (arXiv 2610.34833): a matrix memory with frozen random

@@ -1,0 +1,29 @@
+identity: 8c607e893298760a03c9d367c076fe468e54d630a690e44458a99e2b2ec9f5d3
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-onestep
+  code: ea380028d6195a886f72146847ac936bdc25b4620b06016bad931d98722820f6
+config:
+  name: l4-1k-f32-fb128
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 32
+    fan_below: 128
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 9867392.0
