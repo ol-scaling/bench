@@ -1,0 +1,31 @@
+identity: 2e829b1d6245007c5a7d2ff07a373b3f1f18906bdc9bf41c72b967ef2d2faf7c
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-skip
+  code: c827165146ceaaca17a7396b116724a1b74d9819c51025b8b3e570c768ac1840
+config:
+  name: l8-1k-skip-norm
+  values:
+    hidden: 1024
+    layers: 8
+    fan_in: 32
+    fan_below: 32
+    skip: true
+    norm: true
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 3000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 10035328.0

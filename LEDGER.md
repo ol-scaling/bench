@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 15:30. Enwik9, seed 0. Rung 2: `l4-1k-f32-fb256-lr3e-4-d1m` (256 below, 18.1 M) ends 100 MB at 1.825,
+against 1.902 for 128 below (11.0 M) and 1.910 for 6 layers on 64 and 64 (13.5 M): win, queued on babylm.
+Rung 1, `rnn-eprop-stack-vocab`, at 3.16 and 10 MB, against the byte stack of its cost (32 and 64, 7.5 M: 2.384,
+2.195) and the one on its reads (64 and 64, 9.3 M: 2.347, 2.168; 2.094 at 20 MB):
+`v4k-l4-1k-f64-lr6e-4` (7.1 M) 2.404, 2.202, and 2.104 at 20 MB: behind the first by 0.020 then 0.007, projected
+0.019 ahead; behind the second by 0.057, 0.034, 0.010: passes on the projection, runs on to 100 MB.
+`v4k-l4-1k-f32-fb128-lr6e-4` (7.8 M) 2.352, 2.160: ahead of the first by 0.032 then 0.035, and of the 9.3 M
+stack by 0.008 at 10 MB: win, runs on; a second seed queued. `v4k-l4-1k-f64-lr1e-3` 2.427, 2.246, 2.146 at 20
+MB: 0.044 behind lr 6e-4: lose, stopped. So the tokens' rate on the stack is 6e-4, twice the bytes'.
+Queued on the win: `v4k-l4-1k-f32-fb256-lr6e-4`. `l4-2k-f32-fb128-lr3e-4-d1m` (2048 units, 22.1 M) 2.267, 2.074,
+against 2.179, 2.015 for 1024 units on 256 below (18.1 M): behind by 0.088 then 0.059, projected level; read
+again at 32 MB.
+
 17 Dec, 14:30. Seed 0. Rung 2, enwik9 at 100 MB: `rnn-eprop-stack-skip` `l8-1k-skip-norm` (10.0 M) 1.948, against
 1.964 and 1.966 for the two seeds of the plain 8 layers (9.9 M): win by 0.016, queued on babylm (rung 3).
 Rung 3, babylm at 100 MB: `l4-2k-lr3e-4-d3m` (2048 units, 11.5 M) 1.326, against 1.355 for 1024 units reading 32
