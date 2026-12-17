@@ -221,7 +221,7 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
-16 Dec, 22:10. New submission `rnn-eprop-stack-wire`: the units of a layer on a ring, a share of each unit's
+16 Dec, 21:30. New submission `rnn-eprop-stack-wire`: the units of a layer on a ring, a share of each unit's
 reads its nearest neighbours (own layer) and the units under it (layer below), the rest at random; the count
 and the FLOPs as before. Shares 0 give `rnn-eprop-stack-decay` and `-skip` to the bit; gradients agree with
 autograd to 2e-16; the gate passes on CPU and GPU. Read first: nothing on wiring under e-prop or SnAp; in
@@ -230,7 +230,7 @@ Rung 1 queued, 4 layers of 1024 reading 64 and 64, shares 0.25, 0.5, 0.8 and 1 i
 `l4-1k-f64-lr3e-4-d1m` (9.3 M FLOPs; 2.347 at 3.16 MB, 2.168 at 10 MB, 1.964 at 100 MB).
 `l4-1k-f64-fb32-lr3e-4-d1m` (7.6 M) 2.074 at 50 MB against 2.031 for 32 own and 64 below (7.5 M): lose, stopped.
 
-16 Dec, 21:30. Rung 2: `l8-1k-lr6e-4-d1m` (9.9 M FLOPs) 1.989 at 100 MB, against 1.964 for the same 8 layers on
+16 Dec, 21:15. Rung 2: `l8-1k-lr6e-4-d1m` (9.9 M FLOPs) 1.989 at 100 MB, against 1.964 for the same 8 layers on
 lr 3e-4 d3m: lose; its second seed stopped at 35 MB (2.101 at 32 MB, seed 0 2.103). Eight layers want the slower
 schedule, four did not care. Second seed of `l8-1k-lr3e-4-d3m` at 32 MB: 2.075 (seed 0: 2.073).
 Rung 1, `rnn-eprop-stack-skip`, seed 0, at 3.16 and 10 MB, then the loss over 5 to 10 MB alone:
