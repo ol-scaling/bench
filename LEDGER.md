@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 08:30. Enwik9. Rung 2: second seed of `l8-1k-lr3e-4-d3m` (9.9 M) ends 100 MB at 1.966 (seed 0: 1.964):
+the seeds agree. At 3.16 MB, seed 0: skip and norm on 64 and 64 2.326 (plain 2.347); on 256 below 2.175 (plain
+2.179; its second seed 2.181); `rnn-eprop-stack-fisher` no root on the byte that came 2.374 (drawn: 2.386;
+parent 2.347). Verdicts at 10 MB. Babylm at 32 MB: `l4-2k-lr3e-4-d3m` 1.382, `l8-1k-lr3e-4-d3m` 1.392. Queued as
+backlog: a second seed of `l8-1k-skip-norm`.
+
 17 Dec, 07:30. Enwik9, seed 0. Rung 2, at 100 MB: `l4-1k-f16-fb64-lr3e-4-d1m` (16 own, 64 below, 6.6 M) 1.999,
 against 2.023 for 32 and 32 (5.7 M) and 1.983 for 32 and 64 (7.5 M): win over 32 and 32 by 0.024, on the line
 between the two, no babylm run of its own. `l6-1k-f64-lr3e-4-d1m` (13.5 M) 1.910, against 1.964 for 4 layers of
