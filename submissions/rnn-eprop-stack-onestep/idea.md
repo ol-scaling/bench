@@ -38,4 +38,8 @@ and GPU.
 
 ## Outcome
 
-Pending.
+Enwik9, seed 0, 17 Dec. `l4-1k-f32-fb128` (9.9 M FLOPs): 2.527, 2.328, 2.173 at 1, 3.16 and 10 MB, against 2.572,
+2.347, 2.168 for the traced net reading 64 and 64 (9.3 M): ahead by 0.045 and 0.019, then behind by 0.005, the
+projection 0.053 behind at 100 MB. Lose, stopped at 16 MB. As the hypothesis said: wider reads start it ahead,
+and what the missing traces cost grows with the stream. With the same reads the traced net is at 2.104 at 10 MB
+for 11.0 M, so no traces costs 0.069 there and saves a tenth of the FLOPs. The traces stay.

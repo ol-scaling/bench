@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 13:30. Research tick. Enwik9, seed 0. Rung 1: `rnn-eprop-stack-onestep` `l4-1k-f32-fb128` (no traces,
+9.9 M) 2.328, 2.173 at 3.16 and 10 MB, against 2.347, 2.168 for the traced 64 and 64 (9.3 M): ahead by 0.019,
+then behind by 0.005, projected 0.053 behind: lose, stopped at 16 MB; the submission closed, the traces stay.
+Running: 512 below 1.876 at 32 MB (256 below: 1.910, ahead by 0.034); 256 below 1.835 at 89 MB; skip and norm
+on 64 and 64 1.999 at 45 MB. No run reached 100 MB since the last tick; LADDER.md unchanged.
+The step, by the user's word of 17 Dec (IDEAS.md, point 9: what has shown promise goes into what follows; the
+tokens first): new submission `rnn-eprop-stack-vocab`, the stack of `rnn-eprop-stack-decay` on the tokens of
+`rnn-eprop-vocab-fast` (4096 tokens made online, the scores through 256 numbers, 512 kept rows of the two
+tables, changed row by row). Gradients against autograd: 4 layers over one token 4.4e-16; one layer over 4 and
+16 tokens after 1 to 3 changes, with tokens repeating, under 1e-15. Gate: runs, determinism and resume ok on CPU
+and GPU; its FLOPs check fails on a short run as the token parent's does (a token is one byte before the tokens
+are made: 11.7 M counted against 7.1 M reported over 30 kB). Queued at the head: `v4k-l4-1k-f64-lr3e-4` (started
+13:29), `v4k-l4-1k-f32-fb128-lr3e-4`, `v4k-l4-1k-f64-lr1e-4`, `-lr6e-4`. Controls: the byte stack on 64 and 64
+(9.3 M: 2.347, 2.168, 1.964) and on 128 below (11.0 M: 2.282, 2.104, 1.902). Stopped to make room: the second
+seed of `l8-1k-skip-norm` (2.189 at 10 MB; seed 0: 2.187).
+Still to come in the user's order: a truncated-BPTT control of the stack, with the cosine of each layer's
+gradient against it; the associative memory layer. From the reading: forward calibration; Adamax without
+momentum.
+
 17 Dec, 12:30. Enwik9. Rung 2: second seed of `l2-1k-lr6e-4-d1m` (3.6 M) ends 100 MB at 2.148 (seed 0: 2.149).
 Rung 1, seed 0, at 3.16 and 10 MB: `l4-2k-f32-fb256-lr3e-4-d1m` (2048 units, 36.2 M) 2.172, 1.999, against
 2.129, 1.978 for 1024 units reading 512 below (32.3 M): behind by 0.043 then 0.021, projected 0.023 ahead at
