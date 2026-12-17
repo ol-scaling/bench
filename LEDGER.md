@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 00:30. Enwik9, seed 0. Skip and norm at 32 MB, the verdict point set on 16 Dec: 8 layers 2.056
+(10.0 M) against 2.075 for the plain 8 layers (seed 1, 9.9 M), ahead by 0.019 as at 20 MB: runs on to 100 MB.
+4 layers 2.126 against 2.126 plain: level after starting 0.086 behind, runs on. 12 layers 2.080 at 20 MB
+(14.3 M) against 2.039 for 6 layers of 64 and 64 (13.5 M): lose at matched FLOPs, stopped at 22 MB.
+`l4-4k-lr3e-4-d3m` (23.0 M) 2.007 at 50 MB against 2.012 for 4 layers of 1024 reading 64 and 64 (9.3 M):
+level at 2.5 times the FLOPs, lose, stopped. So width to 4096 does not pay where wider reads do.
+`l4-1k-f32-fb128-lr3e-4-d1m` 1.992 at 32 MB (64 and 64: 2.056). `l4-1k-f32-fb256-lr3e-4-d1m` 1.963 at 18 MB.
+
 17 Dec, 00:05. No new verdicts; all 16 GPUs busy, 8 lines queued. Seed 0, enwik9. At 20 MB: half local 2.097
 (random wiring 2.094, level); 12 layers with skip and norm 2.080 (14.3 M; 6 layers of 64 and 64: 2.039 at
 13.5 M, still behind). At 32 MB: 16 own and 64 below 2.099 (6.6 M), against 2.126 for 32 and 32 (5.7 M),
