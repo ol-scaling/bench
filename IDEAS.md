@@ -73,6 +73,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.14 to 0.33 behind at 10 MB |
 | The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | behind | 0.10 behind the stack at 10 MB |
 | A skip round each layer and a norm after it | `rnn-eprop-stack-skip` | mixed | 12 layers train; level at 8 |
+| Units on a ring, part of each unit's reads its neighbours | `rnn-eprop-stack-wire` | open | queued 16 Dec |
 
 ## Open: other ways to learn a recurrent net online
 
