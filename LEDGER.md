@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 06:00. `rnn-eprop-stack-fisher` `l4-1k-f64-s` (`sampled`, the root kept, lr 3e-4) diverged: 3.28 bits a
+byte over 80 to 112 kB, 2.03 over the next stretch (a repetitive one), then 12.7 over 158 to 224 kB; 6.395 over
+the first 316 kB. Stopped: lose. A likely cause, not checked: where the model is sure, the drawn byte is the
+likely one, its gradient and so the second moment go to nothing, and the next surprising byte is divided by it;
+AdamW's own second moment has that surprise in it. The run without the root (`damp` 1e-8, lr 2e-7) came through
+the same stretch: 2.884 over the first 316 kB.
+
 17 Dec, 05:45. Research tick. Rung 1, enwik9, seed 0, at 3.16 and 10 MB: `l4-1k-f16-fb256-lr3e-4-d1m` (16 own,
 256 below, 17.2 M) 2.199, 2.027, against 2.179, 2.015 for 32 own (18.1 M): behind by 0.020 then 0.012, projected
 0.004 ahead: level, stopped at 10 MB. So the own reads can go from 32 to 16 for 5% of the FLOPs and about 0.01.

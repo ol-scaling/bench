@@ -1,0 +1,31 @@
+identity: 72bf2efdf97ee0581434ac465def6891df8c8542d1bbe3d728f5fde78d2f653d
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-fisher
+  code: b3680923b6aa5f8a3fd6bd26d1f0cc97034088a5f700bc33e81ef1087ccc9088
+config:
+  name: l4-1k-f64-s
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+    sampled: true
+    root: true
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 12718208.0
