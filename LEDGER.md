@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 13:40. Enwik9, seed 0. `rnn-eprop-stack-skip` `l4-1k-f32-fb256-skip-norm` (18.2 M) at 32 MB, the point
+set for it: 1.916, against 1.910 plain (18.1 M); behind by 0.006 at 10, 20 and 32 MB alike, not closing: lose,
+stopped. So skip and norm help the narrow reads (32 and 32: ahead by 0.018 at 100 MB; 64 and 64: 1.988 against
+2.012 at 50 MB) and not 256 below. `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr3e-4` at 1 MB: 2.732 (byte stack:
+2.572), the tokens still being made.
+
 17 Dec, 13:30. Research tick. Enwik9, seed 0. Rung 1: `rnn-eprop-stack-onestep` `l4-1k-f32-fb128` (no traces,
 9.9 M) 2.328, 2.173 at 3.16 and 10 MB, against 2.347, 2.168 for the traced 64 and 64 (9.3 M): ahead by 0.019,
 then behind by 0.005, projected 0.053 behind: lose, stopped at 16 MB; the submission closed, the traces stay.
