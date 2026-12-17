@@ -48,4 +48,19 @@ those of its own layer; the rest lie a quarter of the ring away on average, as a
 gradient in every weight agrees with autograd to 2e-16 for three local wirings. `harness.check` passes on CPU
 and GPU.
 
-**Outcome.** Not yet.
+**Outcome** (17 Dec 2026, enwik9, seed 0, 9.3 M FLOPs a byte, bits a byte). No gain from local wiring, and a loss
+once most reads are local. Every run was stopped at its verdict.
+
+| Share of reads that are neighbours | 3.16 MB | 10 MB | 20 MB | 32 MB | Verdict |
+|---|---|---|---|---|---|
+| 0 (random, the control) | 2.347 | 2.168 | 2.094 | 2.056 | |
+| a quarter | 2.340 | 2.164 | 2.090 | | level, stopped at 28 MB |
+| half | 2.342 | 2.170 | 2.097 | 2.060 | level, stopped at 35 MB |
+| four fifths | 2.369 | 2.194 | | | lose by 0.026, stopped at 10 MB |
+| all (the lattice) | 2.415 | 2.231 | | | lose by 0.063, stopped at 10 MB |
+
+The hypothesis held in its direction (the lattice is the worst) and missed in its size: a cortex's four fifths
+local is already behind here. Up to half the reads can be neighbours at no cost, which would matter only if
+local reads were cheaper to compute; in this code they are not. One seed each: the two level rows differ from
+the control by under the threshold. Not tried: local wiring with more units than 1024 a layer, where a random
+read is a smaller sample of the layer.

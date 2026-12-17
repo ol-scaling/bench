@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 02:00. Research tick. Enwik9, seed 0. `rnn-eprop-stack-wire` closed, against the random wiring
+(`l4-1k-f64-lr3e-4-d1m`, 9.3 M: 2.347, 2.168, 2.094, 2.056 at 3.16, 10, 20, 32 MB): the lattice 2.415, 2.231,
+behind by 0.063 at 10 MB: lose, stopped. Half local 2.060 at 32 MB and a quarter local 2.090 at 20 MB: level,
+stopped at 35 and 28 MB. With four fifths local a loss on 16 Dec, no share of local reads wins.
+Rung 1: `l6-1k-f32-fb128-lr3e-4-d1m` (16.7 M) 2.210, 2.032 at 3.16 and 10 MB, against 2.282, 2.104 for 4 layers
+of the same reads (11.0 M): ahead by 0.072; against 2.179, 2.015 for 4 layers reading 256 below (18.1 M):
+behind by 0.031 then 0.017, the projection a win: runs on. `l4-1k-f32-fb256` 1.945 at 20 MB (128 below: 2.029).
+Skip and norm, 4 layers, at 50 MB: 2.069 against 2.078 plain, now ahead by 0.009. `l8-1k-lr3e-4-d3m` on babylm
+started 01:13.
+New submission `rnn-eprop-stack-trace` (the trace ablation in the research order): the parent
+`rnn-eprop-stack-decay` with the factor that carries a trace from byte to byte multiplied by `keep`. Checked:
+`keep` 1 is the parent to the bit; `keep` 0 agrees with autograd with earlier states taken as given (1.7e-16);
+between, with autograd through a backward scaled by `keep` (2.2e-16); gate ok on CPU and GPU. Queued at the
+head, on the control `l4-1k-f64-lr3e-4-d1m`: `keep` 0, 0.5, 0.9, and `keep` 0 at lr 6e-4.
+
 17 Dec, 00:30. Enwik9, seed 0. Skip and norm at 32 MB, the verdict point set on 16 Dec: 8 layers 2.056
 (10.0 M) against 2.075 for the plain 8 layers (seed 1, 9.9 M), ahead by 0.019 as at 20 MB: runs on to 100 MB.
 4 layers 2.126 against 2.126 plain: level after starting 0.086 behind, runs on. 12 layers 2.080 at 20 MB

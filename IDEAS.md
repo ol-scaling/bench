@@ -32,10 +32,16 @@ How the neurons connect in the brain? Perhaps some inspiration can be found over
 
 
 
+## Other related works (that I don't have time to read but you should)
+
+Streaming Recurrent Memory (https://arxiv.org/html/2610.34833v1)
+Immediate Derivatives Suffice for Online Recurrent
+Adaptation (https://arxiv.org/pdf/2603.28750)
+Continual Learning from the Perspective of Compression
 
 
-
-
+## Staleness
+RTRL-type of method can has issue such as stale weights or hidden state. We want to take a gradient step to find the optimal theta that would minimize the current sequences always. but each time we take a step it changes the theta -- the sensitivity matrix is slightly in consistent now and the hidden state is stale as well. Is this a big issue and how to solve that?
 
 
 
@@ -73,7 +79,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Schedule-Free AdamW: no schedule, the scored point is y | `rnn-eprop-stack-sf` | behind | 0.14 to 0.33 behind at 10 MB |
 | The stack's upper layers tied: a looped net | `rnn-eprop-stack-loop` | behind | 0.10 behind the stack at 10 MB |
 | A skip round each layer and a norm after it | `rnn-eprop-stack-skip` | mixed | 12 layers train; level at 8 |
-| Units on a ring, part of each unit's reads its neighbours | `rnn-eprop-stack-wire` | open | queued 16 Dec |
+| Units on a ring, part of each unit's reads its neighbours | `rnn-eprop-stack-wire` | behind | level to half local, worse beyond |
+| A dial on how much past a weight's trace keeps | `rnn-eprop-stack-trace` | open | queued 17 Dec |
 
 ## Open: other ways to learn a recurrent net online
 
