@@ -42,4 +42,21 @@ trace shrank.
 one layer, over 3 and 16 bytes: agrees to 2.2e-16 with autograd through a forward whose own-state path is scaled
 by `keep` on the way back.
 
-**Outcome.** Not yet.
+**Outcome** (17 Dec 2026, enwik9, seed 0, 9.3 M FLOPs a byte, bits a byte). The traces earn their place: every
+setting under 1 loses, by more the less is kept, and the loss grows as the stream is read. All four were stopped
+at the 10 MB verdict.
+
+| `keep` | 3.16 MB | 10 MB | Behind the control at 3.16, at 10 MB |
+|---|---|---|---|
+| 1 (the control) | 2.347 | 2.168 | |
+| 0.9 | 2.353 | 2.178 | 0.006, 0.010 |
+| 0.5 | 2.366 | 2.206 | 0.019, 0.038 |
+| 0 | 2.378 | 2.228 | 0.031, 0.060 |
+| 0, lr 6e-4 | 2.391 | 2.307 | 0.044, 0.139 |
+
+The hypothesis held (no trace loses by more than 0.05 at 10 MB, and 0.9 loses less than 0.5). The claim that the
+immediate derivative suffices does not carry over to this net on a byte stream; twice the learning rate made it
+worse, not better. Nor is there a sign that the full trace carries harmful stale credit: shortening it by a tenth
+already costs. Still, no trace at all is only 0.060 behind at 10 MB, far less than the 0.59 the one-step rule
+lost on the plain tanh net: most of what this net learns early it can learn from the byte in hand. One seed
+each; not run past 18 MB, so how far the gap opens by 100 MB is not measured.

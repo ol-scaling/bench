@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 03:30. Rung 1, `rnn-eprop-stack-trace`, enwik9, seed 0, 9.3 M, at 3.16 and 10 MB, against the control
+`l4-1k-f64-lr3e-4-d1m` (2.347, 2.168): `keep` 0.9 2.353, 2.178, behind by 0.006 then 0.010; 0.5 2.366, 2.206,
+behind by 0.019 then 0.038; 0 2.378, 2.228, behind by 0.031 then 0.060; 0 at lr 6e-4 2.391, 2.307, behind by
+0.139. All lose, the gaps growing: stopped, the ablation closed. The full trace is the best setting.
+`l8-1k-f32-fb128-lr3e-4-d3m` (22.3 M) 2.247, 2.061, against 2.179, 2.015 for 4 layers reading 256 below
+(18.1 M): behind by 0.068 then 0.046, projected level at more FLOPs: lose, stopped at 11 MB.
+Running, seed 0: 256 below 1.910 at 32 MB (128 below 1.992, 64 and 64 2.056); 128 below 1.948 at 50 MB (64
+and 64: 2.012); 6 layers reading 128 below 1.959 at 20 MB (4 layers reading 256: 1.945); skip and norm, 4
+layers, 2.038 at 71 MB (plain 2.052, ahead by 0.014); `l8-1k-lr3e-4-d3m` seed 1 1.996 at 71 MB; the same on
+babylm 1.551 at 10 MB.
+Queued on what the reads below have shown: `l4-1k-f32-fb512-lr3e-4-d1m` and `l4-1k-f16-fb256-lr3e-4-d1m`
+(both started 03:25), and a second seed of `l4-1k-f32-fb256-lr3e-4-d1m`.
+
 17 Dec, 02:30. Rung 2, enwik9, seed 0: `l4-1k-f32-fb64-lr3e-4-d1m` (32 own, 64 below, 7.5 M) ends 100 MB at
 1.983, against 2.023 for 32 and 32 (5.7 M) and 1.964 for 64 and 64 (9.3 M): win over 32 and 32 by 0.040; it
 lies on the line between the two, so no babylm run of its own. Rung 3, babylm at 100 MB:
