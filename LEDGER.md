@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 22:30. Rung 1, enwik9, seed 0, 4 layers of 1024 on lr 3e-4 d1m, at 3.16 and 10 MB:
+`l4-1k-f32-fb128-lr3e-4-d1m` (11.0 M FLOPs) 2.282, 2.104, against 2.347, 2.168 for 64 and 64 (9.3 M): ahead
+by 0.064 at both, win, runs on to 100 MB. `l4-1k-f16-fb64-lr3e-4-d1m` (6.6 M) 2.430, 2.229, against 2.384,
+2.239 for 32 and 32 (5.7 M): behind then ahead, projection a win, runs on; 32 and 64 (7.5 M) is at 2.195.
+`l4-1k-f32-fb256-lr3e-4-d1m` (18.1 M) 2.179 at 3.16 MB. So the reads from below keep paying to 128 at least,
+and the reads of the own layer can be cut to 16 at a small cost.
+`l8-1k-f64-fb64-lr3e-4-d3m` (17.7 M) 2.038 at 32 MB, against 2.000 for 6 layers of the same reads (13.5 M):
+lose at more FLOPs, stopped. Skip and norm at 20 MB: 8 layers 2.102 against 2.121 plain (ahead by 0.019,
+0.028 at 10 MB); 4 layers 2.180 against 2.167 plain (behind by 0.013, 0.036 at 10 MB). Rung 2, second seed
+of `l4-1k-lr3e-4-d3m`: 2.025 at 100 MB (seed 0: 2.025). Wire, `l4-1k-f64-local50` at 3.16 MB: 2.342 (control
+2.347).
+
 16 Dec, 21:30. New submission `rnn-eprop-stack-wire`: the units of a layer on a ring, a share of each unit's
 reads its nearest neighbours (own layer) and the units under it (layer below), the rest at random; the count
 and the FLOPs as before. Shares 0 give `rnn-eprop-stack-decay` and `-skip` to the bit; gradients agree with

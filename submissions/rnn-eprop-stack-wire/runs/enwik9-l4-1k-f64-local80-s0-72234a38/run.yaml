@@ -1,0 +1,33 @@
+identity: 72234a38f838d071f256b2ddc9078cace1718b96126dbb3079abb00e27afc523
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-wire
+  code: fe346ed850e680679f1440d15e95945337b5c8cd0dd086093563a59948f537c5
+config:
+  name: l4-1k-f64-local80
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    local: 0.8
+    local_below: 0.8
+    skip: false
+    norm: false
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 9343104.0
