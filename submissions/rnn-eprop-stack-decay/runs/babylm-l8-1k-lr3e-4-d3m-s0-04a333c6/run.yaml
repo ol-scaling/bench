@@ -1,0 +1,29 @@
+identity: 04a333c622295d009cf153ba26d4e6986ab072b593189fc5f46e86be16a4f142
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-decay
+  code: 8e454eeafb1063044455d7908665572fa719babf97399d1a3d89b5756c0f96d7
+config:
+  name: l8-1k-lr3e-4-d3m
+  values:
+    hidden: 1024
+    layers: 8
+    fan_in: 32
+    fan_below: 32
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 3000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 9937024.0

@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+16 Dec, 23:35. Rung 1, `rnn-eprop-stack-wire`, seed 0, 9.3 M FLOPs, at 3.16 and 10 MB, against the random
+wiring (`l4-1k-f64-lr3e-4-d1m`: 2.347, 2.168): a quarter local 2.340, 2.164, level; half local 2.342, 2.170,
+level; four fifths local 2.369, 2.194, behind by 0.026: lose, stopped. So up to half the reads can be
+neighbours at no cost and no gain, and more than that hurts. The lattice is queued to close the series; the
+two level ones run to 30 MB.
+`l4-1k-f32-fb256-lr3e-4-d1m` (18.1 M) 2.179, 2.015 at 3.16 and 10 MB, against 2.282, 2.104 for 128 below
+(11.0 M) and 2.319, 2.118 for 6 layers of 64 and 64 (13.5 M): win, runs on. At 20 MB: 128 below 2.029 (64
+and 64: 2.094); 16 own and 64 below 2.143 (32 and 32: 2.167). At 50 MB `l6-1k-f64-lr3e-4-d1m` 1.956 (4
+layers of the same: 2.012). Skip and norm, 4 layers, at 32 MB: 2.126, level with plain.
+node13 (six idle GPUs, started by hand at 23:05): every run there was ended within minutes, five times
+each, and marked failed at 23:20; someone's job on that node kills others'. Not used again; the six lines
+are back in the queue for node1 and node2.
+
 16 Dec, 22:30. Rung 1, enwik9, seed 0, 4 layers of 1024 on lr 3e-4 d1m, at 3.16 and 10 MB:
 `l4-1k-f32-fb128-lr3e-4-d1m` (11.0 M FLOPs) 2.282, 2.104, against 2.347, 2.168 for 64 and 64 (9.3 M): ahead
 by 0.064 at both, win, runs on to 100 MB. `l4-1k-f16-fb64-lr3e-4-d1m` (6.6 M) 2.430, 2.229, against 2.384,
