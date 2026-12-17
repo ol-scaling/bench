@@ -1,0 +1,31 @@
+identity: a9bf1452a573e94ea066dcae9fcc064a8a5fc6a07dfb247ce4e269eccaf11aa5
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-skip
+  code: c827165146ceaaca17a7396b116724a1b74d9819c51025b8b3e570c768ac1840
+config:
+  name: l12-1k-skip-norm
+  values:
+    hidden: 1024
+    layers: 12
+    fan_in: 32
+    fan_below: 32
+    skip: true
+    norm: true
+    read_all: false
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 3000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 14282880.0
