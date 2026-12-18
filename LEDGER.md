@@ -1115,7 +1115,7 @@ Controls are the parent's configs of the same name (`rnn-eprop-vocab-fast`), at 
 |---|---|---|---|---|---|---|
 | 17 Dec | first version (fixed low score), 5 runs | parent | 2, 3 | fell apart between 40 and 63 MB | lose: a bug (the scores' level wanders) | fixed, every run made again |
 | 18 Dec | `v4k-4k-lr2e-4`, 7.27 M | parent, 7.26 M | 1 | 2.271 / 2.316 | win | rung 2 |
-| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; the parent's seeds 0, 1, 2 end at 2.0992, 2.0995, 2.0977; this one's seeds 1, 2 at 63 MB 2.122, 2.122 (seed 0: 2.121; parent 2.149) |
+| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; three seeds: 2.0760, 2.0764, 2.0760 / 2.0992, 2.0995, 2.0977 |
 | 18 Dec | `v4k-4k-lr1e-4`, babylm | parent | 3 | 1.380 / 1.398 | win, confirmed | 1 GB not queued |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, 10.81 M | parent, 10.80 M | 2 | 2.038 / 2.059 | win | |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, babylm | parent | 3 | 1.355 / 1.371 | win | |

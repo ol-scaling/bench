@@ -28,7 +28,7 @@ enwik9:
 |---|---|---|---|---|---|
 | this | `v4k-4k-lr2e-4` | 7.27 M | 2.271 |  |  |
 | parent | `v4k-4k-lr2e-4` | 7.26 M | 2.316 / 2.316 | 2.196 / 2.197 | 2.099 / 2.100 |
-| this | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
+| this | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 / 2.076 / 2.076 |
 | this, `exclude` alone | `v4k-4k-lr1e-4-x` | 7.27 M | 2.345 | 2.204 | 2.078 |
 | parent | `v4k-4k-lr1e-4` | 7.26 M | 2.394 | 2.236 | 2.099 |
 | this | `v4k-4k-k512-lr1e-4` | 10.81 M | 2.302 | 2.160 | 2.038 |
@@ -49,8 +49,8 @@ babylm:
   against 2.059 and 1.355 against 1.371.
 - Seeds. The parent's rule run on the same GPU with seeds 0, 1, 2 (by a file that is the parent to the bit; seed
   0 gave the parent's published numbers to the digit, seeds 1 and 2 are not among the logs here) ends 100 MB at
-  2.0992, 2.0995, 2.0977. This submission's seeds 0 / 1 / 2 are in the table: the same to 0.001 at every count
-  reached. The gain is some ten times the spread.
+  2.0992, 2.0995, 2.0977. This submission's seeds 0 / 1 / 2 end at 2.0760, 2.0764, 2.0760. The gain, 0.023, is
+  more than ten times the spread of either.
 - The gain shrinks as the stream goes on (0.056, 0.036, 0.023 at 10, 31.6, 100 MB of enwik9 at lr 1e-4), as the
   hypothesis says: the parent slowly learns part of the rule. It has not gone at 100 MB.
 - `share` is worth 0.006 at 10 MB and 0.002 at 100 MB (2.0760 with, 2.0776 without): under the threshold late. It
@@ -103,14 +103,14 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.878 / 1.880 / 1.880 | 1.778 | 1.706 |
 | LSTM | `c90` | 3.42 M | 1.841 / 1.841 / 1.841 | 1.745 | 1.675 |
 | LSTM | `c180` | 7.69 M | 1.783 | 1.688 | 1.619 |
-| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.619 at 63 MB) |
+| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.613 at 71 MB) |
 | transformer | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer | `tiny-s16` | 4.42 M | 2.312 / 2.321 / 2.312 | 2.185 | 2.074 |
 | transformer | `small-s128` | 6.04 M | 2.409 | 2.203 | 1.965 |
 | transformer | `small-s32` | 16.48 M | 2.293 |  |  |
 | e-prop | `h1k` | 1.97 M | 2.303 / 2.304 / 2.304 | 2.192 | 2.090 |
 | e-prop | `h2k` | 2.56 M | 2.277 / 2.277 / 2.276 | 2.176 | 2.083 |
-| e-prop, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
+| e-prop, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 / 2.076 / 2.076 |
 | e-prop, 4096 units, 512 rows | `v4k-4k-k512-lr1e-4` | 10.81 M | 2.302 | 2.160 | 2.038 |
 
 ### babylm
@@ -120,7 +120,7 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.295 | 1.184 | 1.149 |
 | LSTM | `c90` | 3.42 M | 1.277 | 1.167 | 1.133 |
 | LSTM | `c180` | 7.69 M | 1.246 | 1.139 | 1.105 |
-| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | (1.106 at 79 MB) |
+| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | (1.116 at 89 MB) |
 | transformer | `tiny-s64` | 1.62 M | 1.576 | 1.407 | 1.324 |
 | transformer | `tiny-s16` | 4.42 M | 1.561 | 1.427 | 1.366 |
 | transformer | `small-s128` | 6.04 M | 1.607 | 1.419 | 1.293 |
@@ -184,7 +184,7 @@ FLOPs there are.
 | e-prop, bytes | `sparse1k-lr1e-4` | 2.41 M | 2.659 | 2.514 | 2.381 |
 | e-prop, tokens | `h1k` | 1.97 M | 2.303 / 2.304 / 2.304 | 2.192 | 2.090 |
 | e-prop, bytes, 4096 units | `sparse4k-lr1e-4` | 11.60 M | 2.392 | 2.294 | 2.212 |
-| e-prop, tokens, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
+| e-prop, tokens, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 / 2.076 / 2.076 |
 
 Tokens help all three at like FLOPs. For an ideal predictor the cut of the stream changes nothing (the chain
 rule); what it buys a real one is fewer steps a byte, so more net for the same FLOPs.
@@ -197,7 +197,7 @@ rule); what it buys a real one is fewer steps a byte, so more net for the same F
 | LSTM, rule off | `c90-nocut` | 3.42 M | 1.870 |  |  |
 | transformer, rule on | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer, rule off | `tiny-s64-nocut` | 1.62 M | 2.412 |  |  |
-| e-prop 4096 units, rule on | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
+| e-prop 4096 units, rule on | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 / 2.076 / 2.076 |
 | e-prop 4096 units, rule on, no `share` | `v4k-4k-lr1e-4-x` | 7.27 M | 2.345 | 2.204 | 2.078 |
 | e-prop 4096 units, rule off (parent) | `v4k-4k-lr1e-4` | 7.26 M | 2.394 | 2.236 | 2.099 |
 
