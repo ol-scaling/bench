@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 05:50. Research tick. Enwik9, seed 0. No run reached 100 MB; LADDER.md unchanged.
+Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt-skip` `l4-1k-f32-fb128-e16-skip-norm` (8.9 M) 2.186, 2.013,
+plain 2.191, 2.001: ahead by 0.005 then behind by 0.012; its verdict is at 32 MB, runs on.
+Running scores against the controls at the same bytes. BPTT on bytes: `l4-1k-f64-e16` (8.0 M) 1.863 at 50 MB,
+traces (9.3 M) 2.012: ahead by 0.149. `l4-1k-f32-fb128-e16` (8.9 M) 1.885, 1.861 at 32 and 40 MB, traces (11.0 M)
+1.993, 1.967: ahead by 0.108, 0.106. `l4-1k-f32-fb256-e16` (14.0 M) 1.880, 1.857 at 20 and 28 MB, traces (18.1 M)
+1.940, 1.922: ahead by 0.060, 0.065.
+BPTT on tokens against the traces on tokens (7.8 M: 1.958, 1.923, 1.912 at 50, 71, 79 MB): `-e32-lr1e-3` (5.9 M)
+1.943 at 50 MB: ahead by 0.015 at a quarter fewer FLOPs. `-fb256-e16-lr6e-4` (8.2 M) 1.955: level.
+`-e16-lr6e-4` (6.2 M) 1.969, 1.933, 1.920: behind by 0.011, 0.010, 0.008.
+The step: the gradient of the traces against the true one, layer by layer (`local/cosine.py`, 1024 units,
+4 layers, 64 and 64, CPU). Weights held fixed, the losses of 16 bytes; true is BPTT back over 256 bytes. Mean
+over the first 5 checkpoints (33 to 164 kB) of a net trained by the traces, layers 0 to 3:
+cosine of the traces 0.40, 0.55, 0.63, 0.76; of BPTT over the 16 bytes 0.91, 0.97, 0.97, 0.98. The norm of the
+traces' gradient over the true one 0.39, 0.56, 0.62, 0.79. The same on a net trained by BPTT (3 checkpoints):
+traces 0.44, 0.62, 0.70, 0.81; BPTT-16 0.90, 0.97, 0.98, 0.99. The traces carried by the run and traces made
+fresh over the 256 bytes agree to three places: a trace forgets within about 16 bytes (the gates stand near
+a half), so staleness is not what costs. What costs is the paths the traces leave out, most in the bottom
+layers; the window of 16 loses little. Still running, to 2 MB.
+Queued, for depth: `rnn-eprop-stack-bptt` `l4-1k-f32-fb512-e16` (24.2 M; control: 512 below by traces, 32.3 M)
+and `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` (5.8 M), both gated on CPU (the second fails
+only the FLOPs check on a short run, as its parent).
+
 18 Dec, 04:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-bptt` `l6-1k-f64-e16` (6 layers,
 11.4 M) 2.257, 2.017. No control within a tenth of its FLOPs: between 128 below (8.9 M: 2.191, 2.001) and 256
 below (14.0 M: 2.123, 1.952), about 2.158, 1.977 at its cost: behind by 0.099 then 0.040, projected 0.078
