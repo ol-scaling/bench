@@ -1115,7 +1115,7 @@ Controls are the parent's configs of the same name (`rnn-eprop-vocab-fast`), at 
 |---|---|---|---|---|---|---|
 | 17 Dec | first version (fixed low score), 5 runs | parent | 2, 3 | fell apart between 40 and 63 MB | lose: a bug (the scores' level wanders) | fixed, every run made again |
 | 18 Dec | `v4k-4k-lr2e-4`, 7.27 M | parent, 7.26 M | 1 | 2.271 / 2.316 | win | rung 2 |
-| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; seeds 1, 2 of both running |
+| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; seeds 1, 2 of both running (10 MB: 2.339 x 3 / 2.394, 2.395, 2.394) |
 | 18 Dec | `v4k-4k-lr1e-4`, babylm | parent | 3 | 1.380 / 1.398 | win, confirmed | 1 GB not queued |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, 10.81 M | parent, 10.80 M | 2 | 2.038 / 2.059 | win | |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, babylm | parent | 3 | 1.355 / 1.371 | win | |
@@ -1135,7 +1135,9 @@ CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. T
 | 18 Dec | LSTM `c64` | e-prop `h1k` | 2 | 1.706 / 2.090 | win | |
 | 18 Dec | LSTM `c64`, babylm | transformer `tiny-s64`; e-prop `h1k` | 3 | 1.149 / 1.324; 1.372 | win, confirmed | |
 | 18 Dec | LSTM `c90`, 3.42 M, babylm | transformer `tiny-s16`, 4.42 M | 3 | 1.133 / 1.366 | win | |
-| 18 Dec | LSTM `c64` on tokens, 2.35 M | LSTM `l2-90` on bytes, 1.12 M (`rnn-bptt-lstm`) | 2 | 1.706 / 1.911 | ahead at twice the FLOPs | `l3-90` (1.79 M) on bytes still running |
+| 18 Dec | LSTM `c64` on tokens, 2.35 M | LSTM `l3-90` on bytes, 1.79 M (`rnn-bptt-lstm`) | 2 | 1.706 / 1.835 | win, at 1.3 times the FLOPs | bytes at 3.19 M (`l3-128`) still running |
+| 18 Dec | LSTM `c90`, 3.42 M | LSTM `c64`, 2.35 M | 2 | 1.675 / 1.706 | win | |
+| 18 Dec | transformer `small-s128`, 6.04 M; `tiny-s16`, 4.42 M | transformer `tiny-s64`, 1.62 M | 2 | 1.965; 2.074 / 2.038 | win; lose | the 4-layer one is behind until 31.6 MB |
 | 18 Dec | transformer `tiny-s64` on tokens, 1.62 M | on bytes, 1.35 M (`transformer-window`) | 2 | 2.038 / 2.197 | win | |
 | 18 Dec | the rule off: LSTM `c90-nocut`; transformer `tiny-s64-nocut` | `c90`; `tiny-s64` | 1 | 1.870 / 1.841; 2.412 / 2.357 | lose (the rule helps both) | |
 | 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | 100 MB running (CPU, days) |
