@@ -82,8 +82,9 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Units on a ring, part of each unit's reads its neighbours | `rnn-eprop-stack-wire` | behind | level to half local, worse beyond |
 | A dial on how much past a weight's trace keeps | `rnn-eprop-stack-trace` | behind | no trace: 0.060 behind at 10 MB |
 | No traces at all, the saving spent on wider reads | `rnn-eprop-stack-onestep` | behind | level at 10 MB, falling behind |
-| The stack on tokens it makes itself | `rnn-eprop-stack-vocab` | open | ahead of bytes at 10 MB with lr 6e-4 |
+| The stack on tokens it makes itself | `rnn-eprop-stack-vocab` | works | 100 MB: 1.890, bytes at its cost 1.983 |
 | The stack under truncated BPTT, as a control | `rnn-eprop-stack-bptt` | works | 0.137 ahead of the traces at 10 MB |
+| The stack on tokens under truncated BPTT | `rnn-eprop-stack-vocab-bptt` | open | running |
 | The optimizer's second moment from the model's own Fisher; no root | `rnn-eprop-stack-fisher` | behind | 0.063 behind at 10 MB; diverges with the root |
 
 ## Open: other ways to learn a recurrent net online

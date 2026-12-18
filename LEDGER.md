@@ -221,6 +221,24 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 21:40. Research tick. Enwik9, seed 0. Rung 1, `rnn-eprop-stack-bptt`, at 3.16 and 10 MB, against the
+traces (9.3 M: 2.347, 2.168) and against `-e16` (8.0 M: 2.237, 2.031): `l4-1k-f64-e32` (7.5 M) 2.332, 2.081:
+ahead of the traces by 0.087, behind `-e16` by 0.050: stopped. `l4-1k-f64-e64-lr6e-4` (7.3 M) 2.277, 2.047:
+ahead of the traces by 0.121, behind `-e16` by 0.040 then 0.016 and closing: runs on. So a window of 64 at
+twice the rate is 0.131 under the same window at 3e-4: much of what looked like the window was the rate.
+Before 10 MB, at 7.9 MB: `-e16` 2.071, `-e8` (8.9 M) 2.085, `l4-1k-f32-fb128-e16` (8.9 M) 2.038; the window of 8
+led at 3.16 MB and no longer does. `l4-1k-f64-e16-lr6e-4` 2.373 at 1 MB (`-e16`: 2.522). The second seed of
+`-e16` stopped at 9 MB, agreeing to 0.001. No run reached 100 MB; LADDER.md unchanged.
+The step, by point 9 of IDEAS.md (what has shown promise goes into what follows): new submission
+`rnn-eprop-stack-vocab-bptt`, the stack on its own tokens under the window's exact gradient. Against autograd
+in double precision, tokens being made, under 1.2e-15 for 1 to 4 layers and windows of 4 to 32 tokens. Gate on
+CPU and GPU: runs, determinism, resume ok; FLOPs ok bytes-only (1.12 times), and failing with tokens on a short
+run as its parent does. Queued at the head: `v4k-l4-1k-f32-fb128-e16-lr6e-4` (6.2 M; started 21:30), `-e8-lr6e-4`,
+`-e16-lr3e-4`, `v4k-l4-1k-f32-fb256-e16-lr6e-4`. Control: `rnn-eprop-stack-vocab` `v4k-l4-1k-f32-fb128-lr6e-4`
+(7.8 M: 2.352, 2.160, 1.890).
+Still owed: babylm for the tokens on 128 below and for skip and norm on 64 and 64, when a babylm GPU frees; the
+cosine of each layer's trace gradient against BPTT; the associative memory layer.
+
 17 Dec, 20:40. Enwik9, seed 0 unless said. Rung 2, at 100 MB: `rnn-eprop-stack-vocab`
 `v4k-l4-1k-f32-fb128-lr6e-4` (tokens, 128 below, 7.8 M) 1.890, against the byte stack's 1.983 on 32 and 64
 (7.5 M) and 1.902 on 128 below (11.0 M): win by 0.093 at matched FLOPs. `rnn-eprop-stack-skip`
