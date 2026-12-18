@@ -56,4 +56,9 @@ pass (`m256-w64`: 8.37 M reported, 8.91 M counted; `m1024-w128`: 9.70 M, 10.39 M
 
 ## Outcome
 
-Pending.
+Level; the hypothesis was wrong. Enwik9, seed 0, at 3.16 and 10 MB (18 Dec): `m256-w64` 2.234, 2.028;
+`m256-w64-long` 2.239, 2.028; `m1024-w128` 2.235, 2.026; the parent 2.237, 2.031. Ahead by 0.003 to 0.005, under
+the 0.005 that counts, and the larger memory is 0.025 behind what the same FLOPs buy as reads below (2.001 at
+8.9 M). A frozen random store read linearly into the scores is one more weak predictor. `m256-w64` runs on to
+32 MB; the other two were stopped. Followed up by `rnn-eprop-stack-bptt-memory-feed` (the read goes back into
+the net).

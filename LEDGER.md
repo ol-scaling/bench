@@ -221,6 +221,24 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 13:50. Research tick. Enwik9, seed 0. No run reached 100 MB; LADDER.md unchanged.
+Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-vocab-bptt` against `-e32-lr1e-3` on 128 below (5.9 M: 2.427,
+2.184): `v4k-l4-1k-f32-fb256-e32-lr1e-3` (256 below, 7.9 M) 2.427, 2.200: level then behind by 0.016 at a third
+more FLOPs: stopped. `v4k-l4-1k-f32-fb128-e32-lr2e-3` (twice the rate) 2.522, 2.328: behind by 0.095, 0.144:
+stopped. On tokens wider reads below do not pay under BPTT either (as under the traces), and lr 1e-3 is the
+rate for the window of 32 (6e-4 and 2e-3 both behind).
+Running: BPTT over 64 tokens 1.951 at 50 MB (over 32: 1.943; behind by 0.054, 0.032, 0.020, 0.014, 0.008);
+2048 units under BPTT 2.229 at 3.16 MB on bytes (16.0 M; 1024 units on 256 below, 14.0 M: 2.123) and 2.444 on
+tokens (9.2 M; 1024 units: 2.427); babylm of BPTT on tokens 1.331 at 32 MB (the traces on tokens: 1.340).
+The step: new submission `rnn-eprop-stack-bptt-memory-feed`, the follow-up its parent's idea.md named: the top
+layer reads what the memory gave at the byte before, through a learned matrix that starts at 0, so the net can
+compute with what it recalls; the gradient goes back through that read into the byte before. Against autograd
+in double precision under 1.2e-9 (as the parent, the 1e-8 in the key's length); `feed: false` gives the
+parent's loss over 2000 bytes to 7 places; gate on CPU and GPU: all four checks pass (8.8 M FLOPs, counted 1.05
+times). About a tenth slower a byte than its parent on a GPU. Started: `l4-1k-f64-e16-m256-w64-feed` and
+`-feed-long`. Controls: plain BPTT (8.0 M: 2.237, 2.031), the parent (8.4 M: 2.234, 2.028), 128 below (8.9 M:
+2.191, 2.001).
+
 18 Dec, 12:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-bptt-memory` against its parent
 (`l4-1k-f64-e16`, 8.0 M: 2.237, 2.031): `l4-1k-f64-e16-m256-w64` (8.4 M) 2.234, 2.028: ahead by 0.003 and
 0.003, under the 0.005 that counts. `-m256-w64-long` (8.4 M) 2.239, 2.028: level. `-m1024-w128` (9.7 M) 2.235,
