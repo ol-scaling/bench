@@ -1,0 +1,35 @@
+identity: 814e8ab10bc835ed390bb7c89a327c7d496842234bed56e6ffc32b5e8af27973
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-vocab
+  code: a3bef5bc5a8bf858f32b9ab4fb05a8c69bb7b899694b121603597ced91b8958a
+config:
+  name: v4k-l4-1k-f64-lr6e-4
+  values:
+    vocabulary: 4096
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    rank: 256
+    gate_bias: 0.0
+    every: 16
+    keep: 512
+    grow: 256
+    merges: 4
+    longest: 16
+    rate: 2.5
+    lr: 0.0006
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 7104921.6

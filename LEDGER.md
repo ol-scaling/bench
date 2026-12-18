@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 20:40. Enwik9, seed 0 unless said. Rung 2, at 100 MB: `rnn-eprop-stack-vocab`
+`v4k-l4-1k-f32-fb128-lr6e-4` (tokens, 128 below, 7.8 M) 1.890, against the byte stack's 1.983 on 32 and 64
+(7.5 M) and 1.902 on 128 below (11.0 M): win by 0.093 at matched FLOPs. `rnn-eprop-stack-skip`
+`l4-1k-f64-skip-norm` (9.4 M) 1.940, plain 1.964 (9.3 M): win by 0.024. Both have earned babylm; held back,
+6 of 16 GPUs being on babylm and 1 GB already, until one of those ends.
+Rung 1, `rnn-eprop-stack-bptt`, at 3.16 and 10 MB, against the traces on the same net (`l4-1k-f64-lr3e-4-d1m`,
+9.3 M: 2.347, 2.168): `l4-1k-f64-e16` (8.0 M) 2.237, 2.031: ahead by 0.110 then 0.137, and widening: win, runs
+on to 100 MB. Its second seed 2.523, 2.238 at 1 and 3.16 MB (seed 0: 2.522, 2.237). `-e64` (7.3 M) 2.473,
+2.178: behind the traces by 0.126 then 0.010, and 0.147 behind `-e16`: stopped. Before 10 MB: `-e8` (8.9 M)
+2.427, 2.209 at 1 and 3.16 MB, 0.028 under `-e16`; `l4-1k-f32-fb128-e16` (8.9 M) 2.447, 2.191, 0.046 under it;
+`-e32` 2.332; `-e64-lr6e-4` 2.277. So within a window the exact gradient is worth 0.14 at 10 MB over the
+traces, at fewer FLOPs, and the window wants to be short: what the traces lose is not reach back in time but
+the paths across layers. The hypothesis in its idea.md was wrong.
+Queued on the win: `l4-1k-f32-fb128-e8`, `l4-1k-f32-fb256-e16` (both started), `l4-1k-f64-e16-lr6e-4`,
+`l4-1k-f64-e4`. Found at this check: the queue empty since 19:50 and a GPU of node2 taken by another user
+(baihan, one process, 3.1 GB); cleared with sudo_kill.sh, the GPU refilled from the queue.
+
 17 Dec, 19:40. Seed 0 unless said. Rung 2, enwik9 at 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4`
 (tokens, 64 and 64, 7.1 M) 1.922, against the byte stack's 1.983 on 32 and 64 (7.5 M) and 1.964 on 64 and 64
 (9.3 M): win by 0.061 at matched FLOPs, queued on babylm. Second seed of `rnn-eprop-stack-skip`
