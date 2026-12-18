@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 06:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, 8 layers on 32 and 32 under BPTT
+(`rnn-eprop-stack-bptt-skip`): `l8-1k-f32-e16-skip-norm` (8.5 M) 2.259, 2.049; `l8-1k-f32-e16-plain` (8.4 M)
+2.484, 2.148: skip and norm ahead by 0.225 then 0.099. Against 4 layers on 64 and 64 under BPTT (8.0 M: 2.237,
+2.031) skip and norm are behind by 0.022 then 0.018, plain by 0.247 then 0.117. Both run on to the verdict at
+32 MB. The cosines of 05:50 hold to 1.2 MB (37 checkpoints, net trained by traces): traces 0.39, 0.56, 0.65,
+0.76, BPTT-16 0.89, 0.95, 0.96, 0.96.
+
 18 Dec, 05:50. Research tick. Enwik9, seed 0. No run reached 100 MB; LADDER.md unchanged.
 Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt-skip` `l4-1k-f32-fb128-e16-skip-norm` (8.9 M) 2.186, 2.013,
 plain 2.191, 2.001: ahead by 0.005 then behind by 0.012; its verdict is at 32 MB, runs on.
