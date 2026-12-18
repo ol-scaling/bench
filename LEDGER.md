@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 14:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-vocab-bptt`
+`v4k-l4-2k-f32-fb128-e32-lr1e-3` (2048 units on tokens, 9.2 M) 2.444, 2.188; 1024 units (5.9 M) 2.427, 2.184:
+behind by 0.017 then 0.004, projected 0.022 ahead, at half again the FLOPs: passes on the projection, runs on;
+to be read at 32 MB against 1024 units. Babylm of BPTT on tokens 1.278 at 50 MB (the traces on tokens 1.296).
+The second seed of `-e32-lr1e-3` 2.010 at 32 MB (seed 0: 2.008).
+
 18 Dec, 13:50. Research tick. Enwik9, seed 0. No run reached 100 MB; LADDER.md unchanged.
 Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-vocab-bptt` against `-e32-lr1e-3` on 128 below (5.9 M: 2.427,
 2.184): `v4k-l4-1k-f32-fb256-e32-lr1e-3` (256 below, 7.9 M) 2.427, 2.200: level then behind by 0.016 at a third
