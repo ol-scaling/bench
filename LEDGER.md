@@ -221,6 +221,30 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 09:45. Research tick. Rung 2, enwik9 100 MB, seed 0:
+`rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` (BPTT over 32 tokens, 5.9 M) 1.866; the traces on
+tokens on its reads (7.8 M) 1.890, its sibling over 16 tokens (6.2 M) 1.898: ahead by 0.024 at a quarter fewer
+FLOPs: win, the best score per FLOP so far. Queued: its babylm run and a second seed. This corrects 17 Dec
+23:40, where BPTT on tokens stood behind the traces: that was the early part of the curve and the window of 16.
+`rnn-eprop-stack-decay` `l4-1k-f32-fb512-lr3e-4-d1m` (512 below, 32.3 M) 1.791; 256 below (18.1 M) 1.825: 0.034
+for 1.8 times the FLOPs, the best score so far and the dearest: reads below pay less each doubling (0.062,
+0.077, 0.034 from 64 to 512). No babylm run for it; its BPTT twin (24.2 M) is queued.
+Stopped: `rnn-eprop-stack-bptt-skip` `l8-1k-f32-e16-plain` at 17.8 MB (2.046; skip and norm 1.993 at 15.8 MB):
+it was the control of the 8 layers and has said what it had to (0.225, 0.099 behind at 3.16 and 10 MB).
+Running: skip and norm under BPTT, 4 layers: 64 and 64 1.923 at 28 MB (plain 1.921 there), 128 below 1.938 at
+20 MB (plain 1.923): level and behind. 6 layers under BPTT (11.4 M) 1.903 at 25 MB; 128 below (8.9 M) 1.904.
+`python3 local/ladder_rules.py`: the rule in use (gap from 3 to 10 MB, extended) right on 291 of 315 pairs.
+The step: new submission `rnn-eprop-stack-bptt-memory`, the last of the user's order of 17 Dec: beside the top
+layer a matrix memory written by frozen random weights (key normalised, value, a fading rate for each row) and
+read by learned ones into the scores, after "Streaming Recurrent Memory" (arXiv 2610.34833, its equations read
+again today). Differences from the paper are listed in idea.md (sparse projections, frozen fading, the write
+scaled by sqrt(1 - keep^2), no clock or tracking vector). Against autograd in double precision under 1.7e-9
+(the 1e-8 in the key's length is left out of the backward pass); `memory: 0` is the parent to the bit over
+2000 bytes; gate on CPU and GPU: all four checks pass (8.4 M and 9.7 M FLOPs, counted 1.07 times). Over the
+first 12 kB it is 0.03 behind the parent (5.01 against 4.98), too short to read. Started:
+`l4-1k-f64-e16-m256-w64`; queued at the head: `-m1024-w128`, `-m256-w64-long`. Control: `rnn-eprop-stack-bptt`
+`l4-1k-f64-e16` (8.0 M: 2.237, 2.031, 1.948, 1.908).
+
 18 Dec, 07:30. Rung 2, enwik9 100 MB, seed 0: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e16-lr6e-4`
 (6.2 M) 1.898. The traces on tokens: on its reads (7.8 M, a quarter more FLOPs) 1.890, on 64 and 64 (7.1 M)
 1.922: 0.008 behind the first, 0.024 ahead of the second, at fewer FLOPs than either: a win at its cost, no
