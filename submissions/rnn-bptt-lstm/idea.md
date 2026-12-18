@@ -55,6 +55,8 @@ Bits a byte, cumulative, one seed unless said. FLOPs are a byte, as reported (th
 | this | `l3-128` | 3.19 M | 1.926 |
 | this | `l3-180` | 5.75 M | 1.869 |
 | this | `l3-256` | 10.78 M | 1.820 |
+| this | `l3-360` | 20.17 M | 1.787 |
+| this | `l3-512` | 39.12 M | 1.765 |
 | e-prop | `rnn-eprop` `dense256` | 0.97 M | 2.974 |
 | e-prop | `rnn-eprop-stack-decay` `l1-1k-f32-lr6e-4-d10m` | 2.59 M | 2.460 |
 | e-prop | `rnn-eprop-stack-decay` `l4-1k-lr1e-3-d300k` | 5.74 M | 2.239 |
@@ -73,7 +75,7 @@ runs). At equal FLOPs this is 0.47 bits under e-prop (1.79 M against 2.59 M) and
 1.79 M is level with e-prop at 32 M, and `l3-180` at 5.75 M is under every run of any kind in the repo at 10 MB,
 the 789 M transformer included. The spread between three seeds is 0.005.
 
-### enwik9 beyond 10 MB (17 Dec, 22:15; the runs go on to 100 MB)
+### enwik9 beyond 10 MB (18 Dec, 02:35; the unfinished runs go on to 100 MB)
 
 Each row is at the byte count the run had reached; the other columns are the repo's byte runs at the same count:
 e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l4-1k-lr1e-3-d300k`), 11.05 M
@@ -83,21 +85,22 @@ e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l
 | Config | FLOPs | at | this | e-prop 2.6 M | 5.7 M | 11 M | 18 M | transf. 1.35 M | 8.9 M | 19 M | 560 M |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `l1-90` | 0.45 M | **100 MB, done** | **2.105** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
-| `l2-90` | 1.12 M | 50.1 MB | 1.946 | 2.262 | 2.078 | 1.948 | 1.869 | 2.266 | 2.300 | 2.221 | 1.820 |
-| `l3-90`, 3 seeds | 1.79 M | 31.6 MB | 1.904 (1.900 to 1.907) | 2.324 | 2.127 | 1.992 | 1.910 | 2.330 | 2.460 | 2.372 | 1.959 |
-| `l3-128` | 3.19 M | 25.1 MB | 1.860 | 2.352 | 2.147 | 2.011 | 1.928 | 2.359 | 2.547 | 2.452 | 2.037 |
-| `l3-180` | 5.75 M | 20.0 MB | 1.819 | 2.380 | 2.167 | 2.029 | 1.945 | 2.391 | 2.639 | 2.535 | 2.127 |
-| `l3-256` | 10.78 M | 12.6 MB | 1.805 | 2.440 | 2.218 | 2.080 | 1.993 | 2.462 | 2.876 | 2.750 | 2.329 |
+| `l2-90` | 1.12 M | **100 MB, done** | **1.911** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
+| `l3-90`, 3 seeds | 1.79 M | 56.2 MB | 1.870, 1.870 (third: 1.857 at 63.1 MB) | 2.252 | 2.072 | 1.944 | 1.865 | 2.257 | 2.271 | 2.192 | 1.795 |
+| `l3-128` | 3.19 M | 50.1 MB | 1.815 | 2.262 | 2.078 | 1.948 | 1.869 | 2.266 | 2.300 | 2.221 | 1.820 |
+| `l3-180` | 5.75 M | 44.7 MB | 1.769 | 2.276 | 2.089 | 1.959 | 1.878 | 2.281 | 2.338 | 2.257 | 1.850 |
+| `l3-256` | 10.78 M | 25.1 MB | 1.759 | 2.352 | 2.147 | 2.011 | 1.928 | 2.359 | 2.547 | 2.452 | 2.037 |
 
-`l3-360` (20.17 M) ended its 10 MB at 1.787; `l3-512` is still short of it.
+At 10 MB `l3-360` (20.17 M) is at 1.787 and `l3-512` (39.12 M) at 1.765; they are not carried further on a CPU.
 
-At 100 MB one layer of 90 cells, at 0.45 M FLOPs, is under every e-prop and transformer byte run below 3.6 M and
-level with the transformer at 8.9 M. Its lead over e-prop at 2.59 M is 0.19 at 10 MB and 0.08 at 100 MB: a net
-this small runs out of room, and the larger nets' leads have to be read at 100 MB too before anything is said
-about that rung. The large transformers learn slowly at first and pass everything late (1.678 at 100 MB, at 300
-times the FLOPs).
+At 100 MB two layers of 90 cells, at 1.12 M FLOPs, are level with e-prop at 11 M (1.911 against 1.902) and 0.28
+under e-prop at 2.59 M; one layer, at 0.45 M, is under every e-prop and transformer byte run below 3.6 M. The
+leads shrink with length where the net is small (one layer against e-prop at 2.59 M: 0.19 at 10 MB, 0.08 at
+100 MB): a small net runs out of room. The larger nets' leads have to be read at 100 MB too before anything is
+said of them at that rung. The large transformers learn slowly at first and pass everything late (1.678 at
+100 MB, at 300 times the FLOPs).
 
-### babylm (the same configs, untouched; running to 100 MB)
+### babylm (the same configs, untouched)
 
 At 10 MB: `l1-90` 1.513 at 0.45 M, `l3-90` 1.353 at 1.79 M, `l3-180` 1.285 at 5.75 M; e-prop's frontier there is
 1.713 at 2.59 M, 1.530 at 5.74 M, 1.439 at 11.05 M, and the transformers' 1.673 at 1.97 M, 1.571 at 9.70 M, 1.426
@@ -106,9 +109,12 @@ at 789 M. Further on, each at the byte count reached, with e-prop at 2.59 M (`rn
 
 | Config | FLOPs | at | this | e-prop 2.6 M | 5.7 M | 9.3 M | transf. 1.35 M | 8.9 M | 19 M |
 |---|---|---|---|---|---|---|---|---|---|
-| `l1-90` | 0.45 M | 50.1 MB | 1.360 | 1.508 | 1.368 | 1.322 | 1.448 | 1.360 | 1.305 |
-| `l3-90` | 1.79 M | 35.5 MB | 1.243 | 1.547 | 1.396 | 1.347 | 1.486 | 1.440 | 1.376 |
-| `l3-180` | 5.75 M | 12.6 MB | 1.299 | 1.720 | 1.540 | 1.484 | 1.673 | 1.802 | 1.705 |
+| `l1-90` | 0.45 M | **100 MB, done** | **1.355** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
+| `l3-90` | 1.79 M | 63.1 MB | 1.209 | 1.480 | 1.350 | 1.306 | 1.423 | 1.314 | 1.263 |
+| `l3-180` | 5.75 M | 28.2 MB | 1.205 | 1.578 | 1.417 | 1.368 | 1.518 | 1.501 | 1.430 |
+
+On babylm at 100 MB one layer at 0.45 M is level with e-prop at 5.74 M, and behind the transformers from 8.9 M up
+(1.274): there the transformer line is stronger than on enwik9, and the larger nets here are still on their way.
 
 ### What the gain is made of: one change at a time, `l3-90`, enwik9, 10 MB
 
@@ -137,7 +143,8 @@ at 789 M. Further on, each at the byte count reached, with e-prop at 2.59 M (`rn
   loses that again. This is a diagonal rescaling (rare bytes' rows of the table, gates against the new value);
   nothing here goes beyond the diagonal.
 - **No constant rate is right at both ends**: 3e-3 is 0.094 ahead at 1 MB and 0.045 behind at 10 MB.
-- **Width keeps paying**: 90, 128, 180, 256 cells give 1.989, 1.926, 1.869, 1.820 at 10 MB.
+- **Width keeps paying**: 90, 128, 180, 256, 360, 512 cells give 1.989, 1.926, 1.869, 1.820, 1.787, 1.765 at
+  10 MB.
 
 ### Two measurements of what limits this learner (not runs of the submission; scripts and logs outside the repo)
 
