@@ -86,6 +86,7 @@ each loss by under 0.01 and between two widths.
 | 4 layers reading 32 and 64, 7.5 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb64-lr3e-4-d1m` | | | 1.983 |
 | 4 layers reading 32 and 128, 11.0 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb128-lr3e-4-d1m` | 2.282 | 2.104 | 1.902 |
 | 4 layers reading 32 and 256, 18.1 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb256-lr3e-4-d1m` | 2.179 | 2.015 | 1.825 |
+| 4 layers on tokens, 64 and 64, 7.1 M FLOPs | `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4` | 2.404 | 2.202 | 1.922 |
 | 6 layers reading 32 and 128, 16.7 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-f32-fb128-lr3e-4-d1m` | 2.210 | 2.032 | 1.840 |
 | 6 layers reading 64 and 64, 13.5 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-f64-lr3e-4-d1m` | 2.319 | 2.118 | 1.910 |
 

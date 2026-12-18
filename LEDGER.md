@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 19:40. Seed 0 unless said. Rung 2, enwik9 at 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4`
+(tokens, 64 and 64, 7.1 M) 1.922, against the byte stack's 1.983 on 32 and 64 (7.5 M) and 1.964 on 64 and 64
+(9.3 M): win by 0.061 at matched FLOPs, queued on babylm. Second seed of `rnn-eprop-stack-skip`
+`l4-1k-skip-norm` 2.001 (seed 0: 2.005; plain 2.023). Rung 3, babylm at 100 MB: `l8-1k-lr3e-4-d3m` (9.9 M)
+1.333, against 1.315 for 4 layers on 64 and 64 (9.3 M): depth behind reads there too.
+Rung 1, enwik9: `v4k-l4-1k-f32-fb128-r512-lr6e-4` (the scores through 512 numbers, 11.2 M) 2.356, 2.161 at 3.16
+and 10 MB, through 256 (7.8 M) 2.352, 2.160: nothing for 3.4 M more: lose, stopped. `l4-2k-f32-fb128` (22.1 M)
+at 32 MB, as set: 1.953, against 1.910 for 1024 units on 256 below (18.1 M): behind by 0.043: lose, stopped.
+`l4-2k-f32-fb256` (36.2 M) 1.887 at 32 MB, 512 below (32.3 M) 1.876: behind by 0.011, runs on.
+`rnn-eprop-stack-bptt`, not yet at 10 MB: `l4-1k-f64-e16` (8.0 M) 2.071 at 7.9 MB, where the traces (9.3 M)
+have 2.168 only at 10 MB; `-e32` 2.332 at 3.16 MB (traces 2.347), `-e64` 2.473, `-e64-lr6e-4` 2.595 at 1 MB
+(`-e64`: 2.861). The shorter the window the better, and the shortest is far ahead of the traces. Queued on
+that, ahead of the verdict since a GPU stood free: a second seed of `-e16`, `l4-1k-f64-e8` (a window of 8,
+8.9 M) and `l4-1k-f32-fb128-e16` (the reads that won, 8.9 M); CPU gate ok for both new configs.
+
 17 Dec, 18:30. Enwik9, seed 0. Rung 2: `l6-1k-f32-fb128-lr3e-4-d1m` (6 layers on 128 below, 16.7 M) ends 100 MB
 at 1.840, against 1.825 for 4 layers on 256 below (18.1 M) and 1.902 for 4 layers on 128 below (11.0 M): two more
 layers give 0.062 for 5.7 M, wider reads gave 0.077 for 7.1 M: not promoted.
