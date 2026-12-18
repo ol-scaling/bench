@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 12:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-bptt-memory` against its parent
+(`l4-1k-f64-e16`, 8.0 M: 2.237, 2.031): `l4-1k-f64-e16-m256-w64` (8.4 M) 2.234, 2.028: ahead by 0.003 and
+0.003, under the 0.005 that counts. `-m256-w64-long` (8.4 M) 2.239, 2.028: level. `-m1024-w128` (9.7 M) 2.235,
+2.026: 0.005 ahead of the parent, 0.025 behind 128 below at 8.9 M (2.001). The hypothesis (0.02 ahead at 10 MB)
+is wrong: a memory read into the scores alone gives nothing. Stopped: `-m1024-w128`, `-long`. `-m256-w64` runs
+on to 32 MB, to see whether it grows. Next for it, as its idea.md says: the read into the net (the top layer's
+input) and not only the scores, and the learned fading.
+Second seed of `rnn-eprop-stack-vocab-bptt` `-e32-lr1e-3`: 2.427, 2.186 (seed 0: 2.427, 2.184). BPTT over 64
+tokens 2.022 at 32 MB, over 32 tokens 2.008: behind by 0.054, 0.032, 0.020, 0.014, closing, runs on.
+Queued for depth: `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e32-lr6e-4` (13.3 M; the window of 32 at twice the
+rate on 256 below; gate on CPU ok).
+
 18 Dec, 11:40. Seed 0 throughout. Rung 3, babylm 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f32-fb128-lr6e-4`
 (tokens, 128 below, 7.8 M) 1.276; tokens on 64 and 64 (7.1 M) 1.293, bytes on 128 below (11.0 M) 1.280: ahead
 by 0.017: confirmed. `rnn-eprop-stack-skip` `l8-1k-skip-norm` (10.0 M) 1.308; 8 plain layers 1.333, 4 layers on
