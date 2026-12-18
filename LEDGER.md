@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 10:30. Rung 3, babylm 100 MB, seed 0: `rnn-eprop-stack-decay` `l4-1k-f32-fb256-lr3e-4-d1m` (256 below,
+18.1 M) 1.239; 128 below (11.0 M) 1.280: ahead by 0.041: confirmed.
+Enwik9, rung 1 at 3.16 and 10 MB, seed 0: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` (BPTT
+over 64 tokens, 5.8 M) 2.481, 2.216; over 32 tokens (5.9 M) 2.427, 2.184: behind by 0.054 then 0.032,
+projected 0.012 ahead: passes on the projection, runs on. Second seed of `rnn-eprop-stack-bptt`
+`l4-1k-f32-fb128-e16` 2.192 at 3.16 MB (seed 0: 2.191). `rnn-eprop-stack-bptt-memory` at 3.16 MB:
+`l4-1k-f64-e16-m256-w64` 2.234, the parent 2.237; all three memory configs are running.
+
 18 Dec, 10:00. Enwik9, seed 0. The verdict at 32 MB of `rnn-eprop-stack-bptt-skip` `l4-1k-f64-e16-skip-norm`
 (8.0 M): 2.210, 2.028, 1.949, 1.909 at 3.16, 10, 20, 32 MB; plain 2.237, 2.031, 1.948, 1.908: ahead by 0.027,
 0.003, then level: no gain on 4 layers under BPTT: stopped. (Under the traces skip and norm were 0.023 ahead
