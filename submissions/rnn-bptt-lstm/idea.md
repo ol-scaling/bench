@@ -75,7 +75,7 @@ runs). At equal FLOPs this is 0.47 bits under e-prop (1.79 M against 2.59 M) and
 1.79 M is level with e-prop at 32 M, and `l3-180` at 5.75 M is under every run of any kind in the repo at 10 MB,
 the 789 M transformer included. The spread between three seeds is 0.005.
 
-### enwik9 beyond 10 MB (18 Dec, 08:20; the unfinished runs go on to 100 MB)
+### enwik9 beyond 10 MB (18 Dec, 11:45; `l3-256` goes on to 100 MB)
 
 Each row is at the byte count the run had reached; the other columns are the repo's byte runs at the same count:
 e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l4-1k-lr1e-3-d300k`), 11.05 M
@@ -87,18 +87,20 @@ e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l
 | `l1-90` | 0.45 M | **100 MB, done** | **2.105** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l2-90` | 1.12 M | **100 MB, done** | **1.911** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l3-90`, 3 seeds | 1.79 M | **100 MB, done** | **1.839** (1.835 to 1.841) | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
-| `l3-128` | 3.19 M | 89.1 MB | 1.793 | 2.204 | 2.035 | 1.912 | 1.835 | 2.211 | 2.143 | 2.050 | 1.700 |
-| `l3-180` | 5.75 M | 70.8 MB | 1.752 | 2.226 | 2.051 | 1.926 | 1.848 | 2.232 | 2.205 | 2.118 | 1.743 |
+| `l3-128` | 3.19 M | **100 MB, done** | **1.785** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
+| `l3-180` | 5.75 M | **100 MB, done** | **1.748** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l3-256` | 10.78 M | 44.7 MB | 1.725 | 2.276 | 2.089 | 1.959 | 1.878 | 2.281 | 2.338 | 2.257 | 1.850 |
 
 At 10 MB `l3-360` (20.17 M) is at 1.787 and `l3-512` (39.12 M) at 1.765; they are not carried further on a CPU.
 
-At 100 MB three layers of 90 cells, at 1.79 M FLOPs, are at 1.839 (three seeds, 0.006 apart): e-prop
+At 100 MB three layers of 180 cells, at 5.75 M FLOPs, are at 1.748: 0.275 under e-prop at the same FLOPs, under
+every e-prop run in the repo at any FLOPs, and under every byte transformer but the two largest (1.724 at 289 M,
+1.678 at 560 M). Three layers of 90 cells, at 1.79 M FLOPs, are at 1.839 (three seeds, 0.006 apart): e-prop
 needs 18 M for 1.825 and the transformers 124 M for 1.827 (`l6w384`). Two layers of 90 cells, at 1.12 M FLOPs, are level with e-prop at 11 M (1.911 against 1.902) and 0.28
 under e-prop at 2.59 M; one layer, at 0.45 M, is under every e-prop and transformer byte run below 3.6 M. The
 leads shrink with length where the net is small (one layer against e-prop at 2.59 M: 0.19 at 10 MB, 0.08 at
-100 MB): a small net runs out of room. The larger nets' leads have to be read at 100 MB too before anything is
-said of them at that rung. The large transformers learn slowly at first and pass everything late (1.678 at
+100 MB): a small net runs out of room. The larger nets do not: at 5.7 M the lead over e-prop is 0.37 at 10 MB and 0.28 at
+100 MB. The large transformers learn slowly at first and pass everything late (1.678 at
 100 MB, at 300 times the FLOPs).
 
 ### babylm (the same configs, untouched)

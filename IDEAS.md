@@ -68,8 +68,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Transformer, backprop on a window | `transformer-pretrain`, `-window` | works | best score a byte; dearest |
 | Transformer on tokens or chunks | `transformer-tokens`, `-chunks` | behind | 0.6 bits behind the plain one |
 | Recurrent net, backprop through a short past | `rnn-bptt` | mixed | small nets only |
-| A small dense LSTM stack, exact backprop through windows of 10 bytes | `rnn-bptt-lstm` | works | 100 MB: 1.911 at 1.1 M FLOPs, e-prop 1.902 at 11 M; 10 MB: 1.99 at 1.8 M, e-prop 2.46 at 2.6 M |
-| Its weights as a slow part and a fast decaying part, the fast rate learned | `rnn-bptt-lstm-fast` | works | 10 MB: 0.06 to 0.095 under the parent, 0.065 at equal FLOPs; 100 MB running |
+| A small dense LSTM stack, exact backprop through windows of 10 bytes | `rnn-bptt-lstm` | works | 100 MB: 1.748 at 5.75 M FLOPs (e-prop 2.023), 1.839 at 1.8 M, 1.911 at 1.1 M |
+| Its weights as a slow part and a fast decaying part, the fast rate learned | `rnn-bptt-lstm-fast` | works | 100 MB: 0.10 to 0.11 under the parent (2 x 90: 1.809 at 1.4 M FLOPs); the gap grows with length |
 | Recurrent net, e-prop, wide and sparse | `rnn-eprop` | works | cheapest a byte; to 32768 units |
 | SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |

@@ -57,16 +57,23 @@ cells and 3.19 M to reach 1.926. On babylm (untouched configs) 1 x 90 at 10 MB: 
 
 Also at 10 MB: 3 x 128, 1.866 against 1.926; 3 x 180, 1.817 against 1.869; babylm 3 x 90, 1.301 against 1.353.
 
-### At 100 MB (18 Dec, 05:40): the gain lasts, and is larger
+### At 100 MB (18 Dec, 11:45): the gain lasts, and is larger
 
 | Net | Dataset | Parent | FLOPs | This | FLOPs | Gain at 100 MB | at 10 MB |
 |---|---|---|---|---|---|---|---|
 | 1 x 90 | enwik9 | 2.105 | 0.45 M | 1.994 | 0.57 M | 0.111 | 0.095 |
+| 2 x 90 | enwik9 | 1.911 | 1.12 M | 1.809 | 1.38 M | 0.102 | 0.076 |
 | 1 x 90 | babylm | 1.355 | 0.45 M | 1.283 | 0.57 M | 0.072 | 0.066 |
 
-For scale, at 100 MB on bytes: 1.994 at 0.57 M is under e-prop at 5.74 M (2.023) and the transformer at 19.3 M
-(2.015); on babylm 1.283 at 0.57 M is under e-prop at 9.34 M (1.315) and level with the transformer at 8.9 M
-(1.274). `l2-90`, the three seeds of `l3-90`, `l3-90-h20`, `l3-128`, `l3-180` and babylm `l3-90` are on their way.
+For scale, at 100 MB on bytes: two layers of 90 at 1.38 M (1.809) are under the parent's three layers at 1.79 M
+(1.839), under e-prop's best finished run (1.825 at 18.12 M) and under the transformer at 124 M (1.827); one layer
+at 0.57 M (1.994) is under e-prop at 5.74 M (2.023) and the transformer at 19.3 M (2.015). On babylm 1.283 at
+0.57 M is under e-prop at 9.34 M (1.315) and level with the transformer at 8.9 M (1.274).
+
+Still on their way, each at the byte count reached against the parent's same config there: `l3-90` 1.754 against
+1.851 at 79 MB (seed 2; seeds 0 and 1 at 63 MB); `l3-90-h20`, at the parent's FLOPs, 1.745 against the parent
+`l3-90`'s 1.864 at 63 MB; `l3-128` 1.742 against 1.821 and `l3-180` 1.698 against 1.769 at 45 MB; babylm `l3-90`
+1.145 against 1.209 at 63 MB. In every one the gap is wider than it was at 10 MB.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
 
@@ -99,7 +106,7 @@ For scale, at 100 MB on bytes: 1.994 at 0.57 M is under e-prop at 5.74 M (2.023)
 
 ## Limits and what is not shown
 
-- 100 MB is in for one layer only. Whether the gain lasts at three layers and at 128 and 180 cells is running.
+- 100 MB is in for one and two layers. Three layers and 128 and 180 cells are running, ahead at every point so far.
 - The slow rate is the parent's constant; nothing here says it is the right one once the fast part has taken over
   the following.
 - `meta` (1e-3) is a constant too: with 3e-3 the learned rate ends higher (3.5e-3) and the score is the same to

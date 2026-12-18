@@ -647,7 +647,9 @@ are in the submission's `idea.md`.
 | 18 Dec | `l1-90`, 0.45 M, babylm | `g1k-f32`, 2.59 M (`rnn-eprop-gate-fast`) | 3 | 1.355 / 1.473 | win, confirmed | 1 GB not queued (CPU) |
 | 18 Dec | `l2-90`, 1.12 M | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 2 | 1.911 / 2.189 | win | level with e-prop at 11.05 M (1.902) |
 | 17 Dec | `l2-90`, 1.12 M | same | 1 | 2.074 / 2.460 | win | rung 2 above |
-| 17 Dec | `l3-180`, 5.75 M | `l4-1k-lr1e-3-d300k`, 5.74 M | 1 | 1.869 / 2.239 | win | 100 MB running (20 MB: 1.819 / 2.167) |
+| 17 Dec | `l3-180`, 5.75 M | `l4-1k-lr1e-3-d300k`, 5.74 M | 1 | 1.869 / 2.239 | win | rung 2 below |
+| 18 Dec | `l3-180`, 5.75 M | same | 2 | 1.748 / 2.023 | win | under every e-prop run at any FLOPs; babylm running |
+| 18 Dec | `l3-128`, 3.19 M | same | 2 | 1.785 / 2.023 | win | none |
 | 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | 100 MB running |
 | 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |
 | 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | rung 3 below |
@@ -668,7 +670,8 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 2 | 1.994 / 2.105 | win | the gain grows with length |
 | 18 Dec | `l1-90`, babylm | parent `l1-90` | 3 | 1.283 / 1.355 | win, confirmed | larger nets running |
-| 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 1 | 1.998 / 2.074 | win | 100 MB running |
+| 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 1 | 1.998 / 2.074 | win | rung 2 below |
+| 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 2 | 1.809 / 1.911 | win | under the parent's `l3-90` (1.839, 1.79 M) |
 | 18 Dec | `l1-90`, babylm | parent `l1-90` | 1 | 1.447 / 1.513 | win | 100 MB running |
 | 18 Dec | `l3-90-each` (a rate a tensor); `l3-90-from1e-2` | `l3-90` | 1 | 1.927; 1.913 / 1.927 | level | the learned rate does not depend on its start |
 | 18 Dec | `l3-90-fixed3e-3` (rate not learned) | `l3-90` | 1 | 1.914 / 1.927 | level | the search is not needed |
