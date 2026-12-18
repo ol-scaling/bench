@@ -1,0 +1,23 @@
+identity: c25b9b824581bc37b1370ff76f57393a4ffc762b59ee52b5b2f2e3b9104b389b
+harness: 1
+seed: 2
+submission:
+  name: rnn-bptt-lstm
+  code: 370fdfb9b22f34c9cc2571f02d3e501d91b3ce5040c05227a95f1db718f17ce1
+config:
+  name: l3-90
+  values:
+    cells: 90
+    layers: 3
+    horizon: 10
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 1787847.2

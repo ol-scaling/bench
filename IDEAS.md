@@ -68,6 +68,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Transformer, backprop on a window | `transformer-pretrain`, `-window` | works | best score a byte; dearest |
 | Transformer on tokens or chunks | `transformer-tokens`, `-chunks` | behind | 0.6 bits behind the plain one |
 | Recurrent net, backprop through a short past | `rnn-bptt` | mixed | small nets only |
+| A small dense LSTM stack, exact backprop through windows of 10 bytes | `rnn-bptt-lstm` | works | 10 MB: 1.99 at 1.8 M FLOPs, e-prop 2.46 at 2.6 M; 0.45 M at 100 MB: 2.105 |
 | Recurrent net, e-prop, wide and sparse | `rnn-eprop` | works | cheapest a byte; to 32768 units |
 | SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |

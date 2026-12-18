@@ -1,0 +1,23 @@
+identity: 2138315b5985e70bc435e55ea29b794c6c5fa54089ad5b05133079fa3995aca5
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm
+  code: 370fdfb9b22f34c9cc2571f02d3e501d91b3ce5040c05227a95f1db718f17ce1
+config:
+  name: l3-90
+  values:
+    cells: 90
+    layers: 3
+    horizon: 10
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 1787847.2

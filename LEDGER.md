@@ -633,6 +633,25 @@ to 2048 they buy 0.016 for twice the FLOPs, and there is no control at 22 M FLOP
 | 16 Dec | `sparse4k`, enwik9, 1 GB | 4 | 1.827 | done |
 | 16 Dec | tokens, 512 kept rows, the whole of babylm | 4 | 1.736, against 1.846 for bytes | win by 0.110 |
 
+## LSTM stack, exact backpropagation through short windows (`rnn-bptt-lstm`)
+
+Bytes. Controls are the e-prop frontier (`rnn-eprop-stack-decay`) at the nearest FLOPs above; the byte transformers
+are in the submission's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 17 Dec | `l3-90`, 1.79 M, 3 seeds | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 1 | 1.988 / 2.460 | win | 100 MB running (31.6 MB: 1.904 / 2.324) |
+| 17 Dec | `l1-90`, 0.45 M | same | 1 | 2.271 / 2.460 | win | rung 2 below |
+| 17 Dec | `l1-90`, 0.45 M | same | 2 | 2.105 / 2.189 | win | babylm running (50 MB: 1.360 / 1.508) |
+| 17 Dec | `l2-90`, 1.12 M | same | 1 | 2.074 / 2.460 | win | 100 MB running (50 MB: 1.946 / 2.262) |
+| 17 Dec | `l3-180`, 5.75 M | `l4-1k-lr1e-3-d300k`, 5.74 M | 1 | 1.869 / 2.239 | win | 100 MB running (20 MB: 1.819 / 2.167) |
+| 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | 100 MB running |
+| 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |
+| 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | 100 MB running |
+| 17 Dec | window 1 / 2 / 5 / 20 / 40 (`l3-90-h*`) | `l3-90` (window 10) | 1 | 2.487, 2.226, 2.042, 1.984, 2.011 / 1.989 | lose, lose, lose, level, lose | credit is the gain; 20 is level and cheaper |
+| 17 Dec | `l3-90-sgd`; `l3-90-adam-m` | `l3-90` | 1 | 2.048; 2.057 / 1.989 | lose | none |
+| 17 Dec | `l3-90-lr3e-3`; `l3-90-lr3e-4` | `l3-90` | 1 | 2.034; 2.103 / 1.989 | lose | 3e-3 is 0.09 ahead at 1 MB: no constant fits both ends |
+
 ## Closed
 
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
