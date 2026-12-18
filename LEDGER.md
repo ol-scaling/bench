@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 17:45. Research tick. Seed 0 unless said. Rung 3, babylm at 100 MB: `rnn-eprop-stack-skip`
+`l4-1k-skip-norm` (5.8 M) 1.351, against 1.355 plain (5.7 M): ahead by 0.004, under the threshold: level, the
+enwik9 gain (0.018) not confirmed there. Enwik9, running: tokens on 128 below (7.8 M) 1.957 at 50 MB, the byte
+stack on 64 and 64 (9.3 M) 2.012; its second seed 2.159, 2.066 at 10 and 20 MB (seed 0: 2.160, 2.067).
+`l4-2k-f32-fb128` (22.1 M) 1.994 at 20 MB, 256 below on 1024 units (18.1 M) 1.945: behind by 0.049, read at 32
+MB as set. `l4-2k-f32-fb256` (36.2 M) 1.925 at 20 MB, 512 below (32.3 M) 1.911: behind by 0.043, 0.021, 0.014.
+`v8k-l4-1k-f32-fb128-lr6e-4` started 17:18. No enwik9 run reached 100 MB; LADDER.md unchanged. Of 16 GPUs 5 are
+on babylm and 2 on 1 GB, more than a third; nothing more goes to babylm until two of those end.
+The step, next in the user's order: new submission `rnn-eprop-stack-bptt`, the stack's net under truncated
+backpropagation through time, the control its rule never had (exact within a window of `every` bytes, down the
+layers and through time; nothing before it). Backward pass by hand, against autograd in double precision under
+2e-15 for 1 to 4 layers and windows of 1 to 32 bytes. Gate on CPU and GPU: all four checks pass, 8.0 M FLOPs at
+a window of 16 (counted 1.06 times), 7.3 M at 64. Queued at the head: `l4-1k-f64-e16`, `-e64`; behind the token
+line: `-e32`, `-e64-lr6e-4`. Control: `l4-1k-f64-lr3e-4-d1m` (9.3 M: 2.347, 2.168, 1.964). Still to do with it:
+the cosine of each layer's trace gradient against BPTT over a long window.
+
 17 Dec, 16:30. Enwik9. Rung 2: second seed of `l4-2k-lr6e-4-d1m` (2048 units, 11.5 M) ends 100 MB at 1.977.
 Rung 1, `rnn-eprop-stack-vocab`, seed 0, at 3.16 and 10 MB: `v4k-l4-1k-f32-fb256-lr6e-4` (10.6 M) 2.340, 2.153,
 against the byte stack on 128 below (11.0 M) 2.282, 2.104: behind by 0.058 then 0.049, projected 0.031 behind;
