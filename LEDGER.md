@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 01:50. Research tick. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-vocab-bptt`
+`v4k-l4-1k-f32-fb256-e16-lr6e-4` (8.2 M) 2.385, 2.174, the traces on tokens (128 below, 7.8 M) 2.352, 2.160:
+behind by 0.033 then 0.014, projected 0.024 ahead: passes, runs on. `-e32-lr1e-3` (5.9 M) 2.427, 2.184: 0.011
+under `-e16-lr6e-4` at fewer FLOPs, behind the traces by 0.075 then 0.024: runs on.
+`rnn-eprop-stack-bptt`: `l4-1k-f32-fb128-e16-lr6e-4` 2.049 at 7.9 MB, lr 3e-4 2.038 there: behind as on 64 and
+64: stopped. `l4-1k-f64-e64-lr6e-4` (7.3 M) 1.953, 1.922 at 20 and 28 MB, `-e16` (8.0 M) 1.948, 1.921: level,
+stopped at the verdict. `-e16` 1.908 at 32 MB (traces 2.056: ahead by 0.148).
+`rnn-eprop-stack-decay` `l4-2k-f32-fb256` (2048 units, 36.2 M) 1.844 at 50 MB, 512 below on 1024 units (32.3 M)
+1.836: behind by 0.043, 0.021, 0.014, 0.011, 0.008 at more FLOPs; it will not be ahead by 100 MB: stopped.
+Width is closed: at every read tried, 2048 units are behind 1024 with wider reads at fewer FLOPs.
+No run reached 100 MB; LADDER.md unchanged.
+The step, by point 9 of IDEAS.md: new submission `rnn-eprop-stack-bptt-skip`, the skip and the norm of
+`rnn-eprop-stack-skip` under BPTT. Against autograd in double precision under 1.3e-15 (both, each alone, 1 to 4
+layers, windows of 4 to 32); both off, the parent to the bit over 2000 bytes. Gate on CPU and GPU: all four
+checks pass (8.05 M and 8.53 M FLOPs, counted 1.06 and 1.08 times). Started: `l4-1k-f64-e16-skip-norm`,
+`l8-1k-f32-e16-skip-norm`, `l8-1k-f32-e16-plain` (its control); queued: `l4-1k-f32-fb128-e16-skip-norm`. Control:
+`rnn-eprop-stack-bptt` `l4-1k-f64-e16` (8.0 M: 2.237, 2.031, 1.948, 1.908). Read at 32 MB.
+Infra: a GPU freed on node2 was taken by atlaskaz a third time (cleared with a hold of 3 minutes). The cause was
+mine: the dispatcher looked for free GPUs once a minute. It now looks every 10 seconds (`local/ol-dispatch.sh`),
+both dispatchers restarted, runs untouched; the next stop on node2 was refilled from the queue first.
+
 18 Dec, 00:40. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` (14.0 M)
 2.123, 1.952, against the traces on its reads (18.1 M) 2.179, 2.015: ahead by 0.056 then 0.063 at a fifth fewer
 FLOPs: win, runs on. `l4-1k-f64-e16-lr6e-4` 2.190, 2.044, lr 3e-4 2.237, 2.031: ahead by 0.047 then behind by

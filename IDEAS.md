@@ -84,7 +84,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | No traces at all, the saving spent on wider reads | `rnn-eprop-stack-onestep` | behind | level at 10 MB, falling behind |
 | The stack on tokens it makes itself | `rnn-eprop-stack-vocab` | works | 100 MB: 1.890, bytes at its cost 1.983 |
 | The stack under truncated BPTT, as a control | `rnn-eprop-stack-bptt` | works | 0.137 ahead of the traces at 10 MB |
-| The stack on tokens under truncated BPTT | `rnn-eprop-stack-vocab-bptt` | open | running |
+| The stack on tokens under truncated BPTT | `rnn-eprop-stack-vocab-bptt` | open | behind the traces early, closing |
+| Skip and norm under truncated BPTT | `rnn-eprop-stack-bptt-skip` | open | running |
 | The optimizer's second moment from the model's own Fisher; no root | `rnn-eprop-stack-fisher` | behind | 0.063 behind at 10 MB; diverges with the root |
 
 ## Open: other ways to learn a recurrent net online
