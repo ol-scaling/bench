@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 23:40. Seed 0. Rung 3, babylm at 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4` (tokens on 64
+and 64, 7.1 M) 1.293, against the byte stack's 1.315 on the same reads (9.3 M) and 1.355 on 32 and 32 (5.7 M):
+confirmed, ahead by 0.022 of a net a third dearer. The tokens on 128 below queued on babylm.
+Rung 1, `rnn-eprop-stack-vocab-bptt`, enwik9, at 3.16 and 10 MB, against the traces on tokens
+(`v4k-l4-1k-f32-fb128-lr6e-4`, 7.8 M: 2.352, 2.160, and 2.067 at 20 MB): `-e16-lr6e-4` (6.2 M) 2.421, 2.195,
+2.088: behind by 0.069, 0.035, 0.021, projected 0.033 ahead, at a fifth fewer FLOPs: passes on the projection,
+runs on. `-e16-lr3e-4` 2.506, 2.277: 0.082 behind the last: lose, stopped. `-e8-lr6e-4` (6.6 M) 2.431, 2.245:
+0.050 behind it: lose, stopped. On tokens the window of 16 beats 8 and the higher rate wins again: queued
+`-e16-lr1e-3` and `-e32-lr1e-3`. So on tokens BPTT does not open the gap it opened on bytes (0.137 at 10 MB);
+it starts behind and closes.
+`rnn-eprop-stack-bptt`, running: `-e16` 1.948 at 20 MB, `-e64-lr6e-4` 1.953 (7.3 M): level; `-e16-lr6e-4` 2.055
+at 8.9 MB, where lr 3e-4 had 2.05: the higher rate's lead is gone by 9 MB. `l4-1k-f32-fb256-e16` (14.0 M) 1.965
+at 8.9 MB (the traces on those reads, 18.1 M: 2.015 at 10 MB).
+
 17 Dec, 22:30. Enwik9, seed 0. Rung 1, `rnn-eprop-stack-bptt`, at 3.16 and 10 MB: `l4-1k-f32-fb128-e16` (8.9 M)
 2.191, 2.001, against the traces at its cost (64 and 64, 9.3 M) 2.347, 2.168: ahead by 0.156 then 0.167; against
 the traces on its reads (11.0 M) 2.282, 2.104: ahead by 0.103: win, runs on. `l4-1k-f64-e8` (8.9 M) 2.209,
