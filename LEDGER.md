@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 18:30. Enwik9, seed 0. Rung 2: `l6-1k-f32-fb128-lr3e-4-d1m` (6 layers on 128 below, 16.7 M) ends 100 MB
+at 1.840, against 1.825 for 4 layers on 256 below (18.1 M) and 1.902 for 4 layers on 128 below (11.0 M): two more
+layers give 0.062 for 5.7 M, wider reads gave 0.077 for 7.1 M: not promoted.
+Rung 1: `rnn-eprop-stack-vocab` `v8k-l4-1k-f32-fb128-lr6e-4` (8192 tokens, 10.5 M) 2.391, 2.200, 2.107 at 3.16,
+10 and 20 MB, against 2.352, 2.160, 2.067 with 4096 tokens (7.8 M): behind by 0.040 all along, at more FLOPs:
+lose, stopped. Running: tokens on 128 below 1.924 at 71 MB; on 64 and 64 1.957; the byte stack on 64 and 64
+1.990. 512 below 1.836 at 50 MB (256 below: 1.869).
+`rnn-eprop-stack-bptt`, first numbers, not yet a verdict: `l4-1k-f64-e16` (8.0 M) 2.522, 2.237 at 1 and 3.16 MB,
+against the traces' 2.572, 2.347 (9.3 M): ahead by 0.050 then 0.110. `-e64` 2.861 at 1 MB.
+
+17 Dec, 18:00. The second seed of the tokens on 128 below stopped at 28 MB, its work done (2.159, 2.066 at 10 and
+20 MB; seed 0: 2.160, 2.067), to start `rnn-eprop-stack-bptt` `l4-1k-f64-e16`.
+
 17 Dec, 17:45. Research tick. Seed 0 unless said. Rung 3, babylm at 100 MB: `rnn-eprop-stack-skip`
 `l4-1k-skip-norm` (5.8 M) 1.351, against 1.355 plain (5.7 M): ahead by 0.004, under the threshold: level, the
 enwik9 gain (0.018) not confirmed there. Enwik9, running: tokens on 128 below (7.8 M) 1.957 at 50 MB, the byte
