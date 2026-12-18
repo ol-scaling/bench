@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 10:00. Enwik9, seed 0. The verdict at 32 MB of `rnn-eprop-stack-bptt-skip` `l4-1k-f64-e16-skip-norm`
+(8.0 M): 2.210, 2.028, 1.949, 1.909 at 3.16, 10, 20, 32 MB; plain 2.237, 2.031, 1.948, 1.908: ahead by 0.027,
+0.003, then level: no gain on 4 layers under BPTT: stopped. (Under the traces skip and norm were 0.023 ahead
+there: with BPTT the lower layers are taught without them.) Its GPU went to `rnn-eprop-stack-bptt-memory`
+`l4-1k-f64-e16-m1024-w128`.
+
 18 Dec, 09:45. Research tick. Rung 2, enwik9 100 MB, seed 0:
 `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` (BPTT over 32 tokens, 5.9 M) 1.866; the traces on
 tokens on its reads (7.8 M) 1.890, its sibling over 16 tokens (6.2 M) 1.898: ahead by 0.024 at a quarter fewer
@@ -233,7 +239,8 @@ Stopped: `rnn-eprop-stack-bptt-skip` `l8-1k-f32-e16-plain` at 17.8 MB (2.046; sk
 it was the control of the 8 layers and has said what it had to (0.225, 0.099 behind at 3.16 and 10 MB).
 Running: skip and norm under BPTT, 4 layers: 64 and 64 1.923 at 28 MB (plain 1.921 there), 128 below 1.938 at
 20 MB (plain 1.923): level and behind. 6 layers under BPTT (11.4 M) 1.903 at 25 MB; 128 below (8.9 M) 1.904.
-`python3 local/ladder_rules.py`: the rule in use (gap from 3 to 10 MB, extended) right on 291 of 315 pairs.
+`python3 local/ladder_rules.py`: the rule in use (gap from 3 to 10 MB, extended) right on 312 of 337 pairs
+(its last group).
 The step: new submission `rnn-eprop-stack-bptt-memory`, the last of the user's order of 17 Dec: beside the top
 layer a matrix memory written by frozen random weights (key normalised, value, a fading rate for each row) and
 read by learned ones into the scores, after "Streaming Recurrent Memory" (arXiv 2610.34833, its equations read
