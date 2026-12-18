@@ -55,8 +55,18 @@ The fast part costs FLOPs (6 to 8 operations a weight, once a window): 22% at a 
 `l3-90-h20` here, at 1.80 M, against the parent's `l3-90` at 1.79 M: 1.923 against 1.988. The parent needs 128
 cells and 3.19 M to reach 1.926. On babylm (untouched configs) 1 x 90 at 10 MB: 1.447 against 1.513.
 
-`l3-128`, `l3-180`, the three seeds of `l3-90`, `l1-90` and `l2-90` are on their way to 100 MB, and `l1-90`,
-`l3-90` on babylm; whether the gain lasts is not known yet and is the test that matters.
+Also at 10 MB: 3 x 128, 1.866 against 1.926; 3 x 180, 1.817 against 1.869; babylm 3 x 90, 1.301 against 1.353.
+
+### At 100 MB (18 Dec, 05:40): the gain lasts, and is larger
+
+| Net | Dataset | Parent | FLOPs | This | FLOPs | Gain at 100 MB | at 10 MB |
+|---|---|---|---|---|---|---|---|
+| 1 x 90 | enwik9 | 2.105 | 0.45 M | 1.994 | 0.57 M | 0.111 | 0.095 |
+| 1 x 90 | babylm | 1.355 | 0.45 M | 1.283 | 0.57 M | 0.072 | 0.066 |
+
+For scale, at 100 MB on bytes: 1.994 at 0.57 M is under e-prop at 5.74 M (2.023) and the transformer at 19.3 M
+(2.015); on babylm 1.283 at 0.57 M is under e-prop at 9.34 M (1.315) and level with the transformer at 8.9 M
+(1.274). `l2-90`, the three seeds of `l3-90`, `l3-90-h20`, `l3-128`, `l3-180` and babylm `l3-90` are on their way.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
 
@@ -89,7 +99,7 @@ cells and 3.19 M to reach 1.926. On babylm (untouched configs) 1 x 90 at 10 MB: 
 
 ## Limits and what is not shown
 
-- 100 MB is not in yet. A fast memory may matter less as the slow model grows, or more as pages repeat less.
+- 100 MB is in for one layer only. Whether the gain lasts at three layers and at 128 and 180 cells is running.
 - The slow rate is the parent's constant; nothing here says it is the right one once the fast part has taken over
   the following.
 - `meta` (1e-3) is a constant too: with 3e-3 the learned rate ends higher (3.5e-3) and the score is the same to

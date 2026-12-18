@@ -86,14 +86,15 @@ e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `l1-90` | 0.45 M | **100 MB, done** | **2.105** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l2-90` | 1.12 M | **100 MB, done** | **1.911** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
-| `l3-90`, 3 seeds | 1.79 M | 56.2 MB | 1.870, 1.870 (third: 1.857 at 63.1 MB) | 2.252 | 2.072 | 1.944 | 1.865 | 2.257 | 2.271 | 2.192 | 1.795 |
+| `l3-90`, seed 1 | 1.79 M | **100 MB, done** | **1.835** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l3-128` | 3.19 M | 50.1 MB | 1.815 | 2.262 | 2.078 | 1.948 | 1.869 | 2.266 | 2.300 | 2.221 | 1.820 |
 | `l3-180` | 5.75 M | 44.7 MB | 1.769 | 2.276 | 2.089 | 1.959 | 1.878 | 2.281 | 2.338 | 2.257 | 1.850 |
 | `l3-256` | 10.78 M | 25.1 MB | 1.759 | 2.352 | 2.147 | 2.011 | 1.928 | 2.359 | 2.547 | 2.452 | 2.037 |
 
 At 10 MB `l3-360` (20.17 M) is at 1.787 and `l3-512` (39.12 M) at 1.765; they are not carried further on a CPU.
 
-At 100 MB two layers of 90 cells, at 1.12 M FLOPs, are level with e-prop at 11 M (1.911 against 1.902) and 0.28
+At 100 MB three layers of 90 cells, at 1.79 M FLOPs, are at 1.835 (one seed in; the other two near 90 MB): e-prop
+needs 18 M for 1.825 and the transformers 124 M for 1.827 (`l6w384`). Two layers of 90 cells, at 1.12 M FLOPs, are level with e-prop at 11 M (1.911 against 1.902) and 0.28
 under e-prop at 2.59 M; one layer, at 0.45 M, is under every e-prop and transformer byte run below 3.6 M. The
 leads shrink with length where the net is small (one layer against e-prop at 2.59 M: 0.19 at 10 MB, 0.08 at
 100 MB): a small net runs out of room. The larger nets' leads have to be read at 100 MB too before anything is

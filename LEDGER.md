@@ -640,7 +640,8 @@ are in the submission's `idea.md`.
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
 |---|---|---|---|---|---|---|
-| 17 Dec | `l3-90`, 1.79 M, 3 seeds | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 1 | 1.988 / 2.460 | win | 100 MB running (31.6 MB: 1.904 / 2.324) |
+| 17 Dec | `l3-90`, 1.79 M, 3 seeds | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 1 | 1.988 / 2.460 | win | rung 2 below |
+| 18 Dec | `l3-90`, 1.79 M, seed 1 | same | 2 | 1.835 / 2.189 | win | e-prop at 18.12 M: 1.825; seeds 0 and 2 near 90 MB |
 | 17 Dec | `l1-90`, 0.45 M | same | 1 | 2.271 / 2.460 | win | rung 2 below |
 | 17 Dec | `l1-90`, 0.45 M | same | 2 | 2.105 / 2.189 | win | babylm below |
 | 18 Dec | `l1-90`, 0.45 M, babylm | `g1k-f32`, 2.59 M (`rnn-eprop-gate-fast`) | 3 | 1.355 / 1.473 | win, confirmed | 1 GB not queued (CPU) |
@@ -663,7 +664,9 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 |---|---|---|---|---|---|---|
 | 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 1 | 1.928 / 1.988 | win | 100 MB running |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | 100 MB to queue |
-| 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | 100 MB running |
+| 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
+| 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 2 | 1.994 / 2.105 | win | the gain grows with length |
+| 18 Dec | `l1-90`, babylm | parent `l1-90` | 3 | 1.283 / 1.355 | win, confirmed | larger nets running |
 | 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 1 | 1.998 / 2.074 | win | 100 MB running |
 | 18 Dec | `l1-90`, babylm | parent `l1-90` | 1 | 1.447 / 1.513 | win | 100 MB running |
 | 18 Dec | `l3-90-each` (a rate a tensor); `l3-90-from1e-2` | `l3-90` | 1 | 1.927; 1.913 / 1.927 | level | the learned rate does not depend on its start |
