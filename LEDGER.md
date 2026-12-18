@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 11:40. Seed 0 throughout. Rung 3, babylm 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f32-fb128-lr6e-4`
+(tokens, 128 below, 7.8 M) 1.276; tokens on 64 and 64 (7.1 M) 1.293, bytes on 128 below (11.0 M) 1.280: ahead
+by 0.017: confirmed. `rnn-eprop-stack-skip` `l8-1k-skip-norm` (10.0 M) 1.308; 8 plain layers 1.333, 4 layers on
+64 and 64 (9.3 M) 1.315: ahead by 0.025 and 0.007: confirmed.
+Rung 2, enwik9 100 MB: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb256-e16-lr6e-4` (8.2 M) 1.885; the traces
+on tokens (7.8 M) 1.890: ahead by 0.005, level; its sibling over 32 tokens on 128 below does 1.866 at 5.9 M.
+Not promoted. Queued instead: 256 below over 32 tokens at lr 1e-3 (started).
+The verdicts at 32 MB: `rnn-eprop-stack-bptt-skip` `l4-1k-f32-fb128-e16-skip-norm` (8.9 M) 1.900, plain 1.885:
+behind by 0.015: stopped. Skip and norm give nothing on 4 layers under BPTT on either read.
+`rnn-eprop-stack-bptt` `l6-1k-f64-e16` (6 layers, 11.4 M) 1.881; 4 layers on 128 below (8.9 M) 1.885, on 256
+below (14.0 M) 1.844, about 1.865 at its cost: behind by 0.016: stopped. Under BPTT as under the traces, FLOPs
+are better spent on reads below than on layers.
+Running: 8 layers with skip and norm under BPTT 1.960 at 20 MB (4 layers at its cost 1.948); the memory at
+3.16 MB 2.234, 2.235, 2.239 (`m256-w64`, `m1024-w128`, `-long`), the parent 2.237: level so far; BPTT over 64
+tokens 2.090 at 20 MB (over 32: 2.070).
+The queue was found empty with every GPU busy (the rule asks for a line more than the free GPUs). Queued, new
+configs gated on CPU: `rnn-eprop-stack-bptt` `l4-2k-f64-e16` (2048 units under BPTT, 16.0 M; width was closed
+under the traces only) and `rnn-eprop-stack-vocab-bptt` `v4k-l4-2k-f32-fb128-e32-lr1e-3` (the same on tokens,
+9.2 M), `v4k-l4-1k-f32-fb128-e32-lr2e-3` (twice the rate), and a third seed of `-e32-lr1e-3`.
+
 18 Dec, 10:30. Rung 3, babylm 100 MB, seed 0: `rnn-eprop-stack-decay` `l4-1k-f32-fb256-lr3e-4-d1m` (256 below,
 18.1 M) 1.239; 128 below (11.0 M) 1.280: ahead by 0.041: confirmed.
 Enwik9, rung 1 at 3.16 and 10 MB, seed 0: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` (BPTT
