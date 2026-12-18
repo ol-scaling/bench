@@ -77,8 +77,9 @@ layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M 
 (2.023) and the transformer at 19.3 M (2.015). babylm: 1.157 at 2.19 M is under e-prop's best (1.315 at 9.34 M) and
 the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
 
-Still on their way, each at the byte count reached against the parent's same config there: `l3-90` seeds 0 and 1
-(1.76 against 1.86 at 71 MB), `l3-128` 1.726 against 1.806 and `l3-180` 1.682 against 1.756 at 63 MB.
+Still on their way, each at the byte count reached against the parent's same config there: `l3-90` seed 0
+(1.769 against 1.858 at 71 MB) and seed 1 (1.758 against 1.851 at 79 MB), `l3-128` 1.724 against 1.806 and `l3-180`
+1.689 against 1.756 at 63 MB.
 
 **The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
 against 1.839), and with the fast part 0.028 ahead (1.716 against 1.744), at fewer FLOPs both times. Longer credit
