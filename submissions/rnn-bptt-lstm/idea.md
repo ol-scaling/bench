@@ -75,7 +75,7 @@ runs). At equal FLOPs this is 0.47 bits under e-prop (1.79 M against 2.59 M) and
 1.79 M is level with e-prop at 32 M, and `l3-180` at 5.75 M is under every run of any kind in the repo at 10 MB,
 the 789 M transformer included. The spread between three seeds is 0.005.
 
-### enwik9 beyond 10 MB (18 Dec, 02:35; the unfinished runs go on to 100 MB)
+### enwik9 beyond 10 MB (18 Dec, 08:20; the unfinished runs go on to 100 MB)
 
 Each row is at the byte count the run had reached; the other columns are the repo's byte runs at the same count:
 e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l4-1k-lr1e-3-d300k`), 11.05 M
@@ -86,14 +86,14 @@ e-prop (`rnn-eprop-stack-decay`) at 2.59 M (`l1-1k-f32-lr6e-4-d10m`), 5.74 M (`l
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `l1-90` | 0.45 M | **100 MB, done** | **2.105** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
 | `l2-90` | 1.12 M | **100 MB, done** | **1.911** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
-| `l3-90`, seed 1 | 1.79 M | **100 MB, done** | **1.835** | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
-| `l3-128` | 3.19 M | 50.1 MB | 1.815 | 2.262 | 2.078 | 1.948 | 1.869 | 2.266 | 2.300 | 2.221 | 1.820 |
-| `l3-180` | 5.75 M | 44.7 MB | 1.769 | 2.276 | 2.089 | 1.959 | 1.878 | 2.281 | 2.338 | 2.257 | 1.850 |
-| `l3-256` | 10.78 M | 25.1 MB | 1.759 | 2.352 | 2.147 | 2.011 | 1.928 | 2.359 | 2.547 | 2.452 | 2.037 |
+| `l3-90`, 3 seeds | 1.79 M | **100 MB, done** | **1.839** (1.835 to 1.841) | 2.189 | 2.023 | 1.902 | 1.825 | 2.197 | 2.108 | 2.015 | 1.678 |
+| `l3-128` | 3.19 M | 89.1 MB | 1.793 | 2.204 | 2.035 | 1.912 | 1.835 | 2.211 | 2.143 | 2.050 | 1.700 |
+| `l3-180` | 5.75 M | 70.8 MB | 1.752 | 2.226 | 2.051 | 1.926 | 1.848 | 2.232 | 2.205 | 2.118 | 1.743 |
+| `l3-256` | 10.78 M | 44.7 MB | 1.725 | 2.276 | 2.089 | 1.959 | 1.878 | 2.281 | 2.338 | 2.257 | 1.850 |
 
 At 10 MB `l3-360` (20.17 M) is at 1.787 and `l3-512` (39.12 M) at 1.765; they are not carried further on a CPU.
 
-At 100 MB three layers of 90 cells, at 1.79 M FLOPs, are at 1.835 (one seed in; the other two near 90 MB): e-prop
+At 100 MB three layers of 90 cells, at 1.79 M FLOPs, are at 1.839 (three seeds, 0.006 apart): e-prop
 needs 18 M for 1.825 and the transformers 124 M for 1.827 (`l6w384`). Two layers of 90 cells, at 1.12 M FLOPs, are level with e-prop at 11 M (1.911 against 1.902) and 0.28
 under e-prop at 2.59 M; one layer, at 0.45 M, is under every e-prop and transformer byte run below 3.6 M. The
 leads shrink with length where the net is small (one layer against e-prop at 2.59 M: 0.19 at 10 MB, 0.08 at
@@ -111,11 +111,12 @@ at 789 M. Further on, each at the byte count reached, with e-prop at 2.59 M (`rn
 | Config | FLOPs | at | this | e-prop 2.6 M | 5.7 M | 9.3 M | transf. 1.35 M | 8.9 M | 19 M |
 |---|---|---|---|---|---|---|---|---|---|
 | `l1-90` | 0.45 M | **100 MB, done** | **1.355** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
-| `l3-90` | 1.79 M | 63.1 MB | 1.209 | 1.480 | 1.350 | 1.306 | 1.423 | 1.314 | 1.263 |
-| `l3-180` | 5.75 M | 28.2 MB | 1.205 | 1.578 | 1.417 | 1.368 | 1.518 | 1.501 | 1.430 |
+| `l3-90` | 1.79 M | **100 MB, done** | **1.224** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
+| `l3-180` | 5.75 M | 50.1 MB | 1.170 | 1.508 | 1.368 | 1.322 | 1.448 | 1.360 | 1.305 |
 
-On babylm at 100 MB one layer at 0.45 M is level with e-prop at 5.74 M, and behind the transformers from 8.9 M up
-(1.274): there the transformer line is stronger than on enwik9, and the larger nets here are still on their way.
+On babylm at 100 MB one layer at 0.45 M is level with e-prop at 5.74 M, and three layers of 90 at 1.79 M are 0.09
+under e-prop at 9.34 M and level with the transformer at 19.3 M (1.231). The transformer line is stronger here
+than on enwik9: from 124 M FLOPs up it is ahead of everything in this folder so far (1.176, 1.129, 1.101).
 
 ### What the gain is made of: one change at a time, `l3-90`, enwik9, 10 MB
 
@@ -159,7 +160,7 @@ On babylm at 100 MB one layer at 0.45 M is level with e-prop at 5.74 M, and behi
 
 ## Limits and what is not shown
 
-- One seed except `l3-90`. CPU runs (one thread, as the harness sets), about 0.3 ms a byte at 3 x 90.
+- One seed except `l3-90` (three, to 100 MB). CPU runs (one thread, as the harness sets), about 0.3 ms a byte at 3 x 90.
 - At 100 MB and beyond the small nets must run out of room; the frontier there is being measured, not assumed.
 - The net is the compressor's and the rate was searched over three values on enwik9 only; babylm runs the same
   configs untouched.
