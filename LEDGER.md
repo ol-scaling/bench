@@ -1115,7 +1115,7 @@ Controls are the parent's configs of the same name (`rnn-eprop-vocab-fast`), at 
 |---|---|---|---|---|---|---|
 | 17 Dec | first version (fixed low score), 5 runs | parent | 2, 3 | fell apart between 40 and 63 MB | lose: a bug (the scores' level wanders) | fixed, every run made again |
 | 18 Dec | `v4k-4k-lr2e-4`, 7.27 M | parent, 7.26 M | 1 | 2.271 / 2.316 | win | rung 2 |
-| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; seeds 1, 2 of both running (10 MB: 2.339 x 3 / 2.394, 2.395, 2.394) |
+| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; the parent's seeds 0, 1, 2 end at 2.0992, 2.0995, 2.0977; this one's seeds 1, 2 at 63 MB 2.122, 2.122 (seed 0: 2.121; parent 2.149) |
 | 18 Dec | `v4k-4k-lr1e-4`, babylm | parent | 3 | 1.380 / 1.398 | win, confirmed | 1 GB not queued |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, 10.81 M | parent, 10.80 M | 2 | 2.038 / 2.059 | win | |
 | 18 Dec | `v4k-4k-k512-lr1e-4`, babylm | parent | 3 | 1.355 / 1.371 | win | |
@@ -1140,6 +1140,8 @@ CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. T
 | 18 Dec | transformer `small-s128`, 6.04 M; `tiny-s16`, 4.42 M | transformer `tiny-s64`, 1.62 M | 2 | 1.965; 2.074 / 2.038 | win; lose | the 4-layer one is behind until 31.6 MB |
 | 18 Dec | transformer `tiny-s64` on tokens, 1.62 M | on bytes, 1.35 M (`transformer-window`) | 2 | 2.038 / 2.197 | win | |
 | 18 Dec | the rule off: LSTM `c90-nocut`; transformer `tiny-s64-nocut` | `c90`; `tiny-s64` | 1 | 1.870 / 1.841; 2.412 / 2.357 | lose (the rule helps both) | |
-| 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | 100 MB running (CPU, days) |
-| 18 Dec | e-prop `h2k`, 2.56 M | e-prop `h1k` | 1 | 2.277 / 2.303 | win, small | 100 MB running |
+| 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | rung 2 below; `c256` running (CPU) |
+| 18 Dec | LSTM `c180`, 7.69 M | `c90`, 3.42 M | 2 | 1.619 / 1.675 | win | |
+| 18 Dec | LSTM `c180`, babylm | `c90` | 3 | 1.105 / 1.133 | win | |
+| 18 Dec | e-prop `h2k`, 2.56 M | e-prop `h1k` | 1 | 2.277 / 2.303 | win, small | rung 2: 2.083 / 2.090, babylm 1.372 / 1.372: level |
 

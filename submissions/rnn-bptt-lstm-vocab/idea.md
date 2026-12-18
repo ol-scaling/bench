@@ -41,15 +41,15 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 |---|---|---|---|---|---|
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.878 / 1.880 / 1.880 | 1.778 | 1.706 |
 | LSTM | `c90` | 3.42 M | 1.841 / 1.841 / 1.841 | 1.745 | 1.675 |
-| LSTM | `c180` | 7.69 M | 1.783 | 1.688 | (1.650 at 56 MB) |
-| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.653 at 35 MB) |
+| LSTM | `c180` | 7.69 M | 1.783 | 1.688 | 1.619 |
+| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.619 at 63 MB) |
 | transformer | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer | `tiny-s16` | 4.42 M | 2.312 / 2.321 / 2.312 | 2.185 | 2.074 |
 | transformer | `small-s128` | 6.04 M | 2.409 | 2.203 | 1.965 |
 | transformer | `small-s32` | 16.48 M | 2.293 |  |  |
 | e-prop | `h1k` | 1.97 M | 2.303 / 2.304 / 2.304 | 2.192 | 2.090 |
-| e-prop | `h2k` | 2.56 M | 2.277 / 2.277 / 2.276 | 2.176 | (2.099 at 79 MB) |
-| e-prop, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 | 2.076 |
+| e-prop | `h2k` | 2.56 M | 2.277 / 2.277 / 2.276 | 2.176 | 2.083 |
+| e-prop, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
 | e-prop, 4096 units, 512 rows | `v4k-4k-k512-lr1e-4` | 10.81 M | 2.302 | 2.160 | 2.038 |
 
 ### babylm
@@ -58,8 +58,8 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 |---|---|---|---|---|---|
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.295 | 1.184 | 1.149 |
 | LSTM | `c90` | 3.42 M | 1.277 | 1.167 | 1.133 |
-| LSTM | `c180` | 7.69 M | 1.246 | 1.139 | (1.106 at 71 MB) |
-| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | (1.105 at 45 MB) |
+| LSTM | `c180` | 7.69 M | 1.246 | 1.139 | 1.105 |
+| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | (1.106 at 79 MB) |
 | transformer | `tiny-s64` | 1.62 M | 1.576 | 1.407 | 1.324 |
 | transformer | `tiny-s16` | 4.42 M | 1.561 | 1.427 | 1.366 |
 | transformer | `small-s128` | 6.04 M | 1.607 | 1.419 | 1.293 |
@@ -84,7 +84,8 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
   until 31.6 MB and ends 100 MB of enwik9 at 1.965, ahead of every e-prop run here (2.038 at 10.8 M) and 0.26
   behind the smallest LSTM (1.706 at 2.35 M), 0.29 behind the LSTM at 3.42 M (1.675).
 - *E-prop gains little from width; the LSTM gains from every doubling.* E-prop from 1024 to 2048 units: 0.026 at
-  10 MB. The LSTM from 64 to 90 to 180 cells: 0.036, then 0.059.
+  10 MB, 0.008 at 100 MB. The LSTM from 64 to 90 to 180 cells: 0.036, then 0.059 at 10 MB; 0.031, then 0.056 at
+  100 MB (1.706, 1.675, 1.619).
 
 ### Each learner at its own rate, enwik9 at 10 MB
 
@@ -111,8 +112,8 @@ FLOPs there are.
 | Learner | Config | FLOPs | 10 MB | 31.6 MB | 100 MB |
 |---|---|---|---|---|---|
 | LSTM, bytes | `l2-90` | 1.12 M | 2.074 | 1.983 | 1.911 |
-| LSTM, bytes | `l3-90` | 1.79 M | 1.989 / 1.985 / 1.990 | 1.907 / 1.900 / 1.906 | 1.835 |
-| LSTM, bytes | `l3-128` | 3.19 M | 1.926 | 1.846 | (1.802 at 71 MB) |
+| LSTM, bytes | `l3-90` | 1.79 M | 1.989 / 1.985 / 1.990 | 1.907 / 1.900 / 1.906 | 1.841 / 1.835 / 1.841 |
+| LSTM, bytes | `l3-128` | 3.19 M | 1.926 | 1.846 | 1.785 |
 | LSTM, tokens | `c64` | 2.35 M | 1.878 / 1.880 / 1.880 | 1.778 | 1.706 |
 | LSTM, tokens | `c90` | 3.42 M | 1.841 / 1.841 / 1.841 | 1.745 | 1.675 |
 | transformer, bytes | `tiny-s64` | 1.35 M | 2.497 | 2.330 | 2.197 |
@@ -122,7 +123,7 @@ FLOPs there are.
 | e-prop, bytes | `sparse1k-lr1e-4` | 2.41 M | 2.659 | 2.514 | 2.381 |
 | e-prop, tokens | `h1k` | 1.97 M | 2.303 / 2.304 / 2.304 | 2.192 | 2.090 |
 | e-prop, bytes, 4096 units | `sparse4k-lr1e-4` | 11.60 M | 2.392 | 2.294 | 2.212 |
-| e-prop, tokens, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 | 2.076 |
+| e-prop, tokens, 4096 units | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
 
 Tokens help all three at like FLOPs. For an ideal predictor the cut of the stream changes nothing (the chain
 rule); what it buys a real one is fewer steps a byte, so more net for the same FLOPs.
@@ -135,7 +136,7 @@ rule); what it buys a real one is fewer steps a byte, so more net for the same F
 | LSTM, rule off | `c90-nocut` | 3.42 M | 1.870 |  |  |
 | transformer, rule on | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer, rule off | `tiny-s64-nocut` | 1.62 M | 2.412 |  |  |
-| e-prop 4096 units, rule on | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 | 2.076 |
+| e-prop 4096 units, rule on | `v4k-4k-lr1e-4` | 7.27 M | 2.339 / 2.339 / 2.339 | 2.199 / 2.200 / 2.199 | 2.076 |
 | e-prop 4096 units, rule on, no `share` | `v4k-4k-lr1e-4-x` | 7.27 M | 2.345 | 2.204 | 2.078 |
 | e-prop 4096 units, rule off (parent) | `v4k-4k-lr1e-4` | 7.26 M | 2.394 | 2.236 | 2.099 |
 
