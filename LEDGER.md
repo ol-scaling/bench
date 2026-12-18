@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 07:30. Rung 2, enwik9 100 MB, seed 0: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e16-lr6e-4`
+(6.2 M) 1.898. The traces on tokens: on its reads (7.8 M, a quarter more FLOPs) 1.890, on 64 and 64 (7.1 M)
+1.922: 0.008 behind the first, 0.024 ahead of the second, at fewer FLOPs than either: a win at its cost, no
+more. Its babylm run waits for a free share (5 of 16 GPUs are on babylm and 1 GB). Its sibling `-e32-lr1e-3`
+(5.9 M) 1.905, 1.890 at 71 and 79 MB, the traces on its reads 1.923, 1.912: ahead by 0.018, 0.022.
+Running: `rnn-eprop-stack-bptt-skip` `l4-1k-f64-e16-skip-norm` 1.949 at 20 MB, plain 1.948: level.
+`rnn-eprop-stack-bptt` `l6-1k-f64-e16` (11.4 M) 1.925 at 20 MB, between 128 below (8.9 M) 1.923 and 256 below
+(14.0 M) 1.880: about 0.023 behind at its cost (0.040 at 10 MB). The babylm run of the tokens on 128 below
+started. The cosines hold to 2 MB (61 checkpoints).
+
 18 Dec, 06:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, 8 layers on 32 and 32 under BPTT
 (`rnn-eprop-stack-bptt-skip`): `l8-1k-f32-e16-skip-norm` (8.5 M) 2.259, 2.049; `l8-1k-f32-e16-plain` (8.4 M)
 2.484, 2.148: skip and norm ahead by 0.225 then 0.099. Against 4 layers on 64 and 64 under BPTT (8.0 M: 2.237,
