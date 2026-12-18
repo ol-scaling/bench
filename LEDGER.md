@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 00:40. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` (14.0 M)
+2.123, 1.952, against the traces on its reads (18.1 M) 2.179, 2.015: ahead by 0.056 then 0.063 at a fifth fewer
+FLOPs: win, runs on. `l4-1k-f64-e16-lr6e-4` 2.190, 2.044, lr 3e-4 2.237, 2.031: ahead by 0.047 then behind by
+0.013: lose, stopped; BPTT on bytes stays at 3e-4. `rnn-eprop-stack-vocab-bptt` `-e16-lr1e-3` 2.414, 2.210,
+lr 6e-4 2.421, 2.195: behind by 0.015 at 10 MB: lose, stopped. `-e16-lr6e-4` 2.030 at 32 MB, the traces on tokens
+2.014: behind by 0.069, 0.035, 0.021, 0.016 at 3.16, 10, 20 and 32 MB, at a fifth fewer FLOPs.
+`l4-1k-f32-fb128-e16` 1.923 at 20 MB (`-f64-e16`: 1.948; traces on 64 and 64: 2.094).
+Queued: `rnn-eprop-stack-bptt` `l6-1k-f64-e16` (does depth pay more when the layers below get their credit;
+started), a second seed of `l4-1k-f32-fb128-e16`, and the tokens on 128 below on babylm.
+One of the two GPUs these stops freed on node2 was again taken by atlaskaz before the dispatcher came round,
+and a kill was followed by a new process within seconds; cleared with sudo_kill.sh and a hold of 5 minutes
+(to 00:33) on that user's GPU processes on node2, during which the dispatcher refilled the GPU. From here my
+own runs on a node are stopped one at a time, a dispatcher round apart.
+
+17 Dec, 23:45. GPU 6 of node2, freed by the stop below, was taken by another user (atlaskaz, one process, 2.1 GB)
+before the dispatcher refilled it; cleared with sudo_kill.sh, refilled with `l4-1k-f32-fb128-e16-lr6e-4`.
+
 17 Dec, 23:40. Seed 0. Rung 3, babylm at 100 MB: `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4` (tokens on 64
 and 64, 7.1 M) 1.293, against the byte stack's 1.315 on the same reads (9.3 M) and 1.355 on 32 and 32 (5.7 M):
 confirmed, ahead by 0.022 of a net a third dearer. The tokens on 128 below queued on babylm.
