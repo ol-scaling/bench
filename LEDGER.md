@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+17 Dec, 22:30. Enwik9, seed 0. Rung 1, `rnn-eprop-stack-bptt`, at 3.16 and 10 MB: `l4-1k-f32-fb128-e16` (8.9 M)
+2.191, 2.001, against the traces at its cost (64 and 64, 9.3 M) 2.347, 2.168: ahead by 0.156 then 0.167; against
+the traces on its reads (11.0 M) 2.282, 2.104: ahead by 0.103: win, runs on. `l4-1k-f64-e8` (8.9 M) 2.209,
+2.053, against `-e16` (8.0 M) 2.237, 2.031: ahead by 0.028 then behind by 0.022 at more FLOPs: lose, stopped;
+with it `l4-1k-f32-fb128-e8`, 0.013 behind its `-e16` at 7.9 MB, and the queued window of 4 taken out.
+`-e16` 1.948 at 20 MB (traces 2.094: ahead by 0.146). `l4-1k-f64-e16-lr6e-4` 2.190 at 3.16 MB, 0.047 under
+lr 3e-4: queued `l4-1k-f32-fb128-e16-lr6e-4`.
+`rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e16-lr6e-4` (6.2 M), before 10 MB: 2.654, 2.421 at 1 and 3.16
+MB, the traces on tokens (7.8 M) 2.570, 2.352: behind by 0.084 then 0.069. Not what the bytes showed.
+
 17 Dec, 21:40. Research tick. Enwik9, seed 0. Rung 1, `rnn-eprop-stack-bptt`, at 3.16 and 10 MB, against the
 traces (9.3 M: 2.347, 2.168) and against `-e16` (8.0 M: 2.237, 2.031): `l4-1k-f64-e32` (7.5 M) 2.332, 2.081:
 ahead of the traces by 0.087, behind `-e16` by 0.050: stopped. `l4-1k-f64-e64-lr6e-4` (7.3 M) 2.277, 2.047:
