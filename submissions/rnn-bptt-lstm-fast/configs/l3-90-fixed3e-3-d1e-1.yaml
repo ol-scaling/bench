@@ -1,0 +1,12 @@
+cells: 90
+layers: 3
+horizon: 10
+lr: 1e-3
+opt: adam
+beta1: 0.0
+beta2: 0.9999
+fast_lr: 3e-3
+fast_decay: 1e-1
+fast_on: all
+meta: 0.0
+meta_each: false
