@@ -655,6 +655,7 @@ are in the submission's `idea.md`.
 | 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | rung 3 below |
 | 18 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.224 / 1.355 | win, confirmed | transformer at 19.3 M: 1.231 |
 | 17 Dec | window 1 / 2 / 5 / 20 / 40 (`l3-90-h*`) | `l3-90` (window 10) | 1 | 2.487, 2.226, 2.042, 1.984, 2.011 / 1.989 | lose, lose, lose, level, lose | credit is the gain; 20 is level and cheaper |
+| 18 Dec | `l3-90-h20`, 1.60 M | `l3-90`, 1.79 M, 3 seeds | 2 | 1.809 / 1.839 | win | the window of 20 is the better default at 100 MB |
 | 17 Dec | `l3-90-sgd`; `l3-90-adam-m` | `l3-90` | 1 | 2.048; 2.057 / 1.989 | lose | none |
 | 17 Dec | `l3-90-lr3e-3`; `l3-90-lr3e-4` | `l3-90` | 1 | 2.034; 2.103 / 1.989 | lose | 3e-3 is 0.09 ahead at 1 MB: no constant fits both ends |
 
@@ -665,8 +666,11 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
 |---|---|---|---|---|---|---|
-| 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 1 | 1.928 / 1.988 | win | 100 MB running |
-| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | 100 MB to queue |
+| 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 1 | 1.928 / 1.988 | win | rung 2 below |
+| 18 Dec | `l3-90`, 2.19 M, seed 2 | parent `l3-90`, seed 2 | 2 | 1.744 / 1.841 | win | seeds 0 and 1 running |
+| 18 Dec | `l3-90`, babylm | parent `l3-90` | 3 | 1.157 / 1.224 | win, confirmed | under the transformer at 124 M (1.176) |
+| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | rung 2 below |
+| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | under every run in the repo at 100 MB but `transformer-pretrain` `l10w640` (1.678, 560 M); babylm and seeds to queue |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 2 | 1.994 / 2.105 | win | the gain grows with length |
 | 18 Dec | `l1-90`, babylm | parent `l1-90` | 3 | 1.283 / 1.355 | win, confirmed | larger nets running |

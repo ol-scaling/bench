@@ -57,23 +57,32 @@ cells and 3.19 M to reach 1.926. On babylm (untouched configs) 1 x 90 at 10 MB: 
 
 Also at 10 MB: 3 x 128, 1.866 against 1.926; 3 x 180, 1.817 against 1.869; babylm 3 x 90, 1.301 against 1.353.
 
-### At 100 MB (18 Dec, 11:45): the gain lasts, and is larger
+### At 100 MB (18 Dec, 13:25): the gain lasts, and is larger
 
 | Net | Dataset | Parent | FLOPs | This | FLOPs | Gain at 100 MB | at 10 MB |
 |---|---|---|---|---|---|---|---|
 | 1 x 90 | enwik9 | 2.105 | 0.45 M | 1.994 | 0.57 M | 0.111 | 0.095 |
 | 2 x 90 | enwik9 | 1.911 | 1.12 M | 1.809 | 1.38 M | 0.102 | 0.076 |
+| 3 x 90, seed 2 | enwik9 | 1.841 | 1.79 M | 1.744 | 2.19 M | 0.097 | 0.067 |
+| 3 x 90, window 20 (`l3-90-h20`) | enwik9 | 1.809 | 1.60 M | **1.716** | 1.80 M | 0.093 | 0.061 |
 | 1 x 90 | babylm | 1.355 | 0.45 M | 1.283 | 0.57 M | 0.072 | 0.066 |
+| 3 x 90 | babylm | 1.224 | 1.79 M | 1.157 | 2.19 M | 0.067 | 0.052 |
 
-For scale, at 100 MB on bytes: two layers of 90 at 1.38 M (1.809) are under the parent's three layers at 1.79 M
-(1.839), under e-prop's best finished run (1.825 at 18.12 M) and under the transformer at 124 M (1.827); one layer
-at 0.57 M (1.994) is under e-prop at 5.74 M (2.023) and the transformer at 19.3 M (2.015). On babylm 1.283 at
-0.57 M is under e-prop at 9.34 M (1.315) and level with the transformer at 8.9 M (1.274).
+At equal FLOPs: `l3-90-h20` here, at 1.80 M, against the parent's `l3-90` at 1.79 M (three seeds): **1.716 against
+1.839**. The parent needs three layers of 180 cells and 5.75 M FLOPs for 1.748.
 
-Still on their way, each at the byte count reached against the parent's same config there: `l3-90` 1.754 against
-1.851 at 79 MB (seed 2; seeds 0 and 1 at 63 MB); `l3-90-h20`, at the parent's FLOPs, 1.745 against the parent
-`l3-90`'s 1.864 at 63 MB; `l3-128` 1.742 against 1.821 and `l3-180` 1.698 against 1.769 at 45 MB; babylm `l3-90`
-1.145 against 1.209 at 63 MB. In every one the gap is wider than it was at 10 MB.
+For scale, at 100 MB on bytes, enwik9: 1.716 at 1.80 M is under every e-prop run in the repo (best 1.825 at
+18.12 M) and under every byte transformer but the largest (`l8w512` 1.724 at 289 M; `l10w640` 1.678 at 560 M). Two
+layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M (1.994) is under e-prop at 5.74 M
+(2.023) and the transformer at 19.3 M (2.015). babylm: 1.157 at 2.19 M is under e-prop's best (1.315 at 9.34 M) and
+the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
+
+Still on their way, each at the byte count reached against the parent's same config there: `l3-90` seeds 0 and 1
+(1.76 against 1.86 at 71 MB), `l3-128` 1.726 against 1.806 and `l3-180` 1.682 against 1.756 at 63 MB.
+
+**The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
+against 1.839), and with the fast part 0.028 ahead (1.716 against 1.744), at fewer FLOPs both times. Longer credit
+pays more the better the model is. Windows over 20 have not been run to 100 MB.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
 
@@ -106,7 +115,8 @@ Still on their way, each at the byte count reached against the parent's same con
 
 ## Limits and what is not shown
 
-- 100 MB is in for one and two layers. Three layers and 128 and 180 cells are running, ahead at every point so far.
+- At 100 MB: one, two and three layers of 90 are in; 128 and 180 cells are running, ahead at every point so far.
+  One seed at 100 MB (three at 10 MB; the other two of `l3-90` are near 75 MB).
 - The slow rate is the parent's constant; nothing here says it is the right one once the fast part has taken over
   the following.
 - `meta` (1e-3) is a constant too: with 3e-3 the learned rate ends higher (3.5e-3) and the score is the same to

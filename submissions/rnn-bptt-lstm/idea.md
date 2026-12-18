@@ -139,6 +139,8 @@ than on enwik9: from 124 M FLOPs up it is ahead of everything in this folder so 
   the one-step rule 0.50. The repo's own ablation priced the e-prop trace at 0.06 bits against no trace at
   all (`rnn-eprop-stack-trace`, 10 MB): the trace carries a small part of what the exact gradient of ten bytes
   carries.
+- **At 100 MB the window of 20 is ahead**: `l3-90-h20` ends at 1.809 against 1.839 for the window of 10, at 1.60 M
+  FLOPs against 1.79 M. Level at 10 MB, 0.03 ahead at 100 MB: longer credit pays more as the model gets better.
 - **Delay costs nothing up to 20 bytes**, as the second-order argument says: 20 is level with 10 at 10 MB (and
   cheaper, since the step is made half as often), though it starts slower (0.09 behind at 1 MB, with half the
   changes); 40 is 0.02 behind. The FLOPs differ between windows only by the optimiser's step, which is dense and
