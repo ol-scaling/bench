@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 04:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-bptt` `l6-1k-f64-e16` (6 layers,
+11.4 M) 2.257, 2.017. No control within a tenth of its FLOPs: between 128 below (8.9 M: 2.191, 2.001) and 256
+below (14.0 M: 2.123, 1.952), about 2.158, 1.977 at its cost: behind by 0.099 then 0.040, projected 0.078
+ahead: passes, runs on; to be read against both at 32 MB. `rnn-eprop-stack-bptt-skip`
+`l4-1k-f64-e16-skip-norm` (8.0 M) 2.210, 2.028, plain 2.237, 2.031: ahead by 0.027 then 0.003; its verdict is
+at 32 MB, runs on.
+
 18 Dec, 03:30. Rung 3, babylm 100 MB, seed 0: `rnn-eprop-stack-decay` `l4-1k-f32-fb128-lr3e-4-d1m` (128 below,
 11.0 M) 1.280; 64 and 64 (9.3 M) 1.315, 2048 units (more FLOPs) 1.326: ahead by 0.035: confirmed.
 Enwik9, seed 0, not yet verdicts: `rnn-eprop-stack-vocab-bptt` `-e32-lr1e-3` (5.9 M) 2.070, 2.008 at 20 and 32 MB,
