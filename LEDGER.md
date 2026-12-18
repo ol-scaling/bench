@@ -1106,3 +1106,38 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
 finished at 100 MB: `transformer-pretrain` `l10w640`, 1.678 enwik9, 1.101 babylm. The last two runs, `l12w768`,
 ended at 1.731 and 1.134: no better.
+
+## The rule of the longest match (`rnn-eprop-vocab-cut`)
+
+Controls are the parent's configs of the same name (`rnn-eprop-vocab-fast`), at the same FLOPs. H100.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 17 Dec | first version (fixed low score), 5 runs | parent | 2, 3 | fell apart between 40 and 63 MB | lose: a bug (the scores' level wanders) | fixed, every run made again |
+| 18 Dec | `v4k-4k-lr2e-4`, 7.27 M | parent, 7.26 M | 1 | 2.271 / 2.316 | win | rung 2 |
+| 18 Dec | `v4k-4k-lr1e-4` | parent | 2 | 2.076 / 2.099 | win | rung 3; seeds 1, 2 of both running |
+| 18 Dec | `v4k-4k-lr1e-4`, babylm | parent | 3 | 1.380 / 1.398 | win, confirmed | 1 GB not queued |
+| 18 Dec | `v4k-4k-k512-lr1e-4`, 10.81 M | parent, 10.80 M | 2 | 2.038 / 2.059 | win | |
+| 18 Dec | `v4k-4k-k512-lr1e-4`, babylm | parent | 3 | 1.355 / 1.371 | win | |
+| 18 Dec | `v4k-4k-lr1e-4-x` (no `share`) | `v4k-4k-lr1e-4` | 2 | 2.078 / 2.076 | level | `share` kept as the consistent start, not for its gain |
+
+## The three learners on the same tokens (`rnn-bptt-lstm-vocab`, `transformer-window-vocab`, `rnn-eprop-vocab-cut`)
+
+The same 4096 tokens and the same rule in all three (one class, the same text; the token streams checked equal).
+CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. The tables are in
+`submissions/rnn-bptt-lstm-vocab/idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 18 Dec | LSTM `c64`, 2.35 M, 3 seeds | e-prop `h1k`, 1.97 M, 3 seeds | 1 | 1.879 / 2.304 | win | rung 2 |
+| 18 Dec | LSTM `c64`, 3 seeds | transformer `tiny-s64`, 1.62 M, 3 seeds | 1 | 1.879 / 2.357 | win | rung 2 |
+| 18 Dec | LSTM `c64` | transformer `tiny-s64` | 2 | 1.706 / 2.038 | win | the gap narrows: 0.48 at 10 MB, 0.33 at 100 |
+| 18 Dec | LSTM `c64` | e-prop `h1k` | 2 | 1.706 / 2.090 | win | |
+| 18 Dec | LSTM `c64`, babylm | transformer `tiny-s64`; e-prop `h1k` | 3 | 1.149 / 1.324; 1.372 | win, confirmed | |
+| 18 Dec | LSTM `c90`, 3.42 M, babylm | transformer `tiny-s16`, 4.42 M | 3 | 1.133 / 1.366 | win | |
+| 18 Dec | LSTM `c64` on tokens, 2.35 M | LSTM `l2-90` on bytes, 1.12 M (`rnn-bptt-lstm`) | 2 | 1.706 / 1.911 | ahead at twice the FLOPs | `l3-90` (1.79 M) on bytes still running |
+| 18 Dec | transformer `tiny-s64` on tokens, 1.62 M | on bytes, 1.35 M (`transformer-window`) | 2 | 2.038 / 2.197 | win | |
+| 18 Dec | the rule off: LSTM `c90-nocut`; transformer `tiny-s64-nocut` | `c90`; `tiny-s64` | 1 | 1.870 / 1.841; 2.412 / 2.357 | lose (the rule helps both) | |
+| 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | 100 MB running (CPU, days) |
+| 18 Dec | e-prop `h2k`, 2.56 M | e-prop `h1k` | 1 | 2.277 / 2.303 | win, small | 100 MB running |
+

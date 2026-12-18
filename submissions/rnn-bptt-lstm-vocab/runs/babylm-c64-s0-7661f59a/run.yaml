@@ -1,0 +1,27 @@
+identity: 7661f59aa4075d0c81e4de88e597f11666b1700a122a8e7d1fd655f1af8f24e2
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab
+  code: 0b2b9157fe275b40c740703cfb5def520c6d6368b41e5774bcffc6e632972383
+config:
+  name: c64
+  values:
+    cells: 64
+    layers: 3
+    horizon: 10
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 2345134.08

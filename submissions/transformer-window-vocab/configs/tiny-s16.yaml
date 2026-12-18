@@ -1,0 +1,11 @@
+layers: 2
+width: 64
+heads: 4
+context: 64
+stride: 16
+lr: 2e-3
+warmup: 100
+vocabulary: 4096
+rate: 2.5
+exclude: true
+share: true

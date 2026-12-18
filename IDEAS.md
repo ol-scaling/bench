@@ -75,6 +75,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |
 | Several learning rates, Bayesian weights | `rnn-eprop-mix` | mixed | beats its best member, not a wider net |
 | E-prop on tokens it makes itself, online | `rnn-eprop-vocab`, `-fast` | works | 4k: half the time, 0.04-0.08 better |
+| Scores that know the longest-match cut: tokens that cannot come next are ruled out | `rnn-eprop-vocab-cut` | works | 0.045 under the parent at 10 MB, 0.023 at 100 MB, 0.018 on babylm, same FLOPs; helps the LSTM and the transformer too |
+| The three learners on the same tokens | `rnn-bptt-lstm-vocab`, `transformer-window-vocab`, `rnn-eprop-vocab-cut` | works | at 2 M FLOPs, 100 MB: LSTM 1.706, transformer 2.038, e-prop 2.090; babylm 1.149, 1.324, 1.372 |
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |

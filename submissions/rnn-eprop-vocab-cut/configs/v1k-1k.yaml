@@ -1,0 +1,17 @@
+vocabulary: 1024
+hidden: 1024
+fan_in: 64
+rank: 256
+every: 16
+keep: 32
+grow: 256
+merges: 4
+longest: 16
+rate: 2.0
+lr: 3e-4
+beta1: 0.9
+beta2: 0.999
+warmup: 0
+clip: 1.0
+exclude: true
+share: true
