@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 17:45. Research tick. Enwik9, seed 0. No run reached 100 MB since 16:40; LADDER.md unchanged.
+Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-bptt-memory-feed` (8.8 M) against plain BPTT (8.0 M: 2.237, 2.031):
+`l4-1k-f64-e16-m256-w64-feed` 2.230, 2.023: ahead by 0.007 then 0.008, projected 0.010: passes, narrowly, runs
+on to 32 MB. `-feed-long` 2.244, 2.029: behind by 0.007 then ahead by 0.002, projected 0.020: passes on the
+projection, runs on. At their cost 128 below does 2.191, 2.001: both are 0.022 to 0.028 behind that. The read
+back into the net is worth about 0.005 more than the read into the scores, not the 0.02 hoped for.
+The verdict at 32 MB of `rnn-eprop-stack-bptt-memory` `l4-1k-f64-e16-m256-w64` (8.4 M): 1.903, plain 1.908:
+ahead by 0.003, 0.003, 0.004, 0.005 at 3.16, 10, 20, 32 MB: growing, and at the edge of what counts; stopped.
+`rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3-d3m` (the rate falling a third as fast) 2.434,
+2.206; decay 1e6: 2.427, 2.184: behind by 0.007 then 0.022: stopped. Its third seed 2.427, 2.186.
+Running: 2048 units under BPTT (16.0 M) 1.913 at 20 MB, 256 below (14.0 M) 1.880: behind by 0.106, 0.052,
+0.033; BPTT over 64 tokens 1.909 at 71 MB (over 32: 1.905, its second seed 1.906).
+The step: new submission `rnn-eprop-stack-bptt-cal`, forward calibration (Bornschein, Li and Hutter, arXiv
+2210.07931, read again today): one learned scale on the scores the bet is made with, stepped by Adam on each
+byte's loss before the byte is used; the weights learn as before. Its gradient against autograd 1.4e-7 (single
+precision); `cal_lr: 0` is the parent to the bit over 2000 bytes; gate on CPU and GPU: all four checks pass
+(8.0 M FLOPs). Over the first 40 kB it does nothing (4.3930 against 4.3936). Started:
+`l4-1k-f64-e16-cal1e-2`, `-cal1e-3`. Control: `rnn-eprop-stack-bptt` `l4-1k-f64-e16` (2.237, 2.031, 1.817 at
+100 MB).
+
 18 Dec, 16:40. Enwik9, seed 0. Rung 2, 100 MB: `rnn-eprop-stack-bptt` `l4-1k-f64-e16` (8.0 M) 1.817; the traces
 on the same net (9.3 M) 1.964: ahead by 0.147 at fewer FLOPs: win. It is level with the traces on 256 below at
 18.1 M (1.825). Queued: its babylm run.
