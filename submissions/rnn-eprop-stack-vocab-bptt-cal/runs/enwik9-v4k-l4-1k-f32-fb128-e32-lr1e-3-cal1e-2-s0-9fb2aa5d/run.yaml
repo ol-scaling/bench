@@ -1,0 +1,35 @@
+identity: 9fb2aa5dd09f37ac5a3cc35d66a423ae23248d855d1d51f3a5c7eee6bae0d1df
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-vocab-bptt-cal
+  code: 698c5e74d648c38f2ddea0fd11d1082954c3114268ef2557641e64b656f96f69
+config:
+  name: v4k-l4-1k-f32-fb128-e32-lr1e-3-cal1e-2
+  values:
+    vocabulary: 4096
+    hidden: 1024
+    layers: 4
+    fan_in: 32
+    fan_below: 128
+    rank: 256
+    gate_bias: 0.0
+    every: 32
+    grow: 256
+    merges: 4
+    longest: 16
+    rate: 2.5
+    lr: 0.001
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+    cal_lr: 0.01
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 5946982.4

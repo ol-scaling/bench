@@ -89,7 +89,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | A memory with frozen random writes and a learned read, under truncated BPTT | `rnn-eprop-stack-bptt-memory` | level | read into the scores only: 0.003 ahead at 10 MB |
 | The same memory, read back into the top layer | `rnn-eprop-stack-bptt-memory-feed` | level | 0.008 ahead at 10 MB, no more than calibration gives for nothing |
 | One learned scale on the scores, stepped on every byte (forward calibration) | `rnn-eprop-stack-bptt-cal` | open | 0.008 ahead at 10 MB at no cost |
-| Forward calibration on the net on tokens | `rnn-eprop-stack-vocab-bptt-cal` | open | running |
+| Forward calibration on the net on tokens | `rnn-eprop-stack-vocab-bptt-cal` | level | 0.003 ahead at 10 MB |
 | The optimizer's second moment from the model's own Fisher; no root | `rnn-eprop-stack-fisher` | behind | 0.063 behind at 10 MB; diverges with the root |
 
 ## Open: other ways to learn a recurrent net online

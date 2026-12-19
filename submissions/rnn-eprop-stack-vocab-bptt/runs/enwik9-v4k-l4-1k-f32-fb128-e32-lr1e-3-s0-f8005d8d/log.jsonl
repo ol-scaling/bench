@@ -170,3 +170,5 @@
 {"env": {"python": "3.11.4", "torch": "2.6.0+cu124", "device": "cuda", "gpu": "NVIDIA A40", "platform": "Linux-5.4.0-196-generic-x86_64-with-glibc2.31", "threads": 1}}
 {"ckpt": {"bytes": 6721536, "sha256": "b9b2657172d047f3464ebf15255d1953db0d576c6b7a2fff9b04ab3ebf14656e"}}
 {"ckpt": {"bytes": 15681536, "sha256": "b8a48167a49ee990e7e77da2485f7fc9fac93de99d1566257003490d1e75c3d5"}}
+{"ckpt": {"bytes": 21253120, "sha256": "004d859f423e673d5bd66b6e6495b729defd0f1178e2d8e721c0fa90d907179b"}}
+{"ckpt": {"bytes": 26920960, "sha256": "77c9ad772eea4b999e0a70e4fd813b993c3121962372c69dab52a882318700ca"}}

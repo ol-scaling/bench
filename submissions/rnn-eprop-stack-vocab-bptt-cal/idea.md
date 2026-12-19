@@ -34,4 +34,7 @@ check fails on a short run as the parent's does (1.94 times: a token is not yet 
 
 ## Outcome
 
-Pending.
+Level; the hypothesis was wrong. Enwik9, seed 0, at 3.16 and 10 MB: `cal1e-2` 2.424, 2.181; `cal1e-3` 2.424,
+2.181; the control 2.427, 2.184. Ahead by 0.003, under the 0.005 that counts, and less than half of the 0.008
+the scale gives on bytes. Both stopped at 10 MB. It costs nothing and does not hurt, so it may stay switched on
+in later work on tokens, but it is not a gain to count on.

@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 22:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-vocab-bptt-cal` (calibration on
+tokens, 5.9 M) against `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` (2.427, 2.184): `cal1e-2`
+2.424, 2.181; `cal1e-3` 2.424, 2.181: ahead by 0.003 and 0.003, projected 0.003, under the 0.005 that counts:
+level, both stopped. The hypothesis (as much as on bytes or more) was wrong: on tokens the scale is worth less
+than half of what it is on bytes.
+`rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e32-lr6e-4` (window 32, twice the rate, 8.4 M) 2.163, 1.988; window 16
+(8.9 M) 2.191, 2.001: ahead by 0.028 then 0.013, projected 0.017 behind: fails on the projection, stopped (the
+same change on 256 below went from 0.007 behind to 0.018 behind).
+Running: calibration on bytes at 20 MB 1.941, plain 1.948 (0.007, 0.008, 0.007 ahead at 3.16, 10, 20 MB);
+second seed of 256 below under BPTT 2.342, 2.122 at 1 and 3.16 MB (seed 0: 2.345, 2.123).
+Queued, the learning rate under BPTT on bytes, which had only been tried at the traces' 3e-4:
+`rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-lr6e-4-cal1e-2` and `-lr1.5e-4-cal1e-2` (new configs, gated on
+CPU, 8.9 M; control `l4-1k-f32-fb128-e16-cal1e-2`, 2.181 at 3.16 MB). Started: the second seed of
+`l4-1k-f64-e16-cal1e-2` and `l4-1k-f32-fb256-e16-cal1e-2`.
+
 18 Dec, 21:40. Research tick. Enwik9, seed 0. No run reached 100 MB since 20:35; LADDER.md unchanged.
 The verdict at 32 MB of `rnn-eprop-stack-bptt` `l4-1k-f64-e16` at 2048 units (`l4-2k-f64-e16`, 16.0 M): 1.868;
 256 below at 1024 units (14.0 M) 1.844: behind by 0.106, 0.052, 0.033, 0.024 at 3.16, 10, 20, 32 MB: closing,
