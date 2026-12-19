@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 19:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, tokens under BPTT over 32 tokens, against
+`v4k-l4-1k-f32-fb128-e32-lr1e-3` (5.9 M: 2.427, 2.184): `v4k-l4-1k-f64-e32-lr1e-3` (64 and 64, 5.6 M) 2.485,
+2.236: behind by 0.058 then 0.052, projected 0.040 behind: lose, stopped. `v8k-l4-1k-f32-fb128-e32-lr1e-3`
+(8192 tokens, 8.6 M) 2.461, 2.214: behind by 0.034 then 0.030, projected 0.022 behind, at half as many FLOPs
+again: lose, stopped. Queued: the 1 GB run of `v4k-l4-1k-f32-fb128-e32-lr1e-3` (confirmed on babylm at 18:35)
+and a second seed of `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16`.
+
 18 Dec, 18:35. Seed 0. Rung 3, babylm 100 MB: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3`
 (BPTT over 32 tokens, 5.9 M) 1.248; the traces on tokens on its reads (7.8 M) 1.276: ahead by 0.028 at a
 quarter fewer FLOPs: confirmed. It earns 1 GB; that waits for a GPU of the babylm and 1 GB share.
