@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 02:40. Enwik9, seed 0. `rnn-bptt-lstm-vocab-graph` at 1, 3.16 and 10 MB. `c256` (12.0 M) 2.1012, 1.9116,
+1.7602; the parent `rnn-bptt-lstm-vocab` `c256` 2.1016, 1.9125, 1.7602: the recorded net gives the parent's
+scores; stopped at 17.8 MB, its question answered. Rung 1: `c512` (31.0 M) 2.0733, 1.8797, 1.7238: ahead of 256
+cells by 0.033 then 0.036, projected 0.044: passes, runs on to 100 MB; its second seed queued. `c1024` (90.0 M)
+2.0725, 1.8679 at 1 and 3.16 MB: ahead of 256 cells by 0.045, of 512 by 0.012. Speed alone on a GPU, measured over
+the first hour: 100 MB in 5.4 hours at 256 cells, 6.9 at 512, 12 at 1024. Started: `c2048` (292 M FLOPs; new
+config, its gate on a CPU still running when this was written).
+On the stack: calibration on 128 below 1.914 at 20 MB (plain 1.923); on 256 below 2.111, 1.941 at 3.16 and
+10 MB (plain 2.123, 1.952): ahead by 0.012 then 0.011, projected 0.009: passes.
+
 19 Dec, 01:40. Research tick. Enwik9, seed 0. Rung 2, 100 MB: the third seed of `rnn-eprop-stack-vocab-bptt`
 `v4k-l4-1k-f32-fb128-e32-lr1e-3`: 1.867 (1.866, 1.867, 1.867 over three seeds).
 Rung 1 at 3.16 and 10 MB, the rate under BPTT on bytes with calibration, against `rnn-eprop-stack-bptt-cal`
