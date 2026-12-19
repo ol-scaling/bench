@@ -102,7 +102,14 @@ under e-prop at 2.59 M; one layer, at 0.45 M, is under every e-prop and transfor
 leads over e-prop shrink with length at every size: one layer against e-prop at 2.59 M, 0.19 at 10 MB and 0.08 at
 100 MB; at 5.7 M, 0.37 and 0.28; at 11 M, 0.28 and 0.18. E-prop's nets have 1000 units a layer and more room to
 grow into; these have at most 256. Width also pays less here than on the first 10 MB: from 180 to 256 cells is
-0.025 for 1.9 times the FLOPs. The large transformers learn slowly at first and pass everything late (1.678 at
+0.025 for 1.9 times the FLOPs.
+
+**The 256-cell run is coming apart at the end (found 19 Dec).** Its log loses to `l3-180` over the last 20 MB
+(1.793 and 1.758 against 1.752 and 1.748 for 79 to 89 and 89 to 100 MB), and going on from its 100 MB checkpoint
+gives 2.44 on the next MB. So 1.723 is the score of a run that would not have lasted, and is not evidence that
+this width works at this rate. The cause is in every run here: the weights' root mean square is 0.9 at 10 MB and
+3.0 at 100 MB at every width, which is `lr` times the root of the number of changes. At a fixed rate the weights
+are a random walk, and a cell that sums n of them is hit first when n is large. The large transformers learn slowly at first and pass everything late (1.678 at
 100 MB, at 300 times the FLOPs).
 
 ### babylm (the same configs, untouched)
