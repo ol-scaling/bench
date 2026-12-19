@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 05:50. Enwik9, seed 0, `rnn-bptt-lstm-vocab-graph`. `c1024` (90.0 M, lr 1e-3) broke down between 28.2
+and 31.6 MB: 1.6134 at 28.2 MB, 2.6519 at 31.6 MB, which is 11.2 bits a byte over the 3.4 MB between, worse than
+knowing nothing. Stopped. The cause is not known: the rate too high for this width with no clipping, or a fault
+of the recorded version that shows only late; checkpoints at 26.6 and 30.8 MB are kept on the cluster to find
+out. Its numbers up to 28.2 MB stand (0.027 ahead of `c512` at 20 MB). `c1024-lr5e-4` is now the 1024 line: at
+17.8 MB 1.6493, `c1024` there 1.6485. Rung 1: `c2048` (292 M) 1.8769, 1.6964; `c1024` 1.8679, 1.7013: behind by
+0.009 then ahead by 0.005, projected 0.033: passes, runs on, at the rate that broke 1024 cells.
+`rnn-bptt-lstm-vocab-graph-fast`, too early for a verdict: `c256` at 1.26 MB 2.032, parent 2.055; `c512` at
+0.79 MB 2.122, parent 2.123. `c256-fixed3e-3` started on the freed GPU. 16 GPUs busy, 3 lines queued.
+
 19 Dec, 05:40. Research tick. Enwik9, seed 0, `rnn-bptt-lstm-vocab-graph`. Rung 1: `c1024-lr5e-4` (90.0 M)
 1.9001, 1.7131; `c1024` at 1e-3 1.8679, 1.7013: behind by 0.032 then 0.012, projected 0.028 ahead: passes on the
 projection, runs on to be judged at 31.6 MB. `c512` at 50 MB 1.5959, 256 cells 1.6307: ahead by 0.035; at 56 MB
