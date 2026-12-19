@@ -88,7 +88,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Skip and norm under truncated BPTT | `rnn-eprop-stack-bptt-skip` | behind | 4 layers: level with plain; 8 layers: 0.007 behind 4 plain ones at 32 MB |
 | A memory with frozen random writes and a learned read, under truncated BPTT | `rnn-eprop-stack-bptt-memory` | level | read into the scores only: 0.003 ahead at 10 MB |
 | The same memory, read back into the top layer | `rnn-eprop-stack-bptt-memory-feed` | open | 0.008 ahead at 10 MB, 0.022 behind wider reads at its cost |
-| One learned scale on the scores, stepped on every byte (forward calibration) | `rnn-eprop-stack-bptt-cal` | open | running |
+| One learned scale on the scores, stepped on every byte (forward calibration) | `rnn-eprop-stack-bptt-cal` | open | 0.008 ahead at 10 MB at no cost |
 | The optimizer's second moment from the model's own Fisher; no root | `rnn-eprop-stack-fisher` | behind | 0.063 behind at 10 MB; diverges with the root |
 
 ## Open: other ways to learn a recurrent net online

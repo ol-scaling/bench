@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 20:35. Enwik9. Rung 1 at 3.16 and 10 MB, seed 0: `rnn-eprop-stack-bptt-cal` (forward calibration, 8.0 M)
+against plain BPTT (8.0 M: 2.237, 2.031): `l4-1k-f64-e16-cal1e-2` 2.230, 2.023: ahead by 0.007 then 0.008,
+projected 0.010: passes; `-cal1e-3` 2.231, 2.024: ahead by 0.006 then 0.007, projected 0.009: passes. Small, at
+no cost; both run on to 100 MB. It is as much as the memory read back into the net gave (2.230, 2.023 at
+8.8 M): that memory's lead may be no more than a rescaling of the scores; at 20 MB the memory is at 1.939
+(`-feed`) and 1.942 (`-feed-long`), plain 1.948.
+`rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e32-lr6e-4` (window 32, twice the rate, 13.3 M) 2.130, 1.970; window 16
+(14.0 M) 2.123, 1.952: behind by 0.007 then 0.018, projected 0.040 behind: lose, stopped.
+Rung 2, 100 MB: the second seed of `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3`: 1.867 (seed 0:
+1.866). Its 1 GB run started 19:56.
+Queued, by the rule that a win is carried on: `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-cal1e-2` (new
+config, gated on CPU, 8.9 M; control `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` 2.191, 2.001, 1.800; started)
+and a second seed of `l4-1k-f64-e16-cal1e-2`.
+
 18 Dec, 19:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, tokens under BPTT over 32 tokens, against
 `v4k-l4-1k-f32-fb128-e32-lr1e-3` (5.9 M: 2.427, 2.184): `v4k-l4-1k-f64-e32-lr1e-3` (64 and 64, 5.6 M) 2.485,
 2.236: behind by 0.058 then 0.052, projected 0.040 behind: lose, stopped. `v8k-l4-1k-f32-fb128-e32-lr1e-3`
