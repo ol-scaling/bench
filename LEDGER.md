@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 14:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, `rnn-bptt-lstm-vocab-graph-overlap`:
+`c256-h40` (11.2 M) 1.9802, 1.7838; control `c256-h10` 1.9122, 1.7607: behind by 0.068 then 0.023, projected
+0.067 ahead: passes; level at 20 MB (1.6966), ahead by 0.009 at 25.1 MB. `c256-fast-h20` (12.2 M) 1.9457,
+1.7292; control `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` (13.1 M) 1.9204, 1.7223: behind by 0.025 then
+0.007, projected 0.030 ahead: passes; ahead by 0.007 at 20 MB (1.6305 against 1.6374). Longer windows start
+behind and cross: 20 at 10 MB, 40 at 20 MB.
+Against `c256-h10` at 31.6 and 50 MB (1.6673, 1.6321): `c256-h20` 1.6455, 1.6026 (ahead by 0.022, 0.030);
+`c256-h20-s10` 1.6467, 1.6099 (0.021, 0.022): the overlap's lead has stopped growing, the plain window's has
+not. `rnn-bptt-lstm-vocab-graph-trace` at 31.6 MB: `c256-rtrl` 1.6708 (behind by 0.004; 0.011 at 10 MB),
+`c256-trace` 1.6468 (ahead by 0.021).
+`rnn-bptt-lstm-vocab-graph-clip`: `c1024-clip5` is past where the unclipped run broke down (2.65 at 31.6 MB):
+1.6133 at 31.6 MB, 1.6044 at 35.5 MB, sound. The clipping holds. But at 1e-3 it is 0.025 behind 1024 cells at
+half rate (`c1024-lr5e-4` 1.5881 at 31.6 MB; 89.1 MB 1.5087): at this width the rate matters more than the
+clipping. `c512-clip5` at 50 MB 1.5939 (unclipped 1.5959). `c512-fast-clip5` at 50 MB 1.5240 (fast 256 cells
+1.5571; fast `c512` unclipped 1.5482). `c1024-fast-clip5` at 20 MB 1.5982.
+Nothing stopped. 16 GPUs busy, 9 lines queued.
+
 19 Dec, 13:35. No new verdict. At 20 MB against `c256-h10` (1.6979): `rnn-bptt-lstm-vocab-graph-trace`
 `c256-rtrl` 1.7044, behind by 0.007 (0.011 at 10 MB); `c256-trace` 1.6798, ahead by 0.018 (0.014). At 39.8 MB:
 `c256-h20` ahead by 0.026, `c256-h20-s10` by 0.022. The fast `c512` without clipping had reached 89.1 MB at
