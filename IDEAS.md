@@ -79,6 +79,7 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | The three learners on the same tokens | `rnn-bptt-lstm-vocab`, `transformer-window-vocab`, `rnn-eprop-vocab-cut` | works | at 2 M FLOPs, 100 MB: LSTM 1.706, transformer 2.038, e-prop 2.090; babylm 1.149, 1.324, 1.372; the LSTM at 12 M: 1.597, babylm 1.095 |
 | The LSTM on tokens recorded as CUDA graphs, to make it wide | `rnn-bptt-lstm-vocab-graph` | open | the parent's scores; 100 MB in about 6 hours at 256 cells on a GPU (parent: 53 on a CPU thread); 10 MB: 512 cells 1.724, 1024 cells 1.701 (256: 1.760); running |
 | The slow and fast weights on the recorded token LSTM, a table row's fast part decayed by the changes since its last step | `rnn-bptt-lstm-vocab-graph-fast` | open | 10 MB: 256 cells 1.710 (parent 1.760), 512 cells 1.690 (parent 1.724); 100 MB running |
+| The gradient held to 5 times its usual length, against the wide LSTM's late breakdown (an exploded gradient, by the checkpoints) | `rnn-bptt-lstm-vocab-graph-clip` | open | started 19 Dec; parent: 1024 cells break near 30 MB, 512 near 90 MB at 1e-3 |
 | A gate on each unit, under e-prop | `rnn-eprop-gate`, `-fast` | works | 1k: 0.08 better at 10 MB, 0.14 at 50; 4k: level |
 | Gated layers stacked, the error passed down | `rnn-eprop-stack` | works | 2 layers at 100 MB: 0.046 under one layer |
 | A learning rate that falls as it reads | `rnn-eprop-stack-decay` | works | 4 layers at 100 MB: 2.023, constant 2.120 |

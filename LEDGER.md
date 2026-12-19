@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 09:40. Research tick. Why the wide LSTM breaks down at 1e-3, from the checkpoints kept:
+`rnn-bptt-lstm-vocab-graph` `c1024` at 10 MB and at 30.8 MB: the root mean square of the gradient of the lowest
+layer's recurrent weights (median) 4.5e-4 and 119, of its bias 0.025 and 369; the largest cell state 16 and
+71560; the largest score 29 and 370. `c512` at 10 and 100 MB: 1.4e-3 and 35. The gradient exploded through the
+window, and Adam without a first moment lets one such window move every weight by up to 100 times the rate. Not
+a fault of the recording. New step for it: `rnn-bptt-lstm-vocab-graph-clip`, the gradient held to `clip` times
+the running root mean square of its length (norm clipping, Pascanu et al. 2013; threshold from the norm's
+history as AutoClip, Seetharaman et al. 2020), on `rnn-bptt-lstm-vocab-graph-fast`. Checks: `clip` 0 gives the
+parent to the bit with and without the fast part; on 3 x 64 cells over 30000 tokens the length is over 5 times
+usual in 0.7% of changes and `clip` 5 costs nothing (loss 328409 against 328450; 3: 328962; 2: 329050); CPU and
+GPU gates pass but FLOPs (1.87 and 1.83 times). Queued first: `c1024-clip5` (started 09:31), `c512-fast-clip5`
+(started 09:32), `c512-clip5`, `c1024-fast-clip5`; controls the parents at the same cells.
+Verdicts, enwik9, seed 0. `rnn-bptt-lstm-vocab-graph`: `c2048` (292 M) at 20 MB 1.6234; `c1024` 1.6327,
+`c1024-lr5e-4` 1.6302: ahead by 0.009 and 0.007 at 3.2 times the FLOPs, runs on at the rate that broke 1024
+cells. `c1024-lr5e-4` at 44.7 MB 1.5526, sound. `c512` seed 1 at 3.16 and 10 MB 1.8806, 1.7236; seed 0 1.8797,
+1.7238: agree. `rnn-bptt-lstm-vocab-graph-fast`: `c256` at 50 MB 1.5585, `c256-fixed3e-3` 1.5571, parent 1.6307:
+ahead by 0.072 and 0.074; `c512` at 31.6 MB 1.5766, parent 1.6289: ahead by 0.052; `c1024` at 3.16 MB 1.8795,
+parent 1.8679: behind by 0.012, judged at 10 MB. `python3 local/ladder_rules.py`: 328 of 357 pairs (89%), as
+before. Stopped to make room, without verdict, both on the closed stack line: `rnn-eprop-stack-bptt-cal`
+`l4-1k-f32-fb128-e16-cal1e-2` at 50 MB 1.836 (plain 1.845 there: the calibration's 0.009 held from 10 MB on), and
+`rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` seed 1 at 31.6 MB 1.843 (it agreed with seed 0 to 0.001 through
+20 MB). 16 GPUs busy, 6 lines queued.
+
 19 Dec, 08:40. Enwik9, seed 0. Rung 2, 100 MB: `rnn-bptt-lstm-vocab-graph` `c512` (31.0 M) 1.5892; 256 cells
 (12.0 M) 1.5969: ahead by 0.008, the best 100 MB score in the repo, but a damaged one. It stood at 1.5742 at
 89.1 MB and scored 1.7117 over the last 10.9 MB, where 256 and 180 cells score 1.535 and 1.557 and its own
