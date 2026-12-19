@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 01:40. Research tick. Enwik9, seed 0. Rung 2, 100 MB: the third seed of `rnn-eprop-stack-vocab-bptt`
+`v4k-l4-1k-f32-fb128-e32-lr1e-3`: 1.867 (1.866, 1.867, 1.867 over three seeds).
+Rung 1 at 3.16 and 10 MB, the rate under BPTT on bytes with calibration, against `rnn-eprop-stack-bptt-cal`
+`l4-1k-f32-fb128-e16-cal1e-2` (3e-4: 2.181, 1.992): `-lr6e-4-cal1e-2` 2.138, 1.999: ahead by 0.043 then behind
+by 0.007, projected 0.107 behind: lose, stopped. `-lr1.5e-4-cal1e-2` 2.366 at 3.16 MB, 2.191 at 7.1 MB: behind
+by 0.185: lose, stopped early. 3e-4 with decay 1e6 stands; `-lr6e-4-d250k-cal1e-2` runs on to 10 MB.
+`rnn-eprop-stack-bptt` `l4-1k-f32-fb512-e16` (24.2 M) stopped at 28 MB (1.845; at 20 MB 1.868, 256 below at
+14.0 M 1.880): no verdict; its GPU went to the LSTM line, which does 1.748 on bytes at 5.75 M.
+Running: calibration at 32 MB 1.901, plain 1.908 (its second seed 2.230, 2.024 at 3.16 and 10 MB, as seed 0).
+The step, by the pull of 00:10 (new work goes onto the LSTM line; the user agreed): new submission
+`rnn-bptt-lstm-vocab-graph`, the LSTM on tokens recorded as CUDA graphs, so that it can be made wide on the GPUs.
+The parent takes 14 ms a token on a GPU at any width and 53 hours for 100 MB at 256 cells on a CPU thread. Against
+the parent on a CPU over 8000 tokens, 114 made: the losses' sum agrees to 1 part in 10 million, the worst token
+6e-5; the gate at 12 kB gives the parent's 4.0311; gate on CPU and GPU: runs, determinism and resume pass, the
+FLOPs check fails as the parent's does on a short run (1.85 times; the parent 1.79). Speed alone on a GPU, from
+the runs' first minutes: about 6 hours for 100 MB at 256 cells, 8 at 512, 15 or less at 1024. Started: `c512`
+(31.0 M FLOPs), `c1024` (90.0 M), and `c256` (12.0 M) to see that the scores are the parent's. Control:
+`rnn-bptt-lstm-vocab` `c256` 1.760, 1.666, 1.597 at 10, 31.6, 100 MB.
+
 19 Dec, 00:30. No run reached a verdict. The second seed of `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16`: 2.122,
 1.951 at 3.16 and 10 MB (seed 0: 2.123, 1.952). Early, at 3.16 MB: calibration on 256 below 2.111 (plain 2.123);
 the rate 1.5e-4 2.366 and 6e-4 2.138 (3e-4: 2.181).
