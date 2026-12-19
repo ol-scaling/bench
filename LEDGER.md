@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 10:50. Enwik9, seed 0. Two more runs at 1e-3 without clipping go wrong and are stopped:
+`rnn-bptt-lstm-vocab-graph` `c2048` (292 M) 1.6122 at 22.4 MB, 1.7967 at 25.1 MB: broken down, as 1024 cells;
+`rnn-bptt-lstm-vocab-graph-fast` `c1024` (100.8 M) scores 1.648 and 1.740 over the megabytes to 11.2 and 14.1 MB
+where the plain 1024 cells score 1.585 and 1.591: unsound, its rung 1 pass of 09:50 is void. The fast `c512`
+has such a stretch too (1.531 over 35.5 to 39.8 MB, plain 1.538, where it is 0.03 to 0.07 ahead elsewhere) and
+runs on. No width over 256 is sound at 1e-3 without clipping; whether 2048 cells pay is not known.
+`rnn-bptt-lstm-vocab-graph-clip` at 3.16 MB: `c1024-clip5` 1.8637 (parent 1.8679), `c512-clip5` 1.8783 (1.8797),
+`c512-fast-clip5` 1.8612 (1.8665): level or a little ahead; `c1024-fast-clip5` started 10:25.
+`rnn-bptt-lstm-vocab-graph-fast` at 70.8 MB: `c256` 1.5405, `c256-fixed3e-3` 1.5367, parent 1.6133: ahead by
+0.073 and 0.077. `rnn-bptt-lstm-vocab-graph` `c512` seed 1 at 31.6 MB 1.6331 (seed 0 1.6289).
+New step (asked by the user: does an overlap of the windows help?): `rnn-bptt-lstm-vocab-graph-overlap`, a change
+every `stride` tokens by the newest tokens' losses carried back `horizon` tokens (BPTT(h; h'), Williams and Peng
+1990), on the clipped parent. Checks: stride = horizon gives the parent to the bit; the overlapped gradient is
+autograd's to 5e-7 (12 with 4, 20 with 10). The CPU gate showed the FLOPs counted too low (3.29 times): the code
+multiplied the scores' weights through rows of zeros; fixed to work on the newest rows alone, then 1.90 and, on a
+GPU, 1.72 times as every short token run. Queued first: `c256-h20-s10` (14.6 M, started 10:46), control
+`c256-h10` (12.5 M, started 10:47), `c256-h20` (11.6 M), `c256-h20-s5` (20.7 M). Stopped to make room, without
+verdict, on the closed stack line: `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb256-e16-cal1e-2` at 35.5 MB 1.822
+(0.011 ahead of plain at 10 and 20 MB) and the 1 GB run of `rnn-eprop-stack-vocab-bptt` at 158 MB (1.815).
+16 GPUs busy, 6 lines queued.
+
 19 Dec, 09:50. Enwik9, seed 0. Rung 1: `rnn-bptt-lstm-vocab-graph-fast` `c1024` (100.8 M) 1.8795, 1.6967; parent
 `c1024` (90.0 M) 1.8679, 1.7013: behind by 0.012 then ahead by 0.005, projected 0.039: passes, runs on. It is
 0.007 behind the fast `c512` (34.7 M, 1.6897) at 10 MB. `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` at 50 MB

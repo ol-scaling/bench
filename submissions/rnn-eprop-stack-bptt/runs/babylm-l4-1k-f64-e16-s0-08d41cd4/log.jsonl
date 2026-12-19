@@ -178,3 +178,4 @@
 {"ckpt": {"bytes": 68368384, "sha256": "f70edec34f8db49108ded7c8dd1c5862473ddd80fde4329429003248dac62b2a"}}
 {"ckpt": {"bytes": 70612992, "sha256": "6db4da5fe918979a09bacbb14f05dcad5efb887ea3c606a9476660b0c41a28b4"}}
 {"bytes": 70794578, "bits": 87334750.84478857, "flops": 566329438882048.0}
+{"ckpt": {"bytes": 72858624, "sha256": "cfac893a03cbbe3e9d0f367b607aff7aaca4c0580a791de1e2084f99804ac33a"}}
