@@ -1048,6 +1048,59 @@ to 2048 they buy 0.016 for twice the FLOPs, and there is no control at 22 M FLOP
 | 16 Dec | `sparse4k`, enwik9, 1 GB | 4 | 1.827 | done |
 | 16 Dec | tokens, 512 kept rows, the whole of babylm | 4 | 1.736, against 1.846 for bytes | win by 0.110 |
 
+## LSTM stack, exact backpropagation through short windows (`rnn-bptt-lstm`)
+
+Bytes. Controls are the e-prop frontier (`rnn-eprop-stack-decay`) at the nearest FLOPs above; the byte transformers
+are in the submission's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 17 Dec | `l3-90`, 1.79 M, 3 seeds | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 1 | 1.988 / 2.460 | win | rung 2 below |
+| 18 Dec | `l3-90`, 1.79 M, 3 seeds | same | 2 | 1.839 / 2.189 | win | e-prop at 18.12 M: 1.825 |
+| 17 Dec | `l1-90`, 0.45 M | same | 1 | 2.271 / 2.460 | win | rung 2 below |
+| 17 Dec | `l1-90`, 0.45 M | same | 2 | 2.105 / 2.189 | win | babylm below |
+| 18 Dec | `l1-90`, 0.45 M, babylm | `g1k-f32`, 2.59 M (`rnn-eprop-gate-fast`) | 3 | 1.355 / 1.473 | win, confirmed | 1 GB not queued (CPU) |
+| 18 Dec | `l2-90`, 1.12 M | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 2 | 1.911 / 2.189 | win | level with e-prop at 11.05 M (1.902) |
+| 17 Dec | `l2-90`, 1.12 M | same | 1 | 2.074 / 2.460 | win | rung 2 above |
+| 17 Dec | `l3-180`, 5.75 M | `l4-1k-lr1e-3-d300k`, 5.74 M | 1 | 1.869 / 2.239 | win | rung 2 below |
+| 18 Dec | `l3-180`, 5.75 M | same | 2 | 1.748 / 2.023 | win | under every e-prop run at any FLOPs |
+| 18 Dec | `l3-180`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.182 / 1.355 | win, confirmed | level with the transformer at 124 M (1.176) |
+| 18 Dec | `l3-128`, 3.19 M | same | 2 | 1.785 / 2.023 | win | none |
+| 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | rung 2 below |
+| 18 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128`, 11.05 M | 2 | 1.723 / 1.902 | win | level with the transformer at 289 M (1.724); the lead over e-prop shrinks with length at every size |
+| 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |
+| 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | rung 3 below |
+| 18 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.224 / 1.355 | win, confirmed | transformer at 19.3 M: 1.231 |
+| 17 Dec | window 1 / 2 / 5 / 20 / 40 (`l3-90-h*`) | `l3-90` (window 10) | 1 | 2.487, 2.226, 2.042, 1.984, 2.011 / 1.989 | lose, lose, lose, level, lose | credit is the gain; 20 is level and cheaper |
+| 18 Dec | `l3-90-h20`, 1.60 M | `l3-90`, 1.79 M, 3 seeds | 2 | 1.809 / 1.839 | win | the window of 20 is the better default at 100 MB |
+| 17 Dec | `l3-90-sgd`; `l3-90-adam-m` | `l3-90` | 1 | 2.048; 2.057 / 1.989 | lose | none |
+| 17 Dec | `l3-90-lr3e-3`; `l3-90-lr3e-4` | `l3-90` | 1 | 2.034; 2.103 / 1.989 | lose | 3e-3 is 0.09 ahead at 1 MB: no constant fits both ends |
+
+## The LSTM's weights in a slow and a fast, decaying part (`rnn-bptt-lstm-fast`)
+
+Controls are the parent's configs of the same name (`rnn-bptt-lstm`). FLOPs are 22% over the parent's at a window
+of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 1 | 1.928 / 1.988 | win | rung 2 below |
+| 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 3 seeds | 2 | 1.747 / 1.839 | win | seeds 0.005 apart |
+| 18 Dec | `l3-90`, babylm | parent `l3-90` | 3 | 1.157 / 1.224 | win, confirmed | under the transformer at 124 M (1.176) |
+| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | rung 2 below |
+| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | under every run in the repo at 100 MB but `transformer-pretrain` `l10w640` (1.678, 560 M); babylm and seeds to queue |
+| 18 Dec | `l3-180`, 6.82 M | parent `l3-180`, 5.75 M | 2 | 1.674 / 1.748 | win | under every run in the repo at 100 MB (`transformer-pretrain` `l10w640`: 1.678 at 560 M) |
+| 18 Dec | `l3-128`, 3.85 M | parent `l3-128`, 3.19 M | 2 | 1.703 / 1.785 | win | none |
+| 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
+| 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 2 | 1.994 / 2.105 | win | the gain grows with length |
+| 18 Dec | `l1-90`, babylm | parent `l1-90` | 3 | 1.283 / 1.355 | win, confirmed | larger nets running |
+| 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 1 | 1.998 / 2.074 | win | rung 2 below |
+| 18 Dec | `l2-90`, 1.38 M | parent `l2-90`, 1.12 M | 2 | 1.809 / 1.911 | win | under the parent's `l3-90` (1.839, 1.79 M) |
+| 18 Dec | `l1-90`, babylm | parent `l1-90` | 1 | 1.447 / 1.513 | win | 100 MB running |
+| 18 Dec | `l3-90-each` (a rate a tensor); `l3-90-from1e-2` | `l3-90` | 1 | 1.927; 1.913 / 1.927 | level | the learned rate does not depend on its start |
+| 18 Dec | `l3-90-fixed3e-3` (rate not learned) | `l3-90` | 1 | 1.914 / 1.927 | level | the search is not needed |
+| 18 Dec | fixed, decay 1e-3 / 1e-1 / 1e-4 | `l3-90-fixed3e-3` (1e-2) | 1 | 1.918, 1.946, 1.982 / 1.914 | level, lose, lose | without forgetting it is the parent |
+| 18 Dec | fixed, on recurrent / scores / tables only | `l3-90-fixed3e-3` | 1 | 1.925, 1.952, 1.957 / 1.914 | lose | none |
+
 ## Closed
 
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
