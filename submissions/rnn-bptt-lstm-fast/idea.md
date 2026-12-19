@@ -57,13 +57,13 @@ cells and 3.19 M to reach 1.926. On babylm (untouched configs) 1 x 90 at 10 MB: 
 
 Also at 10 MB: 3 x 128, 1.866 against 1.926; 3 x 180, 1.817 against 1.869; babylm 3 x 90, 1.301 against 1.353.
 
-### At 100 MB (18 Dec, 13:25): the gain lasts, and is larger
+### At 100 MB (18 Dec, 16:25): the gain lasts, and is larger
 
 | Net | Dataset | Parent | FLOPs | This | FLOPs | Gain at 100 MB | at 10 MB |
 |---|---|---|---|---|---|---|---|
 | 1 x 90 | enwik9 | 2.105 | 0.45 M | 1.994 | 0.57 M | 0.111 | 0.095 |
 | 2 x 90 | enwik9 | 1.911 | 1.12 M | 1.809 | 1.38 M | 0.102 | 0.076 |
-| 3 x 90, seed 2 | enwik9 | 1.841 | 1.79 M | 1.744 | 2.19 M | 0.097 | 0.067 |
+| 3 x 90, 3 seeds each | enwik9 | 1.839 (1.835 to 1.841) | 1.79 M | 1.747 (1.744 to 1.749) | 2.19 M | 0.092 | 0.060 |
 | 3 x 90, window 20 (`l3-90-h20`) | enwik9 | 1.809 | 1.60 M | **1.716** | 1.80 M | 0.093 | 0.061 |
 | 1 x 90 | babylm | 1.355 | 0.45 M | 1.283 | 0.57 M | 0.072 | 0.066 |
 | 3 x 90 | babylm | 1.224 | 1.79 M | 1.157 | 2.19 M | 0.067 | 0.052 |
@@ -77,12 +77,12 @@ layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M 
 (2.023) and the transformer at 19.3 M (2.015). babylm: 1.157 at 2.19 M is under e-prop's best (1.315 at 9.34 M) and
 the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
 
-Still on their way, each at the byte count reached against the parent's same config there: `l3-90` seed 0
-(1.769 against 1.858 at 71 MB) and seed 1 (1.758 against 1.851 at 79 MB), `l3-128` 1.724 against 1.806 and `l3-180`
-1.689 against 1.756 at 63 MB.
+Still on their way, each at the byte count reached against the parent's same config there: `l3-128` 1.724 against 1.806 and
+`l3-180` 1.689 against 1.756 at 63 MB; and two more seeds of `l3-90-h20` (1.927 and 1.931 at 10 MB, as the first's
+1.923).
 
 **The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
-against 1.839), and with the fast part 0.028 ahead (1.716 against 1.744), at fewer FLOPs both times. Longer credit
+against 1.839), and with the fast part 0.031 ahead (1.716 against 1.747), at fewer FLOPs both times. Longer credit
 pays more the better the model is. Windows over 20 have not been run to 100 MB.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
@@ -117,7 +117,7 @@ pays more the better the model is. Windows over 20 have not been run to 100 MB.
 ## Limits and what is not shown
 
 - At 100 MB: one, two and three layers of 90 are in; 128 and 180 cells are running, ahead at every point so far.
-  One seed at 100 MB (three at 10 MB; the other two of `l3-90` are near 75 MB).
+  Three seeds of `l3-90` at 100 MB, 0.005 apart; one of `l3-90-h20`, two more running.
 - The slow rate is the parent's constant; nothing here says it is the right one once the fast part has taken over
   the following.
 - `meta` (1e-3) is a constant too: with 3e-3 the learned rate ends higher (3.5e-3) and the score is the same to

@@ -667,7 +667,7 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | Date | Experiment | Control | Rung | Result | Verdict | Next |
 |---|---|---|---|---|---|---|
 | 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 1 | 1.928 / 1.988 | win | rung 2 below |
-| 18 Dec | `l3-90`, 2.19 M, seed 2 | parent `l3-90`, seed 2 | 2 | 1.744 / 1.841 | win | seeds 0 and 1 running |
+| 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 3 seeds | 2 | 1.747 / 1.839 | win | seeds 0.005 apart |
 | 18 Dec | `l3-90`, babylm | parent `l3-90` | 3 | 1.157 / 1.224 | win, confirmed | under the transformer at 124 M (1.176) |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | rung 2 below |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | under every run in the repo at 100 MB but `transformer-pretrain` `l10w640` (1.678, 560 M); babylm and seeds to queue |

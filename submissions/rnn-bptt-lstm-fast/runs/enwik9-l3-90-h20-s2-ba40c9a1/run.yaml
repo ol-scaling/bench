@@ -1,0 +1,28 @@
+identity: ba40c9a15260b76e06462746298568ece5536baf623f3d5dc5e9f8174697459a
+harness: 1
+seed: 2
+submission:
+  name: rnn-bptt-lstm-fast
+  code: c263fec2aa17cd6e77325c86be52ed177120854b937404c03a32e95f92feef49
+config:
+  name: l3-90-h20
+  values:
+    cells: 90
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 1799470.0
