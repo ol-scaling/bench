@@ -150,7 +150,8 @@ stronger here than on enwik9: at 289 M and 560 M it is ahead of everything in th
   all (`rnn-eprop-stack-trace`, 10 MB): the trace carries a small part of what the exact gradient of ten bytes
   carries.
 - **At 100 MB the window of 20 is ahead**: `l3-90-h20` ends at 1.809 against 1.839 for the window of 10, at 1.60 M
-  FLOPs against 1.79 M. Level at 10 MB, 0.03 ahead at 100 MB: longer credit pays more as the model gets better.
+  FLOPs against 1.79 M. Level at 10 MB, 0.03 ahead at 100 MB: longer credit pays more as the model gets better. (One seed of `l3-90-h20`;
+  on babylm 1.209 against 1.224.)
 - **Delay costs nothing up to 20 bytes**, as the second-order argument says: 20 is level with 10 at 10 MB (and
   cheaper, since the step is made half as often), though it starts slower (0.09 behind at 1 MB, with half the
   changes); 40 is 0.02 behind. The FLOPs differ between windows only by the optimiser's step, which is dense and

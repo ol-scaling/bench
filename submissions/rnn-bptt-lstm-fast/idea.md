@@ -64,28 +64,29 @@ Also at 10 MB: 3 x 128, 1.866 against 1.926; 3 x 180, 1.817 against 1.869; babyl
 | 1 x 90 | enwik9 | 2.105 | 0.45 M | 1.994 | 0.57 M | 0.111 | 0.095 |
 | 2 x 90 | enwik9 | 1.911 | 1.12 M | 1.809 | 1.38 M | 0.102 | 0.076 |
 | 3 x 90, 3 seeds each | enwik9 | 1.839 (1.835 to 1.841) | 1.79 M | 1.747 (1.744 to 1.749) | 2.19 M | 0.092 | 0.060 |
-| 3 x 90, window 20 (`l3-90-h20`) | enwik9 | 1.809 | 1.60 M | **1.716** | 1.80 M | 0.093 | 0.061 |
+| 3 x 90, window 20 (`l3-90-h20`), 3 seeds here | enwik9 | 1.809 | 1.60 M | **1.728** (1.716, 1.732, 1.737) | 1.80 M | 0.081 | 0.061 |
+| 3 x 90, window 20 | babylm | 1.209 | 1.60 M | 1.144 | 1.80 M | 0.065 | 0.053 |
 | 3 x 128 | enwik9 | 1.785 | 3.19 M | 1.703 | 3.85 M | 0.082 | 0.060 |
 | 3 x 180 | enwik9 | 1.748 | 5.75 M | **1.674** | 6.82 M | 0.074 | 0.052 |
 | 1 x 90 | babylm | 1.355 | 0.45 M | 1.283 | 0.57 M | 0.072 | 0.066 |
 | 3 x 90 | babylm | 1.224 | 1.79 M | 1.157 | 2.19 M | 0.067 | 0.052 |
 
-At equal FLOPs: `l3-90-h20` here, at 1.80 M, against the parent's `l3-90` at 1.79 M (three seeds): **1.716 against
-1.839**. The parent needs three layers of 180 cells and 5.75 M FLOPs for 1.748.
+At equal FLOPs: `l3-90-h20` here, at 1.80 M, against the parent's `l3-90` at 1.79 M (three seeds each): **1.728 against
+1.839**. The three seeds here are 0.021 apart (1.716, 1.732, 1.737); the figure first written in this file, 1.716, was
+the best of them. The parent needs three layers of 180 cells and 5.75 M FLOPs for 1.748.
 
 For scale, at 100 MB on bytes, enwik9: three layers of 180 at 6.82 M (1.674) are under every run in the repo,
-the largest transformer included (`transformer-pretrain` `l10w640`, 1.678 at 560 M FLOPs). 1.716 at 1.80 M is
-under every e-prop run (best 1.825 at 18.12 M) and under every byte transformer but that one (`l8w512` 1.724 at
-289 M). Two
+the largest transformer included (`transformer-pretrain` `l10w640`, 1.678 at 560 M FLOPs). 1.728 at 1.80 M is
+under every e-prop run (best 1.825 at 18.12 M) and level with the transformer at 289 M (`l8w512`, 1.724). Two
 layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M (1.994) is under e-prop at 5.74 M
 (2.023) and the transformer at 19.3 M (2.015). babylm: 1.157 at 2.19 M is under e-prop's best (1.315 at 9.34 M) and
 the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
 
-Still on their way: two more seeds of `l3-90-h20` (1.927 and 1.931 at 10 MB, as the first's 1.923) and its
-babylm run.
+Still on their way: `l3-90-h40` and `l3-180-h20`.
 
 **The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
-against 1.839), and with the fast part 0.031 ahead (1.716 against 1.747), at fewer FLOPs both times. Longer credit
+against 1.839), and with the fast part 0.019 ahead (1.728 against 1.747, three seeds each), at fewer FLOPs both times. On babylm:
+0.015 with the parent (1.209 against 1.224) and 0.013 with the fast part (1.144 against 1.157). Longer credit
 pays more the better the model is. Windows over 20 have not been run to 100 MB.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
@@ -121,7 +122,7 @@ pays more the better the model is. Windows over 20 have not been run to 100 MB.
 
 - At 100 MB every size run is in and ahead of its parent by 0.07 to 0.12; the gain is a little smaller at 128 and
   180 cells (0.08, 0.07) than at 90 (0.09 to 0.11). Wider than 180, and beyond 100 MB, nothing is run.
-  Three seeds of `l3-90` at 100 MB, 0.005 apart; one of `l3-90-h20`, two more running.
+  Three seeds of `l3-90` at 100 MB, 0.005 apart; three of `l3-90-h20`, 0.021 apart. Every other config: one seed.
 - The slow rate is the parent's constant; nothing here says it is the right one once the fast part has taken over
   the following.
 - `meta` (1e-3) is a constant too: with 3e-3 the learned rate ends higher (3.5e-3) and the score is the same to
