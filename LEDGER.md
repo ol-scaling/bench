@@ -671,6 +671,8 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l3-90`, babylm | parent `l3-90` | 3 | 1.157 / 1.224 | win, confirmed | under the transformer at 124 M (1.176) |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | rung 2 below |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | under every run in the repo at 100 MB but `transformer-pretrain` `l10w640` (1.678, 560 M); babylm and seeds to queue |
+| 18 Dec | `l3-180`, 6.82 M | parent `l3-180`, 5.75 M | 2 | 1.674 / 1.748 | win | under every run in the repo at 100 MB (`transformer-pretrain` `l10w640`: 1.678 at 560 M) |
+| 18 Dec | `l3-128`, 3.85 M | parent `l3-128`, 3.19 M | 2 | 1.703 / 1.785 | win | none |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 2 | 1.994 / 2.105 | win | the gain grows with length |
 | 18 Dec | `l1-90`, babylm | parent `l1-90` | 3 | 1.283 / 1.355 | win, confirmed | larger nets running |
