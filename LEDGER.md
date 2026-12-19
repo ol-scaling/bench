@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 05:40. Research tick. Enwik9, seed 0, `rnn-bptt-lstm-vocab-graph`. Rung 1: `c1024-lr5e-4` (90.0 M)
+1.9001, 1.7131; `c1024` at 1e-3 1.8679, 1.7013: behind by 0.032 then 0.012, projected 0.028 ahead: passes on the
+projection, runs on to be judged at 31.6 MB. `c512` at 50 MB 1.5959, 256 cells 1.6307: ahead by 0.035; at 56 MB
+(1.5929) it is under the best 100 MB score in the repo (1.5969). `c2048` at 8.9 MB, no verdict.
+New step: `rnn-bptt-lstm-vocab-graph-fast`, the slow and fast weights of `rnn-bptt-lstm-fast` on the recorded
+token LSTM; a table row's fast part is decayed by the changes since the row's last step, which is the dense rule.
+Checks: `fast_lr: 0` gives the parent to the bit (8000 tokens, 114 made); on bytes against `rnn-bptt-lstm-fast`
+1e-6 a byte over the first 1000 bytes, then rounding grows; learned rate after 8000 bytes 1.44551e-3 against
+1.44552e-3. The CPU gate failed at resume (the count of changes read by the forward pass was not restored):
+fixed; CPU and GPU gates then pass but FLOPs (1.83 and 1.68 times, as every short token run). Controls: the
+parent at the same cells. Queued `c256` (13.4 M, started 05:30), `c512` (34.7 M, started 05:31),
+`c256-fixed3e-3` (13.1 M), `c1024` (100.8 M), ahead of the two lines already there. Stopped to make room, without
+verdict: the second seeds of `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-cal1e-2` (at 10 MB 2.182, 1.993;
+seed 0 2.181, 1.992) and `l4-1k-f64-e16-cal1e-2` (at 25 MB, 2.230, 2.024, 1.941 as seed 0): the stack is a closed
+line and both seeds agreed with the first to 0.001.
+
 19 Dec, 04:30. Enwik9, seed 0, `rnn-bptt-lstm-vocab-graph`, no verdict due. `c512` at 31.6 MB 1.6289, 256 cells
 1.6658: ahead by 0.037, as at 20 MB. `c1024` at 20 MB 1.6327, `c512` 1.6595: ahead by 0.027 (0.023 at 10 MB).
 `c1024-lr5e-4` at 3.16 MB 1.9001, at 1e-3 1.8679: behind by 0.032, judged at 10 MB. `c2048` at 6.3 MB. All 16
