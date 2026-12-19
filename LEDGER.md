@@ -648,7 +648,8 @@ are in the submission's `idea.md`.
 | 18 Dec | `l2-90`, 1.12 M | `l1-1k-f32-lr6e-4-d10m`, 2.59 M | 2 | 1.911 / 2.189 | win | level with e-prop at 11.05 M (1.902) |
 | 17 Dec | `l2-90`, 1.12 M | same | 1 | 2.074 / 2.460 | win | rung 2 above |
 | 17 Dec | `l3-180`, 5.75 M | `l4-1k-lr1e-3-d300k`, 5.74 M | 1 | 1.869 / 2.239 | win | rung 2 below |
-| 18 Dec | `l3-180`, 5.75 M | same | 2 | 1.748 / 2.023 | win | under every e-prop run at any FLOPs; babylm running |
+| 18 Dec | `l3-180`, 5.75 M | same | 2 | 1.748 / 2.023 | win | under every e-prop run at any FLOPs |
+| 18 Dec | `l3-180`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.182 / 1.355 | win, confirmed | level with the transformer at 124 M (1.176) |
 | 18 Dec | `l3-128`, 3.19 M | same | 2 | 1.785 / 2.023 | win | none |
 | 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | 100 MB running |
 | 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |

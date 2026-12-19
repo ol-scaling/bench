@@ -107,18 +107,19 @@ leads shrink with length where the net is small (one layer against e-prop at 2.5
 
 At 10 MB: `l1-90` 1.513 at 0.45 M, `l3-90` 1.353 at 1.79 M, `l3-180` 1.285 at 5.75 M; e-prop's frontier there is
 1.713 at 2.59 M, 1.530 at 5.74 M, 1.439 at 11.05 M, and the transformers' 1.673 at 1.97 M, 1.571 at 9.70 M, 1.426
-at 789 M. Further on, each at the byte count reached, with e-prop at 2.59 M (`rnn-eprop-gate-fast` `g1k-f32`),
+at 789 M. At 100 MB, with e-prop at 2.59 M (`rnn-eprop-gate-fast` `g1k-f32`),
 5.74 M and 9.34 M (`rnn-eprop-stack-decay` `l4-1k`, `l4-1k-f64`) and transformers at 1.35 M, 8.90 M and 19.29 M:
 
 | Config | FLOPs | at | this | e-prop 2.6 M | 5.7 M | 9.3 M | transf. 1.35 M | 8.9 M | 19 M |
 |---|---|---|---|---|---|---|---|---|---|
 | `l1-90` | 0.45 M | **100 MB, done** | **1.355** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
 | `l3-90` | 1.79 M | **100 MB, done** | **1.224** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
-| `l3-180` | 5.75 M | 50.1 MB | 1.170 | 1.508 | 1.368 | 1.322 | 1.448 | 1.360 | 1.305 |
+| `l3-180` | 5.75 M | **100 MB, done** | **1.182** | 1.473 | 1.355 | 1.315 | 1.423 | 1.274 | 1.231 |
 
 On babylm at 100 MB one layer at 0.45 M is level with e-prop at 5.74 M, and three layers of 90 at 1.79 M are 0.09
-under e-prop at 9.34 M and level with the transformer at 19.3 M (1.231). The transformer line is stronger here
-than on enwik9: from 124 M FLOPs up it is ahead of everything in this folder so far (1.176, 1.129, 1.101).
+under e-prop at 9.34 M and level with the transformer at 19.3 M (1.231). Three layers of 180 at 5.75 M (1.182) are
+0.17 under e-prop at the same FLOPs and level with the transformer at 124 M (1.176). The transformer line is
+stronger here than on enwik9: at 289 M and 560 M it is ahead of everything in this folder (1.129, 1.101).
 
 ### What the gain is made of: one change at a time, `l3-90`, enwik9, 10 MB
 
