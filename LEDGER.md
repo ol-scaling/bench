@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 00:30. No run reached a verdict. The second seed of `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16`: 2.122,
+1.951 at 3.16 and 10 MB (seed 0: 2.123, 1.952). Early, at 3.16 MB: calibration on 256 below 2.111 (plain 2.123);
+the rate 1.5e-4 2.366 and 6e-4 2.138 (3e-4: 2.181).
+Pulled at 00:10: the LSTM line (`rnn-bptt-lstm`, `-fast`, `-vocab`) now holds the best scores of the benchmark at
+100 MB: 1.597 on tokens at 12.0 M FLOPs, 1.674 on bytes with fast weights at 6.8 M; the best of the stack is
+1.800 at 8.9 M. The stack is behind at every cost; what its runs still show is which changes carry over
+(calibration, the rate), and new work goes onto the LSTM line.
+
 18 Dec, 23:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-cal1e-2`
 (8.9 M) 2.181, 1.992; plain BPTT on its reads (8.9 M) 2.191, 2.001: ahead by 0.010 then 0.009, projected 0.007:
 passes; runs on to 100 MB; its second seed queued. Its second seed on 64 and 64: 2.230 at 3.16 MB, as seed 0.
