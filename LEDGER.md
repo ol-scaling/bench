@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 06:35. Enwik9, seed 0. Rung 1 of `rnn-bptt-lstm-vocab-graph-fast` at 3.16 and 10 MB, against the parent
+`rnn-bptt-lstm-vocab-graph` at the same cells. `c256` (13.4 M) 1.8780, 1.7104; parent (12.0 M) 1.9116, 1.7602:
+ahead by 0.034 then 0.050, projected 0.082: passes. `c512` (34.7 M) 1.8665, 1.6897; parent (31.0 M) 1.8797,
+1.7238: ahead by 0.013 then 0.034, projected 0.076: passes. `c256-fixed3e-3` (13.1 M) 1.9204, 1.7223: behind by
+0.009 then ahead by 0.038: passes; 0.012 behind the learned rate at 10 MB, 0.008 at 12.6 MB. At matched cost:
+`c256` here at 13.4 M (1.7104) is under the parent's 512 cells at 31.0 M (1.7238), and `c512` here at 34.7 M
+(1.6897) under the parent's 1024 cells at 90.0 M (1.7013) and 2048 at 292 M (1.6964). All three run on to
+100 MB. The hypothesis (0.03 to 0.05 at 256 cells, 0.02 to 0.04 at 512) holds at 10 MB.
+`rnn-bptt-lstm-vocab-graph`: `c1024-lr5e-4` at 20 MB 1.6302 (`c1024` at 1e-3 had 1.6327 there); `c512` at
+70.8 MB 1.5812; `c2048` at 12.6 MB 1.6713. 16 GPUs busy, 3 lines queued.
+
 19 Dec, 05:50. Enwik9, seed 0, `rnn-bptt-lstm-vocab-graph`. `c1024` (90.0 M, lr 1e-3) broke down between 28.2
 and 31.6 MB: 1.6134 at 28.2 MB, 2.6519 at 31.6 MB, which is 11.2 bits a byte over the 3.4 MB between, worse than
 knowing nothing. Stopped. The cause is not known: the rate too high for this width with no clipping, or a fault

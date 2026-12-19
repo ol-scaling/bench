@@ -49,4 +49,14 @@ restored), fixed; then runs, determinism and resume pass, FLOPs 1.83 times as ev
 
 ## Outcome
 
-Pending.
+Rung 1 (19 Dec), enwik9, seed 0, bits a byte at 3.16 and 10 MB. All three pass and run on to 100 MB.
+
+| Config | FLOPs | 3.16 MB | 10 MB | Parent, same cells | FLOPs | 3.16 MB | 10 MB | Gain at 10 MB |
+|---|---|---|---|---|---|---|---|---|
+| `c256` | 13.4 M | 1.8780 | 1.7104 | `c256` | 12.0 M | 1.9116 | 1.7602 | 0.050 |
+| `c512` | 34.7 M | 1.8665 | 1.6897 | `c512` | 31.0 M | 1.8797 | 1.7238 | 0.034 |
+| `c256-fixed3e-3` | 13.1 M | 1.9204 | 1.7223 | `c256` | 12.0 M | 1.9116 | 1.7602 | 0.038 |
+
+The hypothesis holds at 10 MB. At matched cost: 256 cells here (13.4 M) are under the parent's 512 (31.0 M,
+1.7238), and 512 cells here (34.7 M) under the parent's 1024 (90.0 M, 1.7013) and 2048 (292 M, 1.6964). The
+learned rate is ahead of the fixed one by 0.012 at 10 MB. The 100 MB scores are pending.
