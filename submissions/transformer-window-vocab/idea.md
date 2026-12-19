@@ -32,7 +32,7 @@ what differs is the learner alone:
   AdamW every 16 tokens; with the rule off, `rnn-eprop-vocab-fast` to the bit.
 
 Bits a byte, cumulative, seed 0 unless more are listed (then seeds 0 / 1 / 2). FLOPs a byte as each reports them,
-all three counting a token as 2.5 bytes.
+all three counting a token as 2.5 bytes. A cell in brackets is a run that was stopped before 100 MB.
 
 ### enwik9
 
