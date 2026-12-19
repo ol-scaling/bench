@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 18:35. Seed 0. Rung 3, babylm 100 MB: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3`
+(BPTT over 32 tokens, 5.9 M) 1.248; the traces on tokens on its reads (7.8 M) 1.276: ahead by 0.028 at a
+quarter fewer FLOPs: confirmed. It earns 1 GB; that waits for a GPU of the babylm and 1 GB share.
+Rung 2, enwik9 100 MB: `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` (8.9 M) 1.800; the traces on its reads
+(11.0 M) 1.902: ahead by 0.102 at a fifth fewer FLOPs: win; queued: its babylm run. 64 and 64 under BPTT
+(8.0 M): 1.817. `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` (BPTT over 64 tokens, 5.8 M)
+1.867; over 32 tokens (5.9 M) 1.866: level (behind by 0.054 at 3.16 MB, level by 100): the window of 32 stays.
+Running: forward calibration at 3.16 MB 2.230 (1e-2) and 2.231 (1e-3), plain 2.237; tokens on 64 and 64 under
+BPTT 2.485 at 3.16 MB (128 below: 2.427).
+The queue was found empty and one GPU of node2 free (3 minutes, since 18:22). Queued, new configs gated on CPU:
+`rnn-eprop-stack-vocab-bptt` `v8k-l4-1k-f32-fb128-e32-lr1e-3` (8192 tokens under BPTT; started) and
+`rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e32-lr6e-4` (8.4 M).
+
 18 Dec, 17:45. Research tick. Enwik9, seed 0. No run reached 100 MB since 16:40; LADDER.md unchanged.
 Rung 1 at 3.16 and 10 MB, `rnn-eprop-stack-bptt-memory-feed` (8.8 M) against plain BPTT (8.0 M: 2.237, 2.031):
 `l4-1k-f64-e16-m256-w64-feed` 2.230, 2.023: ahead by 0.007 then 0.008, projected 0.010: passes, narrowly, runs
