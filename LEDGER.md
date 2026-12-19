@@ -1142,7 +1142,9 @@ CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. T
 | 18 Dec | transformer `small-s128`, 6.04 M; `tiny-s16`, 4.42 M | transformer `tiny-s64`, 1.62 M | 2 | 1.965; 2.074 / 2.038 | win; lose | the 4-layer one is behind until 31.6 MB |
 | 18 Dec | transformer `tiny-s64` on tokens, 1.62 M | on bytes, 1.35 M (`transformer-window`) | 2 | 2.038 / 2.197 | win | |
 | 18 Dec | the rule off: LSTM `c90-nocut`; transformer `tiny-s64-nocut` | `c90`; `tiny-s64` | 1 | 1.870 / 1.841; 2.412 / 2.357 | lose (the rule helps both) | |
-| 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | rung 2 below; `c256` running (CPU) |
+| 18 Dec | LSTM `c180` 7.69 M, `c256` 11.98 M | `c90` | 1 | 1.783; 1.760 / 1.841 | win | rung 2 below |
+| 18 Dec | LSTM `c256`, 11.98 M | `c180`, 7.69 M | 2 | 1.597 / 1.619 | win | |
+| 18 Dec | LSTM `c256`, babylm | `c180` | 3 | 1.095 / 1.105 | win | |
 | 18 Dec | LSTM `c180`, 7.69 M | `c90`, 3.42 M | 2 | 1.619 / 1.675 | win | |
 | 18 Dec | LSTM `c180`, babylm | `c90` | 3 | 1.105 / 1.133 | win | |
 | 18 Dec | e-prop `h2k`, 2.56 M | e-prop `h1k` | 1 | 2.277 / 2.303 | win, small | rung 2: 2.083 / 2.090, babylm 1.372 / 1.372: level |

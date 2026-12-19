@@ -32,7 +32,7 @@ what differs is the learner alone:
   AdamW every 16 tokens; with the rule off, `rnn-eprop-vocab-fast` to the bit.
 
 Bits a byte, cumulative, seed 0 unless more are listed (then seeds 0 / 1 / 2). FLOPs a byte as each reports them,
-all three counting a token as 2.5 bytes. A cell in brackets is a run still going.
+all three counting a token as 2.5 bytes.
 
 ### enwik9
 
@@ -41,7 +41,7 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.878 / 1.880 / 1.880 | 1.778 | 1.706 |
 | LSTM | `c90` | 3.42 M | 1.841 / 1.841 / 1.841 | 1.745 | 1.675 |
 | LSTM | `c180` | 7.69 M | 1.783 | 1.688 | 1.619 |
-| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.606 at 79 MB) |
+| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | 1.597 |
 | transformer | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer | `tiny-s16` | 4.42 M | 2.312 / 2.321 / 2.312 | 2.185 | 2.074 |
 | transformer | `small-s128` | 6.04 M | 2.409 | 2.203 | 1.965 |
@@ -84,7 +84,7 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
   behind the smallest LSTM (1.706 at 2.35 M), 0.29 behind the LSTM at 3.42 M (1.675).
 - *E-prop gains little from width; the LSTM gains from every doubling.* E-prop from 1024 to 2048 units: 0.026 at
   10 MB, 0.008 at 100 MB. The LSTM from 64 to 90 to 180 cells: 0.036, then 0.059 at 10 MB; 0.031, then 0.056 at
-  100 MB (1.706, 1.675, 1.619).
+  100 MB, and 0.022 more from 180 to 256 (1.706, 1.675, 1.619, 1.597; babylm 1.149, 1.133, 1.105, 1.095).
 
 ### Each learner at its own rate, enwik9 at 10 MB
 
