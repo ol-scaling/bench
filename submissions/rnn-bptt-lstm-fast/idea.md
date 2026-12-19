@@ -82,12 +82,13 @@ layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M 
 (2.023) and the transformer at 19.3 M (2.015). babylm: 1.157 at 2.19 M is under e-prop's best (1.315 at 9.34 M) and
 the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
 
-Still on their way: `l3-90-h40` and `l3-180-h20`.
+`l3-90-h40` ends at 1.722 at 1.60 M FLOPs (one seed): level with the window of 20 (predicted: within 0.015), after
+being 0.039 behind it at 10 MB. Still on its way: `l3-180-h20`.
 
 **The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
 against 1.839), and with the fast part 0.019 ahead (1.728 against 1.747, three seeds each), at fewer FLOPs both times. On babylm:
 0.015 with the parent (1.209 against 1.224) and 0.013 with the fast part (1.144 against 1.157). Longer credit
-pays more the better the model is. Windows over 20 have not been run to 100 MB.
+pays more the better the model is, but slowly: 40 against 20 is +0.039 at 10 MB and -0.006 at 100 MB.
 
 ### What it is made of (`l3-90`, 10 MB, one seed)
 
