@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 08:40. Enwik9, seed 0. Rung 2, 100 MB: `rnn-bptt-lstm-vocab-graph` `c512` (31.0 M) 1.5892; 256 cells
+(12.0 M) 1.5969: ahead by 0.008, the best 100 MB score in the repo, but a damaged one. It stood at 1.5742 at
+89.1 MB and scored 1.7117 over the last 10.9 MB, where 256 and 180 cells score 1.535 and 1.557 and its own
+intervals before were 1.51 to 1.58. So 512 cells at 1e-3 partly break down late, as 1024 cells did wholly near
+30 MB; without that it would have ended near 1.566. Contradicts the reading of the last checks that 512 cells
+were safely under 1.597. No babylm for it. For that, new configs at half the slow rate, queued first:
+`rnn-bptt-lstm-vocab-graph-fast` `c512-lr5e-4` and `c1024-lr5e-4`, `rnn-bptt-lstm-vocab-graph` `c512-lr5e-4`
+(CPU gate of the first: passes but FLOPs, 1.89 times). `c1024-lr5e-4` (plain) at 39.8 MB 1.5621, sound so far.
+The fast runs at 31.6 MB: `c256` 1.5986, `c256-fixed3e-3` 1.5971, parent 1.6658: ahead by 0.067; `c512` 1.5766,
+parent 1.6289: ahead by 0.052. Started from the queue: `rnn-bptt-lstm-vocab-graph-fast` `c1024` (07:54),
+`rnn-bptt-lstm-vocab-graph` `c512` seed 1 (08:02).
+On the stack, rung 2: `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` seed 1 1.8014; seed 0 1.800: agree.
+16 GPUs busy, 4 lines queued.
+
 19 Dec, 07:35. Enwik9, seed 0, no verdict due. `rnn-bptt-lstm-vocab-graph-fast` at 20 MB: `c256` 1.6338, parent
 1.6966: ahead by 0.063 (0.050 at 10 MB); `c512` 1.6105, parent 1.6595: ahead by 0.049 (0.034); `c256-fixed3e-3`
 1.6374, and at 28.2 MB 1.6088 against the learned rate's 1.6099: level. `rnn-bptt-lstm-vocab-graph`:

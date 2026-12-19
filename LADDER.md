@@ -93,6 +93,8 @@ each loss by under 0.01 and between two widths.
 | 4 layers on tokens, 32 and 256, BPTT over 16 tokens, 8.2 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb256-e16-lr6e-4` | 2.385 | 2.174 | 1.885 |
 | 4 layers, 64 and 64, BPTT over 16 bytes, 8.0 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f64-e16` | 2.237 | 2.031 | 1.817 |
 | 4 layers, 32 and 256, BPTT over 16 bytes, 14.0 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` | 2.123 | 1.952 | 1.761 |
+| LSTM on tokens, 3 x 256 cells, 12.0 M FLOPs | `rnn-bptt-lstm-vocab` `c256` | 1.9125 | 1.7602 | 1.5969 |
+| LSTM on tokens, 3 x 512 cells, 31.0 M FLOPs (its last 11 MB at 1.71: partly broken down) | `rnn-bptt-lstm-vocab-graph` `c512` | 1.8797 | 1.7238 | 1.5892 |
 | 4 layers, 32 and 128, BPTT over 16 bytes, 8.9 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` | 2.191 | 2.001 | 1.800 |
 | 4 layers on tokens, 32 and 128, BPTT over 64 tokens, 5.8 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` | 2.481 | 2.216 | 1.867 |
 | 4 layers reading 32 and 512, 32.3 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb512-lr3e-4-d1m` | 2.129 | 1.978 | 1.791 |
