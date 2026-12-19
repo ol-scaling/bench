@@ -55,4 +55,14 @@ layer's memory. Keeping it needs a trace for every pair of an upper cell and a l
 
 ## Outcome
 
-Pending.
+Rung 1 (19 Dec), enwik9, seed 0, against the control's 1.9122 at 3.16 MB and 1.7607 at 10 MB.
+
+| Config | FLOPs | 3.16 MB | 10 MB | Lead at 3.16, 10, 14.1 MB |
+|---|---|---|---|---|
+| `c256-rtrl` | 20.8 M | 1.9291 | 1.7720 | -0.017, -0.011, -0.009 |
+| `c256-trace` | 20.8 M | 1.9039 | 1.7468 | 0.008, 0.014, 0.016 |
+
+The hypothesis was wrong about the rule alone: with no pass back through time it is 0.011 behind backpropagation
+at 10 MB, not more than 0.03, and closing. It was right about the traces on top (ahead, growing), which pass
+rung 1. Both cost 1.67 times the control as written; the control with that many FLOPs would be wider. Still to
+come: `c256-memory-only` (what the traces add to the pass along the memory), and the runs past 30 MB.

@@ -221,6 +221,31 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 13:25. Research tick. Enwik9, seed 0, 256 cells, rung 1 at 3.16 and 10 MB against
+`rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` (12.5 M): 1.9122, 1.7607; 20 MB 1.6979, 31.6 MB 1.6673.
+`rnn-bptt-lstm-vocab-graph-trace` `c256-trace` (20.8 M, traces on the window's gradient) 1.9039, 1.7468: ahead by
+0.008 then 0.014, projected 0.026: passes, runs on; 0.016 at 14.1 MB. `c256-rtrl` (20.8 M, the traces alone)
+1.9291, 1.7720: behind by 0.017 then 0.011, projected level (0.0005): not a win over backpropagation, but within
+0.011 of it at 10 MB and 0.009 at 14.1 MB with no pass back through time; the hypothesis said more than 0.03
+behind: wrong. Kept running, being the answer to the user's question; both at 1.67 times the control's FLOPs.
+`rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s5` (20.7 M) 1.8954, 1.7621: ahead by 0.017 then behind by 0.001,
+projected 0.037 behind: fails, stopped at 15.8 MB (0.006 behind at 14.1 MB). A change every 5 tokens through
+states up to 3 changes old helps for 3 MB and then hurts. `c256-h20-s10` (14.6 M) at 20 and 31.6 MB 1.6794,
+1.6467: ahead by 0.019 and 0.021. `c256-h20` (11.6 M, no overlap) at 20 and 31.6 MB 1.6840, 1.6455: ahead by
+0.014 and 0.022: at 31.6 MB it has passed the overlapped run, at 0.8 of its FLOPs. So what pays past 10 MB is
+the longer reach, not the overlap; the overlap buys the first megabytes. Contradicts my reading of 11:55 that
+the overlap itself was the gain.
+`rnn-bptt-lstm-vocab-graph-clip`: `c512-fast-clip5` at 31.6 MB 1.5657 (the fast `c512` without clipping 1.5766;
+plain 1.6289), at 39.8 MB 1.5415; `c1024-clip5` at 25.1 MB 1.6171 (unclipped 1.6186); `c512-clip5` at 39.8 MB
+1.6059. `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` at 79.4 MB 1.5111. The fast `c512` without clipping, at
+79.4 MB 1.5400 and flat since 50 MB (unsound stretches), stopped: the clipped run replaces it.
+New step, configs only (`rnn-bptt-lstm-vocab-graph-overlap` holds the fast weights, the clipping and the
+windows): the wins put together and the window made longer. `c256-fast-h20` (12.2 M: fast weights at a fixed
+3e-3, window 20, clip 5; started 13:16; control `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` 1.9204,
+1.7223, 100 MB 1.5164), `c256-h40` (11.2 M, started 13:17), `c512-fast-h20` (31.9 M), `c256-fast-h20-s10`
+(15.7 M). CPU gate of `c256-fast-h20-s10` and `c256-h40`: pass but FLOPs (1.88, 1.89 times).
+16 GPUs busy, 9 lines queued.
+
 19 Dec, 12:35. Enwik9, seed 0, 256 cells, all against `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` (12.5 M:
 1.9122 at 3.16 MB, 1.7607 at 10 MB, 1.6979 at 20 MB).
 `rnn-bptt-lstm-vocab-graph-trace`, not yet at 10 MB. `c256-rtrl` (20.8 M, the traces alone): behind by 0.025 at

@@ -42,4 +42,18 @@ the ring, 20 with 10, and 8 with 8: the worst difference is 5e-7 of the largest 
 
 ## Outcome
 
-Pending.
+Enwik9, seed 0, 256 cells (19 Dec), bits a byte, and the lead over the control in brackets.
+
+| Config | FLOPs | 3.16 MB | 10 MB | 20 MB | 31.6 MB |
+|---|---|---|---|---|---|
+| `c256-h10` (control) | 12.5 M | 1.9122 | 1.7607 | 1.6979 | 1.6673 |
+| `c256-h20-s10` | 14.6 M | 1.9014 (0.011) | 1.7457 (0.015) | 1.6794 (0.019) | 1.6467 (0.021) |
+| `c256-h20` | 11.6 M | 1.9327 (-0.021) | 1.7593 (0.001) | 1.6840 (0.014) | 1.6455 (0.022) |
+| `c256-h20-s5` | 20.7 M | 1.8954 (0.017) | 1.7621 (-0.001) | stopped | |
+
+The hypothesis holds for `c256-h20-s10` (0.015 at 10 MB, growing). But the window of 20 without overlap, behind
+at first, is level with it by 31.6 MB at 0.8 of its FLOPs and under the control's: past 10 MB the gain is the
+longer reach, and the overlap buys only the first megabytes. A change every 5 tokens is ahead for 3 MB and
+behind from 10 MB on (stopped, failing the projection): more changes through older states do not pay. Both
+windows of 20 run on to 100 MB. Next, as configs here: a window of 40 (`c256-h40`), and the window of 20 under
+the fast weights (`c256-fast-h20`, `c256-fast-h20-s10`, `c512-fast-h20`).
