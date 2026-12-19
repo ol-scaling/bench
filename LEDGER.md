@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 09:50. Enwik9, seed 0. Rung 1: `rnn-bptt-lstm-vocab-graph-fast` `c1024` (100.8 M) 1.8795, 1.6967; parent
+`c1024` (90.0 M) 1.8679, 1.7013: behind by 0.012 then ahead by 0.005, projected 0.039: passes, runs on. It is
+0.007 behind the fast `c512` (34.7 M, 1.6897) at 10 MB. `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` at 50 MB
+1.5436 (`c512` there 1.5959: ahead by 0.052). 16 GPUs busy, 6 lines queued.
+
 19 Dec, 09:40. Research tick. Why the wide LSTM breaks down at 1e-3, from the checkpoints kept:
 `rnn-bptt-lstm-vocab-graph` `c1024` at 10 MB and at 30.8 MB: the root mean square of the gradient of the lowest
 layer's recurrent weights (median) 4.5e-4 and 119, of its bias 0.025 and 369; the largest cell state 16 and
