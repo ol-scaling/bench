@@ -651,7 +651,8 @@ are in the submission's `idea.md`.
 | 18 Dec | `l3-180`, 5.75 M | same | 2 | 1.748 / 2.023 | win | under every e-prop run at any FLOPs |
 | 18 Dec | `l3-180`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.182 / 1.355 | win, confirmed | level with the transformer at 124 M (1.176) |
 | 18 Dec | `l3-128`, 3.19 M | same | 2 | 1.785 / 2.023 | win | none |
-| 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | 100 MB running |
+| 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | rung 2 below |
+| 18 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128`, 11.05 M | 2 | 1.723 / 1.902 | win | level with the transformer at 289 M (1.724); the lead over e-prop shrinks with length at every size |
 | 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |
 | 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | rung 3 below |
 | 18 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.224 / 1.355 | win, confirmed | transformer at 19.3 M: 1.231 |
