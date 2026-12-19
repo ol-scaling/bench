@@ -1135,7 +1135,9 @@ CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. T
 | 18 Dec | LSTM `c64` | e-prop `h1k` | 2 | 1.706 / 2.090 | win | |
 | 18 Dec | LSTM `c64`, babylm | transformer `tiny-s64`; e-prop `h1k` | 3 | 1.149 / 1.324; 1.372 | win, confirmed | |
 | 18 Dec | LSTM `c90`, 3.42 M, babylm | transformer `tiny-s16`, 4.42 M | 3 | 1.133 / 1.366 | win | |
-| 18 Dec | LSTM `c64` on tokens, 2.35 M | LSTM `l3-90` on bytes, 1.79 M (`rnn-bptt-lstm`) | 2 | 1.706 / 1.835 | win, at 1.3 times the FLOPs | bytes at 3.19 M (`l3-128`) still running |
+| 18 Dec | LSTM `c64` on tokens, 2.35 M | LSTM `l3-90` on bytes, 1.79 M (`rnn-bptt-lstm`) | 2 | 1.706 / 1.839 (3 seeds) | win, at 1.3 times the FLOPs | |
+| 18 Dec | LSTM `c90` on tokens, 3.42 M | LSTM `l3-128` on bytes, 3.19 M | 2 | 1.675 / 1.785 | win | |
+| 18 Dec | LSTM `c180` on tokens, 7.69 M | LSTM `l3-180` on bytes, 5.75 M | 2 | 1.619 / 1.748 | win, at 1.3 times the FLOPs | |
 | 18 Dec | LSTM `c90`, 3.42 M | LSTM `c64`, 2.35 M | 2 | 1.675 / 1.706 | win | |
 | 18 Dec | transformer `small-s128`, 6.04 M; `tiny-s16`, 4.42 M | transformer `tiny-s64`, 1.62 M | 2 | 1.965; 2.074 / 2.038 | win; lose | the 4-layer one is behind until 31.6 MB |
 | 18 Dec | transformer `tiny-s64` on tokens, 1.62 M | on bytes, 1.35 M (`transformer-window`) | 2 | 2.038 / 2.197 | win | |

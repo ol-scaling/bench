@@ -103,7 +103,7 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.878 / 1.880 / 1.880 | 1.778 | 1.706 |
 | LSTM | `c90` | 3.42 M | 1.841 / 1.841 / 1.841 | 1.745 | 1.675 |
 | LSTM | `c180` | 7.69 M | 1.783 | 1.688 | 1.619 |
-| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.613 at 71 MB) |
+| LSTM | `c256` | 11.98 M | 1.760 | 1.666 | (1.606 at 79 MB) |
 | transformer | `tiny-s64` | 1.62 M | 2.357 / 2.359 / 2.356 | 2.181 | 2.038 |
 | transformer | `tiny-s16` | 4.42 M | 2.312 / 2.321 / 2.312 | 2.185 | 2.074 |
 | transformer | `small-s128` | 6.04 M | 2.409 | 2.203 | 1.965 |
@@ -120,7 +120,7 @@ all three counting a token as 2.5 bytes. A cell in brackets is a run still going
 | LSTM, backprop through 10 tokens | `c64` | 2.35 M | 1.295 | 1.184 | 1.149 |
 | LSTM | `c90` | 3.42 M | 1.277 | 1.167 | 1.133 |
 | LSTM | `c180` | 7.69 M | 1.246 | 1.139 | 1.105 |
-| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | (1.116 at 89 MB) |
+| LSTM | `c256` | 11.98 M | 1.234 | 1.128 | 1.095 |
 | transformer | `tiny-s64` | 1.62 M | 1.576 | 1.407 | 1.324 |
 | transformer | `tiny-s16` | 4.42 M | 1.561 | 1.427 | 1.366 |
 | transformer | `small-s128` | 6.04 M | 1.607 | 1.419 | 1.293 |
