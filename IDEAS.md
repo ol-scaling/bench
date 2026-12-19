@@ -70,6 +70,8 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Recurrent net, backprop through a short past | `rnn-bptt` | mixed | small nets only |
 | A small dense LSTM stack, exact backprop through windows of 10 bytes | `rnn-bptt-lstm` | works | 100 MB: 1.748 at 5.75 M FLOPs (e-prop 2.023), 1.839 at 1.8 M, 1.911 at 1.1 M |
 | Its weights as a slow part and a fast decaying part, the fast rate learned | `rnn-bptt-lstm-fast` | works | 100 MB: 1.674 at 6.8 M FLOPs (best in the repo), 1.728 at 1.8 M (3 seeds); parent 1.748 and 1.839 |
+| The same net made not to depend on the size of its weights (normalised parts, bounded cell, dense layers) | `rnn-bptt-lstm-norm` | works at 10 MB | 1.875 against 1.927 at 3 x 90; 100 MB and wider nets running |
+| A second LSTM stack on a slower clock beside it | (dev, in `rnn-bptt-lstm-norm`'s idea.md) | does not work | 1.950 to 1.961 against 1.958 at 5 MB, four periods |
 | Recurrent net, e-prop, wide and sparse | `rnn-eprop` | works | cheapest a byte; to 32768 units |
 | SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |

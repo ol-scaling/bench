@@ -1,0 +1,32 @@
+identity: 752b20757c5d8f7b1fcae8e77c4d3a839974e59e65e8bb8f165a1bcda49a77ec
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-norm
+  code: 82c01d0060200b4c63ee2d6720e9a9c91078abef3aac698fb3653c9b06217dd4
+config:
+  name: l3-90-d1m
+  values:
+    cells: 90
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    norm: true
+    bound: true
+    dense: true
+    decay: 1000000.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 2045980.0

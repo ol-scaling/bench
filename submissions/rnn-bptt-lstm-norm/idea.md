@@ -57,9 +57,35 @@ benchmark): all off 1.924 (the parent's `l3-90-h20`: 1.923), `norm` 1.895, `boun
 `bound` 1.885, all three 1.877. With `norm` + `bound` the score is 1.885 at `lr` 1e-3 and at 3e-3 (W's rms 0.68
 and 2.11) and 1.950 at 3e-4: the weights' size sets the relative rate.
 
-Official runs: started 19 Dec; this section is filled as they finish. Predictions written before the first run:
-`l3-90` 1.68 to 1.70 at 100 MB (parent `l3-90-h20`: 1.728 over three seeds); `l3-180` under 1.63; `l3-256` at
-least 0.02 under `l3-180` and not losing to it late; `decay` 3e6 between -0.04 and +0.01 against none.
+### Official runs, enwik9, 10 MB (19 Dec; the runs to 100 MB are on their way)
+
+Parent: `rnn-bptt-lstm-fast` `l3-90-h20`, 1.927 over three seeds (1.923, 1.927, 1.931) at 1.80 M FLOPs.
+
+| Config | what is on | FLOPs | 10 MB | against the parent |
+|---|---|---|---|---|
+| `l3-90-bound` | bounded cell | 1.80 M | 1.913 | -0.014 |
+| `l3-90-dense` | dense layers | 2.02 M | 1.914 | -0.013 |
+| `l3-90-norm` | normalisation | 1.83 M | 1.892 | -0.035 |
+| `l3-90-nb` | normalisation, bounded cell | 1.83 M | 1.886 | -0.041 |
+| `l3-90`, seeds 1 and 2 | all three | 2.05 M | **1.875** (1.874, 1.876) | -0.052 |
+| `l3-90-lr3e-3` | all three, three times the rate | 2.05 M | 1.884 | -0.043 |
+| `l3-90-d1m` | all three, slow rate falling from 1 MB | 2.05 M | 1.870 | -0.057 |
+
+Predicted for `l3-90`: 1.877 +- 0.005. Normalisation is most of the gain; the three add up to within 0.01 of their
+sum. On babylm at 10 MB `l3-90` is at 1.266 (parent `l3-90-h20`: 1.304).
+
+Predictions for 100 MB, written before the first run: `l3-90` 1.68 to 1.70 (parent `l3-90-h20`: 1.728 over three
+seeds); `l3-180` under 1.63; `l3-256` at least 0.02 under `l3-180` and not losing to it late; `decay` 3e6 between
+-0.04 and +0.01 against none.
+
+### Tried beside it and closed (development code, not runs of the benchmark)
+
+- *A stack on a slower clock.* A second stack that ticks every 4 to 32 bytes, reads the byte stack, is held
+  between ticks, and is trained by the exact gradient of its own window of 20 ticks (no gradient into the byte
+  stack). Reason to try: the state's reach does not grow past about 100 bytes with the window (windows of 1, 5,
+  10, 40 bytes: reset cost at 20 to 30 bytes 0.00, 0.014, 0.027, 0.061; at 120 to 200 bytes 0.001 to 0.003 for
+  all). Result at 5 MB, 3 x 90 beside it: 1.950 to 1.961 at four periods and three sizes against 1.958 without.
+  Nothing. A fourth layer at the byte clock: 1.928.
 
 ## Limits
 

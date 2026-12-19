@@ -658,6 +658,7 @@ are in the submission's `idea.md`.
 | 18 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.224 / 1.355 | win, confirmed | transformer at 19.3 M: 1.231 |
 | 17 Dec | window 1 / 2 / 5 / 20 / 40 (`l3-90-h*`) | `l3-90` (window 10) | 1 | 2.487, 2.226, 2.042, 1.984, 2.011 / 1.989 | lose, lose, lose, level, lose | credit is the gain; 20 is level and cheaper |
 | 18 Dec | `l3-90-h20`, 1.60 M | `l3-90`, 1.79 M, 3 seeds | 2 | 1.809 / 1.839 | win | the window of 20 is the better default at 100 MB |
+| 19 Dec | `l3-90-h40` (seed 1), 1.50 M | `l3-90-h20`, 1.60 M | 2 | 1.802 / 1.809 | level | windows over 20 closed |
 | 17 Dec | `l3-90-sgd`; `l3-90-adam-m` | `l3-90` | 1 | 2.048; 2.057 / 1.989 | lose | none |
 | 17 Dec | `l3-90-lr3e-3`; `l3-90-lr3e-4` | `l3-90` | 1 | 2.034; 2.103 / 1.989 | lose | 3e-3 is 0.09 ahead at 1 MB: no constant fits both ends |
 
@@ -688,6 +689,18 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l3-90-fixed3e-3` (rate not learned) | `l3-90` | 1 | 1.914 / 1.927 | level | the search is not needed |
 | 18 Dec | fixed, decay 1e-3 / 1e-1 / 1e-4 | `l3-90-fixed3e-3` (1e-2) | 1 | 1.918, 1.946, 1.982 / 1.914 | level, lose, lose | without forgetting it is the parent |
 | 18 Dec | fixed, on recurrent / scores / tables only | `l3-90-fixed3e-3` | 1 | 1.925, 1.952, 1.957 / 1.914 | lose | none |
+
+## The fast-weights LSTM with normalised parts (`rnn-bptt-lstm-norm`)
+
+Controls are the parent's (`rnn-bptt-lstm-fast`) configs at the same window (20). Why: the parents' weights walk
+at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest net broke; see the fork's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 19 Dec | `l3-90`, 2.05 M, seeds 1, 2 | parent `l3-90-h20`, 1.80 M, 3 seeds | 1 | 1.875 / 1.927 | win | 100 MB running (seed 0) |
+| 19 Dec | `l3-90-norm`; `-bound`; `-dense`; `-nb` | parent `l3-90-h20` | 1 | 1.892; 1.913; 1.914; 1.886 / 1.927 | each a win | normalisation is most of it |
+| 19 Dec | `l3-90-lr3e-3` | `l3-90` | 1 | 1.884 / 1.875 | level | with normalisation the rate matters little between 1e-3 and 3e-3 |
+| 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
 
 ## Closed
 
