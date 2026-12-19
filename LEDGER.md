@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 23:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-cal1e-2`
+(8.9 M) 2.181, 1.992; plain BPTT on its reads (8.9 M) 2.191, 2.001: ahead by 0.010 then 0.009, projected 0.007:
+passes; runs on to 100 MB; its second seed queued. Its second seed on 64 and 64: 2.230 at 3.16 MB, as seed 0.
+The verdict at 32 MB of `rnn-eprop-stack-bptt-memory-feed` `l4-1k-f64-e16-m256-w64-feed` (8.8 M): 1.898; plain
+BPTT (8.0 M) 1.908: ahead by 0.007, 0.008, 0.009, 0.010 at 3.16, 10, 20, 32 MB; calibration alone (8.0 M) 0.007,
+0.008, 0.007 to 20 MB. No more than calibration by a margin that counts, at a tenth more FLOPs: stopped, closed.
+Early: the rate 6e-4 under BPTT with calibration (`l4-1k-f32-fb128-e16-lr6e-4-cal1e-2`) 2.138 at 3.16 MB, at
+3e-4 2.181: ahead by 0.043; the window of 32 at 6e-4 was ahead early too and lost its lead by 10 MB.
+Queued: `l4-1k-f32-fb128-e16-lr6e-4-d250k-cal1e-2` (new config, gated on CPU: 6e-4 falling four times as fast,
+which meets the control's rate once both have fallen far). Started: `-lr1.5e-4-cal1e-2`.
+
 18 Dec, 22:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB. `rnn-eprop-stack-vocab-bptt-cal` (calibration on
 tokens, 5.9 M) against `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` (2.427, 2.184): `cal1e-2`
 2.424, 2.181; `cal1e-3` 2.424, 2.181: ahead by 0.003 and 0.003, projected 0.003, under the 0.005 that counts:
