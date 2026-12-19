@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 13:35. No new verdict. At 20 MB against `c256-h10` (1.6979): `rnn-bptt-lstm-vocab-graph-trace`
+`c256-rtrl` 1.7044, behind by 0.007 (0.011 at 10 MB); `c256-trace` 1.6798, ahead by 0.018 (0.014). At 39.8 MB:
+`c256-h20` ahead by 0.026, `c256-h20-s10` by 0.022. The fast `c512` without clipping had reached 89.1 MB at
+1.5374 when stopped. 16 GPUs busy, 9 lines queued.
+
 19 Dec, 13:25. Research tick. Enwik9, seed 0, 256 cells, rung 1 at 3.16 and 10 MB against
 `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` (12.5 M): 1.9122, 1.7607; 20 MB 1.6979, 31.6 MB 1.6673.
 `rnn-bptt-lstm-vocab-graph-trace` `c256-trace` (20.8 M, traces on the window's gradient) 1.9039, 1.7468: ahead by
