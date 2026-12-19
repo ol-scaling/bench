@@ -47,4 +47,15 @@ So 5 costs nothing early and is far under the 100000 of an explosion.
 
 ## Outcome
 
-Pending.
+So far (19 Dec, enwik9, seed 0): the clipping costs nothing early and does not prevent the breakdown.
+
+- To 10 and 20 MB the clipped runs are level with the unclipped ones or up to 0.004 ahead, as the hypothesis had
+  it.
+- `c1024-clip5` broke down between 35.5 and 39.8 MB (6.89 bits a byte over that stretch) and was stopped; the
+  unclipped run went at 28 MB. Delayed, not prevented. Half the rate without clipping
+  (`rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4`) is sound to 89 MB at 1.5087.
+- `c512-clip5` at 70.8 MB is 1.5909, 0.010 behind the unclipped run there.
+- With the fast weights the clipped runs are sound so far: `c512-fast-clip5` 1.5112 at 63.1 MB, where the
+  unclipped one had unsound stretches from 38 MB.
+
+So one exploded gradient is not the whole cause. The runs go on; the wide ones are to be run at half the rate.

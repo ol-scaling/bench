@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 15:35. Enwik9, seed 0. `rnn-bptt-lstm-vocab-graph-clip` `c1024-clip5` broke down after all: 6.89 bits a
+byte over 35.5 to 39.8 MB (1.53 the stretch before), 2.1791 at 39.8 MB; stopped. The unclipped run went at
+28 MB. So holding the gradient to 5 times its usual length delays the breakdown at 1e-3 and does not prevent it:
+my 14:35 line "the clipping holds" was wrong, and the diagnosis (one exploded gradient) is at best part of it.
+What does hold 1024 cells is half the rate (`c1024-lr5e-4`, 1.5087 at 89.1 MB). `c512-clip5` at 70.8 MB 1.5909,
+behind the unclipped run's 1.5812 by 0.010, its last stretch at 1.61: watched. `c512-fast-clip5` at 63.1 MB
+1.5112 (under the best finished run's 1.5164 at 100 MB), `c1024-fast-clip5` at 25.1 MB 1.5791, both sound so
+far and both at 1e-3: at risk by the above.
+256 cells against `c256-h10` (50 MB 1.6321, 70.8 MB 1.6142): `c256-h20` 1.6026, 1.5789 (ahead by 0.030, 0.035;
+0.037 at 79.4 MB); `c256-h20-s10` 1.6099, 1.5911 (0.022, 0.023); `c256-h40` at 31.6 and 44.7 MB ahead by 0.017
+and 0.028, climbing faster than the window of 20 did; `c256-trace` at 44.7 MB ahead by 0.022; `c256-rtrl` behind
+by 0.002. `c256-fast-h20` against the fast control: ahead by 0.018 at 31.6 MB (1.5791), 0.022 at 39.8 MB.
+Started: `rnn-bptt-lstm-vocab-graph-trace` `c256-memory-only` (15:25). 16 GPUs busy, 8 lines queued.
+
 19 Dec, 14:35. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB, `rnn-bptt-lstm-vocab-graph-overlap`:
 `c256-h40` (11.2 M) 1.9802, 1.7838; control `c256-h10` 1.9122, 1.7607: behind by 0.068 then 0.023, projected
 0.067 ahead: passes; level at 20 MB (1.6966), ahead by 0.009 at 25.1 MB. `c256-fast-h20` (12.2 M) 1.9457,
