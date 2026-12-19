@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 03:40. Enwik9, seed 0. `rnn-bptt-lstm-vocab-graph`, rung 1 at 3.16 and 10 MB: `c1024` (90.0 M) 1.8679,
+1.7013; `c512` (31.0 M) 1.8797, 1.7238: ahead by 0.012 then 0.023, projected 0.044: passes, runs on; against 256
+cells (1.9125, 1.7602) 0.059 at 10 MB. `c512` at 20 MB 1.6595, 256 cells 1.6966: ahead by 0.033, 0.036, 0.037.
+`c2048` (292 M) 1.8769 at 3.16 MB: behind 1024 cells by 0.009 at the same rate. Queued for that, new configs:
+`c1024-lr5e-4` (started) and `c2048-lr5e-4`. The gate of `c2048` on a CPU ended after the last entry: runs,
+determinism and resume pass, FLOPs 1.94 times as every short run on tokens.
+On the stack. Rung 2, 100 MB: `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` (14.0 M) 1.761; the traces on its
+reads (18.1 M) 1.825: ahead by 0.064 at fewer FLOPs: win, the stack's best score. No babylm run for it: the LSTM
+line is ahead of it at every cost. `python3 local/ladder_rules.py`: the rule in use right in 328 of 357 pairs
+(89%). Rung 1: `rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb128-e16-lr6e-4-d250k-cal1e-2` 2.114, 1.964; at 3e-4 with
+decay 1e6 2.181, 1.992: ahead by 0.067 then 0.028, projected 0.050 behind: fails on the projection, stopped. Its
+lead was bound to shrink as the two rates meet; where it would have ended is not known.
+
 19 Dec, 02:40. Enwik9, seed 0. `rnn-bptt-lstm-vocab-graph` at 1, 3.16 and 10 MB. `c256` (12.0 M) 2.1012, 1.9116,
 1.7602; the parent `rnn-bptt-lstm-vocab` `c256` 2.1016, 1.9125, 1.7602: the recorded net gives the parent's
 scores; stopped at 17.8 MB, its question answered. Rung 1: `c512` (31.0 M) 2.0733, 1.8797, 1.7238: ahead of 256
