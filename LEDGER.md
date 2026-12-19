@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 07:35. Enwik9, seed 0, no verdict due. `rnn-bptt-lstm-vocab-graph-fast` at 20 MB: `c256` 1.6338, parent
+1.6966: ahead by 0.063 (0.050 at 10 MB); `c512` 1.6105, parent 1.6595: ahead by 0.049 (0.034); `c256-fixed3e-3`
+1.6374, and at 28.2 MB 1.6088 against the learned rate's 1.6099: level. `rnn-bptt-lstm-vocab-graph`:
+`c1024-lr5e-4` at 31.6 MB 1.5881, past where 1e-3 broke down; `c512` there 1.6289: ahead by 0.041. `c512` at
+89.1 MB 1.5742; `c2048` at 15.8 MB 1.6502 (`c1024` at 1e-3 had 1.6591 there). 16 GPUs busy, 3 lines queued.
+
 19 Dec, 06:35. Enwik9, seed 0. Rung 1 of `rnn-bptt-lstm-vocab-graph-fast` at 3.16 and 10 MB, against the parent
 `rnn-bptt-lstm-vocab-graph` at the same cells. `c256` (13.4 M) 1.8780, 1.7104; parent (12.0 M) 1.9116, 1.7602:
 ahead by 0.034 then 0.050, projected 0.082: passes. `c512` (34.7 M) 1.8665, 1.6897; parent (31.0 M) 1.8797,
