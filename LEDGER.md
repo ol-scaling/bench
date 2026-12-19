@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 16:40. Enwik9, seed 0. Rung 2, 100 MB: `rnn-eprop-stack-bptt` `l4-1k-f64-e16` (8.0 M) 1.817; the traces
+on the same net (9.3 M) 1.964: ahead by 0.147 at fewer FLOPs: win. It is level with the traces on 256 below at
+18.1 M (1.825). Queued: its babylm run.
+The verdicts at 32 MB: `rnn-eprop-stack-bptt-skip` `l8-1k-f32-e16-skip-norm` (8 layers, 8.5 M) 1.915; 4 plain
+layers under BPTT (8.0 M) 1.908: behind by 0.007: stopped. Depth is closed under BPTT too: 6 plain layers and 8
+with skip and norm are both behind 4 at their cost. `rnn-eprop-stack-vocab-bptt`
+`v4k-l4-2k-f32-fb128-e32-lr1e-3` (2048 units on tokens, 9.2 M) 2.001; 1024 units (5.9 M) 2.008: ahead by 0.007
+for half again the FLOPs: stopped.
+Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt` `l4-1k-f32-fb512-e16` (512 below, 24.2 M) 2.095, 1.939; the
+traces on its reads (32.3 M) 2.129, 1.978: ahead by 0.034, 0.039 at a quarter fewer FLOPs: win, runs on (256
+below under BPTT, 14.0 M: 2.123, 1.952).
+Second seed of `l4-1k-f32-fb128-e16` 1.886 at 32 MB (seed 0: 1.885); of the tokens' `-e32-lr1e-3` 1.945 at
+50 MB (seed 0: 1.943).
+Queued for depth, new configs of `rnn-eprop-stack-vocab-bptt`: `v4k-l4-1k-f32-fb128-e32-lr1e-3-d3m` (the rate
+falling a third as fast; started) and `v4k-l4-1k-f64-e32-lr1e-3` (64 and 64, 5.6 M; gate on CPU ok but for the
+FLOPs check on a short run, as every token config).
+
 18 Dec, 15:30. Enwik9, seed 0. Rung 1 at 3.16 and 10 MB: `rnn-eprop-stack-bptt` `l4-2k-f64-e16` (2048 units,
 16.0 M) 2.229, 2.004; 1024 units on 256 below (14.0 M) 2.123, 1.952: behind by 0.106 then 0.052, projected
 0.056 ahead: passes on the projection, runs on to 32 MB. Running: 2048 units on tokens 2.066 at 20 MB (1024:
