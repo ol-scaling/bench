@@ -59,4 +59,14 @@ Rung 1 (19 Dec), enwik9, seed 0, bits a byte at 3.16 and 10 MB. All three pass a
 
 The hypothesis holds at 10 MB. At matched cost: 256 cells here (13.4 M) are under the parent's 512 (31.0 M,
 1.7238), and 512 cells here (34.7 M) under the parent's 1024 (90.0 M, 1.7013) and 2048 (292 M, 1.6964). The
-learned rate is ahead of the fixed one by 0.012 at 10 MB. The 100 MB scores are pending.
+learned rate is ahead of the fixed one by 0.012 at 10 MB.
+
+Rung 2 (19 Dec), 100 MB, seed 0: `c256-fixed3e-3` **1.5164** and `c256` **1.5261**, against the parent's 1.5969
+at 256 cells: ahead by 0.081 and 0.071, more than at 10 MB (0.038, 0.050), as on bytes. The best 100 MB scores
+in the repo when they landed, at 13 M FLOPs. The fixed rate ends 0.010 ahead of the learned one, the reverse of
+10 MB. Babylm for `c256-fixed3e-3` is queued.
+
+At 1e-3 the wide runs are not sound, as their parents are not: `c1024` scored 1.65 and 1.74 over the megabytes to
+11.2 and 14.1 MB where the plain net scores 1.59, and was stopped; `c512` has one such stretch near 38 MB and
+runs on. With clipping (`rnn-bptt-lstm-vocab-graph-clip`) and at half the slow rate (`c512-lr5e-4`,
+`c1024-lr5e-4`) they are run again.

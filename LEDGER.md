@@ -221,6 +221,31 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 11:55. Enwik9, seed 0. Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-fast`: `c256-fixed3e-3` (13.1 M)
+1.5164 and `c256` (13.4 M, rate learned) 1.5261; parent at 256 cells (12.0 M) 1.5969: ahead by 0.081 and 0.071
+(0.038 and 0.050 at 10 MB): win, the best 100 MB scores in the repo, at 13 M FLOPs under what plain 512 cells
+(31.0 M, 1.5892) and 1024 at half rate so far (1.5278 at 63 MB) give. The fixed rate, 0.012 behind the learned
+one at 10 MB, ends 0.010 ahead of it. Earned: babylm for `c256-fixed3e-3`, queued.
+Rung 1, `rnn-bptt-lstm-vocab-graph-overlap` at 3.16 and 10 MB: `c256-h20-s10` (14.6 M) 1.9014, 1.7457; control
+`c256-h10` (12.5 M) 1.9122, 1.7607: ahead by 0.011 then 0.015, projected 0.023: passes, runs on; 0.017 at
+14.1 MB. `c256-h20` and `c256-h20-s5` started 11:30 and 11:39.
+Rung 1, `rnn-bptt-lstm-vocab-graph-clip` against the same run without clipping: `c1024-clip5` 1.8637, 1.7000
+(1.8679, 1.7013); `c512-clip5` 1.8783, 1.7229, 20 MB 1.6581 (1.8797, 1.7238, 1.6595); `c512-fast-clip5` 1.8612,
+1.6867, 20 MB 1.6067 (fast `c512` 1.8665, 1.6897, 1.6105): level to 0.004 ahead, as the hypothesis had it; the
+test is past 30 MB and 90 MB. `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` at 63 MB 1.5278, sound.
+New step (asked by the user: does real-time recurrent learning work on this LSTM?):
+`rnn-bptt-lstm-vocab-graph-trace`, one trace a weight carried along its cell's memory (the 1997 LSTM rule; the
+family of e-prop and SnAp-1), on the clipped parent: alone (`recurrent: false`) or on top of the window's exact
+gradient. Checks: off, the parent to the bit; one layer against autograd over the whole history to 7e-7 in both
+settings; two layers, the top layer to 5e-7 and the lower layer off by 0.14 to 0.22 of its largest gradient (the
+term left out: through the upper layer's memory before the window). CPU and GPU gates pass but FLOPs (1.85 and
+1.67 times). Queued first: `c256-rtrl` (20.8 M, started 11:42), `c256-trace` (20.8 M, started 11:43),
+`c256-memory-only` (12.5 M), `c256-rtrl-h5` (29.9 M); control `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10`.
+Stopped to make room, without verdict: `rnn-bptt-lstm-vocab-graph` `c512` seed 1 at 50 MB 1.6008 (seed 0 1.5959;
+at 1e-3 without clipping, the setting that goes wrong late) and the babylm run of `rnn-eprop-stack-bptt`
+`l4-1k-f32-fb128-e16` at 70.8 MB 1.2255 (closed stack line; the LSTM's babylm is 1.095).
+16 GPUs busy, 7 lines queued.
+
 19 Dec, 10:50. Enwik9, seed 0. Two more runs at 1e-3 without clipping go wrong and are stopped:
 `rnn-bptt-lstm-vocab-graph` `c2048` (292 M) 1.6122 at 22.4 MB, 1.7967 at 25.1 MB: broken down, as 1024 cells;
 `rnn-bptt-lstm-vocab-graph-fast` `c1024` (100.8 M) scores 1.648 and 1.740 over the megabytes to 11.2 and 14.1 MB
