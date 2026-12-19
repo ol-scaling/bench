@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+18 Dec, 21:40. Research tick. Enwik9, seed 0. No run reached 100 MB since 20:35; LADDER.md unchanged.
+The verdict at 32 MB of `rnn-eprop-stack-bptt` `l4-1k-f64-e16` at 2048 units (`l4-2k-f64-e16`, 16.0 M): 1.868;
+256 below at 1024 units (14.0 M) 1.844: behind by 0.106, 0.052, 0.033, 0.024 at 3.16, 10, 20, 32 MB: closing,
+but behind at more FLOPs: lose, stopped. `rnn-eprop-stack-bptt-memory-feed` `-feed-long` stopped at 25 MB
+(1.921; `-feed` 1.919): the weaker of two arms whose lead forward calibration gives for nothing; `-feed` runs to
+32 MB. `rnn-eprop-stack-bptt-cal` `l4-1k-f64-e16-cal1e-3` stopped at 16 MB (1.973; `cal1e-2` 1.972): a
+duplicate. Early: calibration on 128 below 2.181 at 3.16 MB (plain 2.191); `rnn-eprop-stack-bptt`
+`l4-1k-f32-fb128-e32-lr6e-4` (8.4 M) 2.163 at 3.16 MB (window 16: 2.191); 512 below under BPTT (24.2 M) 1.868
+at 20 MB (256 below 1.880).
+The step: of the tick's order nothing is left untried (loops lose at equal compute, as the literature read on
+16 Dec has it for backprop too; the trace ablation and the Fisher optimizer are behind), so the step is the
+rule that a win is carried on: new submission `rnn-eprop-stack-vocab-bptt-cal`, forward calibration on the net
+on tokens, the best for its FLOPs. The scale's gradient against autograd over 3000 tokens, 66 made on the way:
+7e-5 at worst; `cal_lr: 0` is the parent to the bit over 6000 tokens; gate on CPU and GPU: runs, determinism and
+resume pass, the FLOPs check fails as the parent's does on a short run (1.97 times; a token is not yet 2.5
+bytes). Over the first 12 kB 4.696 against 4.712. Started: `v4k-l4-1k-f32-fb128-e32-lr1e-3-cal1e-2`, `-cal1e-3`.
+Control: `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` (2.427, 2.184, 1.866). Queued:
+`rnn-eprop-stack-bptt-cal` `l4-1k-f32-fb256-e16-cal1e-2` (new config, gated on CPU, 14.0 M) and the second seed
+of `l4-1k-f64-e16-cal1e-2`. The Outcomes of `rnn-eprop-stack-bptt`, `-vocab`, `-vocab-bptt`, `-bptt-skip`,
+`-bptt-memory-feed` and `-bptt-cal` are written.
+
 18 Dec, 20:35. Enwik9. Rung 1 at 3.16 and 10 MB, seed 0: `rnn-eprop-stack-bptt-cal` (forward calibration, 8.0 M)
 against plain BPTT (8.0 M: 2.237, 2.031): `l4-1k-f64-e16-cal1e-2` 2.230, 2.023: ahead by 0.007 then 0.008,
 projected 0.010: passes; `-cal1e-3` 2.231, 2.024: ahead by 0.006 then 0.007, projected 0.009: passes. Small, at

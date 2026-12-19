@@ -43,4 +43,7 @@ and FLOPs pass (`l4-1k-f64-e16-skip-norm`: 8.05 M reported, 8.55 M counted; `l8-
 
 ## Outcome
 
-Pending.
+Closed. Enwik9, seed 0. On 4 layers skip and norm give nothing: 1.909 at 32 MB with 64 and 64 against 1.908
+plain; 1.900 with 128 below against 1.885. On 8 layers they are what makes the net train (2.049 at 10 MB against
+2.148 plain), but 8 such layers are 0.007 behind 4 plain ones at 32 MB (1.915 against 1.908) at about twice the
+FLOPs. Under BPTT depth does not pay here; wider reads do.

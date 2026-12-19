@@ -44,4 +44,17 @@ parent does, a token being one byte before the tokens are made (16 kB: 6.2 M rep
 
 ## Outcome
 
-Pending.
+A win, but not as the hypothesis had it: at 10 MB BPTT on tokens is behind the traces on tokens, and it passes
+them near 30 MB. Enwik9, 4096 tokens, 4 layers of 1024 reading 32 and 128:
+
+| | FLOPs | 10 MB | 32 MB | 100 MB | babylm 100 MB |
+|---|---|---|---|---|---|
+| the traces (`rnn-eprop-stack-vocab`) | 7.8 M | 2.160 | 2.016 | 1.890 | 1.276 |
+| BPTT over 32 tokens, lr 1e-3 | 5.9 M | 2.184 | 2.008 | 1.866 | 1.248 |
+| BPTT over 16 tokens, lr 6e-4 | 6.2 M | 2.195 | | 1.898 | |
+| BPTT over 64 tokens, lr 1e-3 | 5.8 M | 2.216 | 2.022 | 1.867 | |
+
+Three seeds of the window of 32 agree within 0.002 (1.866 and 1.867 at 100 MB). What did not help on top of it:
+256 below (2.200 at 10 MB), lr 2e-3 (2.328), 2048 units (level at 32 MB at half as many FLOPs again), the rate
+falling a third as fast (0.022 behind at 10 MB), 64 and 64 reads (0.052 behind), 8192 tokens (0.030 behind at
+8.6 M). Its 1 GB run is under way.

@@ -43,4 +43,9 @@ here, at once there).
 
 ## Outcome
 
-Pending.
+Level, by this file's own measure. Enwik9, seed 0, at 3.16, 10 and 20 MB: `-feed` 2.230, 2.023, 1.939;
+`-feed-long` 2.244, 2.029, 1.942; plain BPTT 2.237, 2.031, 1.948. Ahead by 0.008 at 10 MB, not 0.02, and 0.022
+behind 128 below at the same FLOPs (2.001). And forward calibration (`rnn-eprop-stack-bptt-cal`), which only
+rescales the scores and costs nothing, gives the same 2.230 and 2.023: the memory's lead may be no more than
+that. `-feed-long` stopped at 25 MB; `-feed` runs to 32 MB. The frozen random store is closed; a memory would
+have to learn what it writes and how fast it fades.

@@ -43,4 +43,16 @@ resume and FLOPs pass (`e16`: 8.00 M reported, 8.49 M counted; `e64`: 7.31 M, 7.
 
 ## Outcome
 
-Pending.
+The hypothesis was wrong: a window of 16 bytes is far ahead of the traces. Enwik9, seed 0, 4 layers of 1024:
+
+| Reads | BPTT over 16 bytes | The traces |
+|---|---|---|
+| 64 and 64, at 10 MB | 2.031 (8.0 M FLOPs) | 2.168 (9.3 M) |
+| 64 and 64, at 100 MB | 1.817 | 1.964 |
+| 32 and 128, at 100 MB | 1.800 (8.9 M) | 1.902 (11.0 M) |
+
+A second seed of 32 and 128 agrees to 0.001 as far as it has read. Why: measured on the same net, the traces'
+gradient has a cosine of 0.38 to 0.77 with the gradient over 256 bytes (bottom layer to top), BPTT over 16 bytes
+0.87 to 0.96; what the traces leave out are the paths across units and layers, not the far past. More layers do
+not pay under BPTT either (6 layers lose to wider reads at their cost); 2048 units are behind 256 below at their
+cost by 0.024 at 32 MB; a window of 32 bytes at twice the rate loses on 256 below. Wider reads still pay.

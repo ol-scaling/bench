@@ -40,4 +40,7 @@ the parent to the bit over 2000 bytes.
 
 ## Outcome
 
-Pending.
+Passes rung 1, as hoped at the low end. Enwik9, seed 0, at 3.16 and 10 MB: `cal1e-2` 2.230, 2.023; `cal1e-3`
+2.231, 2.024; plain BPTT 2.237, 2.031: ahead by 0.008 at no cost, and the step size does not matter (`cal1e-3`
+stopped at 16 MB as a duplicate). On 128 below at 3.16 MB: 2.181 against 2.191. Running: `cal1e-2` to 100 MB
+with a second seed, 128 and 256 below, and the same on tokens (`rnn-eprop-stack-vocab-bptt-cal`).

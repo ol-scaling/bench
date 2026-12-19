@@ -40,4 +40,7 @@ Counted over the first 30 kB: 11.7 M a byte against 7.1 M reported.
 
 ## Outcome
 
-Pending.
+Tokens help the stack. Enwik9 at 100 MB, seed 0: 4 layers reading 32 and 128 on 4096 tokens 1.890 at 7.8 M
+FLOPs; the stack on bytes at that cost 1.983. Confirmed on babylm at 100 MB: 1.276 (128 below) and 1.293 (64 and
+64), the byte stack with 128 below 1.280 at 11.0 M. Followed up under truncated BPTT in
+`rnn-eprop-stack-vocab-bptt`.
