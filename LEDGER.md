@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 12:35. Enwik9, seed 0, 256 cells, all against `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` (12.5 M:
+1.9122 at 3.16 MB, 1.7607 at 10 MB, 1.6979 at 20 MB).
+`rnn-bptt-lstm-vocab-graph-trace`, not yet at 10 MB. `c256-rtrl` (20.8 M, the traces alone): behind by 0.025 at
+1 MB, 0.018 at 2.8 MB, 0.012 at 7.9 MB (1.8045 against 1.7921): closing. The hypothesis (behind by more than
+0.03 at 10 MB) is failing. `c256-trace` (20.8 M, traces on the window's gradient): ahead by 0.004 at 1 MB, 0.008
+at 2.8 MB, 0.013 at 7.9 MB (1.7792): growing.
+`rnn-bptt-lstm-vocab-graph-overlap`. `c256-h20-s10` (14.6 M) at 20 MB 1.6794, at 25.1 MB ahead by 0.020: still
+growing (0.011, 0.015, 0.019 at 3.16, 10, 20 MB). Rung 1, `c256-h20` (11.6 M, no overlap) 1.9327, 1.7593: behind
+by 0.021 then ahead by 0.001, projected 0.045: passes; ahead by 0.012 at 17.8 MB, at fewer FLOPs than the
+control. `c256-h20-s5` (20.7 M): ahead by 0.029 at 1 MB, 0.019 at 2.8 MB, 0.002 at 7.9 MB: shrinking, judged at
+10 MB.
+`rnn-bptt-lstm-vocab-graph-clip`. Rung 1, `c1024-fast-clip5` (about 102 M) 1.8647, 1.6808; `c1024-clip5`
+1.8637, 1.7000: behind by 0.001 then ahead by 0.019, projected 0.059: passes; the fast `c1024` without clipping
+had 1.6967 there. `c1024-clip5` at 20 MB 1.6335 (unclipped 1.6327); `c512-clip5` at 31.6 MB 1.6269 (1.6289);
+`c512-fast-clip5` at 28.2 MB 1.5786. `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` at 70.8 MB 1.5197, sound.
+16 GPUs busy, 7 lines queued.
+
 19 Dec, 11:55. Enwik9, seed 0. Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-fast`: `c256-fixed3e-3` (13.1 M)
 1.5164 and `c256` (13.4 M, rate learned) 1.5261; parent at 256 cells (12.0 M) 1.5969: ahead by 0.081 and 0.071
 (0.038 and 0.050 at 10 MB): win, the best 100 MB scores in the repo, at 13 M FLOPs under what plain 512 cells
