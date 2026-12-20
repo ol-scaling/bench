@@ -221,6 +221,10 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 01:50. No new verdict. The loop runs started 01:25 and 01:26: `c256-l6-tie` at 0.9 MB ahead of the
+untied 6 layers by 0.037, `c256-l12-tie` at 0.4 MB ahead of the untied 12 by 0.36. `c512-l6-fast-h20` at 15.8 MB
+ahead of 3 layers of 512 by 0.005. 16 GPUs busy, 2 lines queued.
+
 20 Dec, 01:40. Research tick. Enwik9, seed 0. No run reached 100 MB.
 Rung 1 at 3.16 and 10 MB, `rnn-bptt-lstm-vocab-graph-overlap`. `c512-l6-fast-h20` (6 layers of 512, 66.8 M)
 1.9167, 1.6957; 3 layers `c512-fast-h20` (31.9 M) 1.8828, 1.6899: behind by 0.034 then 0.006, level at 12.6 MB:
