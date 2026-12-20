@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 00:35. Enwik9.
+Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` seed 1: **1.4716** (seed 0 1.4723): the two
+seeds 0.001 apart at 100 MB (0.003 at 10 MB). Its 1 GB run carries on from seed 0's 100 MB: 1.4622 at 112 MB.
+Seed 0, running. 6 layers (`c256-l6-fast-h20`, 25.1 M) at 79.4 MB 1.4564: ahead of 3 layers by 0.033 and of 512
+cells by 0.002. 12 layers (50.8 M) at 44.7 MB 1.5108: ahead of 6 by 0.002 (behind by 0.033 at 10 MB).
+`c512-l6-fast-h20` (66.8 M) at 7.1 MB behind `c512-fast-h20` by 0.014 (0.034 at 3.16 MB). `c512-fast-h40` at
+70.8 MB 1.4694, level with `c512-fast-h20` (1.4695). `c1024-fast-h20-lr5e-4` (92.8 M) at 31.6 MB 1.5352, at
+35.5 MB 1.5164: ahead of `c1024-fast-clip5` by 0.028 and of `c512-fast-h20` by 0.017, sound. `c1024-fast-clip5`
+at 70.8 MB 1.4983. Fast `c1024-lr5e-4` at 39.8 MB 1.5302. Fast `c512-lr5e-4` at 70.8 MB 1.4835, ahead of the same
+at 1e-3 with clipping by 0.021. Plain `c512-lr5e-4` at 63.1 MB 1.5643, ahead of 1e-3 by 0.022.
+`c256-trace-h20` at 50 MB 1.5894, ahead of `c256-h20` by 0.013. Babylm of `c512-fast-h20` at 31.6 MB 1.0818
+(256 cells 1.0982). Seed 1 of `c256-fast-h40` within 0.001 of seed 0 from 5.6 MB on.
+`c1024-h20-lr5e-4-clip5` started 23:53. 16 GPUs busy, 2 lines queued.
+
 19 Dec, 23:35. Enwik9, seed 0.
 Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h20` (31.9 M: 512 cells, fast weights with the
 rate learned, window 20, clip 5, at 1e-3): **1.4426**, sound to the end; `rnn-bptt-lstm-vocab-graph-clip`
