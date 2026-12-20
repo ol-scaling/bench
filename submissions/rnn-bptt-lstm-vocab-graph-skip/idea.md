@@ -48,3 +48,7 @@ to 0.042 behind at 100 MB: fails, stopped at 12.6 MB. The fall was slowing (0.00
 rule may be too hard on it here; 6 layers with the skip (`c256-l6-skip`) and 6 of 512 (`c512-l6-skip`) run
 next, at half the cost, and say whether the lead survives.
 
+6 layers of 256 cells (25.1 M): 1.9543 and 1.7195 against the plain 1.9666 and 1.7287: ahead by 0.018 at 1 MB,
+0.012 at 3.16 MB, 0.009 at 10 MB: projected 0.003 ahead, under the 0.005 the ladder asks: level, stopped at
+10 MB. As guessed for 6 layers.
+

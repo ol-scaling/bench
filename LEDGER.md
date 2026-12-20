@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 08:35. Enwik9, seed 0.
+Rung 2, 100 MB, `-overlap` `c256-l12-fast-h20` (12 layers of 256, 50.8 M) **1.4268**: ahead of 6 layers (25.1 M,
+1.4378) by 0.011, the lead still growing (0.004 at 50 MB, 0.007 at 70.8 MB); the best of this session's runs,
+0.002 behind the counts' 1.4247. Not promoted: for the FLOPs, 6 layers of 512 (66.8 M) are 0.016 ahead of it at
+70.8 MB.
+Rung 1, `-skip` `c256-l6-skip` (25.1 M) 1.9543, 1.7195 against the plain 6 layers (1.9666, 1.7287): ahead by
+0.018 at 1 MB, 0.012 at 3.16 MB, 0.009 at 10 MB: projected 0.003 ahead, under the 0.005 asked: level, stopped
+at 10 MB. As guessed for 6 layers. So at 256 cells the skip gives a sooner start (0.01 at 6 layers, 0.06 at 12)
+that is going by 10 MB; `c512-l6-skip` runs (ahead of the plain by 0.032 at 1.6 MB).
+Running: `c512-l6-fast-h20` at 70.8 MB **1.4447**, ahead of 3 layers by 0.025. `c1024-h20-lr5e-4-clip5` at
+79 MB 1.4810, sound, ahead of the window of 10 by 0.030. `c256-l6-fast-h40` at 89 MB 1.4509, 0.002 behind the
+window of 20. `c256-l4-fast-h20` at 79 MB 1.4725, ahead of 3 layers by 0.017, behind 6 by 0.016.
+`c384-l6-fast-h20` at 56 MB ahead of 6 of 256 by 0.008. `c512-l4-fast-h20` at 44.7 MB ahead of 3 layers by
+0.011. `c2048-lr5e-4` at 20 MB 1.6109, ahead of 1024 cells by 0.019. Babylm of `c256-l6-fast-h20` at 89 MB ahead
+of 3 layers by 0.017, level with 512 cells. Seed 1 of `c512-fast-h20` 0.010 behind seed 0 at 63 MB.
+New config `c1024-l6-fast-h20-lr5e-4` (6 layers of 1024, 197 M; CPU gate passes but FLOPs, 1.93 times; 18.8
+bits a byte over its first 3000 bytes, to be watched): the two axes that pay, together; controls
+`c1024-fast-h20-lr5e-4` (1.9412, 1.7075) and `c512-l6-fast-h20`. Started. Queued: the 1 GB run of
+`c256-l6-fast-h20`, for when its babylm run ends. 16 GPUs busy, 1 line queued.
+
 20 Dec, 07:35. Enwik9, seed 0.
 Rung 1, `rnn-bptt-lstm-vocab-graph-skip` `c256-l12-skip` (50.8 M) 1.9941, 1.7346 against the plain 12 layers
 (2.0558, 1.7616): ahead by 0.136 at 1 MB, 0.062 at 3.16 MB, 0.027 at 10 MB, 0.023 at 12.6 MB: the lead is real
