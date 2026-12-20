@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 11:50. Enwik9.
+Rung 2, 100 MB, seed 1 of `-overlap` `c512-fast-h20` **1.4500** (seed 0 1.4426): 0.007 apart (0.003 to 35 MB,
+0.010 at 50 MB). The seeds of `c256-fast-h20` were 0.001 apart; so differences under 0.01 at 512 cells are not
+to be read from one seed.
+Rung 1, `c1024-l6-fast-h20-lr5e-4` (6 layers of 1024, 197 M) 1.9538, 1.7063 against 3 layers of 1024 (1.9412,
+1.7075): behind by 0.013, ahead by 0.001: projected 0.029 ahead: passes; behind 6 layers of 512 by 0.011 at
+10 MB and closing.
+Running: `c512-l6-fast-h20` at 89 MB **1.4249**, ahead of 3 layers by 0.027. `c384-l6-fast-h20` at 89 MB
+1.4386. `c512-l4-fast-h20` at 70.8 MB 1.4573, ahead of 3 layers by 0.012, level with 6 of 384.
+`c2048-fast-h20-lr5e-4` at 6.3 MB behind 1024 cells by 0.006, closing. `c2048-lr5e-4` at 31.6 MB 1.5718, ahead
+of 1024 cells by 0.016 (0.019 at 20 MB: to be watched). `c512-l12-fast-h20` at 4 MB behind 6 layers by 0.053.
+Babylm of `c1024-fast-h20-lr5e-4` at 22 MB level with 512 cells. Second seeds at 7 MB: `c1024-fast-h20-lr5e-4`
+ahead of seed 0 by 0.014, `c512-l6-fast-h20` by 0.010. The 1 GB runs: `c256-fast-h20` at 316 MB 1.3915,
+`c256-l6-fast-h20` at 126 MB 1.4165.
+The step the 10:50 entry called for: `rnn-bptt-lstm-vocab-graph-mult-wm`, the parent `-mult` with `wm_rate`,
+Wm's steps in multiples of the other matrices' (0: Wm stays the identity, the token's scaling alone). A new
+folder, since `-mult` has runs. Checks: at 1 the parent to the bit; at 0 Wm the identity and its fast part zero
+after 4000 tokens. CPU and GPU gates pass but FLOPs (1.90 times on CPU). Configs `c256-wm0`, `c256-wm0.1`
+(12.7 M), control `c256-fast-h20` (1.9457, 1.7292). Seed 1 of `c384-l6-fast-h20` stopped at 5 MB for the room.
+
 20 Dec, 10:50. Enwik9, seed 0.
 Broke: `-overlap` `c1024-h20-lr5e-4-clip5` (plain 1024 cells, window 20, half rate, clipped, 87.4 M) ended
 100 MB at **2.1835**: sound to 89 MB (1.4825, 0.026 ahead of the window of 10), then 7.9 bits a byte over the
