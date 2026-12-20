@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 19:35. Enwik9, seed 0. Rung 2, 100 MB.
+`rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` (12.2 M: fast weights at 3e-3, window 20, clip 5):
+**1.4723**; control `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` (13.1 M) 1.5164: ahead by 0.044 (behind by
+0.007 at 10 MB); plain 256 cells 1.5969. Win; the best of this line, under 1024 plain cells (1.4996 at 90 M).
+Babylm running since 18:26; seed 1 at 10 MB 1.7260 (seed 0 1.7292).
+`rnn-bptt-lstm-vocab-graph-clip` `c512-fast-clip5` (36.1 M): **1.4938**, sound to the end; plain 512 cells 1.5892
+(damaged), the fast `c512` without clipping 1.5374 at 89 MB when stopped: with the fast weights the clipping
+did hold 512 cells at 1e-3. Win over its parents; behind 256 cells with the longer window at a third of the FLOPs.
+Rung 1 at 3.16 and 10 MB. `c256-l12-fast-h20` (12 layers, 50.8 M) 2.0558, 1.7616; 3 layers 1.9457, 1.7292:
+behind by 0.110 then 0.032, projected 0.123 ahead: passes by the rule; 0.020 behind at 12.6 MB. 6 layers at 20 MB
+1.6161: ahead of 3 by 0.014. `rnn-bptt-lstm-vocab-graph-fast` `c1024-lr5e-4` (about 101 M) 1.9102, 1.6971; plain
+`c1024-lr5e-4` 1.9001, 1.7131: behind by 0.010 then ahead by 0.016, projected 0.068: passes. Fast `c512-lr5e-4`
+1.8908, 1.6988, 20 MB 1.6075: level with `c512-fast-clip5` at 20 MB (its own control, plain 512 at half rate,
+is queued).
+Running: `c512-fast-h20` at 44.7 MB 1.5101, ahead of `c512-fast-clip5` by 0.023; `c512-fast-h20-lr5e-4` behind
+it by 0.022 at 35.5 MB (0.120 at 10 MB); `c256-fast-h40` behind `c256-fast-h20` by 0.006 at 63.1 MB, closing;
+`c1024-h20-lr5e-4` at 28.2 MB ahead of the window of 10 by 0.010; `c1024-fast-clip5` at 50.1 MB 1.5172, ahead
+of plain 1024 at half rate by 0.026, sound; `c256-rtrl` 0.001 behind, `c256-trace` 0.024 ahead at 89.1 MB.
+New configs, queued first: `c512-fast-h40` (29.9 M; CPU gate passes but FLOPs, 1.90 times),
+`c1024-fast-h20-lr5e-4` (92.8 M). 16 GPUs busy, 4 lines queued.
+
 19 Dec, 18:35. Enwik9, seed 0. (The other session's `rnn-bptt-lstm-vocab-counts` has since ended 100 MB at
 1.460 with 90 cells: the repo's best is theirs, not the 1.4996 of 16:35.)
 Rung 2, `rnn-bptt-lstm-vocab-graph-overlap` `c256-h40` (11.2 M): **1.5424** at 100 MB; `c256-h10` 1.5952,
