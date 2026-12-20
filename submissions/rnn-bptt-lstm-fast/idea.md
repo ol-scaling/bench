@@ -83,7 +83,8 @@ layers of 90 at 1.38 M (1.809) are under e-prop's best too; one layer at 0.57 M 
 the transformer at 124 M (1.176), behind those at 289 M and 560 M (1.129, 1.101).
 
 `l3-90-h40` ends at 1.722 at 1.60 M FLOPs (one seed): level with the window of 20 (predicted: within 0.015), after
-being 0.039 behind it at 10 MB. Still on its way: `l3-180-h20`.
+being 0.039 behind it at 10 MB. `l3-180-h20` ends at 1.667 at 5.78 M (one seed) against 1.674 for the window of 10 at 6.82 M: 0.007, where 0.03 was
+predicted. The window matters less at 180 cells than at 90.
 
 **The window.** With the parent a window of 20 was level with 10 at 10 MB; at 100 MB it is 0.030 ahead (1.809
 against 1.839), and with the fast part 0.019 ahead (1.728 against 1.747, three seeds each), at fewer FLOPs both times. On babylm:

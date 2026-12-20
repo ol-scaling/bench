@@ -676,6 +676,7 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | one seed; superseded by the row below |
 | 19 Dec | `l3-90-h20`, 1.80 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.728 / 1.839 | win (equal FLOPs) | seeds 1.716, 1.732, 1.737 |
 | 19 Dec | `l3-90-h20`, babylm | parent `l3-90-h20`, 1.60 M | 3 | 1.144 / 1.209 | win, confirmed | none |
+| 19 Dec | `l3-180-h20`, 5.78 M | `l3-180`, 6.82 M | 2 | 1.667 / 1.674 | level, at 15% fewer FLOPs | predicted 1.645; lowest byte run in the repo until `rnn-bptt-lstm-norm` finishes |
 | 19 Dec | `l3-90-h40`, 1.60 M | `l3-90-h20`, 1.80 M, 3 seeds | 2 | 1.722 / 1.728 | level | a window of 40 is 0.039 behind at 10 MB and level at 100 MB; closed |
 | 18 Dec | `l3-180`, 6.82 M | parent `l3-180`, 5.75 M | 2 | 1.674 / 1.748 | win | under every run in the repo at 100 MB (`transformer-pretrain` `l10w640`: 1.678 at 560 M) |
 | 18 Dec | `l3-128`, 3.85 M | parent `l3-128`, 3.19 M | 2 | 1.703 / 1.785 | win | none |
@@ -700,6 +701,7 @@ at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest 
 | 19 Dec | `l3-90`, 2.05 M, seeds 1, 2 | parent `l3-90-h20`, 1.80 M, 3 seeds | 1 | 1.875 / 1.927 | win | 100 MB running (seed 0) |
 | 19 Dec | `l3-90-norm`; `-bound`; `-dense`; `-nb` | parent `l3-90-h20` | 1 | 1.892; 1.913; 1.914; 1.886 / 1.927 | each a win | normalisation is most of it |
 | 19 Dec | `l3-90-lr3e-3` | `l3-90` | 1 | 1.884 / 1.875 | level | with normalisation the rate matters little between 1e-3 and 3e-3 |
+| 20 Dec | `l3-180`, 6.72 M, at 39.8 MB (running) | parent `l3-180-h20` at 39.8 MB | - | 1.612 / 1.680 | ahead | `l3-90` at 44.7 MB: 1.724 / 1.767; `l3-128` at 39.8 MB: 1.663 / 1.750 (parent at window 10) |
 | 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
 
 ## Closed
