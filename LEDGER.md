@@ -221,6 +221,33 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 17:25. Research tick. Enwik9, seed 0.
+Rung 2, `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s10` (14.6 M): 1.5722 at 100 MB; control `c256-h10`
+1.5952: ahead by 0.023; but the window of 20 without overlap ended at 1.5544 for 11.6 M: the overlap is
+dominated. No babylm for it.
+Rung 1 at 3.16 and 10 MB, same submission. `c256-fast-h40` (11.5 M) 2.0018, 1.7671; control
+`rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` 1.9204, 1.7223: behind by 0.082 then 0.045, projected 0.029
+ahead: passes (0.027 behind at 15.8 MB). `c512-fast-h20` (31.9 M, at 1e-3) 1.8828, 1.6899; control
+`rnn-bptt-lstm-vocab-graph-clip` `c512-fast-clip5` (36.1 M) 1.8612, 1.6867: behind by 0.022 then 0.003,
+projected 0.034 ahead: passes; ahead by 0.003 at 14.1 MB. `c256-fast-h20-s10` (15.7 M) 1.9127, 1.7146: ahead
+of the fast control by 0.008 and 0.008, projected 0.008: passes by the rule, but overlap is the dominated
+design at 100 MB: stopped at 14.1 MB to make room.
+Running: `c256-fast-h20` (12.2 M) at 70.8 MB **1.4999**, ahead of the fast control by 0.037 and growing: on
+course for the best 100 MB score at 12 M FLOPs. `c256-h40` at 89.1 MB 1.5537, ahead of `c256-h10` by 0.049.
+`c512-fast-clip5` at 79.4 MB 1.4966, `c1024-fast-clip5` at 35.5 MB 1.5445, both sound. `c1024-h20-lr5e-4` at
+3.16 MB 1.9384 (window 10: 1.9001).
+`rnn-bptt-lstm-vocab-graph-trace`: `c256-rtrl` at 63.1 MB 1.6215, behind `c256-h10` by 0.001; `c256-trace`
+1.5971, ahead by 0.023. `c256-rtrl-h5` (29.9 M, a change every 5 tokens): ahead by 0.005 at 1 MB, behind by
+0.007 at 3.16 MB, 0.016 at 5.6 MB, 0.022 at 7.9 MB: falling away, as the change every 5 tokens did under
+backpropagation; stopped at 8 MB, before its 10 MB point, to make room.
+New step: depth, the one axis of scale not tried on this line (IDEAS: depth, width, loops). Configs only, on the
+best setting (fast weights, window 20, clip 5, 256 cells): `c256-l6-fast-h20` (6 layers, 25.1 M; started 17:21)
+and `c256-l12-fast-h20` (12 layers, 50.8 M; started 17:21). Controls: 3 layers `c256-fast-h20` (12.2 M) and, for
+the same FLOPs by width, `c512-fast-h20` (31.9 M). Hypothesis: 6 layers are ahead of 3 by 0.01 to 0.02 at 10 MB
+but behind 512 cells; 12 layers start slowly (5.98 bits a byte over the first 8000 bytes, 6 layers 4.20) and
+are behind 6 at 10 MB: no skips round the layers, though the scores read every layer. CPU gates pass but FLOPs
+(1.88 times). 16 GPUs busy, 4 lines queued.
+
 19 Dec, 16:35. Enwik9, seed 0. Rung 2, 100 MB.
 `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` (90 M FLOPs): **1.4996**, sound to the end: the best 100 MB score in
 the repo (before: fast 256 cells 1.5164 at 13.1 M). Plain 512 at 1e-3 (damaged) 1.5892, plain 256 1.5969.

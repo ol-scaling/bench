@@ -98,6 +98,7 @@ each loss by under 0.01 and between two widths.
 | LSTM on tokens, 3 x 256, slow and fast weights, rate fixed at 3e-3, 13.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` | 1.9204 | 1.7223 | 1.5164 |
 | LSTM on tokens, 3 x 256, clip 5, window 10, 12.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` | 1.9122 | 1.7607 | 1.5952 |
 | LSTM on tokens, 3 x 256, clip 5, window 20, 11.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20` | 1.9327 | 1.7593 | 1.5544 |
+| LSTM on tokens, 3 x 256, clip 5, window 20, a change every 10, 14.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s10` | 1.9014 | 1.7457 | 1.5722 |
 | LSTM on tokens, 3 x 1024, lr 5e-4, 90 M FLOPs | `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` | 1.9001 | 1.7131 | 1.4996 |
 | LSTM on tokens, 3 x 512 cells, 31.0 M FLOPs (its last 11 MB at 1.71: partly broken down) | `rnn-bptt-lstm-vocab-graph` `c512` | 1.8797 | 1.7238 | 1.5892 |
 | 4 layers, 32 and 128, BPTT over 16 bytes, 8.9 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` | 2.191 | 2.001 | 1.800 |
