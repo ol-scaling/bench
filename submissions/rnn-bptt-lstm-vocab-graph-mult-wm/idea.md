@@ -25,4 +25,18 @@ tokens). `wm_rate` 0: Wm the identity to the bit after 4000 tokens, and its fast
 
 ## Outcome
 
-Pending.
+Rung 1, enwik9, seed 0, 12.7 M FLOPs. Bits per byte, and the lead over the control:
+
+| Config | 3.16 MB | 10 MB | Lead at 1, 3.16, 10, 14 MB |
+|---|---|---|---|
+| the control, `c256-fast-h20` | 1.9457 | 1.7292 | |
+| `c256-wm0` (Wm the identity) | 1.9391 | 1.7242 | 0.013, 0.007, 0.005, 0.005 |
+| `c256-wm0.1` | 1.9445 | 1.7304 | 0.005, 0.001, -0.001, -0.002 |
+| the parent, `-mult` `c256-mult` (`wm_rate` 1) | 3.5059 | 3.8088 | unstable |
+
+Both are sound, so the hypothesis held: Wm stepped at the full rate was what broke the parent. And neither
+passes: the token's scaling alone projects to 0.002 ahead at 100 MB (level), with Wm learning slowly to 0.006
+behind. Both stopped at 14 MB; the multiplicative LSTM is closed on this line. Likely why, not tested: each
+token already has its own additive row in every layer, with a fast part, which is most of what a
+token-dependent transition buys over an LSTM fed one-hot characters.
+

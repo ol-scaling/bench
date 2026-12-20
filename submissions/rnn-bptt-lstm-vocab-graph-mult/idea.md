@@ -59,5 +59,6 @@ The smaller the rows' rate the worse, so the rows' large steps were not the caus
 (64 cells, 2 layers, 120 kB) nothing breaks down, with or without the rows or Wm held still, but Wm's largest
 singular value grows from 1 to between 2.4 and 9.3 as its off-diagonal entries drift. Suspected, not shown: Wm,
 a matrix in series with the recurrence, stepped at the same size for every entry. `c256-l6-mult` and
-`c512-mult` were not run. Open: a rate for Wm (0: the token's scaling alone).
+`c512-mult` were not run. Followed up in `rnn-bptt-lstm-vocab-graph-mult-wm` (a rate for Wm): Wm was the cause;
+with it slowed or still the net is sound and level with the control. Closed.
 

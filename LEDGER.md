@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 12:50. Enwik9.
+Rung 2, 100 MB, seed 0, `-overlap` `c512-l6-fast-h20` (6 layers of 512, 66.8 M) **1.4134**: ahead of 3 layers
+(31.9 M, 1.4426) by 0.029, the lead growing to the end; second in the repo to 3 layers of 1024 (92.8 M,
+1.4041). Earns rung 3: babylm started 12:25. Seed 1 of `c256-l6-fast-h20` **1.4391** (seed 0 1.4378): 0.001
+apart.
+Rung 1, `rnn-bptt-lstm-vocab-graph-mult-wm`, seed 0, 12.7 M, against `c256-fast-h20` (1.9457, 1.7292).
+`c256-wm0` (Wm the identity) 1.9391, 1.7242: sound; ahead by 0.013 at 1 MB, 0.007 at 3.16 MB, 0.005 at 10 and
+14 MB: projected 0.002 ahead: level. `c256-wm0.1` 1.9445, 1.7304: sound; ahead by 0.001 then behind by 0.001:
+projected 0.006 behind: fails. Both stopped at 14 MB. So the hypothesis held: Wm at the full rate was what
+broke `-mult`; a tenth of the rate is sound. And the multiplicative LSTM gives nothing here: the token's scaling
+alone 0.005, with Wm learning less than that. Closed. Likely why (not tested): each token already has its own
+additive row in every layer and a fast part on it, which is most of what the paper's token-dependent
+transition buys over an LSTM fed one-hot characters.
+Running: `c384-l6-fast-h20` at 89 MB 1.4386. `c512-l4-fast-h20` at 89 MB 1.4401, ahead of 3 layers by 0.012,
+level with 6 of 384 at the same FLOPs. `c1024-l6-fast-h20-lr5e-4` at 15.8 MB ahead of 3 layers of 1024 by 0.006,
+behind 6 of 512 by 0.003. `c2048-fast-h20-lr5e-4` at 8.9 MB behind 1024 cells by 0.002. `c512-l12-fast-h20` at
+7.9 MB behind 6 layers by 0.034. Babylm of `c1024-fast-h20-lr5e-4` at 31.6 MB ahead of 512 cells by 0.004.
+Second seeds at 14 MB: `c1024-fast-h20-lr5e-4` ahead of seed 0 by 0.008, `c512-l6-fast-h20` by 0.005. The 1 GB
+run of `c256-l6-fast-h20` at 141 MB 1.4085.
+New configs, a detail of the largest single gain not yet looked at, the fast part's decay (1e-2 everywhere so
+far): `-overlap` `c256-fast-h20-d3e-3` and `c256-fast-h20-d3e-2`, the control's config but for `fast_decay`
+(no gate run: one number changed). The first started, the second queued. 16 GPUs busy, 1 line queued.
+
 20 Dec, 11:50. Enwik9.
 Rung 2, 100 MB, seed 1 of `-overlap` `c512-fast-h20` **1.4500** (seed 0 1.4426): 0.007 apart (0.003 to 35 MB,
 0.010 at 50 MB). The seeds of `c256-fast-h20` were 0.001 apart; so differences under 0.01 at 512 cells are not
