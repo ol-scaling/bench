@@ -1,0 +1,17 @@
+cells: 256
+layers: 3
+mult: true
+mult_rate: 0.1
+horizon: 20
+lr: 1e-3
+opt: adam
+beta1: 0.0
+beta2: 0.9999
+vocabulary: 4096
+rate: 2.5
+exclude: true
+share: true
+clip: 5.0
+fast_lr: 3e-3
+fast_decay: 1e-2
+meta: 0.0

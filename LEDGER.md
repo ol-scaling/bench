@@ -221,6 +221,40 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 09:50. Research tick and the hourly check together. Seed 0.
+Rung 2, enwik9 100 MB, `-overlap` `c1024-fast-h20-lr5e-4` (3 layers of 1024, 92.8 M) **1.4041**: the best in
+the repo (the counts' 1.4247; 12 layers of 256 1.4268); ahead of 512 cells (1.4426) by 0.039, the lead growing
+to the end (0.025 at 50 MB, 0.031 at 70.8 MB). Earns rung 3: its babylm run started 09:14.
+Rung 3, babylm 100 MB, `c256-l6-fast-h20` **1.0260**: ahead of 3 layers (1.0426) by 0.017 (enwik9: 0.035),
+level with 512 cells (1.0257): confirmed. Rung 4: its 1 GB run on enwik9 started 08:29.
+Rung 2, enwik9, `c256-l6-fast-h40` (23.6 M) **1.4370**: 0.001 ahead of the window of 20 (1.4378): level; the
+longer window gives nothing at 6 layers either (behind until 90 MB).
+Running: `c512-l6-fast-h20` at 79 MB **1.4325**, ahead of 3 layers by 0.026. `c1024-h20-lr5e-4-clip5` at 89 MB
+1.4825, sound. `c1024-l6-fast-h20-lr5e-4` (197 M) at 4 MB behind 3 layers of 1024 by 0.009 (0.053 at 1 MB): no
+breakdown. `c512-l6-skip` at 8.9 MB ahead of the plain by 0.017 (0.029 at 3.16 MB). `c256-l4-fast-h20` at 89 MB
+1.4662. `c512-l4-fast-h20` at 56 MB ahead of 3 layers by 0.012. `c2048-lr5e-4` at 25 MB ahead of 1024 cells by
+0.021. Seed 1 of `c256-l6-fast-h20` level with seed 0 at 79 MB (stopped for 5 minutes and carried on from its
+checkpoint); seed 1 of `c512-fast-h20` 0.010 behind seed 0 at 70.8 MB. The 1 GB run of `c256-fast-h20` at
+282 MB 1.3962.
+New config `c2048-fast-h20-lr5e-4` (3 layers of 2048 with the fast weights; no gate run on a CPU, the code
+and the other settings are `c1024-fast-h20-lr5e-4`'s): started 09:15.
+The rule (`local/ladder_rules.py`): right in 328 of 357 pairs, as before.
+New step, architecture (the research order is used up): `rnn-bptt-lstm-vocab-graph-mult`, the multiplicative
+LSTM of Krause et al. 2016 (read first) on the parent `-overlap`: a layer's own outputs reach its cells as
+r * (h Wm), r the token's n numbers (n more columns of the table), Wm n by n; started at r = 1, Wm = identity,
+the parent's function. Checks: off, the parent to the bit (plain; fast, clipped, stride 5); weights held still,
+the parent's losses exactly; gradient against autograd on a net written as the paper's to 7e-7 (1 and 3 layers,
+the rows and Wm moved first). CPU and GPU gates pass but FLOPs (1.89 and 1.70 times). 4 % more FLOPs at 256
+cells.
+Broke: its first run (`c256-mult`, started 09:22) was unstable, 3.17 at 1.1 MB against the control's 2.17, the
+loss leaping (6.2 over one stretch at 0.5 MB). Stopped at 1.1 MB. Cause, measured on a small net: a table row
+seen after a long gap steps by about 100 lr whatever its gradient (its mean square has faded): single steps of
+0.94 on a factor that starts at 1. Fix: `mult_rate`, the scaling columns' steps in multiples of the others'
+(0.1: largest step 0.13). The code changed, so the 1.1 MB run was removed (never committed). Checks rerun and
+pass; CPU gate passes but FLOPs (1.90 times). Configs at `mult_rate` 0.1: `c256-mult` (12.7 M), `c256-l6-mult`
+(26.1 M), `c512-mult` (34.1 M); `c256-mult-r0.03`. Controls `c256-fast-h20` (1.9457, 1.7292), `c256-l6-fast-h20`
+(1.9666, 1.7287), `c512-fast-h20` (1.8828, 1.6899). Hypothesis: 0.01 ahead at 10 MB, 0.02 at 100 MB.
+
 20 Dec, 08:35. Enwik9, seed 0.
 Rung 2, 100 MB, `-overlap` `c256-l12-fast-h20` (12 layers of 256, 50.8 M) **1.4268**: ahead of 6 layers (25.1 M,
 1.4378) by 0.011, the lead still growing (0.004 at 50 MB, 0.007 at 70.8 MB); the best of this session's runs,
