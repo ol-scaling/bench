@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 03:35. Enwik9, seed 0.
+Rung 2, 100 MB. `rnn-bptt-lstm-vocab-graph` `c512-lr5e-4` (plain, window 10) **1.5334**: half the rate is ahead
+of 1e-3 (1.5892, damaged late) by 0.056 and of 256 cells (1.5969) by 0.064. `rnn-bptt-lstm-vocab-graph-trace`
+`c256-trace-h20` (traces on top of a window of 20, 16.3 M) **1.5394**: ahead of `c256-h20` (11.6 M, 1.5544) by
+0.015, the lead growing all the way (0.007 at 10 MB); at 1.4 times the FLOPs, and the fast weights give 0.08 for
+less, so it is a gain to add to them, not a rival: the traces do not yet run with the fast weights.
+Rung 1, `rnn-bptt-lstm-vocab-graph-loop` `c256-l12-tie` 1.9925, 1.7607 against the untied 12 layers 2.0558,
+1.7616: ahead by 0.063 then 0.001, behind by 0.008 at 12.6 MB: projected 0.124 behind: fails, stopped. Both tied
+stacks fail: the shared layer learns sooner and is overtaken, at 5 MB with 6 layers and 10 MB with 12; and 12
+tied are behind 6 tied (0.018 at 11 MB).
+Running: `c512-l6-fast-h20` at 31.6 MB 1.5337, ahead of 3 layers of 512 by 0.015. `c384-l6-fast-h20` at 8.9 MB
+behind 6 layers of 256 by 0.006 and closing. Seed 1 of `c256-l6-fast-h20` within 0.006 of seed 0. Babylm of
+`c256-l6-fast-h20` at 14 MB ahead of 3 layers by 0.005. `c256-l6-fast-h40` at 22.4 MB behind the window of 20
+by 0.036. `c1024-fast-h20-lr5e-4` at 56 MB 1.4637, ahead of `c512-fast-h20` by 0.027. `c1024-h20-lr5e-4-clip5`
+at 31.6 MB ahead of the window of 10 by 0.014. 12 layers of 256 at 63 MB ahead of 6 by 0.006. `c2048-lr5e-4` at
+5 MB ahead of 1024 cells by 0.006. The 1 GB run of `c256-fast-h20` at 158 MB 1.4381.
+The other session's `rnn-bptt-lstm-vocab-counts` `f256-h20-n4` ended 100 MB at 1.4247: the best in the repo.
+New configs (`-overlap`): `c256-l4-fast-h20` (4 layers, 16.5 M; CPU gate passes but FLOPs, 1.87 times): the
+point between 3 and 6 layers; `c1024-fast-h20` (the rate of 1e-3 that won at 512 cells, clipped). Both started;
+seed 1 of `c512-fast-h20` queued. 16 GPUs busy, 1 line queued.
+
 20 Dec, 02:35. Enwik9, seed 0.
 Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap`. `c256-l6-fast-h20` (6 layers of 256, 25.1 M) **1.4378**:
 ahead of 3 layers (`c256-fast-h20`, 12.2 M, 1.4723) by 0.035 and of 3 layers of 512 (31.9 M, 1.4426) by 0.005:

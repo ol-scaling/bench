@@ -45,5 +45,10 @@ Rung 1, enwik9, seed 0, 6 layers of 256 cells (25.1 M FLOPs). Bits per byte, and
 
 Projected 0.048 behind at 100 MB: fails, stopped at 11.2 MB. The direction is as guessed (the shared weights
 learn sooner and then hold the stack back), but the crossing is at 5 MB, not between 10 and 50. With 12 layers
-the early lead is larger (0.19 at 1 MB, 0.023 at 6.3 MB) and falls as fast; that run goes to 10 MB.
+the early lead is larger and falls as fast: 1.9925 and 1.7607 against the untied 2.0558 and 1.7616 (ahead by
+0.19 at 1 MB, 0.063 at 3.16 MB, 0.001 at 10 MB, behind by 0.008 at 12.6 MB): projected 0.124 behind: fails,
+stopped. And 12 tied layers are behind 6 tied (0.018 at 11 MB).
+
+So at equal work a token, tying the layers loses on this stream: what it saves is weights, which are not what
+is short here. Not tried: the tied stack made wider at the untied one's count of weights.
 
