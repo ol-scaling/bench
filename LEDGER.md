@@ -1597,8 +1597,8 @@ window of 20:
 |---|---|---|---|---|---|---|
 | 64 | 2.4 M | 1.7058 | 1.5813 | 1.5821 | **1.4776** | 1.0553 (plain 1.1492) |
 | 90 | 3.5 M | 1.6748 | | 1.5478 | **1.4600** | |
-| 180 | 7.8 M | 1.6186 | | running | 1.4548 at 71 MB, running | 1.0434 at 79 MB, running |
-| 256 | 12.1 M | 1.5969 | | running | 1.4832 at 45 MB, running | |
+| 180 | 7.8 M | 1.6186 | | running | **1.4293** | 1.0261 (plain 1.1052) |
+| 256 | 12.1 M | 1.5969 | | running | 1.4401 at 79 MB, running | |
 
 Three seeds of 64 cells, all, at 10 MB: 1.7023 / 1.7015 / 1.7012 (plain 1.8776 / 1.8796 / 1.8799). The counts'
 share at 10 MB with the fast part on: 0.120 at 64 cells, 0.103 at 90, 0.073 at 180, 0.060 at 256: it shrinks as
@@ -1611,3 +1611,10 @@ At lr 1e-3 plain 1024 and 2048 cells broke down here too, both between 14.1 and 
 `p1024-lr5e-4-n4` (control: that submission's `c1024-lr5e-4`, 1.4996), `p1024-h20-lr5e-4-n4`,
 `f512-h20-lr5e-4-n4`, `f1024-h20-lr5e-4-n4`. On CPU: the pairs without counts at 90, 180, 256 and 512 cells, the
 ablations of orders and places at 10 MB.
+
+19 Dec, 23:30. `f180-h20-n4` ended 100 MB at 1.4293 (7.78 M FLOPs a byte), babylm 1.0261. Ablations at 64 cells,
+10 MB, counts alone: orders to 3 1.7620, to 4 1.7534, to 6 1.7492; 2^16 places 1.7797, 2^20 1.7534, 2^22 1.7516.
+512 cells at 10 MB, lr 1e-3: without counts 1.6978, with 1.6473. Tried in development and left out: counts that
+forget (each token's count and its count after the last token, halved every 16, 256, 4096, 65536 tokens, each
+with its own learned trust): 0.040 on top of the lasting counts when the fast weights are off, 0.010 when they
+are on (64 cells, 10 MB). The two answer the same lack, the page being read.
