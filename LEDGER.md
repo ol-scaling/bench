@@ -1469,3 +1469,31 @@ CPU, except the 4096-unit e-prop runs. FLOPs as reported at 2.5 bytes a token. T
 | 18 Dec | LSTM `c180`, babylm | `c90` | 3 | 1.105 / 1.133 | win | |
 | 18 Dec | e-prop `h2k`, 2.56 M | e-prop `h1k` | 1 | 2.277 / 2.303 | win, small | rung 2: 2.083 / 2.090, babylm 1.372 / 1.372: level |
 
+
+## Counts beside the token LSTM (`rnn-bptt-lstm-vocab-counts`)
+
+19 Dec. Parent `rnn-bptt-lstm-vocab` with the fast weights of `rnn-bptt-lstm-fast` and, new, counts of which token
+followed the last 1 to 4 tokens (fixed memory, about 400 MB), each order adding trust * log(1 + c / a) to the
+scores, trust and a learned by the same gradient and step, from 0. Not replay, nothing in the harness touched; but
+a memory-based predictor whose memory the FLOPs axis does not charge (reported cost 13 k FLOPs a byte). So every
+score is given with and without it. Enwik9, seed 0, 3 layers, lr 1e-3, bits a byte; "all" = counts + fast part +
+window of 20:
+
+| Cells | FLOPs | Plain (parent) 100 MB | Counts | Fast, window 20 | All | All, babylm |
+|---|---|---|---|---|---|---|
+| 64 | 2.4 M | 1.7058 | 1.5813 | 1.5821 | **1.4776** | 1.0553 (plain 1.1492) |
+| 90 | 3.5 M | 1.6748 | | 1.5478 | **1.4600** | |
+| 180 | 7.8 M | 1.6186 | | running | 1.4548 at 71 MB, running | 1.0434 at 79 MB, running |
+| 256 | 12.1 M | 1.5969 | | running | 1.4832 at 45 MB, running | |
+
+Three seeds of 64 cells, all, at 10 MB: 1.7023 / 1.7015 / 1.7012 (plain 1.8776 / 1.8796 / 1.8799). The counts'
+share at 10 MB with the fast part on: 0.120 at 64 cells, 0.103 at 90, 0.073 at 180, 0.060 at 256: it shrinks as
+the net grows. Other streams at 5 MB, 64 cells, without / with counts: shifted text 1.500 / 1.414, source code
+1.102 / 1.003, binary 1.738 / 1.434. Dropped in development: rows of scores trained by the gradient (RNNME as
+published; behind the plain net from 2 MB on) and a longest-match expert (0.007).
+
+At lr 1e-3 plain 1024 and 2048 cells broke down here too, both between 14.1 and 15.8 MB, and were stopped
+(`rnn-bptt-lstm-vocab-graph` found the same and that 5e-4 holds). Started at 5e-4 on one shared GPU, about 3 days:
+`p1024-lr5e-4-n4` (control: that submission's `c1024-lr5e-4`, 1.4996), `p1024-h20-lr5e-4-n4`,
+`f512-h20-lr5e-4-n4`, `f1024-h20-lr5e-4-n4`. On CPU: the pairs without counts at 90, 180, 256 and 512 cells, the
+ablations of orders and places at 10 MB.

@@ -1,0 +1,33 @@
+identity: 372dff123ba11cc26948954bc37236f3ed030e8a035999a8a74d137539287770
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-counts
+  code: 91dddaf43a2969782c2b46c31b43bb217fa4c3b5fce740fd8c2a011e2fc1ce83
+config:
+  name: f180-h20-n4
+  values:
+    cells: 180
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    counts: 4
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 7775200.88
