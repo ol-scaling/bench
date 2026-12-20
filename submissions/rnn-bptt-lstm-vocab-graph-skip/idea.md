@@ -52,3 +52,9 @@ next, at half the cost, and say whether the lead survives.
 0.012 at 3.16 MB, 0.009 at 10 MB: projected 0.003 ahead, under the 0.005 the ladder asks: level, stopped at
 10 MB. As guessed for 6 layers.
 
+6 layers of 512 cells (`c512-l6-skip`, 66.8 M): 1.8877 and 1.6803 against the plain 1.9167 and 1.6957: ahead by
+0.029 at 3.16 MB, 0.015 at 10 MB, 0.010 at 15.8 MB: projected 0.012 behind: fails, stopped at 17 MB.
+
+So the skip gives a sooner start at every size tried and nothing that lasts: closed. The plain stack's slow
+start is not what holds depth back at 100 MB.
+

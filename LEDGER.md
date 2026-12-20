@@ -221,6 +221,35 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 10:50. Enwik9, seed 0.
+Broke: `-overlap` `c1024-h20-lr5e-4-clip5` (plain 1024 cells, window 20, half rate, clipped, 87.4 M) ended
+100 MB at **2.1835**: sound to 89 MB (1.4825, 0.026 ahead of the window of 10), then 7.9 bits a byte over the
+last 11 MB. Unclipped it broke at 56 to 63 MB; the clipping put it off and did not prevent it. With the fast
+weights the same net is sound to the end (1.4041). So: plain wide nets at a window of 20 are not to be run; the
+earlier "sound past where it broke down" (06:35) was true and not enough.
+Broke: `rnn-bptt-lstm-vocab-graph-mult` after the fix, too. `c256-mult` (`mult_rate` 0.1) 3.5059 at 3.16 MB,
+3.8088 at 10 MB (control 1.9457, 1.7292); `c256-mult-r0.03` 5.4811 at 3.16 MB. Both stopped (11.2 and 5.6 MB);
+`c256-l6-mult` and `c512-mult` taken off the queue. The smaller the rows' rate the worse, so the rows were not
+the cause, or not alone: the 09:50 diagnosis was incomplete. On a small net (64 cells, 2 layers, 120 kB) no
+setting breaks down, but Wm's largest singular value grows from 1 to between 2.4 and 9.3 (its off-diagonal
+entries drift, 0.08 to 0.17 rms, under steps that are the same size for every entry); at 256 cells that drift is
+twice as large in the same measure. Suspected, not shown: Wm. Next: a rate for Wm (0: the token's scaling
+alone), run at 256 cells.
+Rung 2, 100 MB, `-overlap` `c256-l4-fast-h20` (4 layers of 256, 16.5 M) **1.4554**: ahead of 3 layers (1.4723)
+by 0.017, behind 6 (1.4378) by 0.018: depth at 256 cells, 3, 4, 6, 12 layers: 1.4723, 1.4554, 1.4378, 1.4268.
+Rung 1, `-skip` `c512-l6-skip` (66.8 M) 1.8877, 1.6803 against the plain 6 layers of 512 (1.9167, 1.6957):
+ahead by 0.029 then 0.015, 0.010 at 15.8 MB: projected 0.012 behind: fails, stopped at 17 MB. The skip closes at all three sizes tried: a sooner start
+that is gone by 10 to 20 MB.
+Running: `c512-l6-fast-h20` at 79 MB 1.4325. `c384-l6-fast-h20` at 79 MB 1.4463, ahead of 6 of 256 by 0.010.
+`c512-l4-fast-h20` at 63 MB 1.4676, ahead of 3 layers by 0.012. `c1024-l6-fast-h20-lr5e-4` at 7.9 MB level with
+3 layers of 1024 (0.001 behind), behind 6 of 512 by 0.015. `c2048-fast-h20-lr5e-4` at 3.5 MB behind 1024 cells
+by 0.015 (0.079 at 1 MB). `c2048-lr5e-4` at 28 MB ahead of 1024 cells by 0.022. Babylm of
+`c1024-fast-h20-lr5e-4` at 11 MB behind 512 cells by 0.008, closing. Seed 1 of `c512-fast-h20` at 89 MB 0.009
+behind seed 0. The 1 GB run of `c256-l6-fast-h20` at 112 MB 1.4266.
+Queued and started: seed 1 of `c1024-fast-h20-lr5e-4`; new config `c512-l12-fast-h20` (12 layers of 512; no
+gate run, the code and the other settings are `c512-l6-fast-h20`'s). Queued: seed 1 of `c512-l6-fast-h20`.
+16 GPUs busy, 1 line queued.
+
 20 Dec, 09:50. Research tick and the hourly check together. Seed 0.
 Rung 2, enwik9 100 MB, `-overlap` `c1024-fast-h20-lr5e-4` (3 layers of 1024, 92.8 M) **1.4041**: the best in
 the repo (the counts' 1.4247; 12 layers of 256 1.4268); ahead of 512 cells (1.4426) by 0.039, the lead growing

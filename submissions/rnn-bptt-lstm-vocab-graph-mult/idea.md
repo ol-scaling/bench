@@ -47,4 +47,17 @@ worst, the scaling rows and Wm included.
 
 ## Outcome
 
-Pending.
+Enwik9, seed 0, 20 Dec. Unstable as built, with the rows' rate cut too:
+
+| Config | 3.16 MB | 10 MB | Stopped at |
+|---|---|---|---|
+| the control, `c256-fast-h20` | 1.9457 | 1.7292 | |
+| `c256-mult` (`mult_rate` 0.1) | 3.5059 | 3.8088 | 11.2 MB |
+| `c256-mult-r0.03` | 5.4811 | | 5.6 MB |
+
+The smaller the rows' rate the worse, so the rows' large steps were not the cause, or not alone. On a small net
+(64 cells, 2 layers, 120 kB) nothing breaks down, with or without the rows or Wm held still, but Wm's largest
+singular value grows from 1 to between 2.4 and 9.3 as its off-diagonal entries drift. Suspected, not shown: Wm,
+a matrix in series with the recurrence, stepped at the same size for every entry. `c256-l6-mult` and
+`c512-mult` were not run. Open: a rate for Wm (0: the token's scaling alone).
+
