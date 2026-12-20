@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 14:45. Enwik9, seed 0.
+Rung 1, the fast rate at 256 cells, against `c256-fast-h20` (3e-3: 1.9457, 1.7292). `c256-fast-h20-f1e-3`
+1.8993, 1.7161: ahead by 0.046, 0.013: projected 0.053 behind: fails; behind by 0.007 at 22 MB, as the rule
+said. `c256-fast-h20-f3e-4` 1.9129, 1.7373: ahead by 0.033, behind by 0.008: fails; behind by 0.028 at 18 MB.
+Both stopped; `c256-l6-fast-h20-f1e-3` taken off the queue unrun. With 1e-2 far behind from the start, the
+fixed rate of 3e-3 stands at 256 cells. A lower rate is better early and worse later, both ways from 3e-3.
+What that leaves open: the wider nets all learn the rate from 1e-3 (`meta` 1e-3), though at 256 cells and a
+window of 10 the fixed 3e-3 ended 0.010 ahead of the learned rate. New configs, the controls' but for the fast
+rate fixed at 3e-3, no gate run: `c512-fast-h20-f3e-3` against `c512-fast-h20` (1.8828, 1.6899, 1.4426) and
+`c512-l6-fast-h20-f3e-3` against `c512-l6-fast-h20` (1.9167, 1.6957, 1.4134): started. Queued: seed 1 of
+`c512-l12-fast-h20`.
+Running: `c1024-fast-h20-lr7e-4` at 8.9 MB ahead of 5e-4 by 0.011, the lead shrinking (0.024 at 3.16 MB).
+`c1024-l6-fast-h20-lr5e-4` at 22 MB ahead of 3 layers of 1024 by 0.009 and of 6 of 512 by 0.002.
+`c2048-fast-h20-lr5e-4` at 16 MB ahead of 1024 cells by 0.003. `c512-l12-fast-h20` at 16 MB behind 6 layers by
+0.019. `c2048-lr5e-4` at 40 MB 1.5433, ahead of 1024 cells by 0.019. Babylm: `c1024-fast-h20-lr5e-4` at 50 MB
+1.0356, ahead of 512 cells by 0.009; `c512-l6-fast-h20` at 20 MB ahead of 3 layers by 0.007;
+`c256-l12-fast-h20` at 10 MB behind 6 layers by 0.016. The 1 GB runs: `c256-l6-fast-h20` at 158 MB 1.4000,
+`c512-fast-h20` at 126 MB 1.4223.
+
 20 Dec, 13:45. Enwik9, seed 0.
 Rung 2, 100 MB, `-overlap` `c512-l4-fast-h20` (4 layers of 512, 43.5 M) **1.4311**: ahead of 3 layers (1.4426)
 by 0.012, behind 6 of 384 at the same FLOPs (1.4266) by 0.005 (under what one seed shows at this width).
