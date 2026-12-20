@@ -221,6 +221,32 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 01:40. Research tick. Enwik9, seed 0. No run reached 100 MB.
+Rung 1 at 3.16 and 10 MB, `rnn-bptt-lstm-vocab-graph-overlap`. `c512-l6-fast-h20` (6 layers of 512, 66.8 M)
+1.9167, 1.6957; 3 layers `c512-fast-h20` (31.9 M) 1.8828, 1.6899: behind by 0.034 then 0.006, level at 12.6 MB:
+projected 0.050 ahead: passes. `c1024-h20-lr5e-4-clip5` (87.4 M) 1.9234, 1.7173; `rnn-bptt-lstm-vocab-graph`
+`c1024-lr5e-4` (window 10, 90 M) 1.9001, 1.7131: behind by 0.023 then 0.004: projected 0.034 ahead: passes; the
+test is past 60 MB, where it broke down unclipped.
+Running: 6 layers of 256 (25.1 M) at 89.1 MB **1.4493**: ahead of 3 layers by 0.034, of 512 cells (31.9 M) by
+0.003. 12 layers at 50 MB 1.4967, ahead of 6 by 0.004. `c512-fast-h40` at 89.1 MB 1.4486, ahead of
+`c512-fast-h20` by 0.004. `c1024-fast-h20-lr5e-4` at 39.8 MB 1.5016, ahead of `c512-fast-h20` by 0.019.
+`c1024-fast-clip5` at 79.4 MB 1.4924. Fast `c512-lr5e-4` at 79.4 MB 1.4741. Plain `c512-lr5e-4` at 70.8 MB
+1.5566, sound. `c256-trace-h20` at 63 MB ahead of `c256-h20` by 0.014. Babylm of `c512-fast-h20` at 50 MB 1.0440
+(256 cells 1.0601). The 1 GB run of `c256-fast-h20` at 126 MB 1.4532.
+Stopped to make room: `rnn-bptt-lstm-vocab-graph-fast` `c1024-lr5e-4` at 44.7 MB 1.5245 (window 10; the same
+with a window of 20 is ahead and runs); seed 1 of `c256-fast-h40` at 39.8 MB 1.5626, within 0.001 of seed 0 from
+5.6 MB on.
+New step: loops, next in the order, and with a control now that depth pays. `rnn-bptt-lstm-vocab-graph-loop`:
+the parent `-overlap` with `tie`, layers 1 and up sharing table, W and bias (one layer gone round layers - 1
+times a token; the recurrent highway network's and the universal transformer's sharing), the copies stepped by
+the one summed gradient. Checks: off, the parent to the bit (plain; fast, clipped, stride 5); the copies equal to
+the bit after 4000 tokens; gradient against autograd on a net with one shared layer to 6e-7 (3 and 4 layers).
+CPU and GPU gates pass but FLOPs (1.91 times on CPU). Over its first 6000 bytes the tied 6 layers score 3.86, the
+untied 4.20 over 8000. Configs: `c256-l6-tie` (25.1 M), `c256-l12-tie` (50.8 M); controls `c256-l6-fast-h20`
+(1.9666, 1.7287) and `c256-l12-fast-h20` (2.0558, 1.7616). Hypothesis: ahead of the untied early, behind by 0.01
+to 0.03 at 100 MB.
+16 GPUs busy, 2 lines queued.
+
 20 Dec, 00:35. Enwik9.
 Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` seed 1: **1.4716** (seed 0 1.4723): the two
 seeds 0.001 apart at 100 MB (0.003 at 10 MB). Its 1 GB run carries on from seed 0's 100 MB: 1.4622 at 112 MB.
