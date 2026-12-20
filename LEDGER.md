@@ -1983,3 +1983,11 @@ At 10 MB, 1024 cells, lr 5e-4: `p1024-lr5e-4-n4` 1.6637 against `rnn-bptt-lstm-v
 (the counts worth 0.049 at that width); `p1024-h20-lr5e-4-n4` 1.6775, `f1024-h20-lr5e-4-n4` 1.6643,
 `f512-h20-lr5e-4-n4` 1.6617; all sound at 11 to 14 MB.
 
+20 Dec, 15:20. `rnn-bptt-lstm-vocab-counts`, enwik9 100 MB, the pair without counts at 256 cells: `f256-h20-n0`
+1.4908, with counts 1.4247 (the counts worth 0.066 there; 0.105 at 64 cells, 0.089 at 90). At 31.6 MB: 512 cells
+at 1e-3 without / with counts 1.5688 / 1.5217, sound so far; `p1024-h20-lr5e-4-n4` 1.5354 (`c1024-lr5e-4` of
+`rnn-bptt-lstm-vocab-graph`: 1.5881). Not yet a submission (its parent `rnn-bptt-lstm-norm` is on the branch
+rnn-bptt-lstm, not on main): the same code with that parent's normalised, bounded, dense LSTM, checked to the bit
+against both sides, ends 100 MB at 1.4739 with 64 cells (2.43 M) and 1.4545 with 90 (3.56 M), 0.004 to 0.006
+under the runs here; babylm 64 cells 1.0492. Its 512 and 1024 cells at 1e-3 are running.
+
