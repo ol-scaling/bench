@@ -221,6 +221,28 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 23:35. Enwik9, seed 0.
+Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h20` (31.9 M: 512 cells, fast weights with the
+rate learned, window 20, clip 5, at 1e-3): **1.4426**, sound to the end; `rnn-bptt-lstm-vocab-graph-clip`
+`c512-fast-clip5` (window 10, 36.1 M) 1.4938: ahead by 0.051 (behind by 0.003 at 10 MB); 256 cells the same way
+1.4723: 0.030 for 2.6 times the FLOPs. Win; the best 100 MB score in the repo (the counts' 90 cells: 1.460).
+Its babylm runs (10 MB 1.2103; 256 cells 1.2288).
+`c1024-h20-lr5e-4` (85.3 M, no clipping) broke down between 56.2 and 63.1 MB (2.21 then 1.98 bits a byte; 1.5145
+at 56.2 MB, 0.023 ahead of the window of 10): stopped. Half the rate held 1024 plain cells at a window of 10 to
+100 MB and does not at a window of 20: "half the rate is what holds" (15:35) is true of the window of 10 only.
+Rung 1 at 3.16 and 10 MB: `c256-h40-lr2e-3` (11.2 M) 1.9272, 1.7539; `c256-h40` 1.9802, 1.7838: ahead by 0.053
+then 0.030, 0.015 at 22.4 MB: projected 0.016 behind: fails, stopped, as with the fast weights.
+Running: 6 layers (`c256-l6-fast-h20`, 25.1 M) at 70.8 MB **1.4684**: ahead of 3 layers by 0.032 and of 512
+cells (31.9 M) by 0.001. 12 layers at 39.8 MB 1.5257, ahead of 3 by 0.025. `c512-fast-h40` at 56.2 MB behind
+`c512-fast-h20` by 0.003. `c1024-fast-h20-lr5e-4` at 28.2 MB 1.5531, ahead of `c1024-fast-clip5` by 0.018.
+`c1024-fast-clip5` at 70.8 MB 1.4983, sound. Fast `c1024-lr5e-4` at 31.6 MB 1.5525. Fast `c512-lr5e-4` at
+63.1 MB 1.4927 (at 1e-3 with clipping: 1.5112). Plain `c512-lr5e-4` at 50 MB 1.5796, ahead of 1e-3 by 0.016.
+`c256-trace-h20` at 35.5 MB ahead of `c256-h20` by 0.012. Seed 1 of `c256-fast-h20` at 89.1 MB 1.4821 (seed 0
+1.4830).
+New configs: `c512-l6-fast-h20` (6 layers of 512, 66.8 M; started 23:28), `c1024-h20-lr5e-4-clip5` (87.4 M),
+`c256-l6-fast-h40` (23.6 M; CPU gate passes but FLOPs, 1.90 times). Started 23:27: the 1 GB run of
+`c256-fast-h20`; 23:09: seed 1 of `c256-fast-h40`. 16 GPUs busy, 3 lines queued.
+
 19 Dec, 22:35. Seed 0.
 Rung 3, babylm 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` (12.2 M): **1.0426**; the fast
 weights at a window of 10 1.0560, plain 256 cells 1.0953: ahead by 0.013 (enwik9: 0.044): confirmed. Earned and
