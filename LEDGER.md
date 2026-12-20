@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 06:35. No new verdict. `c256-l12-skip` at 3.16 MB 1.9941 (plain 12 layers 2.0558: ahead by 0.062, the
+guess was 0.03 or more; 0.038 at 6.3 MB; behind the plain 6 by 0.013 and closing). `c1024-h20-lr5e-4-clip5` at
+63 MB 1.5023, sound past where it broke down unclipped (56 to 63 MB), ahead of the window of 10 by 0.025.
+`c1024-fast-h20-lr5e-4` at 79 MB 1.4250, ahead of `c512-fast-h20` by 0.034. `c512-l6-fast-h20` at 50 MB 1.4783,
+ahead of 3 layers by 0.021. Babylm of `c256-l6-fast-h20` at 56 MB ahead of 3 layers by 0.013. 16 GPUs busy,
+1 line queued.
+
 20 Dec, 05:45. Rung 1, enwik9, `-overlap` `c512-l4-fast-h20` (4 layers of 512, 43.5 M) 1.8912, 1.6881 against
 3 layers (1.8828, 1.6899): behind by 0.008, ahead by 0.002: projected 0.022 ahead: passes; ahead of 6 layers of
 384 at the same FLOPs by 0.049 at 10 MB, the lead falling (0.103 at 3.16 MB). `c256-l12-skip` at 0.4 MB ahead of
