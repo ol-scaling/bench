@@ -238,8 +238,8 @@ alone), run at 256 cells.
 Rung 2, 100 MB, `-overlap` `c256-l4-fast-h20` (4 layers of 256, 16.5 M) **1.4554**: ahead of 3 layers (1.4723)
 by 0.017, behind 6 (1.4378) by 0.018: depth at 256 cells, 3, 4, 6, 12 layers: 1.4723, 1.4554, 1.4378, 1.4268.
 Rung 1, `-skip` `c512-l6-skip` (66.8 M) 1.8877, 1.6803 against the plain 6 layers of 512 (1.9167, 1.6957):
-ahead by 0.029 then 0.015, 0.010 at 15.8 MB: projected 0.012 behind: fails, stopped at 17 MB. The skip closes at all three sizes tried: a sooner start
-that is gone by 10 to 20 MB.
+ahead by 0.029 then 0.015, 0.010 at 15.8 MB: projected 0.012 behind: fails, stopped at 17 MB. The skip closes
+at all three sizes tried: a sooner start that is gone by 10 to 20 MB.
 Running: `c512-l6-fast-h20` at 79 MB 1.4325. `c384-l6-fast-h20` at 79 MB 1.4463, ahead of 6 of 256 by 0.010.
 `c512-l4-fast-h20` at 63 MB 1.4676, ahead of 3 layers by 0.012. `c1024-l6-fast-h20-lr5e-4` at 7.9 MB level with
 3 layers of 1024 (0.001 behind), behind 6 of 512 by 0.015. `c2048-fast-h20-lr5e-4` at 3.5 MB behind 1024 cells
