@@ -221,6 +221,34 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 13:35. Research tick. Enwik9, seed 0 unless said.
+Rung 2, 100 MB, `-overlap` `c384-l6-fast-h20` (6 layers of 384, 43.5 M) **1.4266**: ahead of 6 of 256 (25.1 M,
+1.4378) by 0.011, behind 6 of 512 (66.8 M, 1.4134) by 0.013, level with 12 of 256 (50.8 M, 1.4268). Row in
+LADDER.md. The rule in `local/ladder_rules.py`: right in 328 of 357 pairs, as before.
+Rung 4, 1 GB, `rnn-eprop-stack-decay` `l4-1k-f64-lr3e-4-d1m` (9.3 M) finished at **1.6757** (1.6676 at 891 MB:
+the last tenth of enwik9 is harder for every run).
+Rung 1, the fast part's decay at 256 cells, against `c256-fast-h20` (decay 1e-2: 1.9457, 1.7292).
+`c256-fast-h20-d3e-3` 1.9472, 1.7321: behind by 0.002, 0.003: projected 0.006 behind: fails.
+`c256-fast-h20-d3e-2` 1.9464, 1.7332: behind by 0.001, 0.004: projected 0.011 behind: fails. Both stopped at
+14 MB. The decay of 1e-2 stands.
+Rung 1, `c512-l12-fast-h20` (12 layers of 512) 1.9787, 1.7242 against 6 layers (1.9167, 1.6957): behind by
+0.062, 0.028: projected 0.039 ahead: passes. `c2048-fast-h20-lr5e-4` 1.9591, 1.7079 against 1024 cells (1.9412,
+1.7075): behind by 0.018, 0.000: projected 0.035 ahead: passes. Seed 1 of `c384-l6-fast-h20` 2.0094, 1.7460:
+behind seed 0 by 0.016, 0.009, closing.
+Running: `c1024-l6-fast-h20-lr5e-4` at 17.8 MB ahead of 3 layers of 1024 by 0.007, behind 6 of 512 by 0.002.
+`c512-l4-fast-h20` at 89 MB 1.4401. `c2048-lr5e-4` at 35.5 MB 1.5556, ahead of 1024 cells by 0.018. Second
+seeds at 20 MB: `c1024-fast-h20-lr5e-4` ahead of seed 0 by 0.006, `c512-l6-fast-h20` by 0.004. Babylm:
+`c1024-fast-h20-lr5e-4` at 40 MB ahead of 512 cells by 0.006; `c512-l6-fast-h20` at 7.9 MB behind 3 layers by
+0.003, closing. The 1 GB runs: `c256-fast-h20` at 355 MB 1.3830, `c512-fast-h20` at 112 MB 1.4317.
+The step: the details of what is already winning, before another architecture (three of those in a row came out
+level: loop, skip, mult). New configs of `-overlap`, each the control's but for one number, no gate run:
+`c256-fast-h20-f1e-2` and `c256-fast-h20-f1e-3` (the fast rate, 3e-3 so far, fixed) against `c256-fast-h20`;
+`c1024-fast-h20-lr7e-4` (1e-3 failed rung 1, 5e-4 is the best in the repo: between them) against
+`c1024-fast-h20-lr5e-4`. All three started 13:15. Queued: babylm of `c256-l12-fast-h20` (rung 3: 1.4268 at
+100 MB). 11 of 16 GPUs on rungs 1 and 2.
+Next, by the tick's order: the traces with the fast weights (the trace added 0.015 at 256 plain cells with a
+window of 20; `-trace` refuses fast weights, so a new folder), then the Kalman optimizer.
+
 20 Dec, 12:50. Enwik9.
 Rung 2, 100 MB, seed 0, `-overlap` `c512-l6-fast-h20` (6 layers of 512, 66.8 M) **1.4134**: ahead of 3 layers
 (31.9 M, 1.4426) by 0.029, the lead growing to the end; second in the repo to 3 layers of 1024 (92.8 M,
