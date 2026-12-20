@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 16:35. Enwik9, seed 0. Rung 2, 100 MB.
+`rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` (90 M FLOPs): **1.4996**, sound to the end: the best 100 MB score in
+the repo (before: fast 256 cells 1.5164 at 13.1 M). Plain 512 at 1e-3 (damaged) 1.5892, plain 256 1.5969.
+`rnn-bptt-lstm-vocab-graph-overlap`: control `c256-h10` (12.5 M) 1.5952; `c256-h20` (11.6 M, a window of 20,
+no overlap) **1.5544**: ahead by 0.041 at fewer FLOPs (0.001 at 10 MB, 0.022 at 31.6 MB): win. Its babylm is left
+to the combination with the fast weights, which is running. `c256-h20-s10` (14.6 M) at 89.1 MB 1.5802, ahead by
+0.023 and flat since 50 MB. `c256-h40` (11.2 M) at 50 and 70.8 MB 1.6009, 1.5720: ahead by 0.031 and 0.042,
+already past the window of 20 there (0.030, 0.035). `c256-fast-h20` (12.2 M) at 50 MB 1.5282, at 56.2 MB
+1.5202: ahead of the fast control by 0.029 and 0.032.
+`rnn-bptt-lstm-vocab-graph-clip` `c512-clip5` broke down too: 10.35 bits a byte over 70.8 to 79.4 MB, stopped
+(the unclipped run was damaged at 89 MB). Clipping at 5 prevents nothing at 1e-3, at 512 or 1024 cells.
+`c512-fast-clip5` at 70.8 MB 1.5045, `c1024-fast-clip5` at 31.6 MB 1.5592: sound so far.
+`rnn-bptt-lstm-vocab-graph-trace`. Rung 1, `c256-memory-only` (12.5 M: the pass back along the memory alone,
+no traces, no recurrent credit) 1.9370, 1.7854: behind `c256-h10` by 0.025 at every point from 3 to 18 MB:
+fails as a learner, stopped; as the ablation it says the recurrent weights' credit in a window of 10 is worth a
+constant 0.025, and the traces alone make up 0.013 of it at 10 MB and all but 0.001 at 56 MB (`c256-rtrl`
+1.6293 against 1.6281). `c256-trace` at 56.2 MB 1.6051, ahead by 0.023, flat since 31.6 MB.
+`rnn-eprop-stack-bptt` `l4-1k-f64-e16` on babylm, 100 MB: 1.2329 (closed line; the LSTM's babylm is 1.095).
+New configs in `rnn-bptt-lstm-vocab-graph-overlap`: `c256-fast-h40` (11.5 M; CPU gate passes but FLOPs, 1.89
+times; started 16:26), `c1024-h20-lr5e-4` (85.3 M, no clipping, as its control `c1024-lr5e-4`; started 16:27),
+`c512-fast-h20-lr5e-4` (31.5 M). Started since 15:35: the babylm run of the fast 256 cells, `c512-fast-h20`,
+`c256-fast-h20-s10`, `c256-rtrl-h5`. 16 GPUs busy, 5 lines queued.
+
 19 Dec, 15:35. Enwik9, seed 0. `rnn-bptt-lstm-vocab-graph-clip` `c1024-clip5` broke down after all: 6.89 bits a
 byte over 35.5 to 39.8 MB (1.53 the stretch before), 2.1791 at 39.8 MB; stopped. The unclipped run went at
 28 MB. So holding the gradient to 5 times its usual length delays the breakdown at 1e-3 and does not prevent it:

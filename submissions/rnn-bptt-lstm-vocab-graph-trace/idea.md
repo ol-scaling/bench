@@ -66,3 +66,9 @@ The hypothesis was wrong about the rule alone: with no pass back through time it
 at 10 MB, not more than 0.03, and closing. It was right about the traces on top (ahead, growing), which pass
 rung 1. Both cost 1.67 times the control as written; the control with that many FLOPs would be wider. Still to
 come: `c256-memory-only` (what the traces add to the pass along the memory), and the runs past 30 MB.
+
+Later the same day. `c256-memory-only` (no traces, no recurrent credit) is behind the control by 0.025 at every
+point from 3 to 18 MB (1.9370, 1.7854), stopped. So the traces are worth 0.013 over it at 10 MB and more with
+data: `c256-rtrl` is behind the control by 0.007 at 20 MB, 0.004 at 31.6 MB and 0.001 at 56 MB (1.6293 against
+1.6281). `c256-trace` is ahead by 0.021 at 31.6 MB and 0.023 at 56 MB (1.6051), no longer growing; a window of
+20 without traces is ahead by 0.030 there at 0.56 of the FLOPs.

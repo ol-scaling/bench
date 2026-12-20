@@ -55,5 +55,10 @@ The hypothesis holds for `c256-h20-s10` (0.015 at 10 MB, growing). But the windo
 at first, is level with it by 31.6 MB at 0.8 of its FLOPs and under the control's: past 10 MB the gain is the
 longer reach, and the overlap buys only the first megabytes. A change every 5 tokens is ahead for 3 MB and
 behind from 10 MB on (stopped, failing the projection): more changes through older states do not pay. Both
-windows of 20 run on to 100 MB. Next, as configs here: a window of 40 (`c256-h40`), and the window of 20 under
+windows of 20 run on to 100 MB.
+
+Rung 2, 100 MB: `c256-h10` 1.5952, `c256-h20` **1.5544** (ahead by 0.041, at 11.6 M FLOPs against 12.5 M): the
+longer window wins and its lead grows with the data. The overlapped run is ahead by 0.023 at 89 MB, flat since
+50 MB. A window of 40 (`c256-h40`) starts 0.068 behind, is level at 20 MB and 0.042 ahead at 70.8 MB, past the
+window of 20. Next, as configs here: a window of 40 (`c256-h40`), and the window of 20 under
 the fast weights (`c256-fast-h20`, `c256-fast-h20-s10`, `c512-fast-h20`).

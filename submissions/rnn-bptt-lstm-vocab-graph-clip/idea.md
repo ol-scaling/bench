@@ -54,7 +54,8 @@ So far (19 Dec, enwik9, seed 0): the clipping costs nothing early and does not p
 - `c1024-clip5` broke down between 35.5 and 39.8 MB (6.89 bits a byte over that stretch) and was stopped; the
   unclipped run went at 28 MB. Delayed, not prevented. Half the rate without clipping
   (`rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4`) is sound to 89 MB at 1.5087.
-- `c512-clip5` at 70.8 MB is 1.5909, 0.010 behind the unclipped run there.
+- `c512-clip5` at 70.8 MB is 1.5909, 0.010 behind the unclipped run there, and broke down right after (10.35
+  bits a byte over 70.8 to 79.4 MB); stopped.
 - With the fast weights the clipped runs are sound so far: `c512-fast-clip5` 1.5112 at 63.1 MB, where the
   unclipped one had unsound stretches from 38 MB.
 

@@ -1,0 +1,30 @@
+identity: f592d5d5a8b0ad7a1e16fab7c10560d4635ae26a68f3ac39975fb7c885935a98
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-fast
+  code: 96669a3f44722209bc4c71cebff9c16a0cc19ac3a913e6cae79337c0013548f1
+config:
+  name: c256-fixed3e-3
+  values:
+    cells: 256
+    layers: 3
+    horizon: 10
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    fast_lr: 0.003
+    fast_decay: 0.01
+    meta: 0.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 13064478.72
