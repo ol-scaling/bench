@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 04:35. Seed 0.
+Rung 3, babylm 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h20` **1.0257**: ahead of 256 cells
+(1.0426) by 0.017 (enwik9: 0.030): confirmed. Earns rung 4: its 1 GB run on enwik9 is queued (it carries on
+from the 100 MB checkpoint).
+Rung 2, enwik9 100 MB, `rnn-bptt-lstm-vocab-graph-clip` `c1024-fast-clip5` (window 10, 1e-3) **1.4868**: sound
+to the end, ahead of 512 cells (`c512-fast-clip5` 1.4938) by 0.007 and of plain `c1024-lr5e-4` by 0.013: at a
+window of 10 the second doubling of width adds little.
+Rung 1, enwik9, `-overlap`. `c384-l6-fast-h20` (43.5 M) 1.9937, 1.7374 against 6 layers of 256 (1.9666,
+1.7287): behind by 0.027 then 0.009, level at 17.8 MB: projected 0.028 ahead: passes. `c256-l4-fast-h20`
+(16.5 M) 1.9495, 1.7222 against 3 layers (1.9457, 1.7292): behind by 0.004, ahead by 0.007, by 0.010 at 14 MB:
+projected 0.028 ahead: passes; 6 layers draw level with it at 14 MB.
+Running: `c512-l6-fast-h20` at 39.8 MB 1.5023, ahead of 3 layers of 512 by 0.018. `c1024-fast-h20-lr5e-4` at
+63 MB 1.4500, ahead of `c512-fast-h20` by 0.029. `c1024-fast-h20` (1e-3) at 7 MB ahead of the half rate by
+0.025 and narrowing. `c1024-h20-lr5e-4-clip5` at 39.8 MB ahead of the window of 10 by 0.018, sound. 12 layers
+of 256 at 70.8 MB 1.4611, ahead of 6 by 0.007. `c256-l6-fast-h40` at 35.5 MB behind the window of 20 by 0.024,
+closing. Seed 1 of `c256-l6-fast-h20` within 0.001 of seed 0 at 20 MB; seed 1 of `c512-fast-h20` within 0.004
+at 8 MB. Babylm of `c256-l6-fast-h20` at 28 MB ahead of 3 layers by 0.010. `c2048-lr5e-4` at 7.9 MB ahead of
+1024 cells by 0.011. The 1 GB run of `c256-fast-h20` at 178 MB 1.4312.
+New config `c512-l4-fast-h20` (4 layers of 512, 43.5 M; CPU gate passes but FLOPs, 1.87 times): depth against
+width at the FLOPs of 6 layers of 384. Started. 16 GPUs busy, 1 line queued.
+
 20 Dec, 03:35. Enwik9, seed 0.
 Rung 2, 100 MB. `rnn-bptt-lstm-vocab-graph` `c512-lr5e-4` (plain, window 10) **1.5334**: half the rate is ahead
 of 1e-3 (1.5892, damaged late) by 0.056 and of 256 cells (1.5969) by 0.064. `rnn-bptt-lstm-vocab-graph-trace`
