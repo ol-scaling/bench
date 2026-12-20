@@ -221,6 +221,34 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 05:35. Research tick. Enwik9, seed 0.
+Rung 4, 1 GB, `rnn-eprop-stack-decay` `l4-1k-lr6e-4-d1m` (32 and 32, 5.7 M) **1.7147** (1.7071 at 891 MB: the
+last tenth of enwik9 is harder).
+Rung 1 at 3.16 and 10 MB. `rnn-bptt-lstm-vocab-graph` `c2048-lr5e-4` (plain, window 10) 1.8989, 1.7003 against
+1024 cells (1.9001, 1.7131): ahead by 0.001 then 0.013, 0.014 at 11 MB: projected 0.036 ahead: passes.
+`-overlap` `c1024-fast-h20` (lr 1e-3) 1.8992, 1.6888 against the half rate (1.9412, 1.7075): ahead by 0.042
+then 0.019, 0.015 at 12.6 MB: projected 0.028 behind: fails, stopped; the half rate stays the setting at 1024.
+Seed 1 of `c512-fast-h20` 1.8888, 1.6931: within 0.003 of seed 0 at 10 and 17.8 MB.
+Running: `c1024-fast-h20-lr5e-4` at 70.8 MB **1.4381**, ahead of `c512-fast-h20` by 0.031 and growing.
+`c512-l6-fast-h20` at 44.7 MB 1.4910, ahead of 3 layers of 512 by 0.019. 12 layers of 256 at 79 MB 1.4476,
+ahead of 6 by 0.009. `c384-l6-fast-h20` at 25 MB ahead of 6 layers of 256 by 0.004, behind 6 of 512 by 0.022.
+`c256-l4-fast-h20` at 28 MB ahead of 3 layers by 0.013, behind 6 by 0.007. `c512-l4-fast-h20` at 7.9 MB level
+with 3 layers of 512. `c1024-h20-lr5e-4-clip5` at 50 MB 1.5220, ahead of the window of 10 by 0.022, sound.
+`c256-l6-fast-h40` at 44.7 MB behind the window of 20 by 0.018. Seed 1 of `c256-l6-fast-h20` level with seed 0
+at 28 MB. Babylm of `c256-l6-fast-h20` at 39.8 MB ahead of 3 layers by 0.012, behind 512 cells by 0.005. The
+1 GB runs: `c256-fast-h20` at 200 MB 1.4269; `c512-fast-h20` started 04:35.
+The rule (`local/ladder_rules.py`): right in 328 of 357 pairs, as before.
+New step. The research order is used up (the stack closed, loops failed, the trace ablation done, the diagonal
+natural gradient behind in `rnn-eprop-stack-fisher`), so the step is the detail IDEAS.md asks for where scaling
+stalls: depth stops paying past 6 layers. `rnn-bptt-lstm-vocab-graph-skip`: the parent `-overlap` with `skip`,
+a layer handing up its outputs added to what it was handed (the residual connections between LSTM layers of Wu
+et al. 2016, read first; Kim et al. 2017 report 10 plain layers worse than 3 and 10 residual the best). Checks:
+off, the parent to the bit (plain; fast, clipped, stride 5); 2 layers unchanged to the bit; gradient against
+autograd on a net written with the sums to 2e-6 (3 and 5 layers). CPU and GPU gates pass but FLOPs (1.90 and
+1.84 times). Configs `c256-l6-skip` (25.1 M), `c256-l12-skip` (50.8 M); controls the plain 6 and 12 layers
+(1.9666, 1.7287; 2.0558, 1.7616). Hypothesis: 12 layers 0.03 ahead of the plain 12 at 3.16 MB, 6 layers level.
+16 GPUs busy, 1 line queued.
+
 20 Dec, 04:35. Seed 0.
 Rung 3, babylm 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h20` **1.0257**: ahead of 256 cells
 (1.0426) by 0.017 (enwik9: 0.030): confirmed. Earns rung 4: its 1 GB run on enwik9 is queued (it carries on
