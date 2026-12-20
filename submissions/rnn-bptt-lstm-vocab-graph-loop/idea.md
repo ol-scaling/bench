@@ -34,4 +34,16 @@ still): 6e-7 of the largest at worst.
 
 ## Outcome
 
-Pending.
+Rung 1, enwik9, seed 0, 6 layers of 256 cells (25.1 M FLOPs). Bits per byte, and the tied stack's lead:
+
+| MB | tied | untied | lead |
+|---|---|---|---|
+| 1 | | | +0.032 |
+| 3.16 | 1.9632 | 1.9666 | +0.004 |
+| 10 | 1.7421 | 1.7287 | -0.014 |
+| 11.2 | | | -0.015 |
+
+Projected 0.048 behind at 100 MB: fails, stopped at 11.2 MB. The direction is as guessed (the shared weights
+learn sooner and then hold the stack back), but the crossing is at 5 MB, not between 10 and 50. With 12 layers
+the early lead is larger (0.19 at 1 MB, 0.023 at 6.3 MB) and falls as fast; that run goes to 10 MB.
+

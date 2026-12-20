@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 02:35. Enwik9, seed 0.
+Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap`. `c256-l6-fast-h20` (6 layers of 256, 25.1 M) **1.4378**:
+ahead of 3 layers (`c256-fast-h20`, 12.2 M, 1.4723) by 0.035 and of 3 layers of 512 (31.9 M, 1.4426) by 0.005:
+the best in the repo. Earns rung 3: babylm queued and started; seed 1 queued. `c512-fast-h40` (29.9 M)
+**1.4454**: behind `c512-fast-h20` by 0.003 (ahead by 0.004 at 89 MB, behind over the last 11 MB): the longer
+window adds nothing at 512 cells; not carried on.
+Rung 2, `rnn-bptt-lstm-vocab-graph-fast` `c512-lr5e-4` (window 10, fast weights at 3e-3, half the slow rate)
+**1.4621**: ahead of `-clip` `c512-fast-clip5` (1.4938) by 0.032, behind the window of 20 by 0.020.
+Rung 1, `rnn-bptt-lstm-vocab-graph-loop` `c256-l6-tie` 1.9632, 1.7421 against the untied 1.9666, 1.7287: ahead
+by 0.032 at 1 MB and 0.004 at 3.16 MB, behind by 0.014 at 10 MB and 0.015 at 11.2 MB: projected 0.048 behind:
+fails, stopped. As guessed in direction (ahead early, behind late) but the crossing is at 5 MB, not 10 to 50.
+`c256-l12-tie` at 6.3 MB: ahead of the untied 12 by 0.023 (0.19 at 1 MB), behind the tied 6 by 0.022; runs to
+10 MB.
+Rung 1, `c256-l6-fast-h40` 2.0562, 1.7864: behind the window of 20 by 0.090 then 0.058: projected 0.006 ahead:
+passes by 0.001; runs on.
+Running: `c512-l6-fast-h20` at 22.4 MB ahead of 3 layers of 512 by 0.012. `c1024-h20-lr5e-4-clip5` at 22.4 MB
+ahead of the window of 10 by 0.008. `c1024-fast-h20-lr5e-4` at 50 MB 1.4746, ahead of `c512-fast-h20` by 0.025.
+12 layers of 256 at 56 MB ahead of 6 by 0.004. Babylm of `c512-fast-h20` at 70.8 MB 1.0333 (256 cells 1.0491).
+The 1 GB run of `c256-fast-h20` at 141 MB 1.4459. `c2048-lr5e-4` started 01:44.
+New config `c384-l6-fast-h20` (6 layers of 384, 43.5 M; CPU gate passes but FLOPs, 1.87 times): width at the
+depth that won, started. The rule (`local/ladder_rules.py`): right in 328 of 357 pairs, as before.
+16 GPUs busy, 1 line queued.
+
 20 Dec, 01:50. No new verdict. The loop runs started 01:25 and 01:26: `c256-l6-tie` at 0.9 MB ahead of the
 untied 6 layers by 0.037, `c256-l12-tie` at 0.4 MB ahead of the untied 12 by 0.36. `c512-l6-fast-h20` at 15.8 MB
 ahead of 3 layers of 512 by 0.005. 16 GPUs busy, 2 lines queued.
