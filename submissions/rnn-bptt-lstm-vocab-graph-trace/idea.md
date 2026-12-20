@@ -72,3 +72,9 @@ point from 3 to 18 MB (1.9370, 1.7854), stopped. So the traces are worth 0.013 o
 data: `c256-rtrl` is behind the control by 0.007 at 20 MB, 0.004 at 31.6 MB and 0.001 at 56 MB (1.6293 against
 1.6281). `c256-trace` is ahead by 0.021 at 31.6 MB and 0.023 at 56 MB (1.6051), no longer growing; a window of
 20 without traces is ahead by 0.030 there at 0.56 of the FLOPs.
+
+Rung 2, 100 MB (control `c256-h10` 1.5952): `c256-rtrl` **1.5965**, behind by 0.001; `c256-trace` **1.5714**,
+ahead by 0.024. So on this LSTM the cut-down real-time rule, with no pass back through time, ends level with
+backpropagation over 10 tokens: it works. It does not yet pay: it costs 1.67 times the FLOPs as written, and a
+longer window (20: 1.5544, 40: 1.5424) gains more for less. Whether the traces still add on a window of 20 is
+`c256-trace-h20` (16.3 M), against `c256-h20`.

@@ -221,6 +221,28 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 20:35. Seed 0.
+Rung 2, enwik9 100 MB, `rnn-bptt-lstm-vocab-graph-trace` against `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10`
+(12.5 M) 1.5952. `c256-rtrl` (20.8 M, the traces alone, no pass back through time beyond the memory): 1.5965,
+behind by 0.001 (0.011 at 10 MB): level with backpropagation over 10 tokens, at 1.67 times its FLOPs.
+`c256-trace` (20.8 M, traces on the window's gradient): **1.5714**, ahead by 0.024: win over the control, but the
+window of 20 (1.5544 at 11.6 M) and of 40 (1.5424 at 11.2 M) do more for less. No babylm for either.
+Rung 3, babylm 100 MB: `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` **1.0560**; plain `rnn-bptt-lstm-vocab`
+`c256` 1.0953: ahead by 0.039 (enwik9: 0.081): confirmed. `c256-fast-h20` on babylm at 31.6 MB 1.0982 (the
+window of 10: 1.0943; 3.16 MB 1.363 against 1.319, 10 MB 1.229 against 1.208: behind and closing, as on enwik9).
+Rung 1 at 3.16 and 10 MB: `c512-fast-h40` (29.9 M) 1.9502, 1.7291; `c512-fast-h20` 1.8828, 1.6899: behind by
+0.068 then 0.039, projected 0.018 ahead: passes.
+Running: `c256-fast-h40` at 79.4 MB 1.4910, behind `c256-fast-h20` by 0.002 (0.038 at 10 MB); `c256-fast-h20`
+seed 1 at 31.6 MB 1.5769 (seed 0 1.5791); `c512-fast-h20` at 56.2 MB 1.4907, ahead of `c512-fast-clip5` by
+0.029; `c512-fast-h20-lr5e-4` behind `c512-fast-h20` by 0.025 at 50 MB; 6 layers at 35.5 MB 1.5396: ahead of 3
+layers by 0.024, behind 512 cells by 0.007 (0.039 at 10 MB): closing on width; 12 layers level with 3 at 20 MB
+(1.6297); `c1024-h20-lr5e-4` at 39.8 MB 1.5449, ahead of the window of 10 by 0.017; the fast `c1024-lr5e-4` at
+15.8 MB ahead of plain by 0.028; `c1024-fast-clip5` at 50.1 MB 1.5172, sound.
+New config, queued first: `rnn-bptt-lstm-vocab-graph-trace` `c256-trace-h20` (16.3 M: the traces on a window of
+20; control `c256-h20` 1.9327, 1.7593; CPU gate passes but FLOPs, 1.88 times); then seed 1 of `c256-fast-h40`.
+Started since 19:35: `c512-fast-h40`, `c1024-fast-h20-lr5e-4`, `rnn-bptt-lstm-vocab-graph` `c512-lr5e-4`.
+16 GPUs busy, 3 lines queued.
+
 19 Dec, 19:35. Enwik9, seed 0. Rung 2, 100 MB.
 `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` (12.2 M: fast weights at 3e-3, window 20, clip 5):
 **1.4723**; control `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` (13.1 M) 1.5164: ahead by 0.044 (behind by
