@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 05:45. Rung 1, enwik9, `-overlap` `c512-l4-fast-h20` (4 layers of 512, 43.5 M) 1.8912, 1.6881 against
+3 layers (1.8828, 1.6899): behind by 0.008, ahead by 0.002: projected 0.022 ahead: passes; ahead of 6 layers of
+384 at the same FLOPs by 0.049 at 10 MB, the lead falling (0.103 at 3.16 MB). `c256-l12-skip` at 0.4 MB ahead of
+the plain 12 layers by 0.23. 16 GPUs busy, 1 line queued.
+
 20 Dec, 05:35. Research tick. Enwik9, seed 0.
 Rung 4, 1 GB, `rnn-eprop-stack-decay` `l4-1k-lr6e-4-d1m` (32 and 32, 5.7 M) **1.7147** (1.7071 at 891 MB: the
 last tenth of enwik9 is harder).
