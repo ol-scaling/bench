@@ -702,6 +702,7 @@ at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest 
 | 19 Dec | `l3-90-norm`; `-bound`; `-dense`; `-nb` | parent `l3-90-h20` | 1 | 1.892; 1.913; 1.914; 1.886 / 1.927 | each a win | normalisation is most of it |
 | 19 Dec | `l3-90-lr3e-3` | `l3-90` | 1 | 1.884 / 1.875 | level | with normalisation the rate matters little between 1e-3 and 3e-3 |
 | 20 Dec | `l3-180`, 6.72 M, at 39.8 MB (running) | parent `l3-180-h20` at 39.8 MB | - | 1.612 / 1.680 | ahead | `l3-90` at 44.7 MB: 1.724 / 1.767; `l3-128` at 39.8 MB: 1.663 / 1.750 (parent at window 10) |
+| 20 Dec | `l3-90`, babylm, 2.05 M | parent `l3-90-h20`, 1.80 M | 3 | 1.111 / 1.144 | win, confirmed | under the byte transformer at 289 M (1.129) |
 | 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
 
 ## Closed

@@ -74,6 +74,10 @@ Parent: `rnn-bptt-lstm-fast` `l3-90-h20`, 1.927 over three seeds (1.923, 1.927, 
 Predicted for `l3-90`: 1.877 +- 0.005. Normalisation is most of the gain; the three add up to within 0.01 of their
 sum. On babylm at 10 MB `l3-90` is at 1.266 (parent `l3-90-h20`: 1.304).
 
+**babylm, 100 MB (20 Dec): `l3-90` 1.111 at 2.05 M FLOPs**, against 1.144 for the parent's `l3-90-h20` at 1.80 M. On
+bytes that is under every e-prop run (best 1.315 at 9.34 M) and under the transformer at 289 M (1.129); only the
+transformer at 560 M is ahead (1.101).
+
 Predictions for 100 MB, written before the first run: `l3-90` 1.68 to 1.70 (parent `l3-90-h20`: 1.728 over three
 seeds); `l3-180` under 1.63; `l3-256` at least 0.02 under `l3-180` and not losing to it late; `decay` 3e6 between
 -0.04 and +0.01 against none.
