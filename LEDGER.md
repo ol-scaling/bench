@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 07:35. Enwik9, seed 0.
+Rung 1, `rnn-bptt-lstm-vocab-graph-skip` `c256-l12-skip` (50.8 M) 1.9941, 1.7346 against the plain 12 layers
+(2.0558, 1.7616): ahead by 0.136 at 1 MB, 0.062 at 3.16 MB, 0.027 at 10 MB, 0.023 at 12.6 MB: the lead is real
+but falling, projected 0.042 behind at 100 MB: fails by the rule, stopped at 12.6 MB. The hypothesis' early part
+held (0.03 at 3.16 MB and 0.01 at 10 MB were asked for); whether anything is left at 100 MB the rule says no.
+The fall slows (0.004 over the last 2.6 MB), so this is the weakest kind of fail; `c256-l6-skip` took the GPU
+and is the cheaper test. Against the plain 6 layers the skipped 12 were 0.003 behind at 12.6 MB (the plain 12:
+0.026 behind there).
+Running: `c1024-fast-h20-lr5e-4` at 89 MB **1.4168**, ahead of `c512-fast-h20` by 0.035. 12 layers of 256 at
+89 MB 1.4391, ahead of 6 by 0.010. `c512-l6-fast-h20` at 63 MB 1.4557, ahead of 3 layers by 0.024.
+`c1024-h20-lr5e-4-clip5` at 70.8 MB 1.4923, sound, ahead of the window of 10 by 0.028. `c512-l4-fast-h20` at
+31.6 MB ahead of 3 layers by 0.007, of 6 layers of 384 by 0.010 (falling). `c384-l6-fast-h20` at 44.7 MB ahead
+of 6 of 256 by 0.009. `c256-l4-fast-h20` at 63 MB ahead of 3 layers by 0.016, behind 6 by 0.014.
+`c256-l6-fast-h40` at 70.8 MB behind the window of 20 by 0.007. `c2048-lr5e-4` at 17.8 MB ahead of 1024 cells
+by 0.018. Seed 1 of `c256-l6-fast-h20` level with seed 0 at 56 MB; seed 1 of `c512-fast-h20` 0.010 behind
+seed 0 at 50 MB (0.003 to 35 MB). Babylm of `c256-l6-fast-h20` at 70.8 MB 1.0349, ahead of 3 layers by 0.014.
+The 1 GB run of `c256-fast-h20` at 251 MB 1.4021.
+New config `c512-l6-skip` (66.8 M; CPU gate passes but FLOPs, 1.80 times), control `c512-l6-fast-h20`
+(1.9167, 1.6957): queued. 16 GPUs busy, 1 line queued.
+
 20 Dec, 06:35. No new verdict. `c256-l12-skip` at 3.16 MB 1.9941 (plain 12 layers 2.0558: ahead by 0.062, the
 guess was 0.03 or more; 0.038 at 6.3 MB; behind the plain 6 by 0.013 and closing). `c1024-h20-lr5e-4-clip5` at
 63 MB 1.5023, sound past where it broke down unclipped (56 to 63 MB), ahead of the window of 10 by 0.025.

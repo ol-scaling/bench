@@ -34,4 +34,17 @@ the largest at worst.
 
 ## Outcome
 
-Pending.
+Rung 1, enwik9, seed 0, 12 layers of 256 cells (50.8 M FLOPs). Bits per byte, and the skip's lead:
+
+| MB | skip | plain | lead |
+|---|---|---|---|
+| 1 | | | +0.136 |
+| 3.16 | 1.9941 | 2.0558 | +0.062 |
+| 10 | 1.7346 | 1.7616 | +0.027 |
+| 12.6 | | | +0.023 |
+
+The deep stack does start sooner, by more than guessed. But the lead falls, and by the ladder's rule it projects
+to 0.042 behind at 100 MB: fails, stopped at 12.6 MB. The fall was slowing (0.004 over the last 2.6 MB), so the
+rule may be too hard on it here; 6 layers with the skip (`c256-l6-skip`) and 6 of 512 (`c512-l6-skip`) run
+next, at half the cost, and say whether the lead survives.
+
