@@ -59,6 +59,8 @@ windows of 20 run on to 100 MB.
 
 Rung 2, 100 MB: `c256-h10` 1.5952, `c256-h20` **1.5544** (ahead by 0.041, at 11.6 M FLOPs against 12.5 M): the
 longer window wins and its lead grows with the data. The overlapped run ends at 1.5722 (ahead by 0.023, flat
-since 50 MB): dominated by the plain window of 20, at more FLOPs. A window of 40 (`c256-h40`) starts 0.068 behind, is level at 20 MB and 0.042 ahead at 70.8 MB, past the
-window of 20. Next, as configs here: a window of 40 (`c256-h40`), and the window of 20 under
-the fast weights (`c256-fast-h20`, `c256-fast-h20-s10`, `c512-fast-h20`).
+since 50 MB): dominated by the plain window of 20, at more FLOPs. A window of 40 (`c256-h40`) starts 0.068
+behind, is level at 20 MB and 0.049 ahead at 89 MB, past the window of 20. Under the fast weights the window of
+20 (`c256-fast-h20`) is at 1.4999 by 70.8 MB, 0.037 ahead of the fast weights at a window of 10. Running, as
+configs here: the windows of 20 and 40 under the fast weights at 256 and 512 cells, 1024 cells at half rate
+with a window of 20, and 6 and 12 layers (`c256-l6-fast-h20`, `c256-l12-fast-h20`).
