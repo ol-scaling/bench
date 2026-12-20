@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 13:45. Enwik9, seed 0.
+Rung 2, 100 MB, `-overlap` `c512-l4-fast-h20` (4 layers of 512, 43.5 M) **1.4311**: ahead of 3 layers (1.4426)
+by 0.012, behind 6 of 384 at the same FLOPs (1.4266) by 0.005 (under what one seed shows at this width).
+The fast rate at 256 cells, early: `c256-fast-h20-f1e-2` behind the control (3e-3) by 0.32 at 1 MB and 0.23 at
+3.16 MB (2.1771): stopped at 3.5 MB, before rung 1, as beyond doubt. `c256-fast-h20-f1e-3` ahead by 0.084 at
+1 MB and 0.046 at 3.16 MB (1.8993): running to its verdict. So the fixed rate of 3e-3 was too high at the
+start; whether it is at 100 MB is what the run will show (the 512-cell configs start at 1e-3 and learn it).
+New configs, one number changed, no gate run: `c256-fast-h20-f3e-4` (started in the stopped run's place) and
+`c256-l6-fast-h20-f1e-3` (6 layers at the lower rate; queued).
+Running: `c1024-l6-fast-h20-lr5e-4` at 20 MB 1.5883, ahead of 3 layers of 1024 by 0.008 and level with 6 of
+512. Babylm of `c512-l6-fast-h20` at 10 MB level with 3 layers. 16 GPUs busy, 1 line queued.
+
 20 Dec, 13:35. Research tick. Enwik9, seed 0 unless said.
 Rung 2, 100 MB, `-overlap` `c384-l6-fast-h20` (6 layers of 384, 43.5 M) **1.4266**: ahead of 6 of 256 (25.1 M,
 1.4378) by 0.011, behind 6 of 512 (66.8 M, 1.4134) by 0.013, level with 12 of 256 (50.8 M, 1.4268). Row in
