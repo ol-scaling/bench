@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 17:35. Rung 1, `rnn-bptt-lstm-vocab-graph-overlap` `c1024-h20-lr5e-4` (85.3 M) 1.9384, 1.7221; control
+`rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` (90 M) 1.9001, 1.7131: behind by 0.038 then 0.009, projected 0.049
+ahead: passes. `c256-fast-h20` at 79.4 MB 1.4890 (ahead of the fast control by 0.039). `c512-fast-h20-lr5e-4`
+is 0.23 behind `c512-fast-clip5` at 3.16 MB and 0.14 at 7.9 MB: a slow start at half the rate, judged at 10 MB.
+Nothing else new since 17:25. 16 GPUs busy, 4 lines queued.
+
 19 Dec, 17:25. Research tick. Enwik9, seed 0.
 Rung 2, `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s10` (14.6 M): 1.5722 at 100 MB; control `c256-h10`
 1.5952: ahead by 0.023; but the window of 20 without overlap ended at 1.5544 for 11.6 M: the overlap is
