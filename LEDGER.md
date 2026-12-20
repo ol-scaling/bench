@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 18:35. Enwik9, seed 0. (The other session's `rnn-bptt-lstm-vocab-counts` has since ended 100 MB at
+1.460 with 90 cells: the repo's best is theirs, not the 1.4996 of 16:35.)
+Rung 2, `rnn-bptt-lstm-vocab-graph-overlap` `c256-h40` (11.2 M): **1.5424** at 100 MB; `c256-h10` 1.5952,
+`c256-h20` 1.5544: ahead by 0.053 and 0.012 at the fewest FLOPs of the three: win; lead still growing at the end.
+`rnn-eprop-stack-bptt-cal` `l4-1k-f64-e16-cal1e-2` 100 MB: 1.8107 (plain 1.817): ahead by 0.006, closed line.
+Rung 1 at 3.16 and 10 MB. `c256-l6-fast-h20` (6 layers, 25.1 M) 1.9666, 1.7287; 3 layers `c256-fast-h20`
+(12.2 M) 1.9457, 1.7292: behind by 0.021 then level, projected 0.043 ahead: passes; 0.005 ahead at 12.6 MB.
+But `c512-fast-h20` (31.9 M) has 1.6899 at 10 MB: width is 0.039 ahead of depth at about the same FLOPs, as the
+hypothesis had it (the gain over 3 layers at 10 MB is 0.000, not the 0.01 to 0.02 guessed).
+`c512-fast-h20-lr5e-4` (31.5 M) 2.0882, 1.8070; `c512-fast-clip5` 1.8612, 1.6867: behind by 0.227 then 0.120,
+0.062 at 20 MB: passes by the projection only (0.093); half the slow rate with the fast part fixed at 3e-3 is a
+very slow start; kept to 31.6 MB. `c256-l12-fast-h20` at 7.1 MB behind 3 layers by 0.053 (0.110 at 3.16 MB).
+Running: `c256-fast-h20` at 89.1 MB 1.4830 (fast control ahead by 0.042); `c512-fast-clip5` at 89.1 MB 1.4952;
+`c512-fast-h20` at 31.6 MB 1.5488, ahead of `c512-fast-clip5` by 0.017; `c1024-fast-clip5` at 39.8 MB 1.5340,
+sound; `c1024-h20-lr5e-4` at 20 MB 1.6255, ahead of the window of 10 by 0.005; `c256-fast-h40` behind
+`c256-fast-h20` by 0.013 at 39.8 MB, closing; `c256-rtrl` 0.001 behind and `c256-trace` 0.024 ahead of `c256-h10`
+at 79.4 MB. Started 17:34 and 17:41: `rnn-bptt-lstm-vocab-graph-fast` `c512-lr5e-4`, `c1024-lr5e-4`.
+Queued ahead of its 100 MB point, the win being certain: `c256-fast-h20` on babylm, and its seed 1.
+16 GPUs busy, 4 lines queued.
+
 19 Dec, 17:35. Rung 1, `rnn-bptt-lstm-vocab-graph-overlap` `c1024-h20-lr5e-4` (85.3 M) 1.9384, 1.7221; control
 `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` (90 M) 1.9001, 1.7131: behind by 0.038 then 0.009, projected 0.049
 ahead: passes. `c256-fast-h20` at 79.4 MB 1.4890 (ahead of the fast control by 0.039). `c512-fast-h20-lr5e-4`
