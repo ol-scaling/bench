@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 22:35. Seed 0.
+Rung 3, babylm 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` (12.2 M): **1.0426**; the fast
+weights at a window of 10 1.0560, plain 256 cells 1.0953: ahead by 0.013 (enwik9: 0.044): confirmed. Earned and
+queued: rung 4, 1 GB of enwik9.
+Rung 1, enwik9, at 3.16 and 10 MB. `c256-fast-h40-lr2e-3` (11.5 M) 1.9409, 1.7301; `c256-fast-h40` at 1e-3
+2.0018, 1.7671: ahead by 0.061 then 0.037, 0.019 at 20 MB, 0.014 at 22.4 MB: projected 0.011 behind: fails, and
+it is 0.009 behind `c256-fast-h20` at 22.4 MB; stopped. The hypothesis held to the letter (0.037 at 10 MB) and
+was wrong in what mattered: twice the rate buys the start and loses it again, like the overlap; the long
+window's slow start is not cured by larger changes. `c256-h40-lr2e-3` started 22:24, kept to its 10 MB point.
+`rnn-bptt-lstm-vocab-graph-trace` `c256-trace-h20` (16.3 M) 1.9298, 1.7526; `c256-h20` (11.6 M) 1.9327, 1.7593:
+ahead by 0.003 then 0.007, 0.010 at 20 MB: projected 0.014: passes; the traces still add on a window of 20,
+less than on 10 (0.014 at 10 MB there).
+Running: `c512-fast-h20` at 89.1 MB **1.4522**, ahead of `c512-fast-clip5` by 0.043; babylm started 22:25. 6
+layers at 56.2 MB 1.4912: ahead of 3 layers by 0.029, level with 512 cells (0.0005 behind). 12 layers at 31.6 MB
+1.5609, ahead of 3 by 0.018 and level with 6 (1.5569). `c512-fast-h40` behind `c512-fast-h20` by 0.008 at
+44.7 MB. `c1024-h20-lr5e-4` at 56.2 MB 1.5145 (window 10: 0.023 behind it). `c1024-fast-h20-lr5e-4` at 20 MB
+1.5961, level with `c1024-fast-clip5`. Fast `c1024-lr5e-4` at 28.2 MB 1.5665. `c1024-fast-clip5` at 63.1 MB
+1.5042, sound. Fast `c512-lr5e-4` at 50 MB 1.5093, ahead of the same at 1e-3 with clipping by 0.015. Plain
+`c512-lr5e-4` at 35.5 MB ahead of 1e-3 by 0.009. Seed 1 of `c256-fast-h20` at 70.8 MB 1.4987 (seed 0 1.4999).
+16 GPUs busy, 3 lines queued.
+
 19 Dec, 21:35. No new verdict. Early: `c256-fast-h40-lr2e-3` at 3.16 MB 1.9409, ahead of `c256-fast-h40` by
 0.061 and of `c256-fast-h20` by 0.005. Babylm of `c256-fast-h20` at 70.8 MB 1.0491 (window 10: 1.0586).
 16 GPUs busy, 4 lines queued.
