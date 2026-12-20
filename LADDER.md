@@ -99,6 +99,9 @@ each loss by under 0.01 and between two widths.
 | LSTM on tokens, 3 x 256, clip 5, window 10, 12.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` | 1.9122 | 1.7607 | 1.5952 |
 | LSTM on tokens, 3 x 256, clip 5, window 20, 11.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20` | 1.9327 | 1.7593 | 1.5544 |
 | LSTM on tokens, 3 x 256, fast weights at 3e-3, clip 5, window 20, 12.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` | 1.9457 | 1.7292 | 1.4723 |
+| LSTM on tokens, 3 x 256, fast weights at 3e-3, clip 5, window 40, 11.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h40` | 2.0018 | 1.7671 | 1.4706 |
+| LSTM on tokens, 3 x 256, clip 5, window 10, traces alone, 20.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-trace` `c256-rtrl` | 1.9291 | 1.7720 | 1.5965 |
+| LSTM on tokens, 3 x 256, clip 5, window 10 with traces, 20.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-trace` `c256-trace` | 1.9039 | 1.7468 | 1.5714 |
 | LSTM on tokens, 3 x 512, fast weights, clip 5, window 10, 36.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-clip` `c512-fast-clip5` | 1.8612 | 1.6867 | 1.4938 |
 | LSTM on tokens, 3 x 256, clip 5, window 40, 11.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h40` | 1.9802 | 1.7838 | 1.5424 |
 | LSTM on tokens, 3 x 256, clip 5, window 20, a change every 10, 14.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s10` | 1.9014 | 1.7457 | 1.5722 |

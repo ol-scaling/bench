@@ -221,6 +221,32 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+19 Dec, 21:25. Research tick. Enwik9, seed 0.
+Rung 2, 100 MB, `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h40` (11.5 M): **1.4706**; `c256-fast-h20`
+(12.2 M) 1.4723: ahead by 0.002 (behind by 0.038 at 10 MB, 0.004 at 70.8 MB): level by the threshold, at fewer
+FLOPs, and still gaining at the end. Under the fast weights the window of 40 gives less over 20 than without them
+(0.012). No babylm of its own; its seed 1 is queued.
+Rung 1 at 3.16 and 10 MB. `c1024-fast-h20-lr5e-4` (92.8 M) 1.9412, 1.7075; `rnn-bptt-lstm-vocab-graph-clip`
+`c1024-fast-clip5` (about 102 M) 1.8647, 1.6808: behind by 0.077 then 0.027, projected 0.073 ahead: passes.
+`rnn-bptt-lstm-vocab-graph` `c512-lr5e-4` (31.0 M) 1.9174, 1.7392; the same at 1e-3 1.8797, 1.7238: behind by
+0.038 then 0.015, 0.006 at 15.8 MB: passes on projection (0.030); run for its soundness late.
+Running: `c512-fast-h20` (31.9 M) at 70.8 MB **1.4695**, ahead of `c512-fast-clip5` by 0.035, sound: on course
+for about 1.445; its babylm is queued ahead of the end. 6 layers at 44.7 MB 1.5130: ahead of 3 layers by 0.026,
+behind 512 cells by 0.003. 12 layers at 25.1 MB ahead of 3 by 0.010. `c512-fast-h40` behind `c512-fast-h20` by
+0.020 at 25.1 MB. `c1024-h20-lr5e-4` at 50 MB 1.5233 (window 10: 1.5436). Fast `c1024-lr5e-4` at 20 MB 1.5980
+(plain 1.6302; `c1024-fast-clip5` at 1e-3 1.5982). `c1024-fast-clip5` at 56.2 MB 1.5120, sound. Seed 1 of
+`c256-fast-h20` at 44.7 MB 1.5374, 0.002 ahead of seed 0. Babylm of `c256-fast-h20` at 50 MB 1.0601 (window 10:
+1.0635).
+Stopped: `c512-fast-h20-lr5e-4` at 56.2 MB 1.5115, behind the same at 1e-3 by 0.021 (0.117 at 10 MB); with the
+fast weights and the clipping 512 cells are sound at 1e-3, so the half rate only costs.
+New step, configs only: every longer window starts behind and crosses later (20 at 10 MB, 40 at 20 MB without
+the fast weights, at 90 MB with them). A window of 40 makes a quarter of the changes a token that 10 makes, each
+of the same size under this Adam: the early loss may be the fewer changes, not the window. Test: the slow rate
+doubled. `c256-fast-h40-lr2e-3` (started 21:14; control `c256-fast-h40` 2.0018, 1.7671) and `c256-h40-lr2e-3`
+(control `c256-h40` 1.9802, 1.7838). Hypothesis: ahead of the controls by 0.02 or more at 10 MB; the risk is the
+late breakdown that 1e-3 brought at 512 cells. CPU gate passes but FLOPs (1.90 times).
+16 GPUs busy, 4 lines queued.
+
 19 Dec, 20:35. Seed 0.
 Rung 2, enwik9 100 MB, `rnn-bptt-lstm-vocab-graph-trace` against `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10`
 (12.5 M) 1.5952. `c256-rtrl` (20.8 M, the traces alone, no pass back through time beyond the memory): 1.5965,
