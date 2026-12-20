@@ -1707,3 +1707,11 @@ ablations of orders and places at 10 MB.
 forget (each token's count and its count after the last token, halved every 16, 256, 4096, 65536 tokens, each
 with its own learned trust): 0.040 on top of the lasting counts when the fast weights are off, 0.010 when they
 are on (64 cells, 10 MB). The two answer the same lack, the page being read.
+
+20 Dec, 03:45. `rnn-bptt-lstm-vocab-counts`, enwik9 100 MB: `f256-h20-n4` 1.4247 (12.1 M; 180 cells 1.4293: width
+is paying little here at 1e-3); the pair without counts at 90 cells `f90-h20-n0` 1.5485 (with: 1.4600, the counts
+worth 0.089); `p64-n0` 1.7068 (the parent's 1.7058 again). Babylm 64 cells without / with counts 1.0942 / 1.0553.
+At 10 MB, 1024 cells, lr 5e-4: `p1024-lr5e-4-n4` 1.6637 against `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` 1.7131
+(the counts worth 0.049 at that width); `p1024-h20-lr5e-4-n4` 1.6775, `f1024-h20-lr5e-4-n4` 1.6643,
+`f512-h20-lr5e-4-n4` 1.6617; all sound at 11 to 14 MB.
+
