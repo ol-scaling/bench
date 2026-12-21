@@ -1,0 +1,33 @@
+identity: 4c59123e0b4edba957c372609d044f87c5576c7f7702032f0a335a1b13c45561
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-trace-fast
+  code: 4909bbb5aceb4dc2c9480ed7a6d4ee6af0c9915c4905725319d38995a9970722
+config:
+  name: c256-trace-fast-h20
+  values:
+    cells: 256
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.003
+    fast_decay: 0.01
+    meta: 0.0
+    trace: true
+    recurrent: true
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 18342625.28

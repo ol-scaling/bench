@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 18:45. Seed 0.
+Broke: babylm of `-overlap` `c1024-fast-h20-lr5e-4` (3 layers of 1024, fast weights, clipped): sound to 79 MB
+(1.0279, ahead of 512 cells by 0.012), then 3.13 bits a byte over 79 to 89 MB (1.2568 at 89 MB). Stopped. This
+contradicts the 17:50 entry's "none with fast weights has": the fast weights and the clipping do not make 1024
+cells safe. The same config ended 100 MB of enwik9 sound (1.4041) and its seed 1 is sound at 56 MB; rung 3 for
+1024 cells is not passed. Queued: babylm of the same config, seed 1, to see whether it is the seed or the data.
+The runs at risk by this (1024 and 2048 cells, 3 and 6 layers) are watched at every check.
+Rung 1, enwik9, `-trace-fast` `c256-trace-fast-h20` (18.3 M) 1.9428, 1.7258: ahead of `c256-fast-h20` (12.2 M)
+by 0.003, 0.003 (0.004 at 14 MB): projected 0.004 ahead, under the threshold; against 4 layers at 16.5 M
+(1.9495, 1.7222) ahead by 0.007 then behind by 0.004. Fails at matched FLOPs as it stands; the trace's gain on
+plain cells grew late, and this lead is growing, so it runs to 31.6 MB before it is stopped.
+`c256-l6-trace-fast-h20` started 18:25.
+Running, enwik9: `c1024-l6-fast-h20-lr5e-4` at 40 MB 1.4873, ahead of 3 layers of 1024 by 0.014 and of 6 of 512
+by 0.015. `c2048-fast-h20-lr5e-4` at 28 MB ahead of 1024 cells by 0.006. `c512-l12-fast-h20` at 31.6 MB 1.5399,
+behind 6 layers by 0.006. `c512-fast-h20-f3e-3` at 56 MB 1.4920, behind the learned rate by 0.001;
+`c512-l6-fast-h20-f3e-3` at 31.6 MB behind by 0.025. Second seeds within 0.002 of seed 0 at 56 to 63 MB.
+Babylm: `c512-l6-fast-h20` at 56 MB 1.0137, ahead of 3 layers by 0.012; `c256-l12-fast-h20` at 45 MB behind 6
+layers by 0.004. The 1 GB runs: `c256-fast-h20` at 447 MB 1.3407, `c256-l6-fast-h20` at 200 MB 1.3875.
+
 20 Dec, 17:50. Research tick. Enwik9, seed 0 unless said.
 Broke: `rnn-bptt-lstm-vocab-graph` `c2048-lr5e-4` (plain 2048 cells, window 10, no clipping): sound to 45 MB
 (1.5336, ahead of 1024 cells by 0.019), then 1.96 bits a byte over 45 to 50 MB (1.5802 at 50 MB). Stopped. The
