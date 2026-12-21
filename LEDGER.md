@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 20:35. Seed 0, enwik9.
+Stopped: `-trace-fast` `c256-trace-fast-h20` (18.3 M) at 44.7 MB, 1.5342. Ahead of `c256-fast-h20` (12.2 M) by
+0.003, 0.003, 0.004, 0.005, 0.005 at 3.16, 10, 20, 31.6, 44.7 MB; behind 4 layers at 16.5 M by 0.009 at
+31.6 MB (1.5743 against 1.5654). Fails at matched FLOPs: with the fast weights the traces add a third of what
+they add on plain cells (0.015 at 100 MB).
+Rung 1, `c256-l6-trace-fast-h20` 1.9601, 1.7221: ahead of `c256-l6-fast-h20` by 0.007, 0.007 (0.007 at 16 MB),
+projected 0.007 ahead: passes by the rule and runs on; the lead is flat, as with 3 layers.
+Stopped: `-overlap` `c512-l6-fast-h20-f3e-3` at 44.7 MB, 1.5184: behind the learned fast rate by 0.045, 0.037,
+0.025, 0.027 at 10, 20, 31.6, 44.7 MB; it stopped closing. With 3 layers the fixed rate is level with the learned
+one (`c512-fast-h20-f3e-3` 1.4581 at 79 MB, ahead by 0.001); the learned rate stays for 512 cells and more.
+Running: `c1024-l6-fast-h20-lr5e-4` 1.4723 at 44.7 MB, ahead of 3 layers of 1024 by 0.016 and of 6 layers of 512
+by 0.019, both leads growing; its seed 1 is 0.012 behind seed 0 at 10 MB. `c2048-fast-h20-lr5e-4` 1.5285 at
+31.6 MB (0.007 ahead of 1024). `c512-l12-fast-h20` 1.5064 at 39.8 MB (0.004 behind 6 layers, closing). Second
+seeds at 79 MB: 6 layers of 512 and of 384 level with seed 0 (0.0004 either way); 3 layers of 1024 ahead by
+0.002 at 70.8 MB. Babylm: 6 layers of 512 1.0261 at 79 MB (0.014 ahead of 3 layers); 12 layers of 256 0.002
+behind 6 at 56 MB. No run newly unsound.
+Queued and started: `c512-l12-fast-h20` seed 1; babylm `c1024-fast-h20-lr5e-4` seed 1. Queued: new config
+`c1024-l4-fast-h20-lr5e-4` (4 layers of 1024, the point between 3 and 6); `c256-l12-fast-h20` seed 1.
+
 20 Dec, 18:45. Seed 0.
 Broke: babylm of `-overlap` `c1024-fast-h20-lr5e-4` (3 layers of 1024, fast weights, clipped): sound to 79 MB
 (1.0279, ahead of 512 cells by 0.012), then 3.13 bits a byte over 79 to 89 MB (1.2568 at 89 MB). Stopped. This
