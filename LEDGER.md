@@ -2209,3 +2209,9 @@ At 31.6 MB, lr 5e-4: `f1024-h20-lr5e-4-n4` 1.5018, `f512-h20-lr5e-4-n4` 1.5086; 
 code on the normalised LSTM (not yet a submission): 180 cells end 100 MB at 1.4207 (8.15 M), without counts
 1.4803; 256 cells 1.4176 at 89 MB.
 
+21 Dec, 03:50. `rnn-bptt-lstm-vocab-counts`, enwik9, at 50.1 MB: 512 cells at 1e-3 without / with counts 1.5523 /
+1.4788 (the run without counts scored 1.586 over its last stretch against 1.507 before: to be watched);
+`p1024-lr5e-4-n4` 1.4973, `p1024-h20-lr5e-4-n4` 1.5014; at 39.8 MB `f1024-h20-lr5e-4-n4` 1.4695,
+`f512-h20-lr5e-4-n4` 1.4777. The same code on the normalised LSTM (not yet a submission): 256 cells end 100 MB at
+1.4065 (12.8 M FLOPs a byte).
+
