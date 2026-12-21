@@ -2081,3 +2081,9 @@ rnn-bptt-lstm, not on main): the same code with that parent's normalised, bounde
 against both sides, ends 100 MB at 1.4739 with 64 cells (2.43 M) and 1.4545 with 90 (3.56 M), 0.004 to 0.006
 under the runs here; babylm 64 cells 1.0492. Its 512 and 1024 cells at 1e-3 are running.
 
+20 Dec, 20:00. `rnn-bptt-lstm-vocab-counts`, enwik9 100 MB: `f180-h20-n0` 1.4970 (with counts 1.4293: 0.068).
+At 31.6 MB, lr 5e-4: `f1024-h20-lr5e-4-n4` 1.5018, `f512-h20-lr5e-4-n4` 1.5086; at 39.8 MB `p1024-h20-lr5e-4-n4`
+1.5050, `p1024-lr5e-4-n4` 1.5157, 512 cells at 1e-3 without / with counts 1.5468 / 1.5042; all sound. The same
+code on the normalised LSTM (not yet a submission): 180 cells end 100 MB at 1.4207 (8.15 M), without counts
+1.4803; 256 cells 1.4176 at 89 MB.
+
