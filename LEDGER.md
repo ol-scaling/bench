@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 10:35. enwik9, seed 0.
+Rung 2: `-overlap` `c768-fast-h20-lr5e-4` (3 layers of 768, 58.8 M) 1.4191 at 100 MB, sound: 0.024 ahead of 3
+layers of 512 (31.9 M, 1.4426), 0.015 behind 3 of 1024 (92.8 M, 1.4041), and 0.006 behind 6 layers of 512
+(66.8 M, 1.4134): at these FLOPs depth 6 beats width.
+Rung 1, `-sparse` `c1024-f128-fast-h20` (42.2 M) 1.9185, 1.7132: behind 4 dense layers of 512 by 0.027, 0.025,
+projected 0.021 behind: fails. Stopped. `-sparse` is closed at fixed random graphs.
+Rung 1, `-wd` `c512-fast-h20-wd4e-4` (32.2 M) 1.8851, 1.6937: behind `c512-fast-h20` by 0.002, 0.004, projected
+0.007 behind. The decay costs a little from the start, sooner than its time scale said. Left running: its
+question is the breakdown, not the start. Early, decay 1.5e-3 at 1024 cells: plain 0.014, 0.012 behind the run
+without it at 3.16, 7.1 MB; with the fast weights 0.016, 0.014 behind the full rate without decay, and 0.026,
+0.011 ahead of the half rate. Decay 4e-4 at 1024 cells level with the full rate at 1.6 MB.
+Running: `c768-l6-fast-h20-lr5e-4` level with 6 layers of 1024 at 56 MB (its seed 1 0.003 ahead of seed 0 at
+6.3 MB); `c1024-l4-fast-h20-lr5e-4` 0.013 ahead of 3 layers at 71 MB; `c512-l8-fast-h20` level with 6 layers at
+18 MB; babylm `c1024-l6-fast-h20-lr5e-4` 1.3029 at 6.3 MB, 0.020 behind 3 layers there; the 1 GB run of
+`c512-fast-h20-lr5e-4` 1.4682 at 79 MB, 0.009 behind the full rate. No run newly unsound. Queued:
+`-wd` `c1024-fast-h20-wd8e-4`, seeds 1 of `c1024-l4-fast-h20-lr5e-4` and `c768-fast-h20-lr5e-4`.
+
 21 Dec, 09:40. Research tick. enwik9, seed 0.
 Rung 2: `-overlap` `c1024-l6-fast-h20-lr5e-4` (6 layers of 1024, 197.2 M) **1.3806** at 100 MB, sound: the best
 of the line, 0.024 ahead of 3 layers of 1024 (92.8 M, 1.4041) and 0.033 ahead of 6 layers of 512 (66.8 M,

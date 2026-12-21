@@ -43,6 +43,8 @@ Fails rung 1 at the configs tried (21 Dec, enwik9, seed 0; scores at 3.16 and 10
 behind. The same at 5e-4 1.9311, 1.7211: 0.040, 0.033 behind. `c2048-f128-fast-h20-lr5e-4` (84.3 M) 1.9909,
 1.7652: 0.050, 0.058 behind 3 dense layers of 1024 (92.8 M). All stopped by 12.6 MB, so nothing is known past
 that; wide nets start slowly, and the first was neither closing nor falling back. `c1024-f128-fast-h20` (42.2 M)
-runs to its verdict; `c1024-f512-fast-h20` (63.9 M) was stopped at 20 minutes for its GPU. Not tried: rewiring
+1.9185, 1.7132: 0.027, 0.025 behind the same 4 layers, so the smaller fan-in is the worse.
+`c1024-f512-fast-h20` (63.9 M) was stopped at 20 minutes for its GPU. Closed for graphs fixed at random. Not
+tried: rewiring
 during the run, a graph that is not uniform at random, and a cheaper layer for the scores, which is most of a
 wide sparse net's cost.
