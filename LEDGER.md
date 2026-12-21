@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 15:35. enwik9, seed 0. Nothing reached 100 MB.
+Rung 1, `-sched`, 3 layers of 1024 with the fast weights (92.8 M), at 3.16 and 10 MB; leads over the half rate
+(`c1024-fast-h20-lr5e-4` 1.9412, 1.7075) and over the full rate (`c1024-fast-h20` 1.8992, 1.6888):
+`c1024-fast-h20-lr2e-3-s2e4` 1.8727, 1.6695: 0.069, 0.038 and 0.027, 0.019.
+`c1024-fast-h20-s6e4` 1.8972, 1.6791: 0.044, 0.029 and 0.002, 0.010.
+`c1024-fast-h20-s2e5` 1.8946, 1.6809: 0.047, 0.027 and 0.005, 0.008.
+The start is kept: at 10 MB all three are ahead of both fixed rates, the one from 2e-3 by twice the full
+rate's lead over the half rate (0.019). By the ladder's projection against the half rate all three fail (the
+lead per byte shrinks: -0.023, -0.003, -0.014), but that rule was fitted to slow starters. In bits the lead
+over the half rate still grows from 10 to 11.2 MB for the first two (0.38 to 0.41 Mbit, 0.29 to 0.31) and
+shrinks for `s2e5` (0.27 to 0.23), whose rate is the highest there. So: the first two run on to 100 MB, where
+the half rate's 1.4041 is the bar; `s2e5` stopped. Started in its place: `c1024-fast-h20-lr4e-3-s5e3`.
+`-wd`: `c1024-wd1.5e-3` sound at 44.7 MB (1.5774), 16 MB past the control's end. On the half rate the decay
+costs nothing so far: babylm level with the run without it at 20 MB (1.1637); `c2048-lr5e-4-wd1.5e-3` level
+with its control at 4 MB.
+Running: `c768-l6-fast-h20-lr5e-4` 1.3951 at 89 MB, 0.001 behind 6 layers of 1024; `c1024-l6-fast-h20-lr5e-4`
+seed 1 1.3982 at 89 MB, 0.004 behind seed 0; its babylm run 1.0789 at 31.6 MB, level with 3 layers now and
+0.007 behind 6 layers of 512; the 1 GB run of `c512-fast-h20-lr5e-4` 1.3970 at 158 MB, 0.010 ahead of the full
+rate there. No run newly unsound. Queue: the 1 GB run of `-trace` `c256-rtrl`.
+
 21 Dec, 14:35. enwik9, seed 0.
 Rung 2: `-overlap` `c1024-l4-fast-h20-lr5e-4` (4 layers of 1024, 127.6 M) 1.3889 at 100 MB, sound: 0.015 ahead
 of 3 layers (92.8 M, 1.4041), 0.008 behind 6 layers (197.2 M, 1.3806).
