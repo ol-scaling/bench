@@ -42,4 +42,12 @@ count (1.90 and 1.74 times).
 
 ## Outcome
 
-Pending.
+Open (21 Dec, enwik9, seed 0). `c1024-wd1.5e-3` is sound past the place its control broke: 1.568, 1.563, 1.518
+bits a byte over the stretches to 25.1, 28.2, 31.6 MB, against 1.574, 1.571, 11.16 without the decay; 1.6114 at
+31.6 MB. It was 0.014, 0.011 behind the control at 3.16 and 10 MB: the decay costs from the start, sooner than
+its time scale said. One run, 3 MB past the control's end; it runs on. `c512-fast-h20-wd4e-4` 1.8851, 1.6937:
+0.002, 0.004 behind, and 0.004 behind at 50 MB. At the full rate with the fast weights the decay does not make
+1e-3 worth having at 1024 cells: `c1024-fast-h20-wd1.5e-3` 1.9154, 1.7030 was behind the half rate by 14 MB,
+`c1024-fast-h20-wd4e-4` 1.8965, 1.6881 was 0.004 ahead of it at 22 MB and falling, as the full rate without
+decay did; both stopped. Next, the decay on the half rate, where that has broken: `c1024-fast-h20-lr5e-4-wd1.5e-3`
+on enwik9 (the cost) and on babylm seed 0 (the control broke at 79 to 89 MB), and `c2048-lr5e-4-wd1.5e-3`.

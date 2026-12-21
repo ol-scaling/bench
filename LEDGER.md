@@ -221,6 +221,25 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 13:35. Research tick. enwik9, seed 0. Nothing reached 100 MB.
+`-wd` `c1024-wd1.5e-3` (plain 1024 cells, 1e-3, 90 M) is sound past the place its control broke. Bits a byte
+over the stretches to 25.1, 28.2, 31.6 MB: 1.568, 1.563, 1.518 with the decay; 1.574, 1.571, 11.16 without.
+1.6114 at 31.6 MB (it was 0.009 behind the control at 28 MB, the cost of the decay). One run, one seed, 3 MB
+past the control's end: the weights' size as the cause is supported, not settled; it runs on to 100 MB.
+The step: the decay on the standing recipe, where it broke. Started: `c1024-fast-h20-lr5e-4-wd1.5e-3` on
+enwik9 (control 1.9412, 1.7075, 1.4041: what the decay costs) and on babylm, seed 0 (the control broke there
+at 79 to 89 MB; seed 1 ran sound to 1.0093). Babylm here is the confirmation of the enwik9 result above, not an
+exploration. Queued: `c2048-lr5e-4-wd1.5e-3` (plain 2048 cells at 5e-4 broke at 45 to 50 MB).
+Stopped for their GPUs: `c512-l8-fast-h20` (0.006 behind 6 layers at 35 MB with a third more FLOPs, as 12
+layers ended) and `c1024-fast-h20-wd4e-4` (level with the full rate without decay, 0.004 ahead of the half rate
+at 22 MB and falling as the full rate did: nothing more to learn from it). `c1024-fast-h20-wd8e-4` taken off
+the queue for the same reason.
+Running: `c768-l6-fast-h20-lr5e-4` 1.4189 at 71 MB, level with 6 layers of 1024; `c1024-l4-fast-h20-lr5e-4`
+1.4021 at 89 MB, 0.015 ahead of 3 layers; `c1024-l6-fast-h20-lr5e-4` seed 1 1.4083 at 79 MB, 0.004 behind
+seed 0, its babylm run 1.1381 at 22 MB, 0.003 behind 3 layers and closing; `c512-fast-h20-wd4e-4` 0.004
+behind its control at 50 MB; the 1 GB run of `c512-fast-h20-lr5e-4` 1.4186 at 126 MB, 0.004 ahead of the full
+rate. No run newly unsound.
+
 21 Dec, 11:35. enwik9, seed 0. Nothing reached 100 MB.
 Rung 1, `-wd` `c1024-fast-h20-wd1.5e-3` (1e-3, 93.5 M) 1.9154, 1.7030: against the standing recipe at 1024 cells
 (`c1024-fast-h20-lr5e-4`) ahead by 0.026, 0.005, projected 0.038 behind, and behind already at 14 MB: fails.
