@@ -221,6 +221,34 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 09:40. Research tick. enwik9, seed 0.
+Rung 2: `-overlap` `c1024-l6-fast-h20-lr5e-4` (6 layers of 1024, 197.2 M) **1.3806** at 100 MB, sound: the best
+of the line, 0.024 ahead of 3 layers of 1024 (92.8 M, 1.4041) and 0.033 ahead of 6 layers of 512 (66.8 M,
+1.4134). Its seed 1 is 0.005 behind it at 63 MB. Promoted: babylm, started (3 layers of 1024 broke down there
+at 79 MB with one seed of two).
+Rung 2: `c512-l12-fast-h20` (12 layers of 512, 136.4 M) 1.4279: 0.015 behind 6 layers of 512 at twice the
+FLOPs. Depth past 6 loses at 512 cells as it gained nothing at 256.
+Rung 1, `-sparse`: `c1024-f256-fast-h20` (1e-3, 49.4 M) 1.8986, 1.6952: behind 4 dense layers of 512 (43.5 M)
+by 0.007, 0.007, projected 0.007 behind: fails. `c2048-f128-fast-h20-lr5e-4` (84.3 M) 1.9909, 1.7652: behind 3
+dense layers of 1024 by 0.050, 0.058: fails. Both stopped. `c1024-f128-fast-h20` runs to its verdict;
+`c1024-f512-fast-h20` was stopped at 20 minutes for its GPU.
+Rung 1: `c512-l8-fast-h20` (90.0 M) 1.9219, 1.6967: behind 6 layers by 0.005, 0.001, projected 0.007 ahead:
+passes, runs on.
+The late breakdown, from the checkpoints of the 1 GB run of `c512-fast-h20` (10 MB; 100 MB, sound; 361 MB,
+broken). The root mean square of the weight matrices: 0.39 to 0.41; 1.15 to 1.23; 2.4 to 2.6. Of the scores'
+weights 0.55, 2.98, 11.2 (largest 13, 95, 300); of the scores themselves 8.7, 19, 34; of the biases 0.6 to
+1.0, 2.2 to 2.5, 4.5 to 5.5. The rate times the square root of the changes made (1.8e5, 1.8e6, 6.4e6) is 0.42,
+1.33, 2.53. So the weights walk at random, about `lr` a change, from the first megabyte, and nothing shrinks
+them; the growth is there long before the breakdown. In the broken state the gradients' mean squares are 1e5
+times the sound ones, the memories reach 448 and the fast rate has risen from 3.4e-3 to 7.2e-3. This fits
+what was seen: half the rate reaches the same size at 4 times the bytes (delays, does not prevent), and
+clipping the gradient changes no step's size under Adam's division. Not shown: that the size is the cause.
+New submission `rnn-bptt-lstm-vocab-graph-wd` tests it: decoupled weight decay (AdamW), every weight times
+1 - lr * decay at a change. Started: `c1024-wd1.5e-3` (the plain run that broke at 28 MB),
+`c1024-fast-h20-wd1.5e-3`, `c512-fast-h20-wd4e-4`. Queued: `c1024-fast-h20-wd4e-4`, seed 1 of
+`c1024-l4-fast-h20-lr5e-4`. Stopped for their GPUs: seed 1 of `c2048-fast-h20-lr5e-4` (level with seed 0 at
+28 MB). `ladder_rules.py`: 328 of 357, unchanged.
+
 21 Dec, 08:35. enwik9, seed 0. Nothing reached 100 MB.
 Rung 1, `-sparse` `c1024-f256-fast-h20-lr5e-4` (49.4 M) 1.9311, 1.7211: behind 4 dense layers of 512
 (`c512-l4-fast-h20`, 43.5 M) by 0.040, 0.033, projected 0.019 behind: fails. Stopped. The same net at 1e-3
