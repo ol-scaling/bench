@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 16:35. Enwik9, seed 0.
+Rung 1, `c512-l6-fast-h20-f3e-3` 2.0045, 1.7411 against `c512-l6-fast-h20` (1.9167, 1.6957): behind by 0.088,
+0.045: projected 0.039 ahead: passes by the rule, though behind by 0.041 at 16 MB and closing slowly: watched.
+`c512-fast-h20-f3e-3` at 28 MB 1.5734, behind its control by 0.009 (0.033 at 10 MB, 0.015 at 20 MB).
+Running: `c1024-l6-fast-h20-lr5e-4` at 31.6 MB **1.5235**, ahead of 3 layers of 1024 by 0.012 and of 6 of 512
+by 0.010. `c2048-fast-h20-lr5e-4` at 20 MB 1.5911, ahead of 1024 cells by 0.005. `c512-l12-fast-h20` at 25 MB
+behind 6 layers by 0.010. Second seeds at 45 MB: `c1024-fast-h20-lr5e-4` and `c512-l6-fast-h20` ahead of seed 0
+by 0.003, `c384-l6-fast-h20` behind by 0.005. Babylm: `c1024-fast-h20-lr5e-4` at 71 MB 1.0229, ahead of 512
+cells by 0.010; `c512-l6-fast-h20` at 40 MB ahead of 3 layers by 0.011; `c256-l12-fast-h20` at 28 MB behind 6
+layers by 0.008. The 1 GB run of `c512-fast-h20` at 158 MB 1.4071. Nothing stopped or started; 1 line queued.
+
 20 Dec, 15:45. Enwik9, seed 0.
 Rung 1, `c1024-fast-h20-lr7e-4` 1.9175, 1.6977 against `c1024-fast-h20-lr5e-4` (1.9412, 1.7075): ahead by
 0.024, 0.010: projected 0.018 behind: fails; the lead 0.006 at 16 MB and shrinking. Stopped. The rate of 5e-4
