@@ -221,7 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
-20 Dec, 21:50. Research tick. Seed 0 unless said, enwik9.
+20 Dec, 21:30. Seed 0, enwik9.
+Rung 2: `-overlap` `c512-fast-h20-f3e-3` (3 layers of 512, the fast rate fixed at 3e-3, 30.5 M as the learned
+rate's) 1.9594, 1.7228, 1.4397 at 3.16, 10, 100 MB: against the learned rate (`c512-fast-h20` 1.4426, seed 1
+1.4500) ahead by 0.003, inside the 0.007 the two seeds differ by; it was 0.077 and 0.033 behind at 3.16 and
+10 MB. Level at 100 MB with 3 layers; with 6 layers it was stopped 0.027 behind at 44.7 MB. The learned rate
+stays. Started on its GPU: `c1024-l4-fast-h20-lr5e-4`. Queue: the two `-foof` configs, `c256-l12-fast-h20`
+seed 1.
+
+20 Dec, 21:15. Research tick. Seed 0 unless said, enwik9.
 No run reached 100 MB since 20:35. Rung 1: `c512-l12-fast-h20` seed 1 1.9538, 1.7144 against 6 layers of 512
 (1.9167, 1.6957): behind by 0.037, 0.019, projected 0.018 ahead: passes, as seed 0 did (seed 0 is 0.002 behind
 6 layers at 44.7 MB and closing). `c1024-l6-fast-h20-lr5e-4` 1.4580 at 50 MB: 0.017 ahead of 3 layers of 1024,
