@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 04:35. enwik9, seed 0. Nothing reached 100 MB.
+No login to the second node at this check (the shared connection had lapsed and none can be opened without
+it): its runs could not be listed or stopped. Their logs, read from the first node, were all written within
+25 minutes, so they are alive; its dispatcher last started a run at 03:26.
+`c1024-l6-fast-h20-lr5e-4` (6 layers of 1024) 1.4041 at 79.4 MB: already at the best 100 MB score, 0.021 ahead
+of 3 layers there. `-cell` `c1024-fast-h20-cell8` (1e-3) sound at 22 MB, 1.5770, its lead on the half rate
+down to 0.001. `-cell` `c1024-cell8` (plain, 1e-3) 1.8651 at 3.16 MB, 1.7474 at 7 MB: 0.003 ahead of the
+unbounded run; the test is whether it passes 28 MB. `c768-l6-fast-h20-lr5e-4` 0.006 ahead of 6 layers of 512
+at 25 MB; `c768-fast-h20-lr5e-4` 0.007 ahead of 3 layers of 512 at 35 MB; `c1024-l4-fast-h20-lr5e-4` 0.011
+ahead of 3 layers at 40 MB; `c2048-fast-h20-lr5e-4` seed 1 level with seed 0 at 16 MB; babylm
+`c1024-fast-h20-lr5e-4` seed 1 sound at 79.4 MB (1.0271), where seed 0 began to break. `c512-l12-fast-h20` has
+no new point. No run newly unsound. Queue: 3 lines.
+
 21 Dec, 03:35. enwik9, seed 0. Nothing reached 100 MB.
 `-cell` `c1024-fast-h20-cell8` (1e-3, 92.8 M) 1.9018, 1.6922, 1.6296 at 3.16, 10, 15.8 MB: sound; 0.003 behind
 the unclipped 1e-3 run to 10 MB; ahead of the half rate (`c1024-fast-h20-lr5e-4`) by 0.039, 0.015, 0.006: by
@@ -231,8 +244,8 @@ Stopped: `c256-l12-fast-h20` seed 1 at 28 MB (0.008 behind seed 0, sound), for i
 Running: `c1024-l6-fast-h20-lr5e-4` 1.4185 at 70.8 MB; `c768-l6-fast-h20-lr5e-4` 0.004 ahead of 6 layers of 512
 and 0.001 ahead of 6 layers of 1024 at 22 MB; `c768-fast-h20-lr5e-4` 0.003 ahead of 3 layers of 512, 0.008
 behind 1024 at 28 MB; `c1024-l4-fast-h20-lr5e-4` 0.010 ahead of 3 layers at 35 MB; `c512-l12-fast-h20` 1.4569
-at 70.8 MB (0.012 behind 6 layers there, from 0.005 at 63 MB: falling back); `c256-l6-trace-fast-h20` 1.4602 at 70.8 MB (0.008 ahead of
-`c256-l6-fast-h20`, 0.001 behind 6 layers of 384 at 43.5 M); `c2048-fast-h20-lr5e-4` 1.4534 at 56 MB; babylm
+at 70.8 MB (0.012 behind 6 layers there, from 0.005 at 63 MB: falling back); `c256-l6-trace-fast-h20` 1.4602
+at 70.8 MB (0.008 ahead of `c256-l6-fast-h20`, 0.001 behind 6 layers of 384 at 43.5 M); `c2048-fast-h20-lr5e-4` 1.4534 at 56 MB; babylm
 `c1024-fast-h20-lr5e-4` seed 1 sound at 70.8 MB (1.0220, level with seed 0). No run newly unsound.
 
 21 Dec, 02:30. enwik9, seed 0. Nothing reached 100 MB.
