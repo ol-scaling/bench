@@ -2363,3 +2363,14 @@ code on the normalised LSTM (not yet a submission): 180 cells end 100 MB at 1.42
 `f512-h20-lr5e-4-n4` 1.4777. The same code on the normalised LSTM (not yet a submission): 256 cells end 100 MB at
 1.4065 (12.8 M FLOPs a byte).
 
+21 Dec, 13:20. `rnn-bptt-lstm-vocab-counts`, wide, enwik9. `f1024-h20-lr5e-4-n4` broke down: 2.127 a byte over
+50.1 to 56.2 MB (1.4695 at 39.8 MB), stopped. Its fast part has no clipping and a learned rate; the run of
+`rnn-bptt-lstm-vocab-graph-overlap` that holds at this size (`c1024-fast-h20-lr5e-4`, 1.4018 / 1.4041 at 100 MB)
+clips at 5 and fixes the rate. Against that run at the same points (1.5317 / 1.5352 at 31.6 MB, 1.4482 / 1.4500
+at 63.1 MB): `f512-h20-lr5e-4-n4` (31.3 M FLOPs, a third of its cost) 1.5086 at 31.6 MB and 1.4443 at 56.2 MB;
+`p1024-h20-lr5e-4-n4` (no fast part) 1.4783 at 63.1 MB, `p1024-lr5e-4-n4` 1.4837. 512 cells at 1e-3 at 63.1 MB
+without / with counts 1.5434 / 1.4670, both sound (the stretch noted on 21 Dec, 03:50 passed). On the normalised
+LSTM (not yet a submission), 1e-3, at 31.6 MB without / with counts: 512 cells 1.5381 / 1.5016, 1024 cells
+1.5354 / 1.4980, sound. So at 512 to 1024 cells the counts are worth 0.03 to 0.04 at 31.6 MB (0.105 at 64 cells
+at 100 MB): a help at every size measured, but the lead they give is largest where compute is least.
+
