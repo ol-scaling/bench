@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 23:35. enwik9.
+Rung 2, seed 1: `-overlap` `c1024-fast-h20-lr5e-4` (92.8 M) 1.9200, 1.6967, 1.4018 (seed 0 1.4041): the best
+score at 100 MB, both seeds sound. `c512-l6-fast-h20` (66.8 M) seed 1 1.4135 (seed 0 1.4134).
+Closed: `-foof`. `c256-foof-w10` (damping 10) 1.9428, 1.7284: ahead of `c256-fast-h20` by 0.010, 0.003, 0.001,
+0.000 at 1, 3.16, 10, 17.8 MB, projected 0.003 behind: level, for 17% more FLOPs. Stopped. With dampings 1 and
+0.1 behind (22:35), the order holds to the parent: whitening W's gradient under Adam does not help here.
+Rung 1 passed, seed 0: `c1024-l4-fast-h20-lr5e-4` 1.9388, 1.7024 against 3 layers of 1024 (1.9412, 1.7075):
+ahead by 0.002, 0.005, projected 0.011 ahead. Runs on.
+Running: `c1024-l6-fast-h20-lr5e-4` 1.4460 at 56 MB; `c512-l12-fast-h20` 0.006 behind 6 layers at 56 MB;
+babylm `c256-l12-fast-h20` level with 6 layers at 79 MB; babylm `c1024-fast-h20-lr5e-4` seed 1 sound at 28 MB,
+level with seed 0. No run newly unsound.
+The queue was empty at this check (16 GPUs busy). New configs for the curve of score against FLOPs, queued:
+`c768-l6-fast-h20-lr5e-4` (started), `c768-fast-h20-lr5e-4`, `c512-l8-fast-h20`.
+
 20 Dec, 22:35.
 Rung 3 passed: babylm, `-overlap` `c512-l6-fast-h20` (66.8 M), seed 0: 1.3495, 1.2107, 1.0102 at 3.16, 10,
 100 MB, against 3 layers of 512 (1.0257) ahead by 0.016, against 6 layers of 256 (1.0260) by 0.016: the best
@@ -241,10 +255,10 @@ seed 1: sound at 20 MB, level with seed 0 there. No run newly unsound. Queue: `c
 20 Dec, 21:30. Seed 0, enwik9.
 Rung 2: `-overlap` `c512-fast-h20-f3e-3` (3 layers of 512, the fast rate fixed at 3e-3; the learned rate's
 config counts 31.9 M FLOPs, this one a little under) 1.9594, 1.7228, 1.4397 at 3.16, 10, 100 MB: against the
-learned rate (`c512-fast-h20` 1.4426, seed 1 1.4500) ahead by 0.003, inside the 0.007 the two seeds differ by; it was 0.077 and 0.033 behind at 3.16 and
-10 MB. Level at 100 MB with 3 layers; with 6 layers it was stopped 0.027 behind at 44.7 MB. The learned rate
-stays. Started on its GPU: `c1024-l4-fast-h20-lr5e-4`. Queue: the two `-foof` configs, `c256-l12-fast-h20`
-seed 1.
+learned rate (`c512-fast-h20` 1.4426, seed 1 1.4500) ahead by 0.003, inside the 0.007 the two seeds
+differ by; it was 0.077 and 0.033 behind at 3.16 and 10 MB. Level at 100 MB with 3 layers; with 6 layers it
+was stopped 0.027 behind at 44.7 MB. The learned rate stays. Started on its GPU:
+`c1024-l4-fast-h20-lr5e-4`. Queue: the two `-foof` configs, `c256-l12-fast-h20` seed 1.
 
 20 Dec, 21:15. Research tick. Seed 0 unless said, enwik9.
 No run reached 100 MB since 20:35. Rung 1: `c512-l12-fast-h20` seed 1 1.9538, 1.7144 against 6 layers of 512
