@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 07:35. enwik9, seed 0. Nothing reached 100 MB.
+Rung 1, `-cell` `c256-fast-h20-cell8` (12.2 M) 1.9401, 1.7266: ahead of `c256-fast-h20` by 0.006, 0.003 (0.001
+at 25 MB), projected 0.003 behind: level; the bound neither costs nor gains at 256 cells. Stopped.
+`c1024-fast-h20-lr5e-4-cell8` 0.006 ahead of its control at 3.16 MB, 0.002 at 7.9 MB: the same shape.
+`-sparse`, early: `c1024-f256-fast-h20` (1e-3) 1.8986 at 3.16 MB, 0.007 behind 4 dense layers of 512;
+`c1024-f256-fast-h20-lr5e-4` 1.9311, 0.040 behind; `c2048-f128-fast-h20-lr5e-4` 1.9909, 0.050 behind 3 dense
+layers of 1024. Verdicts at 10 MB.
+Running: `c1024-l6-fast-h20-lr5e-4` 1.3944 at 89 MB; `c512-l12-fast-h20` 1.4376 at 89 MB, 0.013 behind 6
+layers; `c768-l6-fast-h20-lr5e-4` 1.4720 at 45 MB, 0.019 ahead of 6 layers of 512 and level with 6 layers of
+1024 at 0.6 of its FLOPs by cells squared; `c768-fast-h20-lr5e-4` 1.4511 at 71 MB, 0.019 ahead of 3 layers of
+512, 0.013 behind 1024; `c1024-l4-fast-h20-lr5e-4` 0.012 ahead of 3 layers at 56 MB; `c2048-fast-h20-lr5e-4`
+seed 1 level with seed 0 at 25 MB. No run newly unsound. Started: `c512-l8-fast-h20`. Queue: the 1 GB run of
+`c512-fast-h20-lr5e-4`.
+
 21 Dec, 06:40. Seed 0 unless said. The login to the second node is back.
 Broke: the 1 GB run of `-overlap` `c512-fast-h20` (3 layers of 512, fast weights, clipped, 1e-3; 1.4426 at
 100 MB). Sound to 252 MB (1.3846), then 1.48, 1.63, 2.95 bits a byte over the stretches to 282, 316, 355 MB
