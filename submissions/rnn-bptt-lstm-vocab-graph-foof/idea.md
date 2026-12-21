@@ -35,4 +35,8 @@ within 1e-6 over the first 500 tokens. P times (sigma + white a I) is a (1 + whi
 
 ## Outcome
 
-Pending.
+Fails rung 1 as built (20 Dec, enwik9, seed 0). Damping 1: 0.003 ahead of the control at 1 MB, then behind by
+0.003 at 3.16 MB and 0.008 at 10 MB (1.9491, 1.7367 against 1.9457, 1.7292), for 17% more FLOPs. Damping 0.1:
+behind by 0.010, 0.019, 0.020 at 1, 3.16, 7.9 MB. Both stopped. More whitening is worse. Damping 10 is running
+to see that the order holds up to the parent. Not tried: the whitening without Adam's division after it (the
+paper's form), and another learning rate.
