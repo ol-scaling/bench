@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 00:30. enwik9, seed 0. Nothing reached a verdict. Running: `c1024-l6-fast-h20-lr5e-4` 1.4314 at 63 MB
+(0.019 ahead of 3 layers of 1024); `c2048-fast-h20-lr5e-4` 1.4784 at 44.7 MB (0.010 ahead of 1024);
+`c1024-l4-fast-h20-lr5e-4` 0.007 ahead of 3 layers at 17.8 MB; `c256-l6-trace-fast-h20` 0.008 ahead at 50 MB
+(0.007 at 10 to 31.6 MB); `c768-l6-fast-h20-lr5e-4` at 5 MB between 6 layers of 512 (0.018 ahead of it) and of
+1024. Babylm: 12 layers of 256 0.002 ahead of 6 at 89 MB; `c1024-fast-h20-lr5e-4` seed 1 sound at 40 MB. No run
+newly unsound. 16 GPUs busy, 2 lines queued.
+
 20 Dec, 23:35. enwik9.
 Rung 2, seed 1: `-overlap` `c1024-fast-h20-lr5e-4` (92.8 M) 1.9200, 1.6967, 1.4018 (seed 0 1.4041): the best
 score at 100 MB, both seeds sound. `c512-l6-fast-h20` (66.8 M) seed 1 1.4135 (seed 0 1.4134).
