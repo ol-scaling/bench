@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 02:30. enwik9, seed 0. Nothing reached 100 MB.
+Rung 1 passed: `-overlap` `c768-l6-fast-h20-lr5e-4` 1.9440, 1.7032 against 6 layers of 512 (1.9167, 1.6957):
+behind by 0.027, 0.008, projected 0.032 ahead (0.001 behind at 15.8 MB). `c768-fast-h20-lr5e-4` 1.9329, 1.7101
+against 3 layers of 512 (1.8828, 1.6899): behind by 0.050, 0.020, projected 0.040 ahead. Both run on.
+`-cell` `c1024-fast-h20-cell8` (1e-3) at 7.9 MB 1.7341: 0.003 behind the unclipped run at 1e-3 at every point
+from 1 MB (the bound is reached early and costs a little), 0.020 ahead of the half rate. Its other three
+configs wait for GPUs.
+Running: `c1024-l6-fast-h20-lr5e-4` 1.4185 at 70.8 MB (0.020 ahead of 3 layers of 1024, 0.026 ahead of 6 layers
+of 512); `c1024-l4-fast-h20-lr5e-4` 0.009 ahead of 3 layers at 28 MB; `c2048-fast-h20-lr5e-4` 1.4648 at 50 MB;
+babylm `c1024-fast-h20-lr5e-4` seed 1 sound at 56 MB (1.0173). No run newly unsound.
+Agreed with the user: the next research step after the `-cell` verdict is a sparse recurrent matrix on the
+token LSTM (more cells at a fixed fan-in), against dense nets at matched FLOPs, literature first.
+
 21 Dec, 01:40. Research tick.
 Rung 3, babylm, seed 0: `-overlap` `c256-l12-fast-h20` (50.8 M) 1.4010, 1.2436, 1.0237 at 3.16, 10, 100 MB:
 ahead of 6 layers of 256 (25.1 M, 1.0260) by 0.002, where enwik9 gave 0.011: level on babylm for twice the
