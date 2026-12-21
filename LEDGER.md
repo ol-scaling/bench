@@ -221,6 +221,31 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 06:40. Seed 0 unless said. The login to the second node is back.
+Broke: the 1 GB run of `-overlap` `c512-fast-h20` (3 layers of 512, fast weights, clipped, 1e-3; 1.4426 at
+100 MB). Sound to 252 MB (1.3846), then 1.48, 1.63, 2.95 bits a byte over the stretches to 282, 316, 355 MB
+(1.5868 at 355 MB). Stopped. So 512 cells at 1e-3 break down too, only later: at 1e-3 the line has broken at
+28 MB (1024 plain), 79 to 90 MB (512 plain), 280 MB (512 with the fast weights and the clipping). 256 cells
+are sound at 631 MB and 6 layers of 256 at 355 MB; the 1 GB run of 6 layers of 512 (1e-3) is at 158 MB and
+at risk. Its checkpoints at 100 MB (sound) and 361 MB (broken) are kept: the next diagnosis reads them.
+Queued: 1 GB of `c512-fast-h20-lr5e-4`, to see whether the half rate holds or only delays.
+Broke: `-cell` `c1024-cell8` (plain 1024 cells, 1e-3, memories held to 8): 1.6310 at 20 MB, then 1.97 over
+20 to 22.4 MB. Stopped. The unbounded run broke at 28 MB: bounding the memories prevents nothing, so the
+memories' growth was a symptom, and the hypothesis of `-cell` is refuted. Stopped with it:
+`c1024-fast-h20-cell8` (1e-3), sound at 35 MB but 0.007 behind the half rate and falling. Left to their
+rung 1 verdicts, for what the bound does to the score: `c256-fast-h20-cell8` (0.006, 0.003 ahead of the
+control at 3.16, 7.9 MB) and `c1024-fast-h20-lr5e-4-cell8`.
+Rung 3, babylm, seed 1: `c1024-fast-h20-lr5e-4` (92.8 M) 1.3681, 1.2215, 1.0093: the best babylm score (6
+layers of 512: 1.0102), sound throughout; seed 0 broke at 79 MB. One of two seeds: not confirmed.
+Rung 2, enwik9: `-trace-fast` `c256-l6-trace-fast-h20` (about 37 M, 1.5 times its control as with 3 layers)
+1.9601, 1.7221, 1.4291: ahead of `c256-l6-fast-h20` (25.1 M, 1.4378) by 0.009, behind 6 layers of 384 (43.5 M,
+1.4266) by 0.003: on the line of the dense nets, no gain at matched FLOPs. Closed.
+Running, enwik9: `c1024-l6-fast-h20-lr5e-4` 1.3944 at 89 MB (0.022 ahead of 3 layers); `c2048-fast-h20-lr5e-4`
+1.4422 at 63 MB; `c768-l6-fast-h20-lr5e-4` 0.013 ahead of 6 layers of 512 at 35 MB; `c768-fast-h20-lr5e-4`
+0.015 ahead of 3 layers of 512 at 56 MB; `c1024-l4-fast-h20-lr5e-4` 0.012 ahead of 3 layers at 50 MB.
+Started: `-sparse` `c1024-f256-fast-h20-lr5e-4`, `c2048-f128-fast-h20-lr5e-4`, `c1024-f256-fast-h20`. Queue:
+`c512-l8-fast-h20`, the 1 GB run above.
+
 21 Dec, 05:50. Research tick and hourly check. Seed 0 unless said.
 Still no login to the second node; its runs' logs grow, so they and its dispatcher's runs are alive.
 Nothing reached 100 MB. Babylm `c1024-fast-h20-lr5e-4` seed 1: sound at 89 MB, 1.0311, past where seed 0 broke

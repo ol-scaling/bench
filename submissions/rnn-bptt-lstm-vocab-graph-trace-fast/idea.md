@@ -27,4 +27,8 @@ row's stamp is the present change. The traces' gradient was checked against auto
 
 ## Outcome
 
-Pending.
+No gain at matched FLOPs (21 Dec, enwik9, seed 0). 3 layers: 0.003 to 0.005 ahead of `c256-fast-h20` from 3 to
+45 MB for 50% more FLOPs, and 0.009 behind a fourth dense layer at 31.6 MB; stopped at 45 MB. 6 layers:
+1.9601, 1.7221, 1.4291 at 3.16, 10, 100 MB, ahead of `c256-l6-fast-h20` (1.4378) by 0.007 to 0.009 throughout,
+and 0.003 behind 6 dense layers of 384 (43.5 M FLOPs, 1.4266) at about 37 M. With the fast weights the traces
+keep about half of the 0.015 they gave plain cells, and that is what the same FLOPs buy as width. Closed.

@@ -40,4 +40,10 @@ less than 1 part in 10000. Type-checked. The gate passes on CPU and GPU but for 
 
 ## Outcome
 
-Pending.
+Refuted (21 Dec, enwik9, seed 0). `c1024-cell8` (plain, 1e-3) was sound to 20 MB (1.6310, 0.002 ahead of the
+unbounded run) and broke down over 20 to 22.4 MB (1.97 bits a byte over the stretch); the unbounded run broke
+at 28 MB. Holding the memories to 8 prevents nothing: their growth was a symptom of the breakdown, not its
+start. `c1024-fast-h20-cell8` (1e-3) was sound at 35 MB when stopped, 0.007 behind the half rate and falling
+(it had been 0.039 ahead at 3.16 MB), so the full rate loses to the half rate at 1024 cells even while sound.
+`c256-fast-h20-cell8` and `c1024-fast-h20-lr5e-4-cell8` run to their rung 1 verdicts for what the bound does
+to the score.
