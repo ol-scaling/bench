@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 14:35. enwik9, seed 0.
+Rung 2: `-overlap` `c1024-l4-fast-h20-lr5e-4` (4 layers of 1024, 127.6 M) 1.3889 at 100 MB, sound: 0.015 ahead
+of 3 layers (92.8 M, 1.4041), 0.008 behind 6 layers (197.2 M, 1.3806).
+`-wd` `c1024-wd1.5e-3` sound at 35.5 MB (1.5970), 7 MB past the control's end. On the half rate:
+`c1024-fast-h20-lr5e-4-wd1.5e-3` on babylm level with the run without decay at 10 MB (1.2211).
+`-sched`, early, at 3.16 MB against the full rate (1.8992) and the half rate (1.9412):
+`c1024-fast-h20-lr2e-3-s2e4` 1.8727, ahead by 0.027 and 0.069; `c1024-fast-h20-s2e5` 1.8946, 0.005 and 0.047;
+`c1024-fast-h20-s6e4` 1.8972, 0.002 and 0.044. A higher start gains more, so queued:
+`c1024-fast-h20-lr4e-3-s5e3` (4e-3 falling to 6.6e-4 at 10 MB).
+Running: `c768-l6-fast-h20-lr5e-4` 1.4046 at 79 MB, level with 6 layers of 1024; `c2048-fast-h20-lr5e-4`
+1.4096 at 89 MB, 0.007 ahead of 1024; babylm `c1024-l6-fast-h20-lr5e-4` 1.0956 at 28 MB, 0.001 behind 3 layers;
+the 1 GB runs sound (`c512-l6-fast-h20` 1.3580 at 224 MB, `c256-l6-fast-h20` 1.3096 at 447 MB,
+`c512-fast-h20-lr5e-4` 1.4080 at 141 MB). Queued too: the 1 GB run of `-trace` `c256-rtrl` (the traces alone
+ended level with backpropagation over 10 tokens at 100 MB, closing all the way: whether they pass it later).
+
 21 Dec, 14:05. New submission `rnn-bptt-lstm-vocab-graph-sched` (asked for: a better start for wide nets, to
 be tried at 10 MB first): the rate falls as lr / sqrt(1 + changes / settle). Started at 3 layers of 1024 with
 the fast weights: `c1024-fast-h20-s6e4` (1e-3 falling to 5e-4 at 10 MB), `c1024-fast-h20-s2e5` (7.3e-4 at

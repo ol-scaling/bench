@@ -1,0 +1,28 @@
+identity: 27798f37aed56e333863f0dfe44720d00241caf4307af7c917a79810cc532aa6
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-wd
+  code: a7785c983f5fd1ba69e98b88b68958549e8b2969ebbb8ce1d317e38fe44e4331
+config:
+  name: c2048-lr5e-4-wd1.5e-3
+  values:
+    cells: 2048
+    layers: 3
+    horizon: 10
+    lr: 0.0005
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    decay: 0.0015
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 296866283.52
