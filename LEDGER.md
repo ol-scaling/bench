@@ -221,6 +221,27 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 05:50. Research tick and hourly check. Seed 0 unless said.
+Still no login to the second node; its runs' logs grow, so they and its dispatcher's runs are alive.
+Nothing reached 100 MB. Babylm `c1024-fast-h20-lr5e-4` seed 1: sound at 89 MB, 1.0311, past where seed 0 broke
+down (79 to 89 MB): the breakdown is not in every run of that config on babylm.
+`-cell`, enwik9: `c1024-fast-h20-cell8` (1e-3) sound at 28 MB, 1.5560, now 0.003 behind the half rate (it was
+0.039 ahead at 3.16 MB): at the full rate the bound keeps it sound so far and does not keep its lead.
+`c1024-cell8` (plain, 1e-3) 1.8651, 1.6985, 1.6568 at 3.16, 10, 15.8 MB, 0.002 to 0.003 ahead of the unbounded
+run; that run broke at 28 MB.
+Running, enwik9: `c1024-l6-fast-h20-lr5e-4` 1.4041 at 79 MB; `c512-l12-fast-h20` 1.4419 at 79 MB, 0.009 behind
+6 layers (0.012 at 70.8 MB): no breakdown, just behind; `c256-l6-trace-fast-h20` 1.4408 at 89 MB (0.009
+ahead of `c256-l6-fast-h20`); `c768-l6-fast-h20-lr5e-4` 0.011 ahead of 6 layers of 512 and 0.001 ahead of 6
+layers of 1024 at 31.6 MB; `c768-fast-h20-lr5e-4` 1.4859 at 50 MB, 0.013 ahead of 3 layers of 512, 0.011
+behind 1024; `c1024-l4-fast-h20-lr5e-4` 0.011 ahead of 3 layers at 45 MB. No run newly unsound.
+New step, as agreed with the user (02:30): `rnn-bptt-lstm-vocab-graph-sparse`, each cell reading a fixed
+random `fanin` of its own layer's outputs and as many of the layer under it; the static random baseline of the
+sparse training literature. Built before the `-cell` verdict, since no GPU is free and its runs wait in the
+queue behind `-cell`'s. The scores' weights stay dense and bound the saving: 2048 cells at a fan-in of 128
+cost 84 M FLOPs, 60 M of them the scores'. Checks in its idea.md (the parent to the bit at 0; autograd within
+7e-7). Queued: `c1024-f256-fast-h20-lr5e-4` (49.4 M, against 4 dense layers of 512 at 43.5 M),
+`c2048-f128-fast-h20-lr5e-4` (84.3 M, against 3 dense layers of 1024 at 92.8 M), `c1024-f256-fast-h20` (1e-3).
+
 21 Dec, 04:35. enwik9, seed 0. Nothing reached 100 MB.
 No login to the second node at this check (the shared connection had lapsed and none can be opened without
 it): its runs could not be listed or stopped. Their logs, read from the first node, were all written within
