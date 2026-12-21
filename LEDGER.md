@@ -221,6 +221,24 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 01:40. Research tick.
+Rung 3, babylm, seed 0: `-overlap` `c256-l12-fast-h20` (50.8 M) 1.4010, 1.2436, 1.0237 at 3.16, 10, 100 MB:
+ahead of 6 layers of 256 (25.1 M, 1.0260) by 0.002, where enwik9 gave 0.011: level on babylm for twice the
+FLOPs. 6 layers of 512 (66.8 M) hold the best babylm score, 1.0102.
+Running, enwik9, seed 0: `c1024-l6-fast-h20-lr5e-4` 1.4314 at 63 MB; `c512-l12-fast-h20` 0.005 behind 6 layers
+at 63 MB; `c256-l6-trace-fast-h20` 0.008 ahead at 56 MB. No run newly unsound.
+Stopped: `c512-l12-fast-h20` seed 1 at 28 MB (sound; 12 layers of 512 are not ahead of 6 in seed 0, and the
+GPU went to the step below).
+New step, since the tick's list is done and the ledger's open risk is the late breakdown of wide nets:
+`rnn-bptt-lstm-vocab-graph-cell`, each cell's memory clipped to [-8, 8] after every token (Sak et al. 2014's
+`cell_clip`), the gradient that of the clipped net. Why: in the run that broke (19 Dec 09:40) the largest
+memory went from 16 to 71560 before the gradient did; a stream never resets a memory, and tanh hides its size
+from the rest of the net. Checks in its idea.md (the parent to the bit at 0; autograd within 7e-7 with 4 to 8%
+of steps clipped; gates pass but FLOPs, 1.90 and 1.69 times). Queued first: `c1024-fast-h20-cell8` (1e-3, the
+rate that wide nets could not hold; started 01:20), `c1024-cell8` (the plain run that broke at 28 MB),
+`c256-fast-h20-cell8` (what the bound costs a net that needs none), `c1024-fast-h20-lr5e-4-cell8`. The verdict
+is soundness to 100 MB and the score against the half rate, not rung 1 alone.
+
 21 Dec, 00:30. enwik9, seed 0. Nothing reached a verdict. Running: `c1024-l6-fast-h20-lr5e-4` 1.4314 at 63 MB
 (0.019 ahead of 3 layers of 1024); `c2048-fast-h20-lr5e-4` 1.4784 at 44.7 MB (0.010 ahead of 1024);
 `c1024-l4-fast-h20-lr5e-4` 0.007 ahead of 3 layers at 17.8 MB; `c256-l6-trace-fast-h20` 0.008 ahead at 50 MB
