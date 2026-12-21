@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 11:35. enwik9, seed 0. Nothing reached 100 MB.
+Rung 1, `-wd` `c1024-fast-h20-wd1.5e-3` (1e-3, 93.5 M) 1.9154, 1.7030: against the standing recipe at 1024 cells
+(`c1024-fast-h20-lr5e-4`) ahead by 0.026, 0.005, projected 0.038 behind, and behind already at 14 MB: fails.
+Against the full rate without decay it is 0.016, 0.014 behind. Stopped: the full rate with the fast weights was
+never seen to break (stopped sound at 35 MB), so this run could not show the breakdown prevented either.
+Rung 1, `-wd` `c1024-wd1.5e-3` (plain, 1e-3) 1.8820, 1.7118: behind the run without decay by 0.014, 0.011,
+projected 0.003 behind: level. Runs on: that run broke at 28 MB, this one is at 14 MB.
+`c1024-fast-h20-wd4e-4` level with the full rate without decay at 8.9 MB (0.001 ahead); `c512-fast-h20-wd4e-4`
+0.005 behind its control at 25 MB.
+Running: `c768-l6-fast-h20-lr5e-4` 1.4318 at 63 MB, level with 6 layers of 1024, its seed 1 0.001 ahead of
+seed 0 at 11 MB; `c1024-l4-fast-h20-lr5e-4` 1.4112 at 79 MB, 0.014 ahead of 3 layers; `c2048-fast-h20-lr5e-4`
+1.4154 at 79 MB, 0.010 ahead of 1024; `c512-l8-fast-h20` level with 6 layers at 22 MB; `c1024-l6-fast-h20-lr5e-4`
+seed 1 1.4230 at 71 MB, 0.005 behind seed 0; its babylm run 1.2343 at 10 MB, 0.013 behind 3 layers there (it
+was 0.001 ahead of them on enwik9 at 10 MB). The 1 GB run of `c512-l6-fast-h20` 1.3629 at 200 MB, sound. No run
+newly unsound. Started: seed 1 of `c768-fast-h20-lr5e-4`. Queue: `-wd` `c1024-fast-h20-wd8e-4`.
+
 21 Dec, 10:35. enwik9, seed 0.
 Rung 2: `-overlap` `c768-fast-h20-lr5e-4` (3 layers of 768, 58.8 M) 1.4191 at 100 MB, sound: 0.024 ahead of 3
 layers of 512 (31.9 M, 1.4426), 0.015 behind 3 of 1024 (92.8 M, 1.4041), and 0.006 behind 6 layers of 512
