@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 14:05. New submission `rnn-bptt-lstm-vocab-graph-sched` (asked for: a better start for wide nets, to
+be tried at 10 MB first): the rate falls as lr / sqrt(1 + changes / settle). Started at 3 layers of 1024 with
+the fast weights: `c1024-fast-h20-s6e4` (1e-3 falling to 5e-4 at 10 MB), `c1024-fast-h20-s2e5` (7.3e-4 at
+10 MB), `c1024-fast-h20-lr2e-3-s2e4` (2e-3 falling to 6.4e-4). Controls at 3.16 and 10 MB: the full rate 1.8992,
+1.6888; the half rate 1.9412, 1.7075. Verdict at 10 MB, then on to 100 MB for what is ahead.
+Stopped for their GPUs: seeds 1 of `c768-fast-h20-lr5e-4` (at 20 MB) and `c1024-l4-fast-h20-lr5e-4` (0.005
+behind seed 0 at 18 MB), and `-wd` `c512-fast-h20-wd4e-4` (0.004 behind its control at 50 MB: the cost of the
+decay there is known, and 100 MB would not reach where the control broke). Queue: `-wd` `c2048-lr5e-4-wd1.5e-3`.
+
 21 Dec, 13:35. Research tick. enwik9, seed 0. Nothing reached 100 MB.
 `-wd` `c1024-wd1.5e-3` (plain 1024 cells, 1e-3, 90 M) is sound past the place its control broke. Bits a byte
 over the stretches to 25.1, 28.2, 31.6 MB: 1.568, 1.563, 1.518 with the decay; 1.574, 1.571, 11.16 without.
