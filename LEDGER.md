@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 21:50. Research tick. Seed 0 unless said, enwik9.
+No run reached 100 MB since 20:35. Rung 1: `c512-l12-fast-h20` seed 1 1.9538, 1.7144 against 6 layers of 512
+(1.9167, 1.6957): behind by 0.037, 0.019, projected 0.018 ahead: passes, as seed 0 did (seed 0 is 0.002 behind
+6 layers at 44.7 MB and closing). `c1024-l6-fast-h20-lr5e-4` 1.4580 at 50 MB: 0.017 ahead of 3 layers of 1024,
+0.020 ahead of 6 layers of 512. No run newly unsound.
+New step: `rnn-bptt-lstm-vocab-graph-foof`, the optimizer step of the tick's order. W's gradient is multiplied by
+the inverse of its inputs' damped second moments (FOOF, Benzing 2022) before Adam's division; 14.3 M FLOPs at
+3 layers of 256 against 12.2 M. Shampoo, SOAP and two-sided K-FAC were costed and left: about 25 times the
+parent's work, since each change needs products of whole matrices. Checks in its idea.md; the gate passes on
+CPU and GPU but for the FLOPs count (1.82 times on CPU, as every token submission). Queued: `c256-foof-w1`,
+`c256-foof-w0.1`, to be judged at 10 MB against `c256-fast-h20` and, at matched FLOPs, 4 layers.
+
 20 Dec, 20:35. Seed 0, enwik9.
 Stopped: `-trace-fast` `c256-trace-fast-h20` (18.3 M) at 44.7 MB, 1.5342. Ahead of `c256-fast-h20` (12.2 M) by
 0.003, 0.003, 0.004, 0.005, 0.005 at 3.16, 10, 20, 31.6, 44.7 MB; behind 4 layers at 16.5 M by 0.009 at
