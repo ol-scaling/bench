@@ -221,6 +221,28 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+20 Dec, 17:50. Research tick. Enwik9, seed 0 unless said.
+Broke: `rnn-bptt-lstm-vocab-graph` `c2048-lr5e-4` (plain 2048 cells, window 10, no clipping): sound to 45 MB
+(1.5336, ahead of 1024 cells by 0.019), then 1.96 bits a byte over 45 to 50 MB (1.5802 at 50 MB). Stopped. The
+third plain wide net to break late (1024 at 1e-3, 1024 at a window of 20 though clipped, now 2048); none with
+fast weights has. No plain net wider than 512 is to be run again.
+No run reached 100 MB since 13:45; no new rung 1 verdict. On course: `c1024-l6-fast-h20-lr5e-4` at 35.5 MB
+1.5035, ahead of 3 layers of 1024 by 0.013 and of 6 of 512 by 0.012. `c2048-fast-h20-lr5e-4` at 22 MB ahead of
+1024 cells by 0.006. `c512-l12-fast-h20` at 28 MB behind 6 layers by 0.008 (0.028 at 10 MB).
+`c512-fast-h20-f3e-3` at 40 MB behind the learned rate by 0.005 (0.033 at 10 MB); `c512-l6-fast-h20-f3e-3` at
+22 MB behind by 0.035 (0.045 at 10 MB). Second seeds at 50 MB within 0.003 of seed 0 (`c1024-fast-h20-lr5e-4`,
+`c512-l6-fast-h20`, `c384-l6-fast-h20`). Babylm: `c1024-fast-h20-lr5e-4` at 79 MB 1.0279, ahead of 512 cells by
+0.012; `c512-l6-fast-h20` at 50 MB 1.0321, ahead of 3 layers by 0.012. The 1 GB run of `c512-fast-h20` at
+178 MB 1.4006.
+The step, as the 13:35 entry set: `rnn-bptt-lstm-vocab-graph-trace-fast`, the traces with the fast weights
+(parent `-trace`, which refused them). The table's fast part kept as a matrix's: every row decays and steps at
+every change. Checks: without traces `-overlap` to the bit; without fast weights `-trace` to the bit; a fast
+rate of 1e-12 within 2e-6 of `-trace`; mypy clean. CPU and GPU gates pass but FLOPs (1.79 and 1.74 times).
+Configs `c256-trace-fast-h20` (18.3 M) against `c256-fast-h20` (12.2 M: 1.9457, 1.7292) and `c256-l4-fast-h20`
+(16.5 M: 1.9495, 1.7222); `c256-l6-trace-fast-h20` against `c256-l6-fast-h20` (1.9666, 1.7287).
+Seed 1 of `c1024-l6-fast-h20-lr5e-4` started in the broken run's place. Seed 1 of `c512-l12-fast-h20` stopped
+at 7 MB for the room and queued again behind the two new runs.
+
 20 Dec, 16:35. Enwik9, seed 0.
 Rung 1, `c512-l6-fast-h20-f3e-3` 2.0045, 1.7411 against `c512-l6-fast-h20` (1.9167, 1.6957): behind by 0.088,
 0.045: projected 0.039 ahead: passes by the rule, though behind by 0.041 at 16 MB and closing slowly: watched.
