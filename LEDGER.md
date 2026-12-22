@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 08:35. enwik9, seed 0. First points of `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (gains from 0.1):
+2.0659, 1.8615 at 1 and 3.16 MB, 1.7824 at 5 MB. Over the same with gains from 1: +0.338, +0.113, +0.074; over
+the half rate without normalization: +0.165, +0.083, +0.059. The slow start was the gains. Verdict at 10 MB.
+Rung 1: `-sched` `c768-l6-fast-h20-s6e4` 1.9130, 1.6836 against the half rate's 1.9440, 1.7032: gaps +0.031,
++0.020, projected -0.003; fails by the formula as the schedule runs do, kept while ahead (+0.018 at 14 MB).
+Standing: `-norm` 1e-3 with fast weights 1.4117 at 79 MB (+0.013 over the half rate), half rate with
+normalization +0.012 at 71 MB, plain 1.4811 at 79 MB; 2e-3 falling with normalization +0.017 over the same
+without at 40 MB; 6 x 768 -0.011 at 35 MB; 6 x 1024 -0.011 at 20 MB. Falling rate on 6 x 1024 +0.007 at 56 MB.
+`s6e4` seed 1 +0.002 over seed 0 at 22 MB; on babylm +0.009 at 40 MB. babylm 6 x 768 level with 6 x 512 at
+63 MB, 0.003 behind 6 x 1024. 16 GPUs busy, 2 lines queued.
+
 22 Dec, 07:35. enwik9. Stopped: `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` at 25 MB (1.5491): its lead over the
 half rate went 0.036, 0.030, 0.011, 0.005 from 10 to 25 MB with a second bad stretch; on 6 layers the start from
 2e-3 does not hold. The start from 1e-3 on 6 x 768 (`c768-l6-fast-h20-s6e4`) is +0.031, +0.020 at 3.16 and 9 MB.
