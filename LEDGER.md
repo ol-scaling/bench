@@ -221,6 +221,33 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 17:30. Research tick. enwik9, seed 0.
+Rung 2: `-overlap` `c768-l6-fast-h20-lr5e-4` (6 layers of 768, 124.0 M) 1.3814 at 100 MB, sound: 0.001 behind
+6 layers of 1024 (197.2 M, 1.3806) at 0.63 of the FLOPs, 0.032 ahead of 6 layers of 512 (66.8 M), 0.008 ahead
+of 4 layers of 1024 (127.6 M, 1.3889) at like FLOPs. Its seed 1 is level with it at 40 MB. Promoted: babylm,
+queued.
+Rung 2: `c2048-fast-h20-lr5e-4` (3 layers of 2048, 301.4 M) 1.3963: 0.008 ahead of 3 layers of 1024 at 3.2
+times the FLOPs, and behind 6 layers of 768 at 0.41 of its FLOPs. Width past 1024 at 3 layers does not pay.
+So from 512 to 768 cells 6 layers gain 0.032, from 768 to 1024 0.001: the width's return has run out at 100 MB
+at this rate, as depth's did past 6. `ladder_rules.py`: 328 of 357, unchanged.
+Rung 1, `-sched` `c1024-fast-h20-lr4e-3-s5e3` 1.8783, 1.6727: ahead of the half rate by 0.063, 0.035 and
+0.023 at 12.6 MB, behind the start from 2e-3 at every point. Stopped: 2e-3 is high enough.
+`-sched` at 25 MB: from 2e-3 1.5423, from 1e-3 (`s6e4`) 1.5426, both 0.023 ahead of the half rate (0.58 Mbit,
+0.41 and 0.31 at 11 MB): the lead in bits still grows, slower. Promoted to the best recipe, queued:
+`c1024-l6-fast-h20-lr2e-3-s2e4` (control 1.9538, 1.7063, 1.3806).
+`-wd` on the half rate: `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.9455, 1.7158 on enwik9, behind the run without decay
+by 0.004, 0.008 and 0.011 at 28 MB (projected 0.016 behind: fails on the score; it runs on for what soundness
+costs at 100 MB). On babylm level with it at 35 MB (1.0651). `c1024-wd1.5e-3` sound at 56 MB (1.5647), twice
+as far as the run without decay got. `c2048-lr5e-4-wd1.5e-3` 0.004 behind its control at 9 MB.
+The step, asked for: real-time recurrent learning past 256 cells. Started: `-trace` `c512-rtrl` (3 layers of
+512, the traces alone, no pass back through the recurrent weights, 51.5 M; control `-clip` `c512-clip5`,
+32.4 M, 1.8783, 1.7229) and `c1024-rtrl` (142.4 M; control `c1024-clip5`, 94.1 M, 1.8637, 1.7000): at 256
+cells the traces alone were 0.017, 0.011 behind at 3.16, 10 MB and level at 100 MB; whether that gap grows
+with width. Started too: the 1 GB run of `c256-rtrl`.
+Running: `c1024-l6-fast-h20-lr5e-4` seed 1 1.3982 at 89 MB; its babylm run 1.0522 at 40 MB, 0.003 ahead of 3
+layers, 0.003 behind 6 layers of 512; the 1 GB runs sound (`c256-fast-h20` 1.2023 at 891 MB,
+`c512-fast-h20-lr5e-4` 1.3870 at 178 MB, 0.014 ahead of the full rate there). No run newly unsound.
+
 21 Dec, 15:35. enwik9, seed 0. Nothing reached 100 MB.
 Rung 1, `-sched`, 3 layers of 1024 with the fast weights (92.8 M), at 3.16 and 10 MB; leads over the half rate
 (`c1024-fast-h20-lr5e-4` 1.9412, 1.7075) and over the full rate (`c1024-fast-h20` 1.8992, 1.6888):

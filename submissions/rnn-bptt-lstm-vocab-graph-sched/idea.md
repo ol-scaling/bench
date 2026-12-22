@@ -34,4 +34,19 @@ the fast rate unchanged by the schedule. Type-checked. The gate passes on CPU an
 
 ## Outcome
 
-Pending.
+Open; the start is kept (21 Dec, enwik9, seed 0). At 3.16 and 10 MB, with the leads over the half rate and
+over the full rate:
+
+| Config | 3.16 MB | 10 MB | Over the half rate | Over the full rate |
+|---|---|---|---|---|
+| `c1024-fast-h20-lr2e-3-s2e4` | 1.8727 | 1.6695 | 0.069, 0.038 | 0.027, 0.019 |
+| `c1024-fast-h20-s6e4` | 1.8972 | 1.6791 | 0.044, 0.029 | 0.002, 0.010 |
+| `c1024-fast-h20-s2e5` | 1.8946 | 1.6809 | 0.047, 0.027 | 0.005, 0.008 |
+| `c1024-fast-h20-lr4e-3-s5e3` | 1.8783 | 1.6727 | 0.063, 0.035 | 0.021, 0.016 |
+
+The hypothesis asked for more than half of the full rate's 0.019 over the half rate at 10 MB: all four have
+more than all of it. The lead per byte shrinks after (the ladder's projection against the half rate is behind
+for all four), but in bits it still grows at 25 MB for the two that run on: 1.5423 from 2e-3 and 1.5426 from
+1e-3 (`s6e4`), both 0.023 ahead of the half rate. `s2e5` (the slowest fall) was losing bits to the half rate by
+11 MB and `lr4e-3-s5e3` was behind the start from 2e-3 at every point: both stopped. The bar at 100 MB is the
+half rate's 1.4041. On 6 layers of 1024: `c1024-l6-fast-h20-lr2e-3-s2e4`, queued.
