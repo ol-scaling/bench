@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 18:35. enwik9.
+Rung 2, second seed: `-overlap` `c1024-l6-fast-h20-lr5e-4` seed 1 1.3842 at 100 MB, sound (seed 0 1.3806; the
+two differ by 0.004). So 6 layers of 768 (1.3814, seed 0) sit inside the seed spread of 6 layers of 1024.
+Started: the falling rate on 6 layers of 1024 (`-sched` `c1024-l6-fast-h20-lr2e-3-s2e4`): 0.044 ahead of the
+half rate at 2.2 MB. Queued: the same on 6 layers of 768 (`c768-l6-fast-h20-lr2e-3-s2e4`, control 1.9440,
+1.7032, 1.3814). The traces alone: 512 cells 0.012 behind `c512-clip5` at 7.9 MB (0.022 at 1 MB, 0.015 at
+3.16 MB), 1024 cells 0.009 behind at 4 MB: the gap closes as at 256 cells, no verdict yet. Falling rate at
+31.6 MB: 1.5151 (from 2e-3) and 1.5131 (from 1e-3), both 0.02 ahead of the half rate. Decay on the half rate,
+enwik9: 0.012 behind at 35 MB; babylm level at 50 MB.
+
 21 Dec, 17:30. Research tick. enwik9, seed 0.
 Rung 2: `-overlap` `c768-l6-fast-h20-lr5e-4` (6 layers of 768, 124.0 M) 1.3814 at 100 MB, sound: 0.001 behind
 6 layers of 1024 (197.2 M, 1.3806) at 0.63 of the FLOPs, 0.032 ahead of 6 layers of 512 (66.8 M), 0.008 ahead
