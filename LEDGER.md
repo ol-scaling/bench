@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 23:35. enwik9, seed 0.
+Rung 1, `-norm` (layer normalization, 92.9 M):
+`c1024-fast-h20-norm` (1e-3) 1.9166, 1.6922 against `c1024-fast-h20` at 1e-3 (1.8992, 1.6888): gaps -0.017,
+-0.003, projected +0.024: passes. Against the half rate (1.9412, 1.7075): +0.025, +0.015.
+`c1024-norm` (plain, 10 tokens, 1e-3) 1.8889, 1.6988 against `c1024` (1.8679, 1.7013): gaps -0.021, +0.003,
+projected +0.050: passes. Its control broke by 31.6 MB: the test is ahead.
+`c1024-fast-h20-lr5e-4-norm`: -0.017 at 3.16 MB, -0.002 at 7.9 MB against the half rate.
+All three start 0.08 to 0.10 behind at 1 MB and are level by 10 MB. They run on to 100 MB (bar 1.4041).
+Queued on the pass: `c768-l6-fast-h20-norm` and `c1024-l6-fast-h20-norm` (6 layers at 1e-3; controls at the half
+rate 1.9440, 1.7032, 1.3814 and 1.9538, 1.7063, 1.3806).
+The falling rate at 71 MB: 1.4236 (from 2e-3), 1.4168 (from 1e-3), +0.015 and +0.021 over the half rate; on 6
+layers of 1024 +0.006 at 22 MB. Decay on the half rate: -0.015 at 71 MB (enwik9); babylm sound at 89 MB,
+-0.002. `c512-rtrl` -0.004 at 45 MB.
+
 21 Dec, 22:35. enwik9, seed 0.
 Rung 4, 1 GB: `-overlap` `c256-fast-h20` (3 layers of 256, 12.2 M) **1.2077**, sound to the end (1.4723 at
 100 MB; the stretches after 700 MB run at 1.23 to 1.34, those from 450 to 630 MB at 0.45 to 1.07: the text, the
