@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 14:35. Rung 3 (babylm, 100 MB): `-sched` `c1024-fast-h20-s6e4` (92.8 M, seed 0) 1.0064 against the
+half rate's 1.0093 (seed 1): +0.003, from +0.019 at 10 MB. Confirmed, by less than on enwik9 (+0.023); one
+seed each, and seed 1 of the enwik9 run is level with seed 0 at 63 MB (1.4284).
+`-norm` `c2048-fast-h20-s6e4-norm` (301.5 M): 2.3677 at 1 MB against 2.2998 for its control: the
+normalization's slow start, sound; runs on to its 10 MB verdict. `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4`
++0.009 over the falling rate alone at 18 MB (1.5851). `-norm` seed 1 of `c1024-fast-h20-norm` 1.6877 at
+10 MB (seed 0: 1.6922).
+
 22 Dec, 14:00. Seed 0. Rung 1, `-norm-gain`, at 3.16 and 10 MB:
 
 | config | FLOPs | 3.16 MB | 10 MB | control | leads | projected |

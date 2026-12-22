@@ -63,3 +63,8 @@ after. 1.3809 from 3 layers is level with 6 layers of 1024 at the half rate (1.3
 than half the FLOPs. Earned: babylm (rung 3) and a second seed for `s6e4`, and the same schedule on 6 layers
 (`c768-l6-fast-h20-s6e4`). On 6 layers from 2e-3 the lead is smaller so far: 6 x 1024 +0.006 at 35 MB, 6 x 768
 +0.051 at 5 MB.
+
+22 Dec, 14:35. Rung 3: `c1024-fast-h20-s6e4` on babylm ends 100 MB at 1.0064 against 1.0093 for the half rate
+(seed 0 against seed 1): confirmed, +0.003 where enwik9 gave +0.023. On 6 x 768 the run from 2e-3 lost its
+lead by 25 MB and was stopped; `c768-l6-fast-h20-s6e4` is +0.014 at 45 MB. Seed 1 of `s6e4` on enwik9 is level
+with seed 0 at 63 MB.
