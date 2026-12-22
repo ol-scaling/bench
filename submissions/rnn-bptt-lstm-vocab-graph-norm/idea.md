@@ -37,4 +37,17 @@ precision, for every weight (the table's rows read, W, the biases, the gains, th
 
 ## Outcome
 
-Pending.
+Open; rung 1 passed (22 Dec, enwik9, seed 0, 92.9 M FLOPs). Leads over the control named:
+
+| Config | 1 MB | 3.16 MB | 10 MB | Control | Lead at 1, 3.16, 10 MB, later |
+|---|---|---|---|---|---|
+| `c1024-fast-h20-norm` | 2.2342 | 1.9166 | 1.6922 | `c1024-fast-h20` (1e-3) | -0.083, -0.017, -0.003 |
+| | | | | `c1024-fast-h20-lr5e-4` | -0.014, +0.025, +0.015, +0.010 at 25 MB |
+| `c1024-norm` | 2.1562 | 1.8889 | 1.6988 | `c1024` (plain, 1e-3) | -0.084, -0.021, +0.003, +0.023 at 22 MB |
+| `c1024-fast-h20-lr5e-4-norm` | 2.3216 | 1.9585 | 1.7075 | `c1024-fast-h20-lr5e-4` | -0.101, -0.017, 0.000, +0.003 at 20 MB |
+
+The start is slower (0.08 to 0.10 behind at 1 MB) and made up by 10 MB; the projections (+0.024, +0.050,
++0.035) pass. Still ahead of them: the places the controls broke (plain: 28 to 32 MB) and 100 MB (bar 1.4041).
+Next, started or queued: 6 layers (`c768-l6-fast-h20-norm`, `c1024-l6-fast-h20-norm`, at 1e-3), and whether the
+normalization lets a higher rate through (`c1024-fast-h20-lr2e-3-norm`, and with the falling rate of `-sched`,
+`c1024-fast-h20-lr2e-3-s2e4-norm`).

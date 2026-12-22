@@ -51,3 +51,17 @@ its time scale said. One run, 3 MB past the control's end; it runs on. `c512-fas
 `c1024-fast-h20-wd4e-4` 1.8965, 1.6881 was 0.004 ahead of it at 22 MB and falling, as the full rate without
 decay did; both stopped. Next, the decay on the half rate, where that has broken: `c1024-fast-h20-lr5e-4-wd1.5e-3`
 on enwik9 (the cost) and on babylm seed 0 (the control broke at 79 to 89 MB), and `c2048-lr5e-4-wd1.5e-3`.
+
+22 Dec: the decay keeps runs sound and costs bits; it is not a gain. Seed 0.
+
+| Config | Data | 100 MB | Against |
+|---|---|---|---|
+| `c1024-wd1.5e-3` (plain, 1e-3) | enwik9 | 1.5287, sound | without decay at 1e-3: broke by 31.6 MB; at 5e-4: 1.4996, sound |
+| `c1024-fast-h20-lr5e-4-wd1.5e-3` | babylm | 1.0109, sound | without decay: seed 0 broke at 79 to 89 MB; seed 1 sound, 0.002 ahead |
+| `c1024-fast-h20-lr5e-4-wd1.5e-3` | enwik9 | 1.4327 at 89 MB | without decay sound, 0.016 ahead there |
+
+So the hypothesis holds as far as it went (the walk's size is what breaks the runs: holding it keeps them
+sound), and the cure costs 0.002 on babylm and 0.016 to 0.029 on enwik9, more than halving the rate does.
+`c2048-lr5e-4-wd1.5e-3` was stopped sound at 31.6 MB (1.5714, level with its control), before the place its
+control broke (45 to 50 MB), to make room for the layer normalization (`rnn-bptt-lstm-vocab-graph-norm`), which
+goes at the same cause without shrinking the weights.

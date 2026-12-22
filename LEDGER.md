@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 01:50. Research tick. Seed 0. Nothing new at 10 or 100 MB since 00:35. `ladder_rules.py`: 328 of 357.
+Stopped: `-wd` `c2048-lr5e-4-wd1.5e-3` at 31.6 MB (1.5714, sound, level with its control). The decay's verdict
+is in (sound, at a cost of 0.002 on babylm and 0.016 to 0.029 on enwik9; Outcome written): not a gain, and the
+GPU goes to the layer normalization.
+Started: `-norm` `c768-l6-fast-h20-norm`. The step of this tick, config files only: does the normalization let
+a higher rate through? Queued `c1024-fast-h20-lr2e-3-s2e4-norm` (2e-3 with the falling rate, as the best
+`-sched` run) and `c1024-fast-h20-lr2e-3-norm` (2e-3 fixed), against `c1024-fast-h20-norm` and the `-sched`
+runs. The gate passes on CPU but for the FLOPs count (1.90 times).
+Standing: `-norm` at 1e-3 +0.010 over the half rate at 25 MB; plain +0.023 over its control at 22 MB (the
+control broke at 28 to 32 MB); on the half rate +0.003 at 20 MB. `c512-rtrl` +0.004 over `c512-clip5` at 63 MB
+(the control is on its way to breaking). The falling rate on 6 layers of 1024 +0.006 at 28 MB. babylm 6 layers
+of 768: 1.2356 at 10 MB, 0.001 behind 6 layers of 1024, 0.025 behind 6 of 512 (which starts faster).
+
 22 Dec, 00:35. Seed 0.
 Rung 3, babylm 100 MB: `-wd` `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.0109, sound to the end, through 79 to 89 MB
 where the same config without decay broke (seed 0); 0.002 behind the sound seed 1 without decay at 100 MB. So
