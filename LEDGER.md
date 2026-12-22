@@ -2523,3 +2523,13 @@ LSTM (not yet a submission), 1e-3, at 31.6 MB without / with counts: 512 cells 1
 1.5354 / 1.4980, sound. So at 512 to 1024 cells the counts are worth 0.03 to 0.04 at 31.6 MB (0.105 at 64 cells
 at 100 MB): a help at every size measured, but the lead they give is largest where compute is least.
 
+21 Dec, 22:45. `rnn-bptt-lstm-vocab-counts`, wide, enwik9. Two more breakdowns. `p1024-h20-lr5e-4-n4` (no fast
+part, a window of 20, 5e-4): 1.342 a byte over the stretch to 79.4 MB, 1.931 over the next, to 89.1 MB; stopped.
+`f512-h20-n0` (1e-3, no counts): 2.302 over 63.1 to 70.8 MB, back to 1.521 after; left to end, damaged. Sound:
+`f512-h20-lr5e-4-n4` 1.4212 at 70.8 MB (1.4318 at 63.1 MB; `c1024-fast-h20-lr5e-4` of
+`rnn-bptt-lstm-vocab-graph-overlap`, three times its cost and no counts, 1.4482 / 1.4500 there); `f512-h20-n4`
+(1e-3) 1.4505 at 79.4 MB; `p1024-lr5e-4-n4` 1.4649 at 79.4 MB. On the normalised LSTM at 1e-3 (not yet a
+submission), sound: 1024 cells without / with counts 1.4737 at 50.1 MB / 1.4529 at 44.7 MB; 512 cells 1.4830 /
+1.4596. The counts do not guard a wide net against breaking down, nor bring it on: with and without them runs
+break at these rates.
+
