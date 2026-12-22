@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 00:35. Seed 0.
+Rung 3, babylm 100 MB: `-wd` `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.0109, sound to the end, through 79 to 89 MB
+where the same config without decay broke (seed 0); 0.002 behind the sound seed 1 without decay at 100 MB. So
+on babylm the decay buys soundness for 0.002; on enwik9 it is 0.016 behind at 79 MB (1.4407), where the run
+without decay is sound.
+Rung 1, enwik9: `-norm` `c1024-fast-h20-lr5e-4-norm` 1.9585, 1.7075 against the half rate (1.9412, 1.7075):
+gaps -0.017, 0.000, projected +0.035: passes; +0.002 at 15.8 MB.
+`-norm` later: `c1024-fast-h20-norm` (1e-3) 1.5854 at 20 MB, +0.011 over the half rate; `c1024-norm` (plain)
++0.014 over its control at 17.8 MB.
+`c512-rtrl` level with `c512-clip5` at 56 MB (1.5923, +0.000). Falling rate at 79 MB: 1.4105 (from 2e-3),
+1.4031 (from 1e-3), +0.015 and +0.022 over the half rate.
+
 21 Dec, 23:35. enwik9, seed 0.
 Rung 1, `-norm` (layer normalization, 92.9 M):
 `c1024-fast-h20-norm` (1e-3) 1.9166, 1.6922 against `c1024-fast-h20` at 1e-3 (1.8992, 1.6888): gaps -0.017,
