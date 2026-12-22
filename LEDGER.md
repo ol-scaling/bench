@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 15:35. Seed 0 unless said. `-norm-gain` `c1024-fast-h20-norm-g0.1` (no falling rate): its lead over
+gains from 1 went 0.018, 0.007, 0.002 at 10, 18, 28 MB (1.5418 against 1.5434): it has joined that curve, as
+on 6 x 768; stopped at 28 MB. Gains from 0.1 alone buy the first 20 MB and nothing after.
+With the falling rate on top the lead over the falling rate alone holds so far: 3 x 1024 +0.016, +0.009,
++0.007 at 10, 18, 22 MB (1.5482); 6 x 768 +0.023, +0.012 at 10, 18 MB (1.5822). Seed 1 of the 3 x 1024 one
+queued.
+`-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`: 1.3813 at 89 MB, +0.021 over the same without normalization;
+seed 1 at 10 MB 1.6625 (seed 0: 1.6627). `c2048-fast-h20-s6e4-norm` 1.9553 at 3.16 MB, +0.004 over its
+control (from -0.068 at 1 MB). `-sched` `s6e4` seed 1 level with seed 0 at 71 MB (1.4168). 1 GB:
+`c512-fast-h20-lr5e-4` 1.2187 at 501 MB, sound.
+
 22 Dec, 14:35. Rung 3 (babylm, 100 MB): `-sched` `c1024-fast-h20-s6e4` (92.8 M, seed 0) 1.0064 against the
 half rate's 1.0093 (seed 1): +0.003, from +0.019 at 10 MB. Confirmed, by less than on enwik9 (+0.023); one
 seed each, and seed 1 of the enwik9 run is level with seed 0 at 63 MB (1.4284).
