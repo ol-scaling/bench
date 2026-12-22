@@ -78,3 +78,14 @@ ahead by 0.024. So on this LSTM the cut-down real-time rule, with no pass back t
 backpropagation over 10 tokens: it works. It does not yet pay: it costs 1.67 times the FLOPs as written, and a
 longer window (20: 1.5544, 40: 1.5424) gains more for less. Whether the traces still add on a window of 20 is
 `c256-trace-h20` (16.3 M), against `c256-h20`.
+
+Wider (21 Dec), the traces alone against backpropagation over 10 tokens with the clipping (`-clip` `c512-clip5`,
+32.4 M: 1.8783, 1.7229; `c1024-clip5`, 94.1 M: 1.8637, 1.7000), enwik9, seed 0:
+
+| Config | FLOPs | 3.16 MB | 10 MB | Lead at 3.16, 10 MB, later |
+|---|---|---|---|---|
+| `c512-rtrl` | 51.5 M | 1.8937 | 1.7342 | -0.015, -0.011, -0.006 at 28 MB |
+| `c1024-rtrl` | 142.4 M | 1.8731 | 1.7089 | -0.010, -0.009, -0.009 at 14 MB |
+
+At 512 cells as at 256: behind early and closing; it runs on to 100 MB. At 1024 cells the gap is smaller but does
+not close; it fails rung 1 and was stopped at 14 MB. `c256-rtrl` runs to 1 GB.

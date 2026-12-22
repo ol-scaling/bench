@@ -1,0 +1,40 @@
+# rnn-bptt-lstm-vocab-graph-norm
+
+**Parent:** `rnn-bptt-lstm-vocab-graph-sched` (the recorded token LSTM stack with the fast weights, the clipping,
+the optional decay and the optional falling rate; with `settle` 0 and `decay` 0, as here, it is
+`rnn-bptt-lstm-vocab-graph-overlap`).
+
+**Idea.** The wide nets break down: the weights walk away from where they started by about `lr` a change (their
+root mean square is lr * sqrt(changes) in the checkpoints, ledger 21 Dec 09:40), what goes into the gates grows
+with them, and the gates end up flat. The half rate puts this off and costs the start; the decay holds the
+weights' size and costs 0.01. Layer normalization (Ba, Kiros and Hinton 2016) takes the size out instead: what
+goes into each of a layer's four parts (forget, in, out, new), before the bias, is brought to mean 0 and variance
+1 over the layer's cells, then multiplied by a gain for each cell (1 at the start) and given the bias. Each of
+the four parts is normalized apart; the cell state is left as it is; the scores' weights are not normalized.
+The gradient goes back through the normalization exactly.
+
+Then only the direction of W and of the table's rows counts. As they grow, a step of the same length turns them
+less: the rate falls by itself as the run goes (Arora, Li and Lyu 2019, "auto rate-tuning"; under Adam's steps
+of fixed length the turn a change makes is about lr over the weights' size, so with the walk it falls like
+1 / sqrt(changes), the schedule of `-sched` without its two numbers).
+
+**Hypothesis.** With `norm` 1024 cells at 1e-3 stay sound past the places the controls broke or fell behind
+(plain: 28 to 32 MB; with the fast weights: behind the half rate from 14 to 35 MB on), keep the full rate's
+start (within 0.01 of the control at 3.16 and 10 MB), and at 100 MB are ahead of the half rate (1.4041). If the
+breakdown comes anyway, it is not the size of what goes into the gates (the scores' weights and the cell state
+are what is left).
+
+**Control.** `rnn-bptt-lstm-vocab-graph` `c1024` (plain, 10 tokens, 1e-3: 1.8679, 1.7013, broke by 31.6 MB);
+`rnn-bptt-lstm-vocab-graph-overlap` `c1024-fast-h20` (1e-3, 92.8 M FLOPs: 1.8992, 1.6888) and
+`c1024-fast-h20-lr5e-4` (1.9412, 1.7075, 1.4041). The normalization adds under 1% to the FLOPs.
+
+**Configs.** `c1024-norm` (plain, 1e-3), `c1024-fast-h20-norm` (1e-3), `c1024-fast-h20-lr5e-4-norm`.
+
+**Checks.** With `norm` false: the parent's losses to the bit, plain, with the fast weights, and with the falling
+rate. With `norm`: the gradient of a first change (2 and 3 layers, weights, gains and biases moved off their
+start) equals autograd's on the same net written with `torch.nn.functional.layer_norm`, to 1e-14 in double
+precision, for every weight (the table's rows read, W, the biases, the gains, the scores' weights). Type-checked.
+
+## Outcome
+
+Pending.

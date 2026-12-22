@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 22:10. Research tick. enwik9, seed 0. Nothing reached 100 MB.
+Stopped: `-trace` `c1024-rtrl` at 14 MB (failed rung 1 at 20:35; still -0.009, flat). `c512-rtrl` -0.006 at
+28 MB, closing, runs on.
+New submission `rnn-bptt-lstm-vocab-graph-norm` (parent `-sched`): layer normalization (Ba, Kiros and Hinton
+2016) on what goes into each of a layer's four gate parts, a gain and the bias after it; the cell state and the
+scores' weights as they were. Aimed at the breakdown: the weights' size no longer reaches the gates, and their
+growth turns into a rate that falls by itself (Arora, Li and Lyu 2019). Checks: `norm` false is the parent to
+the bit (plain, fast, falling rate); the first change's gradient equals autograd's to 1e-14 (2 and 3 layers,
+every weight); type-checked; the gate passes on CPU and GPU but for the FLOPs count (1.90 and 1.70 times).
+92.9 M FLOPs at 3 layers of 1024 (the control 92.8 M). Queued first: `c1024-fast-h20-norm` (1e-3; controls
+1.8992, 1.6888 at 1e-3 and 1.9412, 1.7075, 1.4041 at the half rate), `c1024-norm` (plain, 1e-3; control
+1.8679, 1.7013, broke by 31.6 MB), `c1024-fast-h20-lr5e-4-norm`.
+Standing: the falling rate on 3 layers at 56 MB 1.4479 (from 2e-3) and 1.4423 (from 1e-3), 0.016 and 0.021
+ahead of the half rate; on 6 layers of 1024 +0.009 at 12.6 MB, holding since 9 MB. Decay: plain 1024 sound at
+89 MB (1.5373); on the half rate -0.014 at 56 MB (enwik9), level at 71 MB (babylm, the control broke at 79 to
+89 MB); 2048 cells -0.006 at 20 MB.
+
 21 Dec, 20:35. enwik9, seed 0.
 Rung 1: `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 layers of 1024, 197.2 M) 1.9139, 1.6975 against the half
 rate (1.9538, 1.7063): gaps +0.040, +0.009 (+0.052 at 1 MB). The lead shrinks much faster than on 3 layers
