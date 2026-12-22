@@ -81,3 +81,8 @@ With the falling rate from 2e-3 the normalization passes (projection +0.042) and
 The normalization lets 3 x 1024 run at 1e-3 to 100 MB, with or without fast weights. It is 0.007 behind the
 falling rate without normalization (`-sched` `c1024-fast-h20-s6e4`, 1.3809). Earned: babylm at 100 MB and a
 second seed.
+
+22 Dec, 13:30. Width, a config only: `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling with
+settle 6e4). Control: `-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079, 1.3963 at 3.16, 10, 100 MB,
+301.4 M FLOPs), which gained 0.008 over 1024 cells for 3.2 times the FLOPs. The question is whether that was
+the half rate it had to run at, or the width.

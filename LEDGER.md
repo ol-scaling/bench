@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 13:30. Research tick. Seed 0.
+Rung 3 (babylm, 100 MB): `-overlap` `c768-l6-fast-h20-lr5e-4` (6 x 768, 124.0 M) 1.0035: 0.004 behind
+6 x 1024 (0.9991, 197.2 M), 0.007 ahead of 6 x 512 (1.0102). As on enwik9, 768 gets most of 1024 for 63% of
+the FLOPs.
+Rung 1, `-norm-gain` `c1024-fast-h20-norm-g0.1` (92.9 M): 2.0716, 1.8620, 1.6747. Against gains from 1:
++0.055, +0.018 (projected -0.057); against the half rate without normalization: +0.079, +0.033; +0.011 and
++0.023 at 14 MB. Fails by the formula as fast starts do; kept while ahead of both (gains from 1 ended 1.3883).
+Frequency, closed: `c256-h20-s2-lr1e-4` (every 2 tokens, a tenth of the rate, 38.7 M) 2.4518, 2.1626, 1.9361
+at 1, 3.16, 10 MB: -0.177 against one whole step every 20 for 3.3 times the FLOPs. Without fast weights:
+every 20 whole 1.7593, every 10 half 1.7767, every 5 quarter 1.8228, every 2 tenth 1.9361. With fast weights
+every 10 half is level (1.7241 against 1.7292); every 5 quarter is 1.8450 at 5.6 MB against 1.8315, running.
+The step of this tick, a config only: width under the two things that each beat the half rate at 3 x 1024.
+`-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling with settle 6e4); control
+`-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079, 1.3963 at 301.4 M), which gained only 0.008 over 1024
+cells for 3.2 times the FLOPs. Question: was that the half rate, or the width.
+Standing: 2e-3 falling with normalization 1.4040 at 71 MB, +0.020 over the same without; `s6e4` seed 1 level
+with seed 0 at 56 MB (1.4419); babylm `s6e4` 1.0276 at 89 MB, +0.004; 6 x 768 `s6e4` +0.014 at 40 MB;
+6 x 768 and 6 x 1024 with normalization -0.011 at 56 MB and -0.007 at 40 MB; 6 x 1024 2e-3 falling +0.006
+at 71 MB. `ladder_rules.py`: 328 of 357, unchanged.
+
 22 Dec, 12:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr5e-4-norm` (92.9 M): 1.3870 at 100 MB, +0.017 over
 the same without normalization (1.4041): passed; the two rates with normalization end 0.001 apart (1e-3:
 1.3883). Seed 1 queued.
