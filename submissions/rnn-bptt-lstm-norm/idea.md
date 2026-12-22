@@ -78,9 +78,36 @@ sum. On babylm at 10 MB `l3-90` is at 1.266 (parent `l3-90-h20`: 1.304).
 bytes that is under every e-prop run (best 1.315 at 9.34 M) and under the transformer at 289 M (1.129); only the
 transformer at 560 M is ahead (1.101).
 
-Predictions for 100 MB, written before the first run: `l3-90` 1.68 to 1.70 (parent `l3-90-h20`: 1.728 over three
-seeds); `l3-180` under 1.63; `l3-256` at least 0.02 under `l3-180` and not losing to it late; `decay` 3e6 between
--0.04 and +0.01 against none.
+### Official runs, enwik9, 100 MB (21 Dec; one seed each)
+
+| Config | FLOPs | 100 MB | the same size before | predicted |
+|---|---|---|---|---|
+| `l3-90` | 2.05 M | **1.669** | 1.728 (`rnn-bptt-lstm-fast` `l3-90-h20`, 3 seeds, 1.80 M) | 1.68 to 1.70 |
+| `l3-128` | 3.70 M | **1.596** | 1.703 (`-fast` `l3-128`, window 10, 3.85 M) | |
+| `l3-180` | 6.72 M | **1.543** | 1.667 (`-fast` `l3-180-h20`, 5.78 M) | under 1.63 |
+| `l3-256` | 12.70 M | **1.496** | 1.723 (`rnn-bptt-lstm` `l3-256`, 10.78 M, a run that was breaking) | 0.02 under `l3-180` |
+| `l5-128` | 8.37 M | 1.527 | | within 0.02 of `l3-180` |
+| `l3-90-d1m`; `-d3m`; `-d10m` | 2.05 M | 1.671; 1.665; 1.659 | `l3-90`: 1.669 | -0.04 to +0.01 |
+| `l3-180-d3m` | 6.72 M | 1.526 | `l3-180`: 1.543 | |
+
+Every prediction held. What the table says:
+
+- **Width pays again, and late.** The gain over the parent is 0.06 at 90 cells, 0.11 at 128, 0.12 at 180: the wider
+  the net, the more the walk was costing it. `l3-256` is 0.047 under `l3-180` over the whole stream and under it in
+  each of the last three log intervals (1.422, 1.460, 1.409 against 1.473, 1.511, 1.460); the grandparent's 256 was
+  losing to its 180 there.
+- **The exchange.** Per e-fold of FLOPs: 0.124 bits from 90 to 128 cells, 0.089 from 128 to 180, 0.074 from 180 to
+  256. At 10 MB the same steps gave 0.120 and 0.082: the slope does not fall with the stream. The repo's byte
+  transformers gain 0.10 an e-fold between 124 M and 560 M FLOPs.
+- **Against everything on bytes in the repo at 100 MB.** Before this fork the lowest were `-fast` `l3-180-h20`
+  1.667 and `transformer-pretrain` `l10w640` 1.678 at 560 M FLOPs. `l3-90` here, at 2.05 M, is level with them;
+  `l3-256` at 12.7 M is 0.18 under the transformer at a 44th of its FLOPs. Best e-prop run: 1.825 at 18 M.
+- **Depth against width**: `l5-128` (8.37 M) 1.527, on the line between `l3-180` and `l3-256`. No case for depth.
+- **The slow rate's schedule is worth little.** At 90 cells -0.010 to +0.002 for three decay constants; at 180
+  cells -0.017 (one constant, one seed). As derived: normalisation already lowers the relative rate of W and the
+  tables as they grow, and what is left to schedule is small. Not worth a constant at 90; open at 180 and wider.
+
+babylm, 100 MB: `l3-90` 1.111 (above).
 
 ### Tried beside it and closed (development code, not runs of the benchmark)
 
@@ -97,4 +124,6 @@ seeds); `l3-180` under 1.63; `l3-256` at least 0.02 under `l3-180` and not losin
   Graves 2013), and their use together for one-pass compression is NNCP's. What is new here is the measurements
   that say why they are needed (the walk) and the exact backward pass by hand in this harness.
 - One dataset in development (enwik9); babylm runs the same configs untouched.
+- One seed at 100 MB for every config (two at 10 MB for `l3-90`, 0.002 apart). Wider than 256 cells is not run:
+  whether the slope holds there is the open question.
 - The state remains a 50-byte memory. Nothing here gives the net a longer one.
