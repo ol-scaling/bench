@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 07:35. enwik9. Stopped: `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` at 25 MB (1.5491): its lead over the
+half rate went 0.036, 0.030, 0.011, 0.005 from 10 to 25 MB with a second bad stretch; on 6 layers the start from
+2e-3 does not hold. The start from 1e-3 on 6 x 768 (`c768-l6-fast-h20-s6e4`) is +0.031, +0.020 at 3.16 and 9 MB.
+`c1024-fast-h20-s6e4` seed 1: 1.8902, 1.6748 (seed 0: 1.8972, 1.6791). On babylm +0.010 at 32 MB. `-norm`:
+1e-3 with fast weights 1.4259 at 71 MB (+0.012), half rate +0.011 at 63 MB, plain 1.4930 at 71 MB, 2e-3 falling
++0.016 over the same without at 32 MB; 6 x 768 -0.011 at 28 MB, 6 x 1024 -0.013 at 18 MB (closing). No new
+points from the 1 GB runs. The freed GPU goes to `-norm-gain`.
+
 22 Dec, 06:35. Seed 0, enwik9 unless said.
 Rung 2: `-trace` `c512-rtrl` (51.5 M FLOPs) 1.5626 at 100 MB, sound; its control `c512-clip5` broke down between
 71 and 79 MB. Sound where the control is not, and 0.12 behind the best 512 cells (`c512-fast-h20`, 1.4426, 31.9
