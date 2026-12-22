@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 19:35. enwik9, seed 0.
+Rung 1: `-trace` `c512-rtrl` (traces alone, 3 layers of 512, 51.5 M) 1.8937, 1.7342 against `c512-clip5`
+(backprop over 10 tokens, 32.4 M): gaps -0.015, -0.011, projected -0.003; -0.009 at 15.8 MB. The same picture
+as at 256 cells (-0.017, -0.011, then level at 100 MB): behind early, closing, at 1.6 times the FLOPs. Not a
+win by the rule; kept to 100 MB because the question is whether it stays level and sound where the control
+broke (by 89 MB). 1024 cells: -0.009 at 7.9 MB, flat since 3 MB.
+The falling rate at 40 MB: 1.4838 (from 2e-3) and 1.4803 (from 1e-3), 0.018 and 0.021 ahead of the half rate;
+on 6 layers of 1024 0.024 ahead at 6.3 MB (0.052 at 1 MB). Decay on the half rate: enwik9 -0.013 at 45 MB,
+babylm level at 56 MB.
+
 21 Dec, 18:35. enwik9.
 Rung 2, second seed: `-overlap` `c1024-l6-fast-h20-lr5e-4` seed 1 1.3842 at 100 MB, sound (seed 0 1.3806; the
 two differ by 0.004). So 6 layers of 768 (1.3814, seed 0) sit inside the seed spread of 6 layers of 1024.
