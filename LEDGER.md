@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 06:35. Seed 0, enwik9 unless said.
+Rung 2: `-trace` `c512-rtrl` (51.5 M FLOPs) 1.5626 at 100 MB, sound; its control `c512-clip5` broke down between
+71 and 79 MB. Sound where the control is not, and 0.12 behind the best 512 cells (`c512-fast-h20`, 1.4426, 31.9
+M): not a gain. Outcome written.
+Rung 1: `-norm` `c1024-l6-fast-h20-norm` 2.0312, 1.7279 against the half rate's 1.9538, 1.7063: gaps -0.077,
+-0.022, projected +0.089, passes; -0.017 at 12.6 MB.
+1 GB, the 6-layer runs at their full rates look worn: `c512-l6-fast-h20` (1e-3) scored 1.415 over 316 to 355 MB
+where 3 x 512 at the half rate scored 1.234 (the two were 1.337 and 1.273 the step before); `c256-l6-fast-h20`
+1.437 over 562 to 631 MB against 0.995 from 3 x 256. Not blown up (a broken run reads above 2.5). Both run on
+one more point.
+Standing: `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` had a bad stretch at 16 to 18 MB (1.577 against the control's
+1.464) and came back (1.388 against 1.392); its lead fell from 0.030 to 0.011. `c768-l6-fast-h20-s6e4` +0.031
+at 3.16 MB. `c1024-fast-h20-s6e4` seed 1 is 0.005 ahead of seed 0 at 7 MB; on babylm +0.013 over the half rate
+at 22 MB. `-norm`: 1e-3 with fast weights 1.4385 at 63 MB (+0.012 over the half rate), half rate +0.009 at
+56 MB, plain 1.5028 at 63 MB sound, 2e-3 falling +0.014 over the same without at 25 MB, 6 x 768 -0.010 at
+25 MB. 16 GPUs busy, 3 lines queued.
+
 22 Dec, 05:40. Research tick. Seed 0, enwik9 unless said.
 Rung 1: `-norm` `c1024-fast-h20-lr2e-3-norm` (fixed 2e-3) 1.8947, 1.6842 against `c1024-fast-h20-norm` (1e-3):
 gaps +0.022, +0.008, projected -0.020, +0.005 at 14 MB and going; sound. Fails, stopped.

@@ -89,3 +89,8 @@ Wider (21 Dec), the traces alone against backpropagation over 10 tokens with the
 
 At 512 cells as at 256: behind early and closing; it runs on to 100 MB. At 1024 cells the gap is smaller but does
 not close; it fails rung 1 and was stopped at 14 MB. `c256-rtrl` runs to 1 GB.
+
+22 Dec: `c512-rtrl` finished 100 MB at 1.5626, sound to the end. It drew level with `c512-clip5` at 56 MB and
+that control broke down between 71 and 79 MB, so the traces alone are sound where backpropagation over 10
+tokens at the same rate is not. The score is far behind the best 512 cells (`-overlap` `c512-fast-h20`, 31.9 M
+FLOPs: 1.4426): sound, and not a gain.
