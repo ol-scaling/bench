@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 02:35. Seed 0. Nothing new at 10 or 100 MB. Plain `-norm` `c1024-norm` (1e-3, no fast weights) is
+sound at 31.6 MB, 1.5707, where its control `c1024` had broken down (+0.029 at 28 MB, the control at 2.65 by
+31.6 MB): the normalization holds the full rate past the first breakdown point. With the fast weights at 1e-3:
+1.5068 at 35 MB, +0.010 over the half rate; on the half rate +0.004 at 28 MB. `c768-l6-fast-h20-norm` trails
+its half-rate control by 0.030 at 3.16 MB and 0.014 at 5.6 MB (closing; verdict at 10 MB). `c512-rtrl` +0.012
+over `c512-clip5` at 71 MB (the control is breaking). Schedule runs and the `-wd` run at 89 MB. 16 GPUs busy,
+4 lines queued.
+
 22 Dec, 01:50. Research tick. Seed 0. Nothing new at 10 or 100 MB since 00:35. `ladder_rules.py`: 328 of 357.
 Stopped: `-wd` `c2048-lr5e-4-wd1.5e-3` at 31.6 MB (1.5714, sound, level with its control). The decay's verdict
 is in (sound, at a cost of 0.002 on babylm and 0.016 to 0.029 on enwik9; Outcome written): not a gain, and the
