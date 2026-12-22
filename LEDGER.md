@@ -221,6 +221,24 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 14:00. Seed 0. Rung 1, `-norm-gain`, at 3.16 and 10 MB:
+
+| config | FLOPs | 3.16 MB | 10 MB | control | leads | projected |
+|---|---|---|---|---|---|---|
+| `c768-l6-fast-h20-norm-g0.1-s6e4` | 124.1 M | 1.8551 | 1.6603 | `-sched` `c768-l6-fast-h20-s6e4` | +0.058, +0.023 | -0.046 |
+| `c1024-fast-h20-norm-g0.1-s6e4` | 92.9 M | 1.8582 | 1.6629 | `-sched` `c1024-fast-h20-s6e4` | +0.039, +0.016 | -0.030 |
+| `c768-l6-fast-h20-norm-g0.3` | 124.1 M | 1.8843 | 1.6813 | `c768-l6-fast-h20-lr5e-4` | +0.060, +0.022 | -0.054 |
+
+All fail by the formula, as fast starts do. The two with the falling rate are the best 10 MB scores of their
+sizes and are kept while ahead (3 x 1024: +0.011 at 14 MB). Gains from 0.3 sits between 0.1 (0.006 ahead of
+it at 10 MB) and 1, and 0.1 lost its whole lead by 25 MB: stopped at 11 MB.
+Frequency, the last one: `c256-fast-h20-s5-quarter` (every 5 tokens, fast weights, all rates quartered)
+2.1993, 1.9525, 1.7464: -0.017 against one whole step every 20 (1.7292), -0.022 against every 10 halved.
+The sweep is closed: smaller steps more often do not pay, with or without fast weights.
+Queued: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 1 and babylm (seed 0 is 1.3903 at 79 MB, +0.020 over
+the same without normalization, which ended 1.3895), behind `c2048-fast-h20-s6e4-norm` (GPU check ok but for
+the FLOPs count, 1.69 times; 13.45 bits/byte over its first 20 KB: its 1 MB point decides whether it runs on).
+
 22 Dec, 13:30. Research tick. Seed 0.
 Rung 3 (babylm, 100 MB): `-overlap` `c768-l6-fast-h20-lr5e-4` (6 x 768, 124.0 M) 1.0035: 0.004 behind
 6 x 1024 (0.9991, 197.2 M), 0.007 ahead of 6 x 512 (1.0102). As on enwik9, 768 gets most of 1024 for 63% of
