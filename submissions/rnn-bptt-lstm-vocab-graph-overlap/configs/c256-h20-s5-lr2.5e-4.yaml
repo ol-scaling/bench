@@ -1,0 +1,13 @@
+cells: 256
+layers: 3
+horizon: 20
+stride: 5
+lr: 2.5e-4
+opt: adam
+beta1: 0.0
+beta2: 0.9999
+vocabulary: 4096
+rate: 2.5
+exclude: true
+share: true
+clip: 5.0

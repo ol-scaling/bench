@@ -221,6 +221,28 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 09:40. Research tick. Seed 0. Nothing new at 10 or 100 MB; `ladder_rules.py`: 328 of 357.
+`-norm-gain` `c768-l6-fast-h20-norm-g0.1` at 8.9 MB: 1.6917, +0.042 over gains from 1, +0.033 over the half rate
+without normalization (the leads were 0.113 and 0.083 at 3.16 MB: shrinking, still the best 6 x 768 start).
+The step of this tick, config files only: the three things that each passed, together. Queued in `-norm-gain`:
+`c768-l6-fast-h20-norm-g0.1-s6e4` and `c1024-fast-h20-norm-g0.1-s6e4` (normalization, gains from 0.1, 1e-3
+falling with settle 6e4); controls `-sched` `c768-l6-fast-h20-s6e4` (1.9130, 1.6836) and `c1024-fast-h20-s6e4`
+(1.8972, 1.6791, 1.3809).
+Standing: both 3 x 1024 `-norm` runs with fast weights at 79 MB, 1.4117 (1e-3) and 1.4115 (5e-4), +0.013 over
+the half rate; plain 1.4811. 2e-3 falling with normalization +0.017 over the same without at 45 MB. 6 x 768
+with normalization (gains 1) -0.011 at 40 MB; 6 x 1024 -0.010 at 22 MB. `c768-l6-fast-h20-s6e4` +0.017 at 18 MB.
+`s6e4` seed 1 +0.002 over seed 0 at 28 MB; babylm +0.008 at 50 MB. No new points from the 6-layer 1 GB runs.
+The other session's counts (`rnn-bptt-lstm-vocab-counts`, 512 cells 1.3905 at 31 M FLOPs) rest on table memory
+the FLOPs do not charge; kept apart from this line until the owner says.
+Asked for by the owner: more, smaller changes for the same tokens, at 10 MB. `-overlap` has the frequency
+(`stride`) and tried it at the full rate only (19 Dec: a change every 10 tokens ahead early and level later,
+every 5 behind from 10 MB). New configs, 3 x 256, window 20, the rate cut as the changes multiply so that the
+movement a token stays the same: `c256-h20-s10-lr5e-4` (14.6 M FLOPs), `c256-h20-s5-lr2.5e-4` (20.7 M),
+`c256-h20-s2-lr1e-4`, and with the fast weights `c256-fast-h20-s10-half` (fast rate and decay halved too).
+Controls: `c256-h20` (2.1444, 1.7593 at 1 and 10 MB, 11.6 M), `c256-h20-s10` (2.0934, 1.7457), `c256-fast-h20`
+(1.7292 at 10 MB). Queued first, to 10 MB each. The gate passes on CPU but for the FLOPs count (1.91 times).
+Stopped to make room: `-trace` `c256-rtrl` at 282 MB of 1 GB (1.5457, sound): the traces' verdict is written.
+
 22 Dec, 08:35. enwik9, seed 0. First points of `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (gains from 0.1):
 2.0659, 1.8615 at 1 and 3.16 MB, 1.7824 at 5 MB. Over the same with gains from 1: +0.338, +0.113, +0.074; over
 the half rate without normalization: +0.165, +0.083, +0.059. The slow start was the gains. Verdict at 10 MB.

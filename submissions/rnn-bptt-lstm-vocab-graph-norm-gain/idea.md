@@ -29,4 +29,16 @@ with `torch.nn.functional.layer_norm`, to 1e-15 in double precision, for every w
 
 ## Outcome
 
-Pending.
+Open (22 Dec, enwik9, seed 0). First points of `c768-l6-fast-h20-norm-g0.1` (124 M FLOPs), with the leads over
+the parent (gains from 1) and over the half rate without normalization:
+
+| MB | Score | Over gains from 1 | Over the half rate |
+|---|---|---|---|
+| 1 | 2.0659 | 0.338 | 0.165 |
+| 3.16 | 1.8615 | 0.113 | 0.083 |
+| 8.9 | 1.6917 | 0.042 | 0.033 |
+
+The first MB's part of the hypothesis holds with room: the start is not 0.05 behind the net without
+normalization but 0.165 ahead of it. The lead shrinks as the run goes, as every fast start's has. Added on the
+strength of this, config files only: the falling rate of `-sched` on top (`settle` 6e4, the winner there),
+`c768-l6-fast-h20-norm-g0.1-s6e4` and `c1024-fast-h20-norm-g0.1-s6e4`.
