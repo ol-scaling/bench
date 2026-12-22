@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 05:40. Research tick. Seed 0, enwik9 unless said.
+Rung 1: `-norm` `c1024-fast-h20-lr2e-3-norm` (fixed 2e-3) 1.8947, 1.6842 against `c1024-fast-h20-norm` (1e-3):
+gaps +0.022, +0.008, projected -0.020, +0.005 at 14 MB and going; sound. Fails, stopped.
+Rung 3 on its way: `-sched` `c1024-fast-h20-s6e4` on babylm 1.2027 at 10 MB, 0.019 ahead of the half rate there.
+Standing: `-norm` 1e-3 with fast weights 1.4526 at 56 MB (+0.011 over the half rate); on the half rate +0.008
+at 50 MB; plain 1.5219 at 50 MB, sound; 2e-3 falling with normalization +0.012 over the same without at 18 MB;
+6 x 768 with normalization 0.010 behind from 10 to 20 MB; 6 x 1024 with it -0.024 at 9 MB. Falling rate on
+6 x 1024 +0.007 at 45 MB, on 6 x 768 +0.030 at 14 MB.
+1 GB: `c256-l6-fast-h20` (6 x 256, fast rate 3e-3) scored 1.437 bits a byte over 562 to 631 MB where the
+3-layer run scored 0.995 (both about level until then): it may be breaking down; running on to see.
+The step of this tick: `rnn-bptt-lstm-vocab-graph-norm-gain`, the gains' start as a number (Cooijmans et al.
+2016 start a normalized LSTM's gain at 0.1; read, section 4), against the normalization's slow start, which
+grows with depth. Gain 1 is the parent to the bit; gradient at gain 0.1 equals autograd's to 1e-15. Queued:
+`c768-l6-fast-h20-norm-g0.1`, `c1024-fast-h20-norm-g0.1`, `c768-l6-fast-h20-norm-g0.3`.
+
 22 Dec, 04:35. Seed 0.
 Rung 3, babylm 100 MB: 6 x 1024 at the half rate (`-overlap` `c1024-l6-fast-h20-lr5e-4`, 197.2 M FLOPs) 0.9991,
 sound; 3 x 1024 at the half rate 1.0093 (seed 1), 6 x 512 1.0102. Confirmed: the order is enwik9's, +0.010.

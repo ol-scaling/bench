@@ -57,3 +57,15 @@ the fast weights at 1e-3: 1.4916 at 40 MB, 0.010 over the half rate; on the half
 6 layers of 768 (`c768-l6-fast-h20-norm`, 1e-3, against the half rate's 1.9440, 1.7032): 1.9742, 1.7128, leads
 -0.030, -0.010, projection +0.032, passes. The first MB is slower still with depth (-0.17 at 6 x 768, -0.30 at
 6 x 1024).
+
+22 Dec, 05:30. A higher rate:
+
+| Config | 3.16 MB | 10 MB | Control | Lead at 3.16, 10 MB, later |
+|---|---|---|---|---|
+| `c1024-fast-h20-lr2e-3-s2e4-norm` | 1.8835 | 1.6627 | `-sched` `c1024-fast-h20-lr2e-3-s2e4` | -0.011, +0.007, +0.012 at 18 MB |
+| `c1024-fast-h20-lr2e-3-norm` | 1.8947 | 1.6842 | `c1024-fast-h20-norm` | +0.022, +0.008, +0.005 at 14 MB |
+
+With the falling rate from 2e-3 the normalization passes (projection +0.042) and is 0.045 over the half rate at
+10 MB. The fixed 2e-3 stays sound to 14 MB but its lead over 1e-3 is going (projection -0.020): stopped. The
+6 x 768 run holds 0.010 behind the half rate from 10 to 20 MB instead of closing; the slow start is taken up in
+`rnn-bptt-lstm-vocab-graph-norm-gain`.
