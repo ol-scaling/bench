@@ -69,3 +69,14 @@ With the falling rate from 2e-3 the normalization passes (projection +0.042) and
 10 MB. The fixed 2e-3 stays sound to 14 MB but its lead over 1e-3 is going (projection -0.020): stopped. The
 6 x 768 run holds 0.010 behind the half rate from 10 to 20 MB instead of closing; the slow start is taken up in
 `rnn-bptt-lstm-vocab-graph-norm-gain`.
+
+22 Dec, 11:30. Rung 2 passed at 3 x 1024 (enwik9, 100 MB, seed 0):
+
+| Config | FLOPs | 100 MB | Control | Lead |
+|---|---|---|---|---|
+| `c1024-fast-h20-norm` (1e-3) | 92.9 M | 1.3883 | half rate, no normalization: 1.4041 | +0.016 |
+| `c1024-norm` (plain, 1e-3) | 90.1 M | 1.4633 | `c1024` broke down between 28 and 32 MB | sound to the end |
+
+The normalization lets 3 x 1024 run at 1e-3 to 100 MB, with or without fast weights. It is 0.007 behind the
+falling rate without normalization (`-sched` `c1024-fast-h20-s6e4`, 1.3809). Earned: babylm at 100 MB and a
+second seed.

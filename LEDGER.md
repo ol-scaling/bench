@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 11:35. Seed 0. Rung 2, `-norm` at 3 x 1024: `c1024-fast-h20-norm` (1e-3, 92.9 M) 1.3883 at 100 MB,
++0.016 over the half rate without normalization (1.4041): passed; 0.007 behind the falling rate (1.3809).
+`c1024-norm` (plain, 90.1 M) 1.4633, sound to the end where `c1024` broke by 32 MB. Queued: the first on
+babylm (rung 3) and its seed 1.
+Frequency: `c256-h20-s5-lr2.5e-4` (every 5 tokens, a quarter of the rate, 20.7 M) 2.2757, 2.0233, 1.8228 at
+1, 3.16, 10 MB: -0.064 against one whole step every 20 (1.7593), -0.061 against every 5 at 1e-3 (1.7621).
+Smaller and more often is worse the further it is taken (every 10 at half: -0.017).
+1 GB, `c256-l6-fast-h20`: the stretches 562-631 and 631-708 MB cost 1.437 and 1.580 bits/byte (cumulative
+1.2450 at 708 MB, from 1.2042): worn out, getting worse; stopped. `c512-fast-h20-lr5e-4` 1.2778 at 447 MB,
+sound.
+
 22 Dec, 10:35. Seed 0. Rung 1, `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (124 M): 2.0659, 1.8615, 1.6753 at
 1, 3.16, 10 MB. Against gains from 1: +0.113, +0.038. Against the half rate without normalization (1.9440,
 1.7032): +0.083, +0.028, projected -0.082: fails by the formula as every fast start does; +0.016 at 14 MB
