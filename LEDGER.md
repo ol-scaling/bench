@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 20:35. enwik9, seed 0.
+Rung 1: `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 layers of 1024, 197.2 M) 1.9139, 1.6975 against the half
+rate (1.9538, 1.7063): gaps +0.040, +0.009 (+0.052 at 1 MB). The lead shrinks much faster than on 3 layers
+(+0.069, +0.038 there, and still +0.016 at 50 MB); the projection (-0.053) fails it. Kept while it is ahead:
+the bar is 1.3806 at 100 MB, and whether the lead holds or turns is the result.
+Rung 1: `-trace` `c1024-rtrl` (traces alone, 142.4 M) 1.8731, 1.7089 against `c1024-clip5` (94.1 M): gaps
+-0.010, -0.009, projected -0.008: fails; the gap does not close as it does at 256 and 512 cells (512: -0.007
+at 22 MB). Kept to see it past 36 MB, where the control broke.
+The falling rate on 3 layers at 50 MB: 1.4583 (from 2e-3), 1.4532 (from 1e-3); the half rate 1.4745.
+
 21 Dec, 19:35. enwik9, seed 0.
 Rung 1: `-trace` `c512-rtrl` (traces alone, 3 layers of 512, 51.5 M) 1.8937, 1.7342 against `c512-clip5`
 (backprop over 10 tokens, 32.4 M): gaps -0.015, -0.011, projected -0.003; -0.009 at 15.8 MB. The same picture
