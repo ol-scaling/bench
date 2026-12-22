@@ -2648,3 +2648,13 @@ submission), sound: 1024 cells without / with counts 1.4737 at 50.1 MB / 1.4529 
 1.4596. The counts do not guard a wide net against breaking down, nor bring it on: with and without them runs
 break at these rates.
 
+22 Dec, 08:15. `rnn-bptt-lstm-vocab-counts`, wide, enwik9 100 MB, both sound to the end. `f512-h20-lr5e-4-n4`
+(512 cells, counts, fast part, a window of 20, 5e-4; 31.3 M FLOPs a byte): **1.3905**. The run nearest it without
+counts, `c1024-fast-h20-lr5e-4` of `rnn-bptt-lstm-vocab-graph-overlap` (1024 cells, 92.8 M): 1.4018 / 1.4041.
+`p1024-lr5e-4-n4` (1024 cells, counts alone, 90.1 M): 1.4508 against `c1024-lr5e-4` of
+`rnn-bptt-lstm-vocab-graph` 1.4996: the counts worth 0.049 at 1024 cells at 100 MB (0.125 at 64 cells).
+`f512-h20-n0` (1e-3, no counts) broke down for good from 79 MB (3.4 a byte over its last stretch). `f512-h20-n4`
+(1e-3) was cut by its job's time limit at 79.4 MB (1.4505, sound) and carries on from its checkpoint. On the
+normalised LSTM (not yet a submission) at 1e-3, sound: 1024 cells 1.4486 at 63.1 MB without counts, 1.4301 at
+56.2 MB with; 512 cells 1.4608 / 1.4388.
+
