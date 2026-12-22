@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 03:35. enwik9, seed 0 unless said.
+Rung 2, the falling rate on 3 x 1024 (92.8 M FLOPs; bar: the half rate's 1.4041): `-sched`
+`c1024-fast-h20-s6e4` 1.3809 (+0.023) and `c1024-fast-h20-lr2e-3-s2e4` 1.3895 (+0.015), both sound. Passed.
+1.3809 is level with 6 x 1024 at the half rate (1.3806, 197.2 M) at under half the FLOPs. Queued for it:
+`c1024-fast-h20-s6e4` on babylm (rung 3; control `c1024-fast-h20-lr5e-4`), its seed 1 on enwik9, and the same
+schedule on 6 layers, new config `c768-l6-fast-h20-s6e4` (control 1.3814 / 1.3818).
+Rung 2, others: `-wd` `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.4203, 0.016 behind the half rate (the decay's cost, as
+written). 6 x 768 at the half rate, seed 1: 1.3818 (seed 0 1.3814).
+Rung 1: `-norm` `c768-l6-fast-h20-norm` 1.9742, 1.7128 against 1.9440, 1.7032: gaps -0.030, -0.010, projected
++0.032, passes, runs on.
+Standing: `-norm` plain 1.5426 at 40 MB, sound (control broke by 32 MB); with fast weights 1.4916 at 40 MB,
++0.010 over the half rate. `c512-rtrl` 1.5713 at 79 MB, sound where `c512-clip5` has broken down. 6 x 1024 with
+the falling rate +0.006 at 35 MB; 6 x 768 with it +0.051 at 5 MB. 2e-3 with normalization and the falling rate:
+-0.003 against the same without normalization at 5 MB. 16 GPUs busy, 3 lines queued.
+
 22 Dec, 02:35. Seed 0. Nothing new at 10 or 100 MB. Plain `-norm` `c1024-norm` (1e-3, no fast weights) is
 sound at 31.6 MB, 1.5707, where its control `c1024` had broken down (+0.029 at 28 MB, the control at 2.65 by
 31.6 MB): the normalization holds the full rate past the first breakdown point. With the fast weights at 1e-3:

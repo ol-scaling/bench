@@ -50,3 +50,16 @@ for all four), but in bits it still grows at 25 MB for the two that run on: 1.54
 1e-3 (`s6e4`), both 0.023 ahead of the half rate. `s2e5` (the slowest fall) was losing bits to the half rate by
 11 MB and `lr4e-3-s5e3` was behind the start from 2e-3 at every point: both stopped. The bar at 100 MB is the
 half rate's 1.4041. On 6 layers of 1024: `c1024-l6-fast-h20-lr2e-3-s2e4`, queued.
+
+Rung 2 passed (22 Dec, enwik9, 100 MB, seed 0, 92.8 M FLOPs), both sound to the end:
+
+| Config | 100 MB | Over the half rate (1.4041) |
+|---|---|---|
+| `c1024-fast-h20-s6e4` | 1.3809 | 0.023 |
+| `c1024-fast-h20-lr2e-3-s2e4` | 1.3895 | 0.015 |
+
+The start from 1e-3 with the slower fall wins: the faster start from 2e-3 is ahead until 25 MB and behind
+after. 1.3809 from 3 layers is level with 6 layers of 1024 at the half rate (1.3806, 197.2 M FLOPs) at less
+than half the FLOPs. Earned: babylm (rung 3) and a second seed for `s6e4`, and the same schedule on 6 layers
+(`c768-l6-fast-h20-s6e4`). On 6 layers from 2e-3 the lead is smaller so far: 6 x 1024 +0.006 at 35 MB, 6 x 768
++0.051 at 5 MB.

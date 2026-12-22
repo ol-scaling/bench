@@ -51,3 +51,9 @@ The start is slower (0.08 to 0.10 behind at 1 MB) and made up by 10 MB; the proj
 Next, started or queued: 6 layers (`c768-l6-fast-h20-norm`, `c1024-l6-fast-h20-norm`, at 1e-3), and whether the
 normalization lets a higher rate through (`c1024-fast-h20-lr2e-3-norm`, and with the falling rate of `-sched`,
 `c1024-fast-h20-lr2e-3-s2e4-norm`).
+
+22 Dec, later. Plain `c1024-norm` is sound at 40 MB (1.5426); its control broke down between 28 and 32 MB. With
+the fast weights at 1e-3: 1.4916 at 40 MB, 0.010 over the half rate; on the half rate, 0.006 over at 35 MB.
+6 layers of 768 (`c768-l6-fast-h20-norm`, 1e-3, against the half rate's 1.9440, 1.7032): 1.9742, 1.7128, leads
+-0.030, -0.010, projection +0.032, passes. The first MB is slower still with depth (-0.17 at 6 x 768, -0.30 at
+6 x 1024).
