@@ -1,0 +1,28 @@
+identity: 08d41cd40a61c809077179ce2a983a87d93a4f03887db8de97fea0c241225b52
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-bptt
+  code: b01bd69e8e6917b8adf8c957e493beeef98c974a60b5580b67afb7b3dd4d3efc
+config:
+  name: l4-1k-f64-e16
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 7999616.0

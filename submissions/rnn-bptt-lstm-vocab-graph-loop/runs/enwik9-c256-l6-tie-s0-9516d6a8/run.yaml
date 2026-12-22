@@ -1,0 +1,32 @@
+identity: 9516d6a85f8537f0e4ef6edc8b0da94652682998ac10099ebade7aef4f8bba93
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-loop
+  code: 8efcad03c3a986a44592ab3df4cefa05c6fe842fda19fffd55d5921a9f5449bc
+config:
+  name: c256-l6-tie
+  values:
+    cells: 256
+    layers: 6
+    tie: true
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.003
+    fast_decay: 0.01
+    meta: 0.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 25052774.4

@@ -1,0 +1,32 @@
+identity: 31f4e00de5ae93750c93207142d4418760b52a94ed34709039b53c9b08bced76
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-skip
+  code: 90405cc7410b90ef643f456a21fd2019fb89fdd0d2beea120bba9b2d46273a61
+config:
+  name: c256-l6-skip
+  values:
+    cells: 256
+    layers: 6
+    skip: true
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.003
+    fast_decay: 0.01
+    meta: 0.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 25052774.4

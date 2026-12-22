@@ -1,0 +1,34 @@
+identity: 659275bcc355920dea61920cba0c43b0d7101545ff5bd89832557950ce71a096
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-mult-wm
+  code: 75d351f0f8a07d5a01c868d118dd3e4e033bb7dd35c0fe444193e137bbc18485
+config:
+  name: c256-wm0
+  values:
+    cells: 256
+    layers: 3
+    mult: true
+    mult_rate: 0.1
+    wm_rate: 0.0
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.003
+    fast_decay: 0.01
+    meta: 0.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 12717588.48

@@ -1,0 +1,33 @@
+identity: 30df00b1481ed21a65f674369593e541ca9cb1f1cba66f37f3b3286b813bf86b
+harness: 1
+seed: 1
+submission:
+  name: rnn-bptt-lstm-vocab-counts
+  code: 91dddaf43a2969782c2b46c31b43bb217fa4c3b5fce740fd8c2a011e2fc1ce83
+config:
+  name: f64-h20-n4
+  values:
+    cells: 64
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    counts: 4
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 2379391.2800000003

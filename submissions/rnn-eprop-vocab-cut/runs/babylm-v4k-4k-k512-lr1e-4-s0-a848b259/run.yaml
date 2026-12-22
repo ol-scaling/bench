@@ -1,0 +1,33 @@
+identity: a848b2590e705f0224bb6001c175ab14df7468191c308f73fccf0cc9a56352ed
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-vocab-cut
+  code: 4ecf6520c8330584b8ed26305f9c86ae2f70d2934bd9206b422974e453ab05f7
+config:
+  name: v4k-4k-k512-lr1e-4
+  values:
+    vocabulary: 4096
+    hidden: 4096
+    fan_in: 128
+    rank: 256
+    every: 16
+    keep: 512
+    grow: 256
+    merges: 4
+    longest: 16
+    rate: 2.5
+    lr: 0.0001
+    beta1: 0.9
+    beta2: 0.999
+    warmup: 0
+    clip: 1.0
+    exclude: true
+    share: true
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 10808524.8

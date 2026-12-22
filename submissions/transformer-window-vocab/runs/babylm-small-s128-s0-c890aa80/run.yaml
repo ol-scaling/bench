@@ -1,0 +1,27 @@
+identity: c890aa807cec678d213dc0b07cbd9f340abbb258ce623afee4be9e85894f1c66
+harness: 1
+seed: 0
+submission:
+  name: transformer-window-vocab
+  code: 4d55a93f7605cf8732e0c5f7dad1fdb7c91c41f0ac913d85230cd0cf4cd3625d
+config:
+  name: small-s128
+  values:
+    layers: 4
+    width: 128
+    heads: 4
+    context: 128
+    stride: 128
+    lr: 0.001
+    warmup: 100
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 6043648.0

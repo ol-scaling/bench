@@ -1,0 +1,35 @@
+identity: b0fc542a1780cafcdfb750896a9155607ad98e64df513f9abccad8c119eaa830
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-bptt-memory
+  code: 6a201804c115ba458a83ed35c03772cc1ddac02763a9e282cf2a0cba0a2a673d
+config:
+  name: l4-1k-f64-e16-m256-w64-long
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+    memory: 256
+    width: 64
+    fan_key: 32
+    fan_value: 32
+    fan_query: 64
+    slow: 0.99
+    slowest: 0.9999
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 8368256.0

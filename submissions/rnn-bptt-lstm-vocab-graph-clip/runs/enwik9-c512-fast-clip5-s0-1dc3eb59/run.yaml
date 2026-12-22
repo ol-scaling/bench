@@ -1,0 +1,31 @@
+identity: 1dc3eb59d3e3afd709f843772e702bf7297199044e2dc8c554540a55d9a01fd2
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-clip
+  code: 89d43d13541c33fe44958d88e87dc1435dbef6f0c514d6f81c12dae4104a2fc9
+config:
+  name: c512-fast-clip5
+  values:
+    cells: 512
+    layers: 3
+    horizon: 10
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+    clip: 5.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 36092805.12

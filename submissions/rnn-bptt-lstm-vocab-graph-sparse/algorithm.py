@@ -1,0 +1,536 @@
+"""`rnn-bptt-lstm-vocab-graph-overlap` with each cell reading a fixed random few of its layer's inputs.
+
+In the parent every cell reads every output of its own layer a token ago and every output of the layer under it:
+the work of a layer grows with the square of its cells. Here a cell reads `fanin` of its own layer's outputs,
+and in the layers over the first `fanin` more of the layer under it, chosen at random once and kept (its four
+parts, the three gates and the new memory, read the same inputs, each with its own weights). The work is then
+cells times `fanin`, so a net can be four times as wide for the work of a dense one at a quarter of the fan-in.
+Nothing is pruned or rewired: this is the plainest kind (the static random baseline of the sparse training
+literature; Liu et al. 2021, "Selfish sparse RNN training", rewire as they train and find random regrowth the
+better kind for recurrent nets, which would be a next step). The gradient is exact for the sparse net.
+
+W of a layer is kept as (4, cells, inputs read), with `reads` (cells, inputs read) the places read.
+With `fanin` 0 this is the parent, to the bit. The parent's text follows.
+
+`rnn-bptt-lstm-vocab-graph-clip` with windows that overlap: a change every `stride` tokens, credit `horizon` back.
+
+The parent (the LSTM stack on tokens, recorded as CUDA graphs, Adam without a first moment, with or without the
+fast weights and the clipping) changes its weights once every `horizon` tokens by the gradient of those tokens'
+losses, carried back to the window's first token and no further. So one number sets two things: how often the
+weights change, and how far a loss is carried back (between 0 and horizon - 1 tokens, by where the token falls).
+
+Here they are two numbers. The weights change every `stride` tokens. The change is by the gradient of the losses
+of those `stride` newest tokens alone (each token's loss is counted once in the run, as in the parent: nothing is
+learned from twice), carried back through the last `horizon` tokens, so every loss reaches between
+horizon - stride and horizon - 1 tokens back. This is truncated backpropagation through time with its two
+lengths apart (Williams and Peng 1990: BPTT(h; h')), written from that description.
+
+What it takes. The window's tokens are kept in a ring of `horizon` places, the newest written over the oldest,
+and the backward pass goes round the ring from the newest place; there is one recording of the change for each
+place the ring can start at (horizon / stride of them). The older tokens of the window were taken in before the
+last changes of the weights, and what they left behind is used as it stands (not worked out again): the gradient
+through them is that of slightly older weights. The pass back costs horizon / stride times the parent's.
+
+With `stride` equal to `horizon` (or 0) this is the parent, to the bit.
+"""
+import heapq
+import math
+from functools import partial
+from typing import Any, Callable, Optional
+import torch
+from torch import Tensor
+
+# ---- tokens: begin (the same text in every submission of the comparison) ----
+BYTES: int = 256                                                           # the tokens that are single bytes
+START: int = 0                                                             # stands before the first token
+BLOCK: int = 1024                                                          # bytes: no token runs over a multiple (SPEC)
+EPS: float = 1e-6                                                          # the probability left, in all, to tokens that cannot come
+
+
+class Cuts:
+    """Which tokens cannot follow which, under longest match. After a, no b whose bytes start with q where
+    a's bytes + q are a token. Kept up to date as tokens are added; row(a) lists the b's."""
+    def __init__(self) -> None:
+        self.piece: dict[int, bytes] = {}
+        self.ids: dict[bytes, int] = {}
+        self.starts: dict[bytes, set[int]] = {}                            # a prefix (or the whole): the tokens with it
+        self.ext: dict[int, set[bytes]] = {}                               # a: the q's
+        self.after: dict[bytes, set[int]] = {}                             # q: the a's that have it
+        self.dirty: set[int] = set()                                       # rows that have changed
+        for b in range(BYTES):
+            self.add(b, bytes([b]))
+        self.dirty.clear()                                                 # bytes alone exclude nothing
+
+    def add(self, token: int, piece: bytes) -> None:
+        self.piece[token], self.ids[piece] = piece, token
+        for i in range(1, len(piece) + 1):
+            self.starts.setdefault(piece[:i], set()).add(token)
+            self.dirty.update(self.after.get(piece[:i], ()))               # rows that exclude by a prefix of it
+        for i in range(1, len(piece)):                                     # it extends its prefixes that are tokens
+            a = self.ids.get(piece[:i])
+            if a is not None:
+                self.ext.setdefault(a, set()).add(piece[i:])
+                self.after.setdefault(piece[i:], set()).add(a)
+                self.dirty.add(a)
+        mine = {self.piece[t][len(piece):] for t in self.starts[piece] if t != token}  # tokens that extend it
+        if mine:
+            self.ext[token] = mine
+            for q in mine:
+                self.after.setdefault(q, set()).add(token)
+        self.dirty.add(token)
+
+    def row(self, a: int) -> list[int]:
+        out: set[int] = set()
+        for q in self.ext.get(a, ()):
+            out |= self.starts.get(q, set())
+        return sorted(out)
+
+
+class Tokens:
+    """The tokens of rnn-eprop-vocab-cut, apart from any net: made from the stream by merging the pairs that come
+    most often (every `grow` tokens the `merges` commonest pairs of neighbours, of `longest` bytes at most, counts
+    faded by 0.9 each time, until there are `vocabulary`), and which token cannot follow which under the harness's
+    longest match (Cuts). A net calls see() once a token, gives each new token its rows, and, where see() says the
+    rule holds, calls lower() on the scores it gives out and learns from the others alone.
+
+    The excluded tokens are left the probability EPS between them, not none: a token is also cut at a log point,
+    which no algorithm is told, and there one of them may come. EPS is about how often that is (a few points in a
+    million tokens); what it costs is EPS bits a token where the rule holds and log2(their number / EPS) bits where
+    it fails, both far below a thousandth of a bit a token. The score they get is set from the other scores at
+    that moment, so it means the same whatever the scores' level is."""
+    def __init__(self, device: str, vocabulary: int, grow: int, merges: int, longest: int, exclude: bool,
+                 share: bool) -> None:
+        self.vocabulary, self.grow, self.merges, self.longest = vocabulary, grow, merges, longest
+        self.exclude, self.share = exclude, share
+        self.pieces: list[bytes] = [bytes([b]) for b in range(BYTES)]
+        self.known: set[bytes] = set(self.pieces)
+        self.stands: Tensor = torch.zeros(vocabulary, dtype=torch.bool, device=device)
+        self.stands[:BYTES] = True
+        self.pairs: dict[tuple[int, int], float] = {}
+        self.firsts: dict[int, float] = {}                                 # how often each token came (for share)
+        self.last: int = START
+        self.seen: int = 0
+        self.position: int = 0                                             # bytes of the stream read
+        self.cuts: Optional[Cuts] = Cuts() if exclude else None
+        self.block: Optional[Tensor] = (torch.zeros(vocabulary, vocabulary, dtype=torch.bool, device=device)
+                                        if exclude else None)
+        self.count: list[int] = [0] * vocabulary                           # how many each row excludes
+
+    def see(self, value: int) -> tuple[list[tuple[int, bytes, int, int, float]], bool]:
+        """The token that came. Returns the tokens made now, each (its number, its bytes, its first half, its
+        second half, how far under its first half's score it starts), and whether the rule of exclusion holds for
+        the token that comes next."""
+        self.position += len(self.pieces[value])
+        pair = (self.last, value)
+        self.pairs[pair] = self.pairs.get(pair, 0.0) + 1.0
+        self.firsts[value] = self.firsts.get(value, 0.0) + 1.0
+        self.last, self.seen = value, self.seen + 1
+        made: list[tuple[int, bytes, int, int, float]] = []
+        if self.seen % self.grow == 0 and len(self.pieces) < self.vocabulary:
+            for first, second in heapq.nlargest(4 * self.merges, self.pairs, key=self.pairs.__getitem__):
+                whole = self.pieces[first] + self.pieces[second]
+                if len(made) == self.merges or len(self.pieces) == self.vocabulary:
+                    break
+                if len(whole) > self.longest or whole in self.known:
+                    continue
+                new = len(self.pieces)
+                self.pieces.append(whole)
+                self.known.add(whole)
+                self.stands[new] = True
+                down = (math.log(max(self.firsts.get(first, 1.0) / self.pairs[(first, second)], 1.0))
+                        if self.share else 0.0)
+                if self.cuts is not None:
+                    self.cuts.add(new, whole)
+                del self.pairs[(first, second)]
+                made.append((new, whole, first, second, down))
+            self.pairs = {pair: 0.9 * count for pair, count in self.pairs.items() if 0.9 * count >= 0.5}
+            self.firsts = {token: 0.9 * count for token, count in self.firsts.items()}
+        if self.cuts is None or self.block is None:
+            return made, False
+        if value in self.cuts.dirty:                                       # its row, as the vocabulary now stands
+            self.cuts.dirty.discard(value)
+            self.block[value] = False
+            row = self.cuts.row(value)
+            self.count[value] = len(row)
+            if row:
+                self.block[value, torch.tensor(row, device=self.block.device)] = True
+        piece = self.pieces[value]                                         # a token made just now that goes on from
+        fresh = any(len(new) > len(piece) and new.startswith(piece) for _, new, _, _, _ in made)   # this one was not
+        return made, bool(self.position % BLOCK) and not fresh             # there when this one was cut; nor a block's end
+
+    def lower(self, scores: Tensor, value: int) -> Tensor:
+        """The scores of the tokens that cannot follow `value`, put so far under the others that together they
+        have the probability EPS. Returns which they are, (vocabulary,)."""
+        assert self.block is not None
+        cannot = self.block[value]
+        if self.count[value]:
+            others = scores.masked_fill(cannot | ~self.stands, -math.inf)
+            scores.masked_fill_(cannot, float(torch.logsumexp(others, 0)) + math.log(EPS / self.count[value]))
+        return cannot
+
+    def state_dict(self) -> dict[str, Any]:
+        return dict(pieces=[piece.decode('latin-1') for piece in self.pieces[BYTES:]],
+                    pairs=[[first, second, count] for (first, second), count in self.pairs.items()],
+                    firsts=[[token, count] for token, count in self.firsts.items()],
+                    last=self.last, seen=self.seen, position=self.position, block=self.block, count=self.count,
+                    dirty=None if self.cuts is None else sorted(self.cuts.dirty))
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        self.pieces = self.pieces[:BYTES] + [piece.encode('latin-1') for piece in state['pieces']]
+        self.known = set(self.pieces)
+        self.stands.zero_()
+        self.stands[:len(self.pieces)] = True
+        self.pairs = {(int(first), int(second)): float(count) for first, second, count in state['pairs']}
+        self.firsts = {int(token): float(count) for token, count in state['firsts']}
+        self.last, self.seen, self.position = state['last'], state['seen'], state['position']
+        if self.cuts is not None and self.block is not None:               # the rows as they stood: a row is brought
+            self.cuts = Cuts()                                             # up to date only when its token next comes
+            for token, piece in enumerate(self.pieces[BYTES:], BYTES):
+                self.cuts.add(token, piece)
+            self.block.copy_(state['block'])
+            self.count = list(state['count'])
+            self.cuts.dirty = set(state['dirty'])
+# ---- tokens: end ----
+
+
+class Algorithm:
+    """cells: the LSTM cells of a layer. layers: how many. horizon: the tokens of a window, which is how far back
+    the gradient reaches. stride: tokens per change of the weights (0: horizon; it must divide horizon). lr, beta2,
+    eps: Adam's, without a first moment (opt and beta1 are taken so that the parent's configs can be given as
+    they are; anything but adam and 0 is refused). vocabulary, grow, merges, longest, exclude, share: the tokens
+    (class Tokens). rate: the bytes a token is taken to have, for cost(). graph: on a GPU, record the work and
+    play it back. fast_lr: the fast part's rate at the start (0: no fast part). fast_decay: the fraction of the
+    fast part lost at a change. meta: the step of the log of the fast rate (0: the rate stays at fast_lr). clip:
+    the longest a window's gradient may be, in multiples of the running root mean square of its length (0: any).
+    fanin: how many of its own layer's outputs a cell reads, and as many of the layer under it (0: all)."""
+    def __init__(self, device: str, *, cells: int = 90, layers: int = 3, horizon: int = 10, lr: float = 1e-3,
+                 opt: str = 'adam', beta1: float = 0.0, beta2: float = 0.9999, eps: float = 1e-8,
+                 vocabulary: int = 256, grow: int = 256, merges: int = 4, longest: int = 16, rate: float = 1.0,
+                 exclude: bool = False, share: bool = False, graph: bool = True,
+                 fast_lr: float = 0.0, fast_decay: float = 0.0, meta: float = 0.0, clip: float = 0.0,
+                 stride: int = 0, fanin: int = 0) -> None:
+        if not 0 <= fanin <= cells:
+            raise ValueError(f'fanin must be between 0 and cells {cells}, not {fanin}')
+        if opt != 'adam' or beta1:
+            raise ValueError(f'only opt adam with beta1 0 is recorded, not {opt!r} with beta1 {beta1}')
+        if vocabulary < BYTES:
+            raise ValueError(f'vocabulary must be at least {BYTES}, not {vocabulary}')
+        if stride < 0 or horizon % (stride or horizon):
+            raise ValueError(f'stride must divide horizon {horizon}, not {stride}')
+        n, L, K = cells, layers, horizon
+        V = self.vocabulary = vocabulary
+        self.rate = rate
+        self.n, self.L, self.K, self.lr, self.beta2, self.eps = n, L, K, lr, beta2, eps
+        self.fast_lr, self.fast_decay, self.meta, self.clip = fast_lr, fast_decay, meta, clip
+        self.stride: int = stride or horizon
+
+        def start(rows: int, cols: int, spread: float) -> Tensor:
+            return ((torch.rand(rows, cols) * 2 - 1) * spread).to(device)
+        spread = 0.2                                                       # lstm-compress's, for the table and the scores
+        # Per layer: table (V, 4n), the row a token adds to the four parts of every cell (forget, in, out, new);
+        # W (n or 2n, 4n), from its own outputs a token ago and then from the layer under it; bias (4n), forget 1.
+        self.table: list[Tensor] = [start(V, 4 * n, spread) for _ in range(L)]
+        self.fanin = fanin
+        self.reads: list[Tensor] = []                                      # sparse: (n, fan) places of a layer's inputs
+        if fanin:
+            # W (4, n, fan): a cell's four parts by the inputs it reads, fan = fanin, or twice that over a layer.
+            self.W: list[Tensor] = []
+            for layer in range(L):
+                own = torch.rand(n, n).argsort(1)[:, :fanin]               # no place twice for a cell
+                under = [torch.rand(n, n).argsort(1)[:, :fanin] + n] if layer else []
+                self.reads.append(torch.cat([own, *under], 1).to(device))
+                fan = self.reads[-1].shape[1]
+                self.W.append(start(4 * n, fan, math.sqrt(3.0 / fan)).reshape(4, n, fan))
+        else:
+            self.W = [start(2 * n if layer else n, 4 * n, math.sqrt(3.0 / (2 * n if layer else n)))
+                      for layer in range(L)]
+        self.bias: list[Tensor] = [torch.zeros(4 * n, device=device) for _ in range(L)]
+        for b in self.bias:
+            b[:n] = 1.0
+        self.out: Tensor = start(L * n, V, spread)
+        self.out_bias: Tensor = torch.zeros(V, device=device)
+        self.weights: list[Tensor] = [*self.table, *self.W, *self.bias, self.out, self.out_bias]
+        self.v: list[Tensor] = [torch.zeros_like(p) for p in self.weights]  # the gradients' mean squares
+        self.updates: int = 0
+        # The fast parts. With them `table` holds the slow part alone and `tfast` each row's fast part as it stood
+        # at the row's last step; the other weights hold the sum, and `fast` their fast parts.
+        self.tfast: list[Tensor] = [torch.zeros_like(p) for p in self.table] if fast_lr else []
+        self.fast: list[Tensor] = [torch.zeros_like(p) for p in self.weights[L:]] if fast_lr else []
+        self.lograte: Tensor = torch.full((), math.log(fast_lr) if fast_lr else 0.0, dtype=torch.double,
+                                          device=device)
+        self.metasq: Tensor = torch.zeros((), dtype=torch.double, device=device)   # mean square of its derivative
+        self.length: Tensor = torch.zeros((), dtype=torch.double, device=device)   # mean squared length of the gradient
+        # A table row's last change, and the count of changes, the step's size and the mean square's correction
+        # as tensors, filled before a change.
+        self.stamp: list[Tensor] = [torch.zeros(V, dtype=torch.double, device=device) for _ in range(L)]
+        self.now: Tensor = torch.zeros((), dtype=torch.double, device=device)
+        self.size: Tensor = torch.zeros((), device=device)
+        self.fix: Tensor = torch.ones((), device=device)
+        self.sums: Tensor = torch.zeros(V, 4 * n, device=device)           # where equal rows' gradients are added up
+        self.tokens = Tokens(device, V, grow, merges, longest, exclude, share)
+        # The state, and what the window's tokens left behind for the backward pass, one row a token: a ring.
+        self.h: Tensor = torch.zeros(L, n, device=device)
+        self.c: Tensor = torch.zeros(L, n, device=device)
+        self.at: int = 0                                                   # the ring's place the next token goes to
+        self.bytes: Tensor = torch.zeros(K, dtype=torch.long, device=device)    # the token each step read
+        self.X: list[Tensor] = [torch.zeros(K, 2 * n if layer else n, device=device) for layer in range(L)]
+        self.S: Tensor = torch.zeros(L, K, 4 * n, device=device)           # the four parts, squashed
+        self.Cp: Tensor = torch.zeros(L, K, n, device=device)              # the cell states before the step
+        self.TC: Tensor = torch.zeros(L, K, n, device=device)              # tanh of the cell states after it
+        self.H: Tensor = torch.zeros(K, L * n, device=device)              # the outputs the scores were read from
+        self.D: Tensor = torch.zeros(K, V, device=device)                  # probabilities given, less what came
+        # For a ring whose oldest place is phase * stride: the `stride` newest places, whose losses the change is by.
+        self.newest: Tensor = torch.tensor([[(phase * self.stride - back) % K for back in range(self.stride, 0, -1)]
+                                            for phase in range(K // self.stride)], dtype=torch.long, device=device)
+        # What the recorded work reads and writes, at fixed places: the token, the scores, the tokens left out.
+        self.token: Tensor = torch.full((1,), START, dtype=torch.long, device=device)
+        self.logits: Tensor = torch.zeros(V, device=device)
+        self.off: Tensor = ~self.tokens.stands
+        self.pulls: list[Any] = []                                         # the recordings, a place each
+        self.forwards: list[Any] = []
+        self.changed: list[Any] = []                                       # one for each place the ring can start at
+        if graph and torch.device(device).type == 'cuda':
+            # Each is run first (its setting up is not recorded) and then recorded. The step's size is 0, so the
+            # weights stay as they are (and the fast parts 0, and their rate where it starts); what the trial runs
+            # did to the rest is put back to where it began.
+            for place in range(K):
+                self.pulls.append(self.record(partial(self.pull, place)))
+                self.forwards.append(self.record(partial(self.forward, place)))
+            for phase in range(K // self.stride):
+                self.changed.append(self.record(partial(self.change, phase)))
+            for held in (self.h, self.c, self.bytes, *self.X, self.S, self.Cp, self.TC, self.H, self.D, self.logits,
+                         *self.v, *self.stamp, self.sums, self.metasq, self.length):
+                held.zero_()
+        self.run(self.forwards, self.forward, 0)
+
+    @staticmethod
+    def record(work: Callable[[], None]) -> Any:
+        """`work` run three times, then recorded."""
+        for _ in range(3):
+            work()
+        recorded = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(recorded):
+            work()
+        return recorded
+
+    @staticmethod
+    def run(recorded: list[Any], work: Callable[[int], None], place: int) -> None:
+        if recorded:
+            recorded[place].replay()
+        else:
+            work(place)
+
+    def pull(self, t: int) -> None:
+        """The probabilities given for the token now in `token`, less that token, into place t."""
+        d = torch.softmax(self.logits.masked_fill(self.off, -math.inf), 0)
+        d[self.token] -= 1.0
+        self.D[t] = d
+
+    def forward(self, t: int) -> None:
+        """Take the token in `token` into the state, into place t, and work out the scores for the next one."""
+        n = self.n
+        self.bytes[t] = self.token[0]
+        for layer in range(self.L):
+            x = self.X[layer][t]
+            x[:n] = self.h[layer]
+            if layer:
+                x[n:] = self.h[layer - 1]                                  # already moved on to this token
+            row = self.table[layer].index_select(0, self.token)[0]
+            if self.fast_lr:                                               # its fast part, less what it has lost since
+                since = self.now - self.stamp[layer].index_select(0, self.token)
+                row = row + self.tfast[layer].index_select(0, self.token)[0] * torch.pow(1 - self.fast_decay,
+                                                                                         since).float()
+            if self.fanin:                                                 # each cell's parts from the inputs it reads
+                heard = (self.W[layer] * x[self.reads[layer]]).sum(2).reshape(-1)
+            else:
+                heard = x @ self.W[layer]
+            pre = heard + row + self.bias[layer]
+            s = self.S[layer, t]
+            s[:3 * n] = torch.sigmoid(pre[:3 * n])
+            s[3 * n:] = torch.tanh(pre[3 * n:])
+            self.Cp[layer, t] = self.c[layer]
+            c = torch.addcmul(s[:n] * self.c[layer], s[n:2 * n], s[3 * n:])
+            self.c[layer] = c
+            tc = torch.tanh(c)
+            self.TC[layer, t] = tc
+            self.h[layer] = s[2 * n:3 * n] * tc
+        self.H[t] = self.h.reshape(-1)
+        self.logits.copy_(torch.addmv(self.out_bias, self.out.t(), self.H[t]))
+
+    def predict(self) -> Tensor:
+        return self.logits
+
+    def learn(self, byte: Tensor) -> Optional[list[tuple[int, Optional[bytes]]]]:
+        self.token.copy_(byte)
+        self.run(self.pulls, self.pull, self.at)
+        self.at = (self.at + 1) % self.K
+        if self.at % self.stride == 0:                                     # `stride` new tokens: the place the next
+            self.update(self.at // self.stride)                            # one goes to holds the window's oldest
+        value = int(byte)
+        made, rule = self.tokens.see(value)
+        for new, _, first, second, down in made:                           # a new token starts where its halves were
+            for layer, table in enumerate(self.table):
+                table[new] = table[second]
+                if self.fast_lr:
+                    self.tfast[layer][new] = self.tfast[layer][second]
+                    self.stamp[layer][new] = self.stamp[layer][second]
+            self.out[:, new] = self.out[:, first]
+            self.out_bias[new] = self.out_bias[first] - down
+        self.run(self.forwards, self.forward, self.at)
+        if rule:
+            self.off.copy_(~self.tokens.stands | self.tokens.lower(self.logits, value))
+        else:
+            self.off.copy_(~self.tokens.stands)
+        return [(new, whole) for new, whole, _, _, _ in made] or None
+
+    def update(self, phase: int) -> None:
+        """One change of the weights on the window held, whose oldest place is phase * stride."""
+        self.updates += 1
+        fix = math.sqrt(1 - self.beta2 ** self.updates)
+        self.fix.fill_(fix)
+        self.size.fill_(self.lr * fix)
+        self.now.fill_(self.updates)
+        self.run(self.changed, self.change, phase)
+
+    def summed(self, rows: Tensor, each: Tensor) -> Tensor:
+        """(K, 4n): for each of `rows`, the sum of `each` over the places with the same row."""
+        self.sums.index_copy_(0, rows, torch.zeros_like(each))
+        self.sums.index_add_(0, rows, each)
+        return self.sums.index_select(0, rows)
+
+    def change(self, phase: int) -> None:
+        """The gradient of the summed loss of the `stride` newest tokens, carried back through the window, and one
+        step on it. The window's places in the order the tokens came start at phase * stride."""
+        n, L, K = self.n, self.L, self.K
+        order = [(phase * self.stride + i) % K for i in range(K)]
+        if self.stride == K:
+            D, H = self.D, self.H
+            DH = D @ self.out.t()                                          # (K, L n): the loss's pull on each output
+        else:                                                              # the newest tokens' losses alone
+            D, H = self.D.index_select(0, self.newest[phase]), self.H.index_select(0, self.newest[phase])
+            DH = torch.zeros(K, L * n, device=D.device).index_copy_(0, self.newest[phase], D @ self.out.t())
+        SD = self.S * (1 - self.S)                                         # the slopes of the squashings
+        SD[:, :, 3 * n:] = 1 - self.S[:, :, 3 * n:] ** 2
+        DP = torch.zeros(L, K, 4 * n, device=DH.device)                    # the pull on the four parts before squashing
+        dh_later = [torch.zeros(n, device=DH.device) for _ in range(L)]    # from the token after, through W
+        dc_later = [torch.zeros(n, device=DH.device) for _ in range(L)]    # from the token after, through the cell
+        for t in reversed(order):
+            above: Optional[Tensor] = None                                 # from the layer over it, at this token
+            for layer in range(L - 1, -1, -1):
+                s = self.S[layer, t]
+                dh = DH[t, layer * n:(layer + 1) * n] + dh_later[layer]
+                if above is not None:
+                    dh = dh + above
+                tc = self.TC[layer, t]
+                dc = torch.addcmul(dc_later[layer], dh * s[2 * n:3 * n], 1 - tc * tc)
+                dp = torch.cat([dc * self.Cp[layer, t], dc * s[3 * n:], dh * tc, dc * s[n:2 * n]]) * SD[layer, t]
+                DP[layer, t] = dp
+                dc_later[layer] = dc * s[:n]
+                if self.fanin:                                             # the pull on each input read, by place
+                    pulls = (self.W[layer] * dp.reshape(4, n, 1)).sum(0)
+                    back = torch.zeros(2 * n if layer else n, device=dp.device).index_add_(
+                        0, self.reads[layer].reshape(-1), pulls.reshape(-1))
+                else:
+                    back = self.W[layer] @ dp
+                dh_later[layer] = back[:n]
+                above = back[n:] if layer else None
+        rows = self.bytes
+        low = self.eps * self.fix
+        tabled = [self.summed(rows, DP[layer]) for layer in range(L)]      # the table's gradient, on the rows read
+        if self.fanin:                                                     # (4, n, fan): inputs by the parts' pulls
+            grads = [torch.bmm(self.X[layer][:, self.reads[layer]].permute(1, 2, 0),
+                               DP[layer].reshape(K, 4, n).permute(2, 0, 1)).permute(2, 0, 1) for layer in range(L)]
+        else:
+            grads = [self.X[layer].t() @ DP[layer] for layer in range(L)]
+        grads += [DP[layer].sum(0) for layer in range(L)]
+        grads += [H.t() @ D, D.sum(0)]
+        if self.clip:                                                      # no longer than clip times the usual
+            # Its squared length: DP . tabled counts each row read once.
+            square = torch.stack([(DP[layer] * tabled[layer]).sum() for layer in range(L)]
+                                 + [(g * g).sum() for g in grads]).sum().double()
+            most = self.clip ** 2 * self.length / self.fix.double() ** 2
+            over = (self.length > 0) & (square > most)
+            kept = torch.where(over, most / square.clamp_min(1e-300), torch.ones_like(square))   # of the squared length
+            self.length.mul_(self.beta2).add_((1 - self.beta2) * square * kept)
+            scale = kept.sqrt().float()
+            DP = DP * scale
+            tabled = [g * scale for g in tabled]
+            grads = [g * scale for g in grads]
+        held: list[Tensor] = []                                            # the rows' fast parts as the window read
+        ratio: Optional[Tensor] = None                                     # the fast rate over the slow
+        if self.fast_lr:
+            for layer in range(L):
+                since = self.now - 1 - self.stamp[layer].index_select(0, rows)
+                held.append(self.tfast[layer].index_select(0, rows)
+                            * torch.pow(1 - self.fast_decay, since).float()[:, None])
+            if self.meta:                                                  # the loss by the log of the rate: g . fast
+                z = torch.stack([(DP[layer] * held[layer]).sum() for layer in range(L)]
+                                + [(g * f).sum() for g, f in zip(grads, self.fast)]).sum().double()
+                self.metasq.mul_(self.beta2).addcmul_(z, z, value=1 - self.beta2)
+                self.lograte.sub_(self.meta * z / (self.metasq.sqrt() / self.fix + 1e-30))
+            ratio = (self.lograte.exp() / self.lr).float()
+        for layer in range(L):                                             # the table: the rows read
+            g = tabled[layer]
+            v, stamp = self.v[layer], self.stamp[layer]
+            since = self.now - stamp.index_select(0, rows)                 # the changes a row has missed
+            faded = v.index_select(0, rows) * torch.pow(self.beta2, since).float()[:, None]
+            faded = faded.addcmul(g, g, value=1 - self.beta2)
+            step = self.size * (g / (faded.sqrt() + low))
+            moved = self.table[layer].index_select(0, rows) - step
+            if ratio is not None:
+                self.tfast[layer].index_copy_(0, rows, (1 - self.fast_decay) * held[layer] - ratio * step)
+            v.index_copy_(0, rows, faded)
+            stamp.index_copy_(0, rows, self.now.expand(K))
+            self.table[layer].index_copy_(0, rows, moved)
+        for i, (p, g, v) in enumerate(zip(self.weights[L:], grads, self.v[L:])):
+            v.mul_(self.beta2).addcmul_(g, g, value=1 - self.beta2)
+            step = self.size * (g / (v.sqrt() + low))
+            if ratio is None:
+                p.sub_(step)
+            else:
+                f = self.fast[i]
+                p.sub_(f, alpha=self.fast_decay)
+                f.mul_(1 - self.fast_decay).sub_(ratio * step)
+                p.sub_((1 + ratio) * step)
+
+    def cost(self) -> dict[str, float]:
+        """Per byte, a token taken to be `rate` bytes, as the parent counts it, with the pass back and W's gradient
+        horizon / stride times each token. Per token: products of matrices, at 2 a multiplication and addition: a
+        layer's inputs with W going forward once, W with the pull on its parts going back and the product for W's
+        gradient horizon / stride times each; three for the scores' weights, L n by V (forward, the pull on the
+        outputs, the gradient: the losses are the newest tokens' alone, so once each). Then about 30 operations a
+        cell and layer on the gates going forward and 30 going back, 4 V on the scores (2 V more with `exclude`),
+        and the step at 7 operations a weight once in `stride` tokens, of the table the `horizon` rows read alone.
+        The fast part: 6 more a weight stepped, 2 more for the rate when it is learned, and 3 a cell's part and
+        layer each token going forward. The clipping: 3 more a weight stepped."""
+        n, L, V = self.n, self.L, self.vocabulary
+        over = self.K / self.stride
+        reach = self.fanin or n                                            # sparse: the products over the inputs read
+        products = 2 * 4 * n * reach * (2 * L - 1) * (1 + 2 * over) + 3 * 2 * L * n * V
+        table = sum(p.numel() for p in self.table)
+        stepped = sum(p.numel() for p in self.weights) - table + self.K * 4 * n * L
+        step = 7 * stepped
+        token = products + (30 + 30 * over) * n * L + 4 * V + (2 * V if self.tokens.exclude else 0)
+        if self.fast_lr:
+            step += (8 if self.meta else 6) * stepped
+            token += 3 * 4 * n * L
+        if self.clip:
+            step += 3 * stepped
+        return dict(flops_per_byte=(token + step / self.stride) / self.rate)
+
+    def state_dict(self) -> dict[str, Any]:
+        return dict(weights=self.weights, v=self.v, updates=self.updates, h=self.h, c=self.c, at=self.at,
+                    bytes=self.bytes, X=self.X, S=self.S, Cp=self.Cp, TC=self.TC, H=self.H, D=self.D,
+                    logits=self.logits, off=self.off, stamp=self.stamp, tfast=self.tfast, fast=self.fast,
+                    lograte=self.lograte, metasq=self.metasq, length=self.length,
+                    tokens=self.tokens.state_dict())
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        for name in ('weights', 'v', 'X', 'stamp', 'tfast', 'fast'):
+            for mine, theirs in zip(getattr(self, name), state[name], strict=True):
+                mine.copy_(theirs)                                         # in place: the recordings hold them
+        for name in ('h', 'c', 'bytes', 'S', 'Cp', 'TC', 'H', 'D', 'logits', 'off', 'lograte', 'metasq', 'length'):
+            getattr(self, name).copy_(state[name])
+        self.updates, self.at = state['updates'], state['at']
+        self.now.fill_(self.updates)                                       # the forward pass reads it
+        self.tokens.load_state_dict(state['tokens'])

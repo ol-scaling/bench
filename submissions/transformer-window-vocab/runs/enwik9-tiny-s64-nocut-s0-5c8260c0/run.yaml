@@ -1,0 +1,25 @@
+identity: 5c8260c008b04d4d673933d1626d323d3daabd9d801f05e245342ddd0aaedb3e
+harness: 1
+seed: 0
+submission:
+  name: transformer-window-vocab
+  code: 4d55a93f7605cf8732e0c5f7dad1fdb7c91c41f0ac913d85230cd0cf4cd3625d
+config:
+  name: tiny-s64-nocut
+  values:
+    layers: 2
+    width: 64
+    heads: 4
+    context: 64
+    stride: 64
+    lr: 0.002
+    warmup: 100
+    vocabulary: 4096
+    rate: 2.5
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 1620684.8

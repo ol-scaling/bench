@@ -1,0 +1,29 @@
+identity: 7721a23173f2b502806a94ccac9443d2bdf3b25b7be38a830cdc2c71a0dad905
+harness: 1
+seed: 0
+submission:
+  name: rnn-eprop-stack-bptt-cal
+  code: b56959c7aa049f0874d40227abb823583dc6096f8b4e2c66c343b9f4944ad7da
+config:
+  name: l4-1k-f64-e16-cal1e-3
+  values:
+    hidden: 1024
+    layers: 4
+    fan_in: 64
+    fan_below: 64
+    gate_bias: 0.0
+    every: 16
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.999
+    decay: 1000000
+    warmup: 0
+    clip: 1.0
+    cal_lr: 0.001
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 8001152.0

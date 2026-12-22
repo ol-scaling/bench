@@ -1,0 +1,30 @@
+identity: 8917a4a17e497f91cf64b3cd2a5138ab4cdbb1e15b801c6e19f1e6cf6eaef55e
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-fast
+  code: 96669a3f44722209bc4c71cebff9c16a0cc19ac3a913e6cae79337c0013548f1
+config:
+  name: c512-lr5e-4
+  values:
+    cells: 512
+    layers: 3
+    horizon: 10
+    lr: 0.0005
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 34700083.2

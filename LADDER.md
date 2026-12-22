@@ -86,6 +86,47 @@ each loss by under 0.01 and between two widths.
 | 4 layers reading 32 and 64, 7.5 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb64-lr3e-4-d1m` | | | 1.983 |
 | 4 layers reading 32 and 128, 11.0 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb128-lr3e-4-d1m` | 2.282 | 2.104 | 1.902 |
 | 4 layers reading 32 and 256, 18.1 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb256-lr3e-4-d1m` | 2.179 | 2.015 | 1.825 |
+| 4 layers on tokens, 64 and 64, 7.1 M FLOPs | `rnn-eprop-stack-vocab` `v4k-l4-1k-f64-lr6e-4` | 2.404 | 2.202 | 1.922 |
+| 4 layers on tokens, 32 and 128, 7.8 M FLOPs | `rnn-eprop-stack-vocab` `v4k-l4-1k-f32-fb128-lr6e-4` | 2.352 | 2.160 | 1.890 |
+| 4 layers on tokens, 32 and 128, BPTT over 16 tokens, 6.2 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e16-lr6e-4` | 2.421 | 2.195 | 1.898 |
+| 4 layers on tokens, 32 and 128, BPTT over 32 tokens, 5.9 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e32-lr1e-3` | 2.427 | 2.184 | 1.866 |
+| 4 layers on tokens, 32 and 256, BPTT over 16 tokens, 8.2 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb256-e16-lr6e-4` | 2.385 | 2.174 | 1.885 |
+| 4 layers, 64 and 64, BPTT over 16 bytes, 8.0 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f64-e16` | 2.237 | 2.031 | 1.817 |
+| 4 layers, 32 and 256, BPTT over 16 bytes, 14.0 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f32-fb256-e16` | 2.123 | 1.952 | 1.761 |
+| LSTM on tokens, 3 x 256 cells, 12.0 M FLOPs | `rnn-bptt-lstm-vocab` `c256` | 1.9125 | 1.7602 | 1.5969 |
+| LSTM on tokens, 3 x 256, slow and fast weights, rate learned, 13.4 M FLOPs | `rnn-bptt-lstm-vocab-graph-fast` `c256` | 1.8780 | 1.7104 | 1.5261 |
+| LSTM on tokens, 3 x 256, slow and fast weights, rate fixed at 3e-3, 13.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-fast` `c256-fixed3e-3` | 1.9204 | 1.7223 | 1.5164 |
+| LSTM on tokens, 3 x 256, clip 5, window 10, 12.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h10` | 1.9122 | 1.7607 | 1.5952 |
+| LSTM on tokens, 3 x 256, clip 5, window 20, 11.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20` | 1.9327 | 1.7593 | 1.5544 |
+| LSTM on tokens, 3 x 256, fast weights at 3e-3, clip 5, window 20, 12.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h20` | 1.9457 | 1.7292 | 1.4723 |
+| LSTM on tokens, 3 x 512, fast weights, clip 5, window 20, 31.9 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h20` | 1.8828 | 1.6899 | 1.4426 |
+| LSTM on tokens, 6 x 256, fast weights at 3e-3, clip 5, window 20, 25.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-l6-fast-h20` | 1.9666 | 1.7287 | 1.4378 |
+| LSTM on tokens, 3 x 1024, fast weights, clip 5, window 20, lr 5e-4, 92.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c1024-fast-h20-lr5e-4` | 1.9412 | 1.7075 | 1.4041 |
+| LSTM on tokens, 6 x 256, fast weights at 3e-3, clip 5, window 40, 23.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-l6-fast-h40` | 2.0562 | 1.7864 | 1.4370 |
+| LSTM on tokens, 6 x 384, fast weights, clip 5, window 20, 43.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c384-l6-fast-h20` | 1.9937 | 1.7374 | 1.4266 |
+| LSTM on tokens, 6 x 512, fast weights, clip 5, window 20, 66.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-l6-fast-h20` | 1.9167 | 1.6957 | 1.4134 |
+| LSTM on tokens, 4 x 512, fast weights, clip 5, window 20, 43.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-l4-fast-h20` | 1.8912 | 1.6881 | 1.4311 |
+| LSTM on tokens, 6 x 1024, fast weights, clip 5, window 20, lr 5e-4, 197.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c1024-l6-fast-h20-lr5e-4` | 1.9538 | 1.7063 | 1.3806 |
+| LSTM on tokens, 3 x 768, fast weights, clip 5, window 20, lr 5e-4, 58.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c768-fast-h20-lr5e-4` | 1.9329 | 1.7101 | 1.4191 |
+| LSTM on tokens, 12 x 512, fast weights, clip 5, window 20, 136.4 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-l12-fast-h20` | 1.9787 | 1.7242 | 1.4279 |
+| LSTM on tokens, 4 x 256, fast weights at 3e-3, clip 5, window 20, 16.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-l4-fast-h20` | 1.9495 | 1.7222 | 1.4554 |
+| LSTM on tokens, 12 x 256, fast weights at 3e-3, clip 5, window 20, 50.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-l12-fast-h20` | 2.0558 | 1.7616 | 1.4268 |
+| LSTM on tokens, 3 x 512, fast weights, clip 5, window 40, 29.9 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-fast-h40` | 1.9502 | 1.7291 | 1.4454 |
+| LSTM on tokens, 3 x 256, fast weights at 3e-3, clip 5, window 40, 11.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-fast-h40` | 2.0018 | 1.7671 | 1.4706 |
+| LSTM on tokens, 3 x 256, clip 5, window 10, traces alone, 20.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-trace` `c256-rtrl` | 1.9291 | 1.7720 | 1.5965 |
+| LSTM on tokens, 3 x 256, clip 5, window 20 with traces, 16.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-trace` `c256-trace-h20` | 1.9298 | 1.7526 | 1.5394 |
+| LSTM on tokens, 3 x 256, clip 5, window 10 with traces, 20.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-trace` `c256-trace` | 1.9039 | 1.7468 | 1.5714 |
+| LSTM on tokens, 3 x 512, fast weights, clip 5, window 10, 36.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-clip` `c512-fast-clip5` | 1.8612 | 1.6867 | 1.4938 |
+| LSTM on tokens, 3 x 256, clip 5, window 40, 11.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h40` | 1.9802 | 1.7838 | 1.5424 |
+| LSTM on tokens, 3 x 256, clip 5, window 20, a change every 10, 14.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c256-h20-s10` | 1.9014 | 1.7457 | 1.5722 |
+| LSTM on tokens, 3 x 1024, fast weights, clip 5, window 10, lr 1e-3 | `rnn-bptt-lstm-vocab-graph-clip` `c1024-fast-clip5` | 1.8647 | 1.6808 | 1.4868 |
+| LSTM on tokens, 3 x 1024, lr 5e-4, 90 M FLOPs | `rnn-bptt-lstm-vocab-graph` `c1024-lr5e-4` | 1.9001 | 1.7131 | 1.4996 |
+| LSTM on tokens, 3 x 512 cells, 31.0 M FLOPs (its last 11 MB at 1.71: partly broken down) | `rnn-bptt-lstm-vocab-graph` `c512` | 1.8797 | 1.7238 | 1.5892 |
+| 4 layers, 32 and 128, BPTT over 16 bytes, 8.9 M FLOPs | `rnn-eprop-stack-bptt` `l4-1k-f32-fb128-e16` | 2.191 | 2.001 | 1.800 |
+| 4 layers on tokens, 32 and 128, BPTT over 64 tokens, 5.8 M FLOPs | `rnn-eprop-stack-vocab-bptt` `v4k-l4-1k-f32-fb128-e64-lr1e-3` | 2.481 | 2.216 | 1.867 |
+| 4 layers reading 32 and 512, 32.3 M FLOPs | `rnn-eprop-stack-decay` `l4-1k-f32-fb512-lr3e-4-d1m` | 2.129 | 1.978 | 1.791 |
+| 4 layers, 64 and 64, skip and norm, 9.4 M FLOPs | `rnn-eprop-stack-skip` `l4-1k-f64-skip-norm` | 2.326 | 2.152 | 1.940 |
+| 6 layers reading 32 and 128, 16.7 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-f32-fb128-lr3e-4-d1m` | 2.210 | 2.032 | 1.840 |
 | 6 layers reading 64 and 64, 13.5 M FLOPs | `rnn-eprop-stack-decay` `l6-1k-f64-lr3e-4-d1m` | 2.319 | 2.118 | 1.910 |
 
 ## The threshold
