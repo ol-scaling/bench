@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 04:35. Seed 0.
+Rung 3, babylm 100 MB: 6 x 1024 at the half rate (`-overlap` `c1024-l6-fast-h20-lr5e-4`, 197.2 M FLOPs) 0.9991,
+sound; 3 x 1024 at the half rate 1.0093 (seed 1), 6 x 512 1.0102. Confirmed: the order is enwik9's, +0.010.
+Rung 1, enwik9: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (normalization with the falling rate from 2e-3)
+1.8835, 1.6627 against the same without normalization (1.8727, 1.6695): gaps -0.011, +0.007, projected +0.042,
+passes; +0.045 over the half rate at 10 MB. `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` 1.8801, 1.6671 against the
+half rate's 1.9440, 1.7032: gaps +0.064, +0.036, projected -0.019: fails by the formula as every schedule run
+has (the lead shrinks by design); kept while it is ahead, as the 3 x 1024 runs were, and they won rung 2.
+Standing: `-norm` at 1e-3 with fast weights 1.4638 at 50 MB (+0.011 over the half rate); on the half rate
++0.008 at 45 MB; plain 1.5321 at 45 MB, sound. `c768-l6-fast-h20-norm` holds 0.010 behind from 10 to 16 MB (not
+closing; watch). 6 x 1024 with normalization -0.035 at 6 MB. 6 x 1024 with the falling rate +0.006 at 40 MB.
+`c512-rtrl` 1.5689 at 89 MB, sound. Started: `-sched` `c1024-fast-h20-s6e4` on babylm. 16 GPUs busy, 2 queued.
+
 22 Dec, 03:35. enwik9, seed 0 unless said.
 Rung 2, the falling rate on 3 x 1024 (92.8 M FLOPs; bar: the half rate's 1.4041): `-sched`
 `c1024-fast-h20-s6e4` 1.3809 (+0.023) and `c1024-fast-h20-lr2e-3-s2e4` 1.3895 (+0.015), both sound. Passed.
