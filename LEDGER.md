@@ -221,6 +221,29 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 10:35. Seed 0. Rung 1, `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (124 M): 2.0659, 1.8615, 1.6753 at
+1, 3.16, 10 MB. Against gains from 1: +0.113, +0.038. Against the half rate without normalization (1.9440,
+1.7032): +0.083, +0.028, projected -0.082: fails by the formula as every fast start does; +0.016 at 14 MB
+(1.6314), kept while ahead.
+The frequency question (3 x 256, window 20, no fast weights), the step scaled down with the stride:
+
+| config | a change every | lr | FLOPs | 1 MB | 3.16 MB | 10 MB |
+|---|---|---|---|---|---|---|
+| `c256-h20` | 20 tokens | 1e-3 | 11.6 M | 2.1444 | 1.9327 | 1.7593 |
+| `c256-h20-s10` | 10 | 1e-3 | 14.6 M | 2.0934 | 1.9014 | 1.7457 |
+| `c256-h20-s10-lr5e-4` | 10 | 5e-4 | 14.6 M | 2.1877 | 1.9610 | 1.7767 |
+| `c256-h20-s5` | 5 | 1e-3 | 20.7 M | 2.0720 | 1.8954 | 1.7621 |
+| `c256-h20-s5-lr2.5e-4` | 5 | 2.5e-4 | 20.7 M | 2.2757 | 2.0233 | (1.9182 at 5.6 MB) |
+
+Two half steps are worse than one whole step (-0.017 at 10 MB) and than two whole steps (-0.031); the gap to
+the whole step narrows (0.043, 0.028, 0.017). Under Adam the step size is the rate, so halving it halves the
+distance moved; what more changes buy at 256 cells is the distance, not the smaller step. Still to come:
+every 2 at 1e-4, and every 10 with fast weights at half the rates.
+Standing: 3 x 1024 `-norm` with fast weights 1.4021 (1e-3) and 1.4014 (5e-4) at 89 MB, +0.015 over the half
+rate; plain 1.4744. Falling 2e-3 with normalization +0.019 over the same without at 56 MB (1.4295). 6 x 768
+with normalization -0.011 at 45 MB, 6 x 1024 -0.009 at 28 MB. `s6e4` on 6 x 768 +0.015 at 25 MB; seed 1
++0.001 over seed 0 at 35 MB; babylm `s6e4` 1.0073 at 63 MB, +0.006.
+
 22 Dec, 09:40. Research tick. Seed 0. Nothing new at 10 or 100 MB; `ladder_rules.py`: 328 of 357.
 `-norm-gain` `c768-l6-fast-h20-norm-g0.1` at 8.9 MB: 1.6917, +0.042 over gains from 1, +0.033 over the half rate
 without normalization (the leads were 0.113 and 0.083 at 3.16 MB: shrinking, still the best 6 x 768 start).
