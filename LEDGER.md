@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 12:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr5e-4-norm` (92.9 M): 1.3870 at 100 MB, +0.017 over
+the same without normalization (1.4041): passed; the two rates with normalization end 0.001 apart (1e-3:
+1.3883). Seed 1 queued.
+Frequency with fast weights (3 x 256, window 20, 10 MB): `c256-fast-h20-s10-half` (every 10 tokens, all
+rates halved, 15.7 M) 2.1835, 1.9336, 1.7241: +0.005 over one whole step every 20 (`c256-fast-h20`, 1.7292,
+12.2 M), -0.010 against whole steps every 10 (1.7146). Without fast weights the half step lost 0.017: with
+them it is level for 29% more FLOPs. `c256-h20-s2-lr1e-4` (every 2, a tenth, 38.7 M): 2.4518, 2.1626 at 1,
+3.16 MB, 1.9819 at 7.9 MB, far behind. Queued: `c256-fast-h20-s5-quarter`.
+`-norm-gain` `c768-l6-fast-h20-norm-g0.1`: its lead over the half rate without normalization went 0.028,
+0.007, 0.001 at 10, 20, 25 MB (1.5529) and over gains from 1 0.038 to 0.012: it joins the gains-from-1 curve,
+which sits 0.011 behind. The start it buys is not kept: stopped at 25 MB. The same with the falling rate
+still runs (`-g0.1-s6e4`: 2.0639, 1.8551 at 1, 3.16 MB).
+1 GB, `c512-l6-fast-h20` (1e-3): stretches to 316, 355, 398 MB cost 1.337, 1.415, 1.360 against 1.23 for
+3 x 512 at the half rate (cumulative 1.3482 against 1.3124): worn, stopped at 398 MB. Queued for rung 4:
+`-sched` `c1024-fast-h20-s6e4` at 1 GB.
+
 22 Dec, 11:35. Seed 0. Rung 2, `-norm` at 3 x 1024: `c1024-fast-h20-norm` (1e-3, 92.9 M) 1.3883 at 100 MB,
 +0.016 over the half rate without normalization (1.4041): passed; 0.007 behind the falling rate (1.3809).
 `c1024-norm` (plain, 90.1 M) 1.4633, sound to the end where `c1024` broke by 32 MB. Queued: the first on

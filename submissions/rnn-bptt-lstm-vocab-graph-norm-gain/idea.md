@@ -42,3 +42,10 @@ The first MB's part of the hypothesis holds with room: the start is not 0.05 beh
 normalization but 0.165 ahead of it. The lead shrinks as the run goes, as every fast start's has. Added on the
 strength of this, config files only: the falling rate of `-sched` on top (`settle` 6e4, the winner there),
 `c768-l6-fast-h20-norm-g0.1-s6e4` and `c1024-fast-h20-norm-g0.1-s6e4`.
+
+22 Dec, 12:35. The second part of the hypothesis fails for `c768-l6-fast-h20-norm-g0.1`: 1.6753 at 10 MB
+(0.028 ahead of the half rate without normalization), 1.5529 at 25 MB (0.001 ahead, and 0.012 ahead of gains
+from 1, from 0.038). The run joins the gains-from-1 curve, which sits 0.011 behind the half rate: where the
+gains start changes the first MB, not where the net ends up. Stopped at 25 MB. Still running: 3 x 1024 with
+gains from 0.1 (1.6911 at 8.9 MB, 0.037 ahead of the half rate), gains from 0.3, and the two with the falling
+rate.
