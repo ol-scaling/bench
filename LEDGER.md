@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+21 Dec, 22:35. enwik9, seed 0.
+Rung 4, 1 GB: `-overlap` `c256-fast-h20` (3 layers of 256, 12.2 M) **1.2077**, sound to the end (1.4723 at
+100 MB; the stretches after 700 MB run at 1.23 to 1.34, those from 450 to 630 MB at 0.45 to 1.07: the text, the
+6-layer run shows the same). The first run of the line to finish 1 GB.
+Rung 2: `-wd` `c1024-wd1.5e-3` (plain, 10 tokens, 1e-3, decay 1.5e-3) 1.5287 at 100 MB, sound all the way; its
+control without decay broke by 31.6 MB. But the plain half rate without decay (`rnn-bptt-lstm-vocab-graph`
+`c1024-lr5e-4`) is sound too and scores 1.4996: the decay keeps 1e-3 alive and is 0.029 behind the half rate.
+Not promoted.
+`-norm`, first points: `c1024-fast-h20-norm` (1e-3) 2.2342 at 1 MB, 1.9166 at 3.16 MB, 1.7758 at 6.3 MB: behind
+the control at 1e-3 by 0.083, 0.017, 0.007 (a slower first megabyte, closing fast), ahead of the half rate by
+0.025 at 3.16 MB and 0.020 at 6.3 MB. Plain `c1024-norm` -0.084, -0.021 at 1 and 3.16 MB.
+
 21 Dec, 22:10. Research tick. enwik9, seed 0. Nothing reached 100 MB.
 Stopped: `-trace` `c1024-rtrl` at 14 MB (failed rung 1 at 20:35; still -0.009, flat). `c512-rtrl` -0.006 at
 28 MB, closing, runs on.
