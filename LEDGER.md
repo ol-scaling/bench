@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 04:30. Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 1 1.3672 at 100 MB (seed 0: 1.3681).
+Rung 1: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M) 1.9555, 1.7053 at 3.16, 10 MB against 6 layers
+(1.9130, 1.6836): -0.043, -0.022, projected +0.020: passes by the rule as a slow starter catching up; runs on.
+Not yet at rung 1: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` 1.6936, 1.6737 at 6.31, 7.94 MB against
+1.7274, 1.7064 without counts: +0.034, +0.033.
+Started: seed 1 of `-sched` `c768-l6-fast-h20-s6e4` (03:37).
+
 23 Dec, 03:30. Rung 2 seed: `-norm` `c1024-fast-h20-lr5e-4-norm` seed 1 1.3861 (seed 0: 1.3870; the half rate
 without normalization: 1.4041 and 1.4018), so normalization at half rate is worth 0.016 to 0.017 on both seeds.
 Not yet at rung 1: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` 2.1054, 1.9044, 1.8437, 1.7989 at 1, 2,
