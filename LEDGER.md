@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 16:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (3 x 1024, normalization, 2e-3
+falling with settle 2e4, 92.9 M): 1.8835, 1.6627, **1.3681** at 3.16, 10, 100 MB. Against the same without
+normalization (1.3895): +0.021. Against the half rate (1.4041): +0.036. Against the best falling rate
+without normalization (1.3809): +0.013. It is the best 100 MB score of this line at any size: 6 x 1024 at the
+half rate has 1.3806 for 2.1 times the FLOPs. Passed. Seed 1 (1.5781 at 18 MB) and babylm (1.2412 at 9 MB)
+are running; queued for rung 4: 1 GB.
+Earned, configs only, the same recipe with more layers: `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (control
+`-overlap` `c1024-l4-fast-h20-lr5e-4`, 1.3889) and `c768-l6-fast-h20-lr2e-3-s2e4-norm` (control
+`c768-l6-fast-h20-lr5e-4`, 1.3814; without normalization this rate lost its lead on 6 x 768 by 25 MB).
+Queued behind the 1 GB line; GPU checks running.
+Standing: `c2048-fast-h20-s6e4-norm` 1.7621 at 7 MB; `-norm-gain` with the falling rate +0.005 over the
+falling rate alone at 32 MB on 3 x 1024 (1.5086), +0.007 at 22 MB on 6 x 768; 6 x 1024 falling from 2e-3
++0.006 at 89 MB (1.3880); `s6e4` seed 1 level with seed 0 at 79 MB.
+
 22 Dec, 15:35. Seed 0 unless said. `-norm-gain` `c1024-fast-h20-norm-g0.1` (no falling rate): its lead over
 gains from 1 went 0.018, 0.007, 0.002 at 10, 18, 28 MB (1.5418 against 1.5434): it has joined that curve, as
 on 6 x 768; stopped at 28 MB. Gains from 0.1 alone buy the first 20 MB and nothing after.

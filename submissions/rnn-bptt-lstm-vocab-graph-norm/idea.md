@@ -86,3 +86,11 @@ second seed.
 settle 6e4). Control: `-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079, 1.3963 at 3.16, 10, 100 MB,
 301.4 M FLOPs), which gained 0.008 over 1024 cells for 3.2 times the FLOPs. The question is whether that was
 the half rate it had to run at, or the width.
+
+22 Dec, 16:35. Rung 2, the normalization under the falling rate: `c1024-fast-h20-lr2e-3-s2e4-norm` ends 100 MB
+at **1.3681** (92.9 M FLOPs, seed 0). The same without normalization: 1.3895 (+0.021). The half rate: 1.4041
+(+0.036). The best falling rate without normalization (`s6e4`): 1.3809 (+0.013). It is the best 100 MB score
+of the LSTM line at any size so far; 6 x 1024 at the half rate has 1.3806 for 2.1 times the FLOPs. The two
+remedies add: the normalization keeps the high starting rate sound, the fall keeps the late steps small.
+Earned: 1 GB, and the recipe on 4 x 1024 and 6 x 768 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm`,
+`c768-l6-fast-h20-lr2e-3-s2e4-norm`). Seed 1 and babylm are running.
