@@ -94,3 +94,7 @@ of the LSTM line at any size so far; 6 x 1024 at the half rate has 1.3806 for 2.
 remedies add: the normalization keeps the high starting rate sound, the fall keeps the late steps small.
 Earned: 1 GB, and the recipe on 4 x 1024 and 6 x 768 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm`,
 `c768-l6-fast-h20-lr2e-3-s2e4-norm`). Seed 1 and babylm are running.
+
+22 Dec, 17:25. Rung 1 at 3 x 2048: `c2048-fast-h20-s6e4-norm` 1.9553, 1.6860 at 3.16, 10 MB against 1.9591,
+1.7079 for `c2048-fast-h20-lr5e-4`: +0.004, +0.022, projected +0.058, passed. Added: the winner's recipe at
+that width, `c2048-fast-h20-lr2e-3-s2e4-norm`.

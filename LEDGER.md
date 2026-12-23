@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 17:25. Research tick. Seed 0. Nothing new at 100 MB; `ladder_rules.py`: 328 of 357, unchanged.
+Rung 1, `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling, 301.5 M): 1.9553, 1.6860
+at 3.16, 10 MB against `-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079): +0.004, +0.022, projected
++0.058: passed, runs on to 100 MB (control 1.3963). At 10 MB it is 0.023 behind 3 x 1024 under
+`lr2e-3-s2e4-norm` (1.6627) for 3.2 times the FLOPs, as wide nets are early on.
+The step of this tick, a config only: the rung 2 winner's recipe at that width,
+`c2048-fast-h20-lr2e-3-s2e4-norm`; controls the run above and `c2048-fast-h20-lr5e-4`. Queued last; GPU
+check running.
+Standing: `lr2e-3-s2e4-norm` seed 1 1.5397 at 22 MB (seed 0: 1.5404); babylm 1.2125 at 10 MB (half rate
+1.2215, `s6e4` 1.2027). babylm `c1024-fast-h20-norm` 1.0391 at 45 MB, +0.006 over the half rate. `-norm-gain`
+with the falling rate: +0.005 over the falling rate alone at 28 MB on 3 x 1024 (1.5256) and +0.004 on 6 x 768
+(1.5221), both shrinking, both 0.005 to 0.009 behind `lr2e-3-s2e4-norm` (1.5170). `s6e4` seed 1 1.3943 at
+89 MB, level with seed 0. 6 x 768 with normalization -0.010 at 79 MB; 6 x 768 `s6e4` +0.014 at 63 MB.
+
 22 Dec, 16:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (3 x 1024, normalization, 2e-3
 falling with settle 2e4, 92.9 M): 1.8835, 1.6627, **1.3681** at 3.16, 10, 100 MB. Against the same without
 normalization (1.3895): +0.021. Against the half rate (1.4041): +0.036. Against the best falling rate
