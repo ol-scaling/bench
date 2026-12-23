@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 12:30. Rung 2, seed 0: `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M) 1.3684 at
+100 MB against `c1024-l4-fast-h20-lr5e-4` 1.3889: +0.021 (projected +0.036). Level with 3 x 1024 under the
+same recipe (1.3681, 92.9 M): the fourth layer buys nothing at 100 MB.
+Rung 1, seed 0: `-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4` (6 x 768 with counts, 124.0 M and the tables'
+400 MB) 1.8560, 1.6428 at 3.16, 10 MB against `-sched` `c768-l6-fast-h20-s6e4` (1.9130, 1.6836): +0.057,
++0.041, projected +0.008: passed, narrowly; runs on.
+Started 12:23: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n6`. Queued: seed 1 of
+`c768-fast-h20-lr2e-3-s2e4-norm-n4`.
+
 23 Dec, 11:30. Rung 1, seed 0: `-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 512 with counts,
 32.0 M FLOPs and the tables' 400 MB) 1.8254, 1.6301 at 3.16, 10 MB against the same config without counts
 (1.8639, 1.6648): +0.039, +0.035, projected +0.027: passed; runs on (+0.033 at 15.8 MB).
