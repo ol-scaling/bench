@@ -36,4 +36,14 @@ clipping (the parent submission gave them both).
 
 ## Outcome
 
-Pending.
+23 Dec, rung 1 (enwik9, seed 0, 3 x 1024, 92.9 M FLOPs; the tables' 400 MB are not in that number):
+
+| MB | with counts | without | lead |
+|---|---|---|---|
+| 1 | 2.1054 | 2.1572 | +0.052 |
+| 3.16 | 1.8437 | 1.8835 | +0.040 |
+| 10 | 1.6310 | 1.6627 | +0.032 |
+
+Projected +0.016 at 100 MB: passed, the run goes on. The lead shrinks as the net learns, as the hypothesis said.
+The run goes at about 62 KB a minute against 110 without counts; `rnn-bptt-lstm-vocab-graph-norm-counts-fast`
+is the same method with the counting made faster, and the 768 and 512 cell runs are made there.

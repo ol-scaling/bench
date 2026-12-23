@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 05:15 (tick). Rung 1, seed 0: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 1024 with counts
+of orders 1 to 4, 92.9 M FLOPs and about 400 MB of tables that FLOPs do not count) 1.8437, 1.6310 at 3.16,
+10 MB against the same config without counts (1.8835, 1.6627): +0.040, +0.032, projected +0.016: passed. The
+lead shrinks as the run goes (+0.052 at 1 MB); runs on to 100 MB.
+New step: `rnn-bptt-lstm-vocab-graph-norm-counts-fast`, the same method run faster. Measured at 3 x 1024 on a
+shared GPU: 2.36 ms a token without counts, 3.63 with the parent's counting, 2.95 with the new (tables as typed
+views of bytes, the experts' scores put together on the CPU and sent in one piece). Tables equal to the parent's
+entry by entry; losses equal to rounding (4e-6 in double precision over 6000 tokens). The queued 768 and 512
+count runs are moved to it; the 3 x 1024 run stays in the parent.
+
 23 Dec, 04:30. Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 1 1.3672 at 100 MB (seed 0: 1.3681).
 Rung 1: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M) 1.9555, 1.7053 at 3.16, 10 MB against 6 layers
 (1.9130, 1.6836): -0.043, -0.022, projected +0.020: passes by the rule as a slow starter catching up; runs on.
