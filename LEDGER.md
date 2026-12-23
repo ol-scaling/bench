@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 09:15 (tick). No run reached a rung's length. Where the open ones stand, same byte counts:
+counts on 3 x 1024 at 28.2 MB 1.4922 against 1.5170 (+0.025); counts on 3 x 768 at 22.4 MB 1.5158 against 1.5438
+(+0.028); `-sched` `c768-l8-fast-h20-s6e4` at 28.2 MB 1.5376 against 6 layers' 1.5263 (-0.011; seed 1 of 6
+layers 1.5276); babylm of `-sched` `c768-l6-fast-h20-s6e4` at 44.7 MB 1.0347 against the half rate's 1.0446.
+New step: which orders the counts' gain comes from. Two configs in `-norm-counts-fast` on 3 x 768:
+`c768-fast-h20-lr2e-3-s2e4-norm-n2` (orders 1 and 2) and `-n6` (orders 1 to 6), against `-n4` (1.8341, 1.6292)
+and no counts (1.8724, 1.6614).
+
 23 Dec, 07:30. Rung 1, seed 0: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 768 with counts,
 58.8 M FLOPs and the tables' 400 MB) 1.8341, 1.6292 at 3.16, 10 MB against the same config without counts
 (1.8724, 1.6614): +0.038, +0.032, projected +0.020: passed; runs on. The same lead as on 3 x 1024 (+0.040,

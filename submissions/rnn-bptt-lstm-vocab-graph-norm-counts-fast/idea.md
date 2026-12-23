@@ -28,6 +28,22 @@ precision the losses differ by at most 4e-6 and trust and log a by 2e-9 (the exp
 order; in single precision the same rounding grows to 0.013% of the summed loss). A state saved and loaded
 gives the same scores. cost() is the parent's.
 
+Added 23 Dec: `c768-l6-fast-h20-s6e4-n4`, counts on the line's best net (`-sched` `c768-l6-fast-h20-s6e4`,
+6 x 768 without normalization: 1.9130, 1.6836, 1.3663); and, to see which orders the gain comes from,
+`c768-fast-h20-lr2e-3-s2e4-norm-n2` (orders 1 and 2) and `-n6` (orders 1 to 6) beside `-n4`.
+
 ## Outcome
 
-Pending.
+Speed, 3 x 1024 on a shared GPU: 2.36 ms a token without counts, 3.63 with the parent's counting, 2.95 here: the
+counts' extra time fell from about 1.27 ms to 0.59 ms.
+
+23 Dec, rung 1 (enwik9, seed 0), 3 x 768, 58.8 M FLOPs (the tables' 400 MB are not in that number):
+
+| MB | with counts (`-n4`) | without | lead |
+|---|---|---|---|
+| 1 | 2.0746 | 2.1233 | +0.049 |
+| 3.16 | 1.8341 | 1.8724 | +0.038 |
+| 10 | 1.6292 | 1.6614 | +0.032 |
+| 22.4 | 1.5158 | 1.5438 | +0.028 |
+
+Projected +0.020 at 100 MB: passed, the run goes on.
