@@ -72,7 +72,19 @@ but stays over 0.04 at 256. `l3-90-m11` (11 orders from 3) within 0.015 of `l3-9
 
 ## Results
 
-Filled as the runs finish.
+### Official runs, enwik9, 10 MB (22 Dec). Parent `rnn-bptt-lstm-norm` `l3-90`: 1.874 (1.874, 1.876, 1.870)
+
+| Config | orders | FLOPs | 10 MB | against the parent |
+|---|---|---|---|---|
+| `l3-90-m12` | 12 | 2.05 M | 1.817 | -0.057 |
+| `l3-90-m12-24` | 12, 24 | 2.05 M | 1.814 | -0.060 |
+| `l3-90-m8-16-32` | 8, 16, 32 | 2.05 M | 1.783 | -0.091 |
+| `l3-90-m6-12-24` | 6, 12, 24 | 2.05 M | 1.770 | -0.104 |
+| `l3-90`, seeds 1 and 2 | 4, 6, 8, 12, 16, 24, 32 | 2.05 M | **1.745** (1.7449, 1.7447) | -0.129 |
+| `l3-90-m11` | 3, 4, 5, 6, 7, 8, 10, 12, 16, 24, 32 | 2.05 M | 1.735 | -0.139 |
+
+Predicted for `l3-90`: 1.748 +- 0.005; for `l3-90-m11`: within 0.015 of it (0.010). The orders saturate: four more
+of them, down to 3, add 0.010. The runs to 100 MB are on their way.
 
 ## Limits
 

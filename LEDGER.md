@@ -2277,6 +2277,17 @@ at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest 
 | 20 Dec | `l3-90`, babylm, 2.05 M | parent `l3-90-h20`, 1.80 M | 3 | 1.111 / 1.144 | win, confirmed | under the byte transformer at 289 M (1.129) |
 | 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
 
+## The normalised LSTM with experts for what followed long contexts (`rnn-bptt-lstm-match`)
+
+Controls are the parent's (`rnn-bptt-lstm-norm`) configs of the same size. The experts cost 420 FLOPs a byte and
+8 MB of memory an order, which the FLOPs axis does not charge; see the fork's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 22 Dec | `l3-90` (7 orders, 4 to 32), 2.05 M, seeds 1, 2 | parent `l3-90`, 3 seeds | 1 | 1.745 / 1.874 | win | 100 MB running at 90, 128, 180, 256 cells; babylm |
+| 22 Dec | `l3-90-m12`; `-m12-24`; `-m8-16-32`; `-m6-12-24` | parent `l3-90` | 1 | 1.817; 1.814; 1.783; 1.770 / 1.874 | each a win | the short orders carry most of it |
+| 22 Dec | `l3-90-m11` (11 orders, 3 to 32) | `l3-90` | 1 | 1.735 / 1.745 | level: the orders saturate | none |
+
 ## Closed
 
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
