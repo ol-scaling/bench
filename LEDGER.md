@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 13:15 (tick). Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 2 1.3665 at 100 MB; the three
+seeds are 1.3681, 1.3672, 1.3665 (92.9 M FLOPs), a spread of 0.002.
+Where the open runs stand, same byte counts: counts on 3 x 1024 at 44.7 MB 1.4312 against 1.4536 (+0.022);
+counts on 3 x 768 at 50.1 MB 1.4241 against 1.4479 (+0.024); counts of orders 1 to 6 on 3 x 768 at 5.62 MB
+1.7242 against orders 1 to 4's 1.7272 (+0.003: orders 5 and 6 add next to nothing); `-norm`
+`c768-l6-fast-h20-lr2e-3-s2e4-norm` at 79.4 MB 1.3950 against `-sched` `c768-l6-fast-h20-s6e4` 1.3900 (-0.005);
+3 x 2048 at 44.7 MB: `lr2e-3-s2e4-norm` 1.4456 and `s6e4-norm` 1.4441 against the half rate's 1.4784;
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 50.1 MB 1.4505 against the same without normalization 1.4512;
+`-sched` `c768-l8-fast-h20-s6e4` at 44.7 MB 1.4662 against 6 layers' 1.4581 (-0.008).
+New step: the rate's schedule under normalization, which was set without it (there 4e-3 lost to 2e-3). Two
+configs in `-norm` on 3 x 768 against `c768-fast-h20-lr2e-3-s2e4-norm` (1.8724, 1.6614, 1.3791):
+`c768-fast-h20-lr4e-3-s5e3-norm` (twice the start, the same late rate) and `c768-fast-h20-lr2e-3-s6e4-norm`
+(the same start, a late rate 1.7 times higher).
+
 23 Dec, 12:30. Rung 2, seed 0: `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M) 1.3684 at
 100 MB against `c1024-l4-fast-h20-lr5e-4` 1.3889: +0.021 (projected +0.036). Level with 3 x 1024 under the
 same recipe (1.3681, 92.9 M): the fourth layer buys nothing at 100 MB.
