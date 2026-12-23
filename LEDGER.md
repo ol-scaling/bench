@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 02:00. Decided by the user: the counts of `rnn-bptt-lstm-vocab-counts` belong in the main comparison
+(their memory, about 400 MB, is still named beside every score). So, new submission
+`rnn-bptt-lstm-vocab-graph-norm-counts`: `-norm` with that submission's class `Counts` and its experts
+(trust * log(1 + c / a) added to the scores, orders 1 to 4), the counting and reading outside the recorded
+work. Checks: `counts` 0 is the parent to the bit (plain and the whole recipe); the gradient of trust and log a
+equals autograd's to 1e-15; save and load give the same scores; type-checked; CPU and GPU gates ok but for
+the FLOPs count (1.90 and 1.70 times at 512 cells). At 32 cells over 6000 tokens the counts take the summed
+loss from 57885 to 56394. Rung 1 queued: `c1024-fast-h20-lr2e-3-s2e4-norm-n4` (first in the queue),
+`c768-...-n4`, `c512-...-n4`; controls the same configs without counts in `-norm` (3 x 1024: 1.8835, 1.6627,
+1.3681). Hypothesis: 0.02 to 0.04 at 100 MB on 3 x 1024, more early and on smaller nets. Started 01:35:
+`-sched` `c768-l8-fast-h20-s6e4`.
+
 23 Dec, 01:35. Rung 2, enwik9 100 MB, seed 0: `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` (3 x 1024,
 normalization with gains from 0.1, 1e-3 falling, 92.9 M): 1.3756 against `-sched` `c1024-fast-h20-s6e4`
 1.3809, +0.005: ahead of its control, as it was all the way (the projection said -0.030: wrong for this fast
