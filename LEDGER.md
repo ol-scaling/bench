@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 01:20. Research tick. Nothing new at 100 MB. Rung 1, `-norm` `c768-fast-h20-lr2e-3-s2e4-norm`
+(3 x 768, 58.8 M): 1.8724, 1.6614 at 3.16, 10 MB against `-overlap` `c768-fast-h20-lr5e-4` (1.9329, 1.7101):
++0.061, +0.049, projected +0.025: passed, runs on (control 1.4191). At 10 MB it is level with 3 x 1024
+under the same recipe (1.6627) at 63% of the FLOPs. Seed 2 of 3 x 1024: 1.8820, 1.6612 (seeds 0, 1: 1.6627,
+1.6625).
+The step of this tick, a config only: the best net one step deeper, `-sched` `c768-l8-fast-h20-s6e4`
+(8 x 768, 1e-3 falling); control the 6 layers' curve (1.9130, 1.6836, 1.3663) and, by FLOPs, 6 x 1024 from
+2e-3 (1.9139, 1.6975, 1.3735, 197.2 M). Hypothesis: under the falling rate depth still pays past 6 at 768
+cells (at 256 cells 12 layers were level with 6). GPU check running; queued after it.
+Standing: 6 x 1024 under `lr2e-3-s2e4-norm` 1.7620 at 7.9 MB (without normalization 1.7326); 3 x 2048
+under it 1.7298 (`s6e4-norm` 1.7371); `lr2e-3-s2e4-norm` seed 1 1.3894 at 79 MB (seed 0: 1.3903 there);
+babylm 1.0260 at 89 MB.
+
 23 Dec, 00:30. Rung 2, enwik9 100 MB, seed 0: `-sched` `c768-l6-fast-h20-s6e4` (6 x 768, 1e-3 falling, no
 normalization, 124.0 M): 1.3663 against the half rate's 1.3814, +0.015: passed, and the best of the line, 0.002
 ahead of 3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) for 1.3 times the FLOPs. Earned and queued: babylm
