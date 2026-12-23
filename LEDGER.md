@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 02:30. Rung 3, babylm 100 MB: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` 1.0045 against the half rate's
+1.0093 (seed 1): confirmed, +0.005 (enwik9: +0.036). On babylm the fixed 1e-3 with normalization is ahead of it
+(1.0013), and `s6e4` without normalization is 1.0064.
+Rung 2 seed: `-norm` `c1024-fast-h20-norm` seed 1 1.3860 (seed 0: 1.3883).
+Rung 1, `-norm`, the recipe `lr2e-3-s2e4-norm` at other sizes, 3.16 and 10 MB against the control named:
+3 x 512 (32.0 M) 1.8639, 1.6648 against `-overlap` `c512-fast-h20` (1.8828, 1.6899): +0.019, +0.025,
+projected +0.038: passed. 3 x 2048 (301.5 M) 1.9411, 1.6802 against `c2048-fast-h20-lr5e-4` (1.9591, 1.7079):
++0.018, +0.028, projected +0.047: passed (`s6e4-norm` there: 1.9553, 1.6860). 6 x 1024 (197.3 M) 2.0076,
+1.7081 against `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063): -0.054, -0.002, projected +0.102: passes by the
+rule, a slow start catching up; it is 0.011 behind the same net without normalization (1.6975). All run on.
+Under this recipe the 10 MB scores hardly move with width: 1.6648, 1.6614, 1.6627, 1.6802 at 512, 768, 1024,
+2048 cells.
+`-norm-counts` `c1024-...-n4` started 02:24: 62 KB a minute against 110 without counts (the counting is
+Python on the CPU); rung 1 in under 3 hours; to be made faster if it wins. `c768-l8-fast-h20-s6e4` 2.2700 at
+1 MB (6 layers: 2.1922).
+
 23 Dec, 02:00. Decided by the user: the counts of `rnn-bptt-lstm-vocab-counts` belong in the main comparison
 (their memory, about 400 MB, is still named beside every score). So, new submission
 `rnn-bptt-lstm-vocab-graph-norm-counts`: `-norm` with that submission's class `Counts` and its experts
