@@ -52,3 +52,11 @@ stopped. And 12 tied layers are behind 6 tied (0.018 at 11 MB).
 So at equal work a token, tying the layers loses on this stream: what it saves is weights, which are not what
 is short here. Not tried: the tied stack made wider at the untied one's count of weights.
 
+22 Dec, 21:15. Taken up again at the widths where a 6-layer stack does start slowly, configs only:
+`c768-l6-tie-lr5e-4` (124.0 M FLOPs) and `c1024-l6-tie-lr5e-4` (197.2 M), the controls' configs but for `tie`;
+controls `rnn-bptt-lstm-vocab-graph-overlap` `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032 at 3.16, 10 MB; 1.3814
+at 100 MB) and `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063; 1.3806). Hypothesis: the crossing (5 MB at 256
+cells) moves later with width. First numbers, the tied stack's lead at 0.5, 1, 2, 3.16 MB: 768 cells +0.099,
++0.041, +0.008, -0.004; 1024 cells +0.226, +0.107, +0.043 (at 2 MB). At 768 cells the crossing is no later
+than at 256.
+

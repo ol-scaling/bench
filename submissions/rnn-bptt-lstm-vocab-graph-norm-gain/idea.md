@@ -49,3 +49,19 @@ from 1, from 0.038). The run joins the gains-from-1 curve, which sits 0.011 behi
 gains start changes the first MB, not where the net ends up. Stopped at 25 MB. Still running: 3 x 1024 with
 gains from 0.1 (1.6911 at 8.9 MB, 0.037 ahead of the half rate), gains from 0.3, and the two with the falling
 rate.
+
+22 Dec, 21:15. The same at 3 x 1024: `c1024-fast-h20-norm-g0.1` 1.6747 at 10 MB, level with gains from 1 by
+28 MB (1.5418 against 1.5434): stopped. Gains from 0.3 on 6 x 768: 1.8843, 1.6813 at 3.16, 10 MB, between the
+two: stopped at 11 MB. So without the falling rate the gains' start buys the first 20 MB and nothing after.
+With the falling rate (`settle` 6e4), rung 1 against the `-sched` controls of the same shape:
+
+| config | 3.16 MB | 10 MB | lead at 3.16, 10 MB | projected |
+|---|---|---|---|---|
+| `c1024-fast-h20-norm-g0.1-s6e4` | 1.8582 | 1.6629 | +0.039, +0.016 | -0.030 |
+| the same, seed 1 | 1.8623 | 1.6648 | +0.028, +0.010 | -0.026 |
+| `c768-l6-fast-h20-norm-g0.1-s6e4` | 1.8551 | 1.6603 | +0.058, +0.023 | -0.046 |
+
+The projection fails by the rule, as it does for every fast start (the lead is largest at the start by
+design); they are kept while ahead of their controls: 3 x 1024 is 1.4247 at 63 MB, 6 x 768 1.4585 at 45 MB.
+At equal bytes both are 0.005 to 0.009 behind `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (gains from 1, the
+rate falling from 2e-3), which is the recipe to beat.

@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 21:15. Research tick. No run reached 10 or 100 MB since 20:30; `ladder_rules.py` not rerun (nothing
+new at 100 MB). The step of this tick is the one of 19:50, tied layers at 768 and 1024 cells; both started
+20:26. The tied stack's lead over the untied at 0.5, 1, 2, 3.16 MB: 768 cells +0.099, +0.041, +0.008, -0.004;
+1024 cells +0.226, +0.107, +0.043 (2 MB). At 768 the crossing comes near 3 MB, no later than at 256 cells
+(5 MB); verdicts at 10 MB. babylm `lr2e-3-s2e4-norm` 1.0290 at 50 MB (`s6e4` 1.0290, half rate 1.0365).
+Notes brought up to date: `-norm-gain` Outcome and its row in IDEAS.md, `-loop` idea.md.
+
 22 Dec, 20:30. Rung 1, `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M): 1.9183, 1.6768 at
 3.16, 10 MB against `-overlap` `c1024-l4-fast-h20-lr5e-4` (1.9388, 1.7024): +0.021, +0.026, projected
 +0.036: passed, runs on to 100 MB (control 1.3889; the bar that counts is 3 x 1024 at 1.3681, which it trails
