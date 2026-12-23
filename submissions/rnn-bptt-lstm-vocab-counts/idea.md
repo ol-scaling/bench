@@ -61,8 +61,8 @@ window of 20. Runs still on the way are marked; their logs will be brought up to
 | 256 cells: plain (the parent) | `c256` | 11.98 M | 1.7602 | 1.6658 | 1.5969 |
 | 256 cells: fast part, window 20 | `f256-h20-n0` | 12.08 M | 1.7184 | 1.5838 | 1.4908 |
 | 256 cells: all | `f256-h20-n4` | 12.10 M | 1.6573 | 1.5216 | 1.4247 |
-| 512 cells: fast part, window 20 | `f512-h20-n0` | 31.24 M | 1.6978 | 1.5688 | (1.8092 at 89 MB, running) |
-| 512 cells: all | `f512-h20-n4` | 31.25 M | 1.6473 | 1.5217 | (1.4505 at 79 MB, running) |
+| 512 cells: fast part, window 20 | `f512-h20-n0` | 31.24 M | 1.6978 | 1.5688 | 2.3981 |
+| 512 cells: all | `f512-h20-n4` | 31.25 M | 1.6473 | 1.5217 | 1.4425 |
 | 512 cells, lr 5e-4: all | `f512-h20-lr5e-4-n4` | 31.25 M | 1.6617 | 1.5086 | 1.3905 |
 | 1024 cells, lr 5e-4: plain (`rnn-bptt-lstm-vocab-graph`) | `c1024-lr5e-4` | 90.05 M | 1.7131 | 1.5881 | 1.4996 |
 | 1024 cells, lr 5e-4: counts | `p1024-lr5e-4-n4` | 90.06 M | 1.6637 | 1.5417 | 1.4508 |

@@ -3010,3 +3010,9 @@ counts, `c1024-fast-h20-lr5e-4` of `rnn-bptt-lstm-vocab-graph-overlap` (1024 cel
 normalised LSTM (not yet a submission) at 1e-3, sound: 1024 cells 1.4486 at 63.1 MB without counts, 1.4301 at
 56.2 MB with; 512 cells 1.4608 / 1.4388.
 
+23 Dec, 11:30. `rnn-bptt-lstm-vocab-counts`, enwik9 100 MB: `f512-h20-n4` (512 cells, all, 1e-3) ended at 1.4425
+after a bad stretch (1.443 a byte over 79.4 to 89.1 MB against 1.343 before and 1.384 after): behind the same net
+at 5e-4 (`f512-h20-lr5e-4-n4`, 1.3905) and behind 256 cells at 1e-3 (1.4247); its twin without counts broke down
+for good. On the normalised LSTM at 1e-3 (not yet a submission), sound: 1024 cells with counts 1.3919 at 79.4 MB,
+without 1.4124 at 89.1 MB; 512 cells 1.4035 / 1.4288.
+
