@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 14:30. Rung 1, the orders of the count tables on 3 x 768 (`-norm-counts-fast`, the normalized 2e-3
+recipe, seed 0; 3.16 / 10 MB): orders 1 to 2 (`-n2`) 1.8498 / 1.6474, orders 1 to 4 (`-n4`) 1.8341 / 1.6292,
+orders 1 to 6 (`-n6`) 1.8315 / 1.6261, no counts 1.8724 / 1.6614. `-n2` against no counts: +0.023, +0.014,
+projected -0.003, fails, and it is 0.018 behind `-n4`: stopped. `-n6` against `-n4`: +0.003, +0.003, projected
++0.004, under the 0.005 bar for half as much memory again: stopped at 14.1 MB (1.5794 against 1.5825). Orders 1
+to 4 stay the setting. The two freed GPUs took the two rate schedules under normalization on 3 x 768
+(`c768-fast-h20-lr4e-3-s5e3-norm`, `c768-fast-h20-lr2e-3-s6e4-norm`). Queued: seed 1 of 3 x 768 with counts and
+seed 1 of the same without.
+Where the open runs stand, same byte counts: counts on 3 x 768 at 63.1 MB 1.4018 against 1.4247 (+0.023); on
+3 x 1024 at 50.1 MB 1.4186 against 1.4403 (+0.022); on 3 x 512 at 44.7 MB 1.4442 against 1.4751 (+0.031); on
+6 x 768 at 20.0 MB 1.5377 against 1.5708 (+0.033). `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 56.2 MB 1.4333
+against seed 0's 1.4320; 8 layers at 50.1 MB 1.4512 against 6 layers' 1.4439 (-0.007); its babylm run at
+79.4 MB 1.0173 against the half rate's 1.0224. `c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 56.2 MB 1.4383 against
+1.4393 without normalization. 3 x 2048 `s6e4-norm` at 70.8 MB 1.3872 against the half rate's 1.4299.
+
 23 Dec, 13:15 (tick). Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 2 1.3665 at 100 MB; the three
 seeds are 1.3681, 1.3672, 1.3665 (92.9 M FLOPs), a spread of 0.002.
 Where the open runs stand, same byte counts: counts on 3 x 1024 at 44.7 MB 1.4312 against 1.4536 (+0.022);
