@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 21:30. Stopped at 50 MB: `-norm-gain` `c768-l6-fast-h20-norm-g0.1-s6e4`, 1.4449 against its control
+`-sched` `c768-l6-fast-h20-s6e4` 1.4439: the lead of the gains' start (+0.058 at 3.16 MB, +0.023 at 10 MB) is
+gone, as the projection said. Tied 6 x 768 at 5 MB: 1.8549 against the untied 1.8414, -0.014 and widening;
+tied 6 x 1024 at 3.16 MB: 1.9340 against 1.9538, +0.020 (from +0.043 at 2 MB). Verdicts at 10 MB.
+
 22 Dec, 21:15. Research tick. No run reached 10 or 100 MB since 20:30; `ladder_rules.py` not rerun (nothing
 new at 100 MB). The step of this tick is the one of 19:50, tied layers at 768 and 1024 cells; both started
 20:26. The tied stack's lead over the untied at 0.5, 1, 2, 3.16 MB: 768 cells +0.099, +0.041, +0.008, -0.004;
