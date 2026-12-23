@@ -65,3 +65,7 @@ The projection fails by the rule, as it does for every fast start (the lead is l
 design); they are kept while ahead of their controls: 3 x 1024 is 1.4247 at 63 MB, 6 x 768 1.4585 at 45 MB.
 At equal bytes both are 0.005 to 0.009 behind `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (gains from 1, the
 rate falling from 2e-3), which is the recipe to beat.
+
+23 Dec, 01:35. `c1024-fast-h20-norm-g0.1-s6e4` ends 100 MB at 1.3756 against its control's 1.3809 (+0.005)
+and 1.3681 for the recipe to beat (-0.008). `c768-l6-fast-h20-norm-g0.1-s6e4` was stopped at 50 MB, level
+with its control (1.4449 against 1.4439).

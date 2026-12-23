@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 01:35. Rung 2, enwik9 100 MB, seed 0: `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` (3 x 1024,
+normalization with gains from 0.1, 1e-3 falling, 92.9 M): 1.3756 against `-sched` `c1024-fast-h20-s6e4`
+1.3809, +0.005: ahead of its control, as it was all the way (the projection said -0.030: wrong for this fast
+start), but 0.008 behind gains from 1 with the rate falling from 2e-3 (1.3681) at the same FLOPs: no rung 3.
+Seed 1 runs on (1.4248 at 63 MB). Started: 3 x 512 under `lr2e-3-s2e4-norm`. `c768-l8-fast-h20-s6e4`: GPU
+check ok but for the FLOPs count (1.74 times; 167.5 M reported), queued first.
+
 23 Dec, 01:20. Research tick. Nothing new at 100 MB. Rung 1, `-norm` `c768-fast-h20-lr2e-3-s2e4-norm`
 (3 x 768, 58.8 M): 1.8724, 1.6614 at 3.16, 10 MB against `-overlap` `c768-fast-h20-lr5e-4` (1.9329, 1.7101):
 +0.061, +0.049, projected +0.025: passed, runs on (control 1.4191). At 10 MB it is level with 3 x 1024
