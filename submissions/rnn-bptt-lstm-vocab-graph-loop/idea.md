@@ -64,3 +64,7 @@ than at 256.
 -0.004, -0.022, projected 0.057 behind: fails, stopped. The crossing is near 3 MB: width moves it sooner, not
 later. 1024 cells: +0.006 at 5 MB, verdict at 10 MB.
 
+22 Dec, 23:30. Rung 1, 1024 cells: tied 1.9340, 1.7128 against the untied 1.9538, 1.7063: +0.020, -0.007,
+projected 0.059 behind: fails, stopped at 11 MB. Closed: at 256, 768 and 1024 cells the tied stack is ahead
+for the first 3 to 7 MB and behind after, at equal FLOPs.
+

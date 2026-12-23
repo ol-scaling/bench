@@ -221,6 +221,22 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 23:30. Rung 1, `-loop` `c1024-l6-tie-lr5e-4` (6 tied layers of 1024, 197.2 M): 1.9340, 1.7128 at
+3.16, 10 MB against the untied `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063): +0.020, -0.007, projected
+-0.059: fails, stopped at 11 MB. The crossing is near 7 MB. Tied layers are closed on this line at 256, 768
+and 1024 cells: ahead for the first 3 to 7 MB, behind after, at equal FLOPs.
+Rung 1, `-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 768, 124.1 M): 1.9341, 1.6825 against the half rate
+(1.9440, 1.7032): +0.010, +0.021, projected +0.043: passed, runs on. Against `-sched`
+`c768-l6-fast-h20-s6e4` (1.9130, 1.6836) it is level at 10 MB (+0.001, from -0.021).
+Rung 3, babylm 100 MB, `-norm` `c1024-fast-h20-norm` (3 x 1024, normalization, 1e-3): 1.0013 against the
+half rate's 1.0093 (seed 1) and `s6e4`'s 1.0064: +0.008, the best 3 x 1024 there (6 x 1024 at half rate:
+0.9991, 2.1 times the FLOPs).
+The queue would have run dry, so the next small step now: the rung 2 winner's recipe on the smaller nets,
+for the curve of score against FLOPs under one recipe: `c512-fast-h20-lr2e-3-s2e4-norm` (control
+`-overlap` `c512-fast-h20`: 1.8828, 1.6899, 1.4426) and `c768-fast-h20-lr2e-3-s2e4-norm` (control
+`c768-fast-h20-lr5e-4`: 1.9329, 1.7101, 1.4191). Started since 22:30: 3 x 2048 and 6 x 1024 under the
+recipe; a third seed of 3 x 1024 takes the tied run's GPU.
+
 22 Dec, 22:30. Rung 1, `-loop` `c768-l6-tie-lr5e-4` (6 tied layers of 768, 124.0 M): 1.9483, 1.7252 at 3.16,
 10 MB against the untied `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032): -0.004, -0.022, projected -0.057:
 fails, stopped at 10 MB. The crossing is near 3 MB, sooner than at 256 cells (5 MB): width does not move it
