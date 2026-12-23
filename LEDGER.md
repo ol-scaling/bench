@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 22:30. Rung 1, `-loop` `c768-l6-tie-lr5e-4` (6 tied layers of 768, 124.0 M): 1.9483, 1.7252 at 3.16,
+10 MB against the untied `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032): -0.004, -0.022, projected -0.057:
+fails, stopped at 10 MB. The crossing is near 3 MB, sooner than at 256 cells (5 MB): width does not move it
+later. `c1024-l6-tie-lr5e-4` at 5 MB: 1.8420 against 1.8476, +0.006 (from +0.107 at 1 MB), 1.7800 at 7.1 MB;
+verdict at 10 MB. Queued behind the rest: a third seed of `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`.
+Standing: 6 x 768 under `lr2e-3-s2e4-norm` 1.9341, 1.8229 at 3.16, 5 MB (`s6e4` without normalization:
+1.9130, 1.8153); `-sched` `c768-l6-fast-h20-s6e4` 1.3802 at 89 MB (half rate 1.3951); babylm
+`lr2e-3-s2e4-norm` 1.0063 at 63 MB.
+
 22 Dec, 21:30. Stopped at 50 MB: `-norm-gain` `c768-l6-fast-h20-norm-g0.1-s6e4`, 1.4449 against its control
 `-sched` `c768-l6-fast-h20-s6e4` 1.4439: the lead of the gains' start (+0.058 at 3.16 MB, +0.023 at 10 MB) is
 gone, as the projection said. Tied 6 x 768 at 5 MB: 1.8549 against the untied 1.8414, -0.014 and widening;
