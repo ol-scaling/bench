@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 06:30. Rung 2 seed: `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` seed 1 1.3756 at 100 MB (seed 0:
+1.3756).
+`-norm-counts` 3 x 1024 after rung 1: 1.5827, 1.5663 at 12.6, 15.8 MB against 1.6122, 1.5949 without counts:
++0.030, +0.029, so the lead holds since 10 MB (+0.032).
+Started 05:58: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`: 2.0746, 1.8908, 1.8341 at 1, 2, 3.16 MB
+against 2.1233, 1.9333, 1.8724 without counts: +0.049, +0.043, +0.038. It reads 117 KB a minute.
+Seed 1 of `-sched` `c768-l6-fast-h20-s6e4` at 3.16, 10 MB: 1.9087, 1.6839 (seed 0: 1.9130, 1.6836).
+New config: `-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`, counts on the line's best net (6 x 768, no
+normalization, 1e-3 falling; control 1.9130, 1.6836, 1.3663).
+
 23 Dec, 05:15 (tick). Rung 1, seed 0: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 1024 with counts
 of orders 1 to 4, 92.9 M FLOPs and about 400 MB of tables that FLOPs do not count) 1.8437, 1.6310 at 3.16,
 10 MB against the same config without counts (1.8835, 1.6627): +0.040, +0.032, projected +0.016: passed. The
