@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 00:30. Rung 2, enwik9 100 MB, seed 0: `-sched` `c768-l6-fast-h20-s6e4` (6 x 768, 1e-3 falling, no
+normalization, 124.0 M): 1.3663 against the half rate's 1.3814, +0.015: passed, and the best of the line, 0.002
+ahead of 3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) for 1.3 times the FLOPs. Earned and queued: babylm
+(rung 3; bar 1.0035, 6 x 768 at half rate) and seed 1. `ladder_rules.py` rerun.
+Standing: 6 x 1024 under `lr2e-3-s2e4-norm` starts slowly, 2.0076, 1.8722 at 3.16, 5 MB against 1.9139,
+1.8178 without normalization (-0.054 at 5 MB); 3 x 2048 under it 1.9411, 1.8262 (`s6e4-norm` 1.9553, 1.8366);
+`norm-g0.1-s6e4` 1.3892 at 89 MB (`s6e4` 1.3941); `lr2e-3-s2e4-norm` seed 1 1.4031 at 71 MB; babylm 1.0210 at
+79 MB; started: 3 x 768 under the recipe, 1.7035 at 7.9 MB.
+
 22 Dec, 23:30. Rung 1, `-loop` `c1024-l6-tie-lr5e-4` (6 tied layers of 1024, 197.2 M): 1.9340, 1.7128 at
 3.16, 10 MB against the untied `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063): +0.020, -0.007, projected
 -0.059: fails, stopped at 11 MB. The crossing is near 7 MB. Tied layers are closed on this line at 256, 768

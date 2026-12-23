@@ -68,3 +68,15 @@ than half the FLOPs. Earned: babylm (rung 3) and a second seed for `s6e4`, and t
 (seed 0 against seed 1): confirmed, +0.003 where enwik9 gave +0.023. On 6 x 768 the run from 2e-3 lost its
 lead by 25 MB and was stopped; `c768-l6-fast-h20-s6e4` is +0.014 at 45 MB. Seed 1 of `s6e4` on enwik9 is level
 with seed 0 at 63 MB.
+
+23 Dec, 00:30. Rung 2, enwik9 100 MB, seed 0:
+
+| config | FLOPs | 100 MB | half rate | lead |
+|---|---|---|---|---|
+| `c768-l6-fast-h20-s6e4` (6 x 768) | 124.0 M | 1.3663 | 1.3814 | +0.015 |
+| `c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024) | 197.2 M | 1.3735 | 1.3806 | +0.007 |
+| `c1024-fast-h20-s6e4` (3 x 1024), seed 1 | 92.8 M | 1.3812 | | seed 0: 1.3809 |
+
+6 x 768 with the rate falling from 1e-3 is the best of the line, 0.002 ahead of 3 x 1024 with normalization
+and the rate falling from 2e-3 (`-norm`, 1.3681, 92.9 M). Earned: babylm (bar 1.0035, 6 x 768 at half rate)
+and a second seed.
