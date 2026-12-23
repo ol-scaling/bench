@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 10:30. Rung 2, seed 0, `-norm`, the recipe `lr2e-3-s2e4-norm` at smaller sizes, 100 MB:
+3 x 512 (32.0 M) 1.3984 against `-overlap` `c512-fast-h20` 1.4426: +0.044 (rung 1 projected +0.038).
+3 x 768 (58.8 M) 1.3791 against `c768-fast-h20-lr5e-4` 1.4191: +0.040 (projected +0.025).
+With 3 x 1024 (92.9 M) 1.3681: the recipe is worth 0.036 to 0.044 at every width, and 512 cells under it beat
+1024 cells at half rate without it (1.4041) at a third of the FLOPs.
+Started: counts on 3 x 512 (09:27; 2.0448, 1.8254 at 1, 3.16 MB against 2.0913, 1.8639: +0.047, +0.039) and on
+6 x 768 (10:02; 2.1102 at 1 MB against 2.1922: +0.082).
+
 23 Dec, 09:15 (tick). No run reached a rung's length. Where the open ones stand, same byte counts:
 counts on 3 x 1024 at 28.2 MB 1.4922 against 1.5170 (+0.025); counts on 3 x 768 at 22.4 MB 1.5158 against 1.5438
 (+0.028); `-sched` `c768-l8-fast-h20-s6e4` at 28.2 MB 1.5376 against 6 layers' 1.5263 (-0.011; seed 1 of 6
