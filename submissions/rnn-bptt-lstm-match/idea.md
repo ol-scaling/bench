@@ -92,5 +92,9 @@ of them, down to 3, add 0.010. The runs to 100 MB are on their way.
   rows.
 - enwik9 is rich in exact repeats (markup, templates). babylm is run with the same configs untouched; the gain
   there is expected smaller, and is the test that this is not fitted to one stream.
+- Overlap with counts. On tokens, on top of the counts of `rnn-bptt-lstm-vocab-counts` (orders to 4 tokens, about
+  12 to 16 bytes), its author measured a longest-match expert of this form at 0.007 bits at 10 MB (64 cells). So
+  most of what the orders 4 to 16 give here is what counts give there; what is new is small at 10 MB, and whether
+  it grows with the stream is what the 100 MB runs and their order ablation are for.
 - One byte a context: where two continuations alternate the table flips between them. Counts would hold both
   (`rnn-bptt-lstm-vocab-counts`); joining the two is not done here.
