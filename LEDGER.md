@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 20:30. Rung 1, `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M): 1.9183, 1.6768 at
+3.16, 10 MB against `-overlap` `c1024-l4-fast-h20-lr5e-4` (1.9388, 1.7024): +0.021, +0.026, projected
++0.036: passed, runs on to 100 MB (control 1.3889; the bar that counts is 3 x 1024 at 1.3681, which it trails
+by 0.014 at 10 MB). Stopped, both behind their half-rate controls late in the run and far behind the 2e-3
+recipe: `-norm` `c768-l6-fast-h20-norm` at 89 MB (1.4051 against 1.3951, -0.010) and
+`c1024-l6-fast-h20-norm` at 63 MB (1.4353 against 1.4314, -0.004): normalization at 1e-3 without the
+falling rate does not pay at 6 layers. Their GPUs go to the two tied-layer runs.
+
 22 Dec, 19:50. Loops, taken up again. Tied layers are not new here: `rnn-bptt-lstm-vocab-graph-loop` (20 Dec)
 lost rung 1 at 6 and 12 layers of 256 cells (ahead to 5 MB, then behind), and `rnn-eprop-stack-loop` (16 Dec)
 lost at equal compute. Read before going on (from the papers' text): Graves 2016 (the same cell several steps a
