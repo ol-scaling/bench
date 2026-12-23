@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 18:35. Rung 2, enwik9 100 MB. `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024, no normalization,
+2e-3 falling, 197.2 M): 1.3735 against 1.3806 at half rate, +0.007: passed. It is still 0.005 behind
+3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) at 2.1 times the FLOPs, and it led that net's curve
+nowhere (1.6975 against 1.6627 at 10 MB, 1.4658 against 1.4536 at 45 MB), so no rung 3; what it earns is
+the same depth with normalization: `-norm` `c1024-l6-fast-h20-lr2e-3-s2e4-norm`, a config, queued after its
+GPU check; bar 1.3681.
+`-sched` `c1024-fast-h20-s6e4` seed 1: 1.3812 (seed 0: 1.3809); the seeds agree to 0.0003.
+Rung 1, `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` seed 1: 1.8623, 1.6648 at 3.16, 10 MB against the
+control's seed 1 (1.8902, 1.6748): +0.028, +0.010, projected -0.026, as seed 0 (kept while ahead, the
+stated deviation for fast starts); at 14 MB 1.6179 against 1.6243.
+GPU check of `c2048-fast-h20-lr2e-3-s2e4-norm`: ok but for the FLOPs count (1.70 times). Started since:
+`lr2e-3-s2e4-norm` at 1 GB and its 4 x 1024 form. Standing: `lr2e-3-s2e4-norm` seed 1 1.4989 at 32 MB
+(seed 0: 1.4996); babylm 1.0860 at 28 MB; 3 x 2048 `s6e4-norm` 1.6453 at 12.6 MB (control 1.6694).
+
 22 Dec, 17:25. Research tick. Seed 0. Nothing new at 100 MB; `ladder_rules.py`: 328 of 357, unchanged.
 Rung 1, `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling, 301.5 M): 1.9553, 1.6860
 at 3.16, 10 MB against `-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079): +0.004, +0.022, projected
