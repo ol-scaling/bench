@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+22 Dec, 19:50. Loops, taken up again. Tied layers are not new here: `rnn-bptt-lstm-vocab-graph-loop` (20 Dec)
+lost rung 1 at 6 and 12 layers of 256 cells (ahead to 5 MB, then behind), and `rnn-eprop-stack-loop` (16 Dec)
+lost at equal compute. Read before going on (from the papers' text): Graves 2016 (the same cell several steps a
+token, a flag on the first; no gain on Wikipedia characters), Zilly et al. 2017 (untied within the step;
+depth 1 to 10 at 32 M weights takes PTB from 90.6 to 65.4), Mujika et al. 2017 (untied fast cells, layer norm),
+Takase and Kiyono 2021 (transformers: 6 layers cycled to 12 beat 6 untied, one layer shared six times loses).
+No paper on tied LSTM layers was found. What the 256-cell verdict leaves open is width: there the weights
+were not what was short; at 768 and 1024 cells a 6-layer stack starts slowly (1.7032, 1.7063 at 10 MB
+against 1.6957 for 6 x 512). So, configs only: `c768-l6-tie-lr5e-4` and `c1024-l6-tie-lr5e-4`, the controls'
+configs but for `tie`; controls `-overlap` `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032, 1.3814) and
+`c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063, 1.3806). Hypothesis: the crossing (5 MB at 256 cells) moves later
+with width; if the tied stack is still ahead at 10 MB it gets the normalization and the falling rate.
+
 22 Dec, 18:35. Rung 2, enwik9 100 MB. `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024, no normalization,
 2e-3 falling, 197.2 M): 1.3735 against 1.3806 at half rate, +0.007: passed. It is still 0.005 behind
 3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) at 2.1 times the FLOPs, and it led that net's curve
