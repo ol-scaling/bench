@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 11:30. Rung 1, seed 0: `-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 512 with counts,
+32.0 M FLOPs and the tables' 400 MB) 1.8254, 1.6301 at 3.16, 10 MB against the same config without counts
+(1.8639, 1.6648): +0.039, +0.035, projected +0.027: passed; runs on (+0.033 at 15.8 MB).
+Not yet at rung 1: counts on 6 x 768 (`c768-l6-fast-h20-s6e4-n4`) 2.1102, 1.8560, 1.7453 at 1, 3.16, 5.62 MB
+against 2.1922, 1.9130, 1.7937: +0.082, +0.057, +0.048. Counts on 3 x 1024 at 35.5 MB: 1.4580 against 1.4817,
++0.024.
+
 23 Dec, 10:30. Rung 2, seed 0, `-norm`, the recipe `lr2e-3-s2e4-norm` at smaller sizes, 100 MB:
 3 x 512 (32.0 M) 1.3984 against `-overlap` `c512-fast-h20` 1.4426: +0.044 (rung 1 projected +0.038).
 3 x 768 (58.8 M) 1.3791 against `c768-fast-h20-lr5e-4` 1.4191: +0.040 (projected +0.025).
