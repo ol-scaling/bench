@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 19:30. Rung 2: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3577 against 1.3791 without counts (+0.021; rung 1
+projected +0.020). The lowest 100 MB score so far, under 6 x 768 `s6e4` without counts (1.3663, 124.0 M).
+Earned rung 3: babylm queued for it and for its control (`-norm` `c768-fast-h20-lr2e-3-s2e4-norm`, not yet run
+there).
+Rung 1: counts on 3 x 1024, seed 1 (`-norm-counts-fast`), 1.8498 / 1.6352 at 3.16 / 10 MB against the control's
+seed 1 1.8869 / 1.6625: +0.037, +0.027, projected +0.007, passes (seed 0: +0.040, +0.032). Counts on 3 x 768,
+seed 1: 1.8378 / 1.6318 against 1.8749 / 1.6633: +0.037, +0.032, projected +0.020, passes.
+Counts beside 3 x 2048 started 19:05. Where the open runs stand: 3 x 2048 `s6e4-norm` at 89.1 MB 1.3611 (seed
+1 is 0.037 behind seed 0 at 3.16 MB and 0.024 at 5.62 MB: a wider spread than narrower nets show, closing);
+counts on 3 x 1024 at 70.8 MB 1.3836 against 1.4040 (+0.020); on 3 x 512 at 89.1 MB 1.3811 against 1.4105
+(+0.029); on 6 x 768 at 44.7 MB 1.4325 against 1.4581 (+0.026).
+
 23 Dec, 17:15 (tick). Rung 2: `-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 768, 124.1 M FLOPs, seed 0)
 ends 100 MB at 1.3719, 0.006 behind the same stack without normalization at 1e-3 falling (`-sched`
 `c768-l6-fast-h20-s6e4`, 1.3663, 124.0 M) and 0.010 ahead of its half rate (1.3814): at 6 layers the

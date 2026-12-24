@@ -47,3 +47,12 @@ counts' extra time fell from about 1.27 ms to 0.59 ms.
 | 22.4 | 1.5158 | 1.5438 | +0.028 |
 
 Projected +0.020 at 100 MB: passed, the run goes on.
+
+23 Dec, rung 2: 3 x 768 with counts ends 100 MB at 1.3577 against 1.3791 without (+0.021, the projection was
++0.020), at the same 58.8 M FLOPs and with 400 MB of tables that the FLOPs do not count. It is under every net
+without counts that has finished 100 MB (the best, 6 x 768 at 124.0 M FLOPs, has 1.3663). Seed 1 at 3.16 / 10 MB:
+1.8378 / 1.6318 against 1.8749 / 1.6633. babylm is queued for both.
+
+The orders, 3 x 768 at 3.16 / 10 MB: orders 1 to 2 1.8498 / 1.6474 (fails against no counts, projected -0.003),
+orders 1 to 4 1.8341 / 1.6292, orders 1 to 6 1.8315 / 1.6261 (+0.003 on orders 1 to 4, projected +0.004, under
+the bar). Orders 1 to 4 stay.
