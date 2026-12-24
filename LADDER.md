@@ -119,6 +119,7 @@ each loss by under 0.01 and between two widths.
 | LSTM on tokens, 4 x 512, fast weights, clip 5, window 20, 43.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c512-l4-fast-h20` | 1.8912 | 1.6881 | 1.4311 |
 | LSTM on tokens, 6 x 1024, fast weights, clip 5, window 20, lr 5e-4, 197.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-overlap` `c1024-l6-fast-h20-lr5e-4` | 1.9538 | 1.7063 | 1.3806 |
 | LSTM on tokens, 6 x 1024, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 197.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` | 1.9139 | 1.6975 | 1.3735 |
+| LSTM on tokens, 6 x 1024, normalized, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 197.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c1024-l6-fast-h20-lr2e-3-s2e4-norm` | 2.0076 | 1.7081 | 1.3714 |
 | LSTM on tokens, 6 x 768, fast weights, clip 5, window 20, lr 1e-3 falling (settle 6e4), 124.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-sched` `c768-l6-fast-h20-s6e4` | 1.9130 | 1.6836 | 1.3663 |
 | LSTM on tokens, 8 x 768, fast weights, clip 5, window 20, lr 1e-3 falling (settle 6e4), 167.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-sched` `c768-l8-fast-h20-s6e4` | 1.9555 | 1.7053 | 1.3700 |
 | LSTM on tokens, 6 x 768, normalized, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 124.1 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` | 1.9341 | 1.6825 | 1.3719 |

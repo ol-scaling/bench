@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 01:40. Rung 4: `-overlap` `c512-fast-h20-lr5e-4` (3 x 512 at the half rate, 31.5 M FLOPs, seed 0)
+ends the whole of enwik9, 1 GB, at 1.1546, sound to the end (the first 512 run broke at 280 MB at 1e-3). Along
+the way: 1.4443 at 100 MB, 1.3798 at 200, 1.3124 at 398, 1.1328 at 562 (an easy stretch of the file), 1.1401
+at 794. The 3 x 256 run had 1.2077.
+Rung 2: `-norm` `c1024-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 1024, 197.3 M, seed 0) ends 100 MB at 1.3714, level
+with the same without normalization (1.3735) and 0.009 ahead of the half rate (1.3806); behind 6 x 768 `s6e4`
+(1.3663, 124.0 M) and far behind 3 x 2048 (1.3463, 301.5 M). At 6 layers normalization neither helps nor
+hurts. Not promoted. Its GPU took 3 x 1536; the 1 GB run's took babylm of 3 x 2048.
+babylm so far: 3 x 768 with counts 1.3284 / 1.1902 at 3.16 / 10 MB; without 1.3428 at 3.16 MB (+0.014).
+
 24 Dec, 01:15 (tick). Rung 2: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M FLOPs, seed 0) ends 100 MB at
 1.3700, behind 6 layers of the same (1.3663 and 1.3673, 124.0 M) for a third more work: depth past 6 does not
 pay at 100 MB (it started 0.02 behind at 10 MB and made up all but 0.004). Not promoted. Its GPU took babylm of
