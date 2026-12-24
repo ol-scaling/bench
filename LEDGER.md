@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 00:30. Rung 1: the smallest tables on 3 x 512, `-n4-r16` (2^16 places an order, about 90 MB in all)
+1.8360 / 1.6469 at 3.16 / 10 MB against no counts' 1.8639 / 1.6648: +0.028, +0.018, projected -0.002, fails;
+0.017 behind the full tables at 10 MB (1.6301). Stopped at 14.1 MB. `-r18` (about 150 MB) at 22.4 MB 1.5296
+against the full tables' 1.5209 (-0.009) and no counts' 1.5535 (+0.024); runs on. So the tables' size is not
+free: a sixteenth of the places loses half the gain by 10 MB, a quarter loses a fifth to a quarter.
+The freed GPU took babylm of 3 x 768 with counts. Counts on 3 x 1024 at 89.1 MB 1.3618 against 1.3813
+(+0.020); counts beside 3 x 2048 at 12.6 MB 1.6186 against 1.6453 (+0.027).
+
 23 Dec, 23:30. Rung 2: `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, 301.5 M FLOPs, seed 0) ends 100 MB at
 1.3463: the lowest score so far, against the half rate without normalization 1.3963 (+0.050), 3 x 1024 under
 the recipe 1.3681, 6 x 768 `s6e4` 1.3663 and counts on 3 x 768 1.3577 (58.8 M). Width pays again once the
