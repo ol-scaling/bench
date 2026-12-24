@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 10:30. Rung 2 seed: counts on 3 x 1024 (`-norm-counts-fast` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`),
+seed 1, end 100 MB at 1.3516 (seed 0, run in `-norm-counts`, 1.3491) against 1.3672 without counts (seed 0
+1.3681): +0.016 and +0.019, 92.9 M FLOPs, 400 MB of tables uncharged. Its GPU took seed 1 of counts beside
+3 x 1536.
+Transformer `l6w512-s128-lr3e-4` at 1 / 2.5 MB: 2.8757 / 2.7349 (LSTM 6 x 768 at 1 MB: 2.1922); too early to
+judge. Open: larger tables beside 6 x 768 at 3.16 MB 1.8554 against 1.8560, beside 3 x 1024 1.8443 against
+1.8437: nothing yet, as on 3 x 512 at that length; `-n4-r22` on 3 x 512 seed 1 at 22.4 MB 1.5165 against 1.5208
+(+0.004); 1 GB `-sched` 3 x 1024 at 446.7 MB 1.2123.
+
 24 Dec, 10:00. Asked by the user (24 Dec): "Based on the best config let's try how far we can push a
 transformer instead." This opens one comparison; the "no transformer runs" of the hourly and tick prompts does
 not stop these runs. Step 1, no new code: the token transformer of the three-learner comparison
