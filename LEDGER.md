@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 06:30. Rung 2 seed: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`), seed 1,
+end 100 MB at 1.3585 (seed 0 1.3577) against 1.3802 without counts (seed 0 1.3791): +0.022 and +0.021, 58.8 M
+FLOPs, 400 MB of tables uncharged. Its GPU took counts beside 3 x 1536 (started 05:44, at 2.5 MB).
+Queued behind seed 1 of 3 x 1536: seed 1 of the two table sizes on 3 x 512 (`-n4-r22`, whose pass was by
+0.0006, and `-n4-r18`). Open: `-n4-r22` at 22.4 MB 1.5163 against the usual tables' 1.5209 (+0.005); counts on
+3 x 1024 seed 1 at 79.4 MB 1.3729 (seed 0 1.3704); 3 x 1536 at 20.0 MB 1.5551; babylm 3 x 768 at 50.1 MB with
+counts 1.0260, without 1.0292 (+0.003).
+
 24 Dec, 05:45 (tick). No run reached a rung's length since 04:30; nothing stopped or promoted, the control
 table is unchanged. Step: counts beside 3 x 1536, the width that beat 6 x 1024 at rung 1
 (`-norm-counts-fast` `c1536-fast-h20-lr2e-3-s2e4-norm-n4`, the control's config plus `counts: 4`). Gate on the
