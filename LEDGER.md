@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 10:00. Asked by the user (24 Dec): "Based on the best config let's try how far we can push a
+transformer instead." This opens one comparison; the "no transformer runs" of the hourly and tick prompts does
+not stop these runs. Step 1, no new code: the token transformer of the three-learner comparison
+(`transformer-window-vocab`, same tokens and rule as the LSTM line, one AdamW step on the last 256 tokens every
+128, no replay beyond that window) at the best LSTM's FLOPs. Three configs, weight decay 0.1 as in the byte
+transformer's `l8w512-s64`: `l6w512-s128-lr3e-4` and `l6w512-s128-lr1e-4` (139.3 M FLOPs; LSTM 6 x 768 has 124.0 M:
+1.9130 / 1.6836 / 1.3663 without counts, 1.3456 with) and `l6w768-s128-lr1e-4` (299.5 M; LSTM 3 x 2048 has
+301.5 M: 1.3463). GPU gates of the first and third: ok (runs, determinism, resume) but for the FLOPs count
+(1.81 and 1.90 times). Queued first; `-n4-r18` seed 1 was stopped at 15.9 MB to free a GPU (its seed 0 already
+lost at 100 MB), and `l6w512-s128-lr3e-4` started 09:55. Step 2, after their 10 MB numbers: the count tables and
+the falling rate beside the transformer, in a new folder.
+
 24 Dec, 09:40. Rung 3 control: babylm, 3 x 768 normalized recipe without counts (`-norm`
 `c768-fast-h20-lr2e-3-s2e4-norm`, 58.8 M) ends 100 MB at 1.0079; the same net with counts is at 79.4 MB 1.0171
 against 1.0233 here (+0.006). `c1024-fast-h20-lr2e-3-s2e4-norm-n4-r22` passed its GPU gate (ok but for the FLOPs
