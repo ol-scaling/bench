@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 20:30. Rung 2: counts on 3 x 512 (`-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+32.0 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3694 against 1.3984 without counts (+0.029; rung 1
+projected +0.027). With counts, 512 cells are level with 3 x 1024 without (1.3681, 92.9 M). Its seed 1 took
+the GPU at 20:10. The counts' gain at 100 MB so far: +0.029 at 512 cells, +0.021 at 768.
+Where the open runs stand: counts beside 3 x 2048 at 3.16 MB 1.9147 against 1.9553 (+0.041); counts on 6 x 768
+at 50.1 MB 1.4191 against 1.4439 (+0.025); `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 89.1 MB 1.3813 against
+seed 0's 1.3802; 8 x 768 at 79.4 MB 1.3946 against 6 layers' 1.3900 (-0.005);
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 79.4 MB 1.3957 against 1.3975 without normalization.
+
 23 Dec, 19:30. Rung 2: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
 58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3577 against 1.3791 without counts (+0.021; rung 1
 projected +0.020). The lowest 100 MB score so far, under 6 x 768 `s6e4` without counts (1.3663, 124.0 M).
