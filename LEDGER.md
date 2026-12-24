@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 04:30. Rung 1, three verdicts, all pass and run on to 100 MB.
+3 x 1536 normalized recipe (`-norm` `c1536-fast-h20-lr2e-3-s2e4-norm`, 182.7 M FLOPs) 1.9077 / 1.6675 at
+3.16 / 10 MB against 6 x 1024 at matched FLOPs (197.2 M) 1.9139 / 1.6975: +0.006, +0.030, projected +0.078.
+Width beats depth at this cost so far. Its seed 1 is queued.
+Counts on 6 x 768, seed 1 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`) 1.8692 / 1.6512 against the control's
+seed 1 1.9087 / 1.6839: +0.040, +0.033, projected +0.019.
+Larger tables on 3 x 512 (`-n4-r22`, about 1.4 GB uncharged) 1.8249 / 1.6279 against the usual tables' 1.8254 /
+1.6301: +0.0005, +0.0022, projected +0.0056, just over the bar; at 14.1 MB 1.5821.
+Open runs: counts beside 3 x 2048 at 22.4 MB 1.5223 against 1.5439 (+0.022); 3 x 2048 under the 2e-3 recipe at
+79.4 MB 1.3751 against `s6e4-norm` 1.3719; 3 x 2048 `s6e4-norm` seed 1 at 22.4 MB 1.5529 (seed 0 1.5439);
+`-n4-r18` at 50.1 MB 1.4425 (full tables 1.4325); counts seed 1 at 50.1 MB: 3 x 512 1.4320 (seed 0 1.4325),
+3 x 768 1.4254 (1.4241), 3 x 1024 1.4212 (1.4186). babylm 3 x 2048 `s6e4-norm` 1.4251 / 1.2283 at 3.16 / 10 MB.
+
 24 Dec, 03:30. Rung 2 seed: `-norm` `c768-fast-h20-lr2e-3-s2e4-norm` seed 1 ends 100 MB at 1.3802 (seed 0
 1.3791; 58.8 M FLOPs). Its GPU took the larger tables (`-n4-r22`, started 02:54). Also queued at 02:30 and not
 written then: babylm of counts on 3 x 1024 (`-norm-counts-fast`), rung 3 for its 1.3491.
