@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 09:30 (tick). Rung 2: a quarter of the table places on 3 x 512 (`-n4-r18`, about 150 MB, 32.0 M FLOPs)
+ends 100 MB at 1.3799: 0.011 behind the usual tables (1.3694), 0.019 ahead of no counts (1.3984). The tables'
+size matters at every length; no promotion. Its seed 1 at 3.16 / 10 MB 1.8314 / 1.6377 (seed 0 1.8276 / 1.6366).
+Rung 1 seed: 3 x 1536, seed 1, 1.9075 / 1.6668 (seed 0 1.9077 / 1.6675) against 6 x 1024's 1.9139 / 1.6975:
+passes again.
+`c768-l6-fast-h20-s6e4-n4-r22` passed its GPU gate at 08:45 (ok but for the FLOPs count, 1.69 times) and started
+08:50. Step: the larger tables beside 3 x 1024 too (`c1024-fast-h20-lr2e-3-s2e4-norm-n4-r22`; control
+`-n4` 1.8437 / 1.6310 / 1.3491), to see whether the tables' gain holds as the net widens; in its GPU gate.
+Open: `-n4-r22` on 3 x 512 at 50.1 MB 1.4257 against 1.4325 (+0.007); counts beside 3 x 1536 at 12.6 MB 1.6049;
+counts on 6 x 768 seed 1 at 22.4 MB 1.5254; babylm 3 x 768 at 79.4 MB with counts 1.0171, without 1.0233
+(+0.006). 1 GB: `-norm` 3 x 1024 recipe at 281.8 MB 1.2633.
+
 24 Dec, 08:30. Rung 2: 3 x 2048 under the 3-layer recipe (`-norm` `c2048-fast-h20-lr2e-3-s2e4-norm`, 301.5 M)
 ends 100 MB at 1.3502, behind `s6e4-norm` at the same size (1.3463) by 0.004 though ahead of it until 22 MB:
 `s6e4-norm` stays the recipe at 2048 cells; no promotion.
