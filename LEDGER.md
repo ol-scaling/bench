@@ -221,6 +221,24 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 01:15 (tick). Rung 2: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M FLOPs, seed 0) ends 100 MB at
+1.3700, behind 6 layers of the same (1.3663 and 1.3673, 124.0 M) for a third more work: depth past 6 does not
+pay at 100 MB (it started 0.02 behind at 10 MB and made up all but 0.004). Not promoted. Its GPU took babylm of
+3 x 768 without counts.
+Where the open runs stand, same byte counts: counts on 6 x 768 at 70.8 MB 1.3819 against 1.4046 (+0.023);
+counts on 3 x 1024, seed 1, at 44.7 MB 1.4338, seed 0 at 89.1 MB 1.3618 against 1.3813 (+0.020); counts on
+3 x 768, seed 1, at 63.1 MB 1.4029 against the control's seed 1 1.4261 (+0.023); counts beside 3 x 2048 at
+15.8 MB 1.5819 against 1.6064 (+0.025); `-n4-r18` at 31.6 MB 1.4948 against the full tables' 1.4854 (-0.009);
+3 x 2048 under the 2e-3 recipe at 79.4 MB 1.3751 against `s6e4-norm` 1.3719; seed 1 of the latter at 22.4 MB
+1.5529 against seed 0's 1.5439 (-0.009, closing). babylm of 3 x 768 with counts at 7.94 MB 1.2240.
+New step: the width curve under one recipe (normalization, 2e-3 falling with settle 2e4, 3 layers) has 512,
+768, 1024 cells at 1.3984, 1.3791, 1.3681 (32.0, 58.8, 92.9 M FLOPs) and 2048 on the way; `-norm`
+`c1536-fast-h20-lr2e-3-s2e4-norm` (3 x 1536, 182.7 M) fills the gap. Control at matched FLOPs: `-sched`
+`c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024, 197.2 M: 1.9139 / 1.6975 / 1.3735). The question: at about 190 M
+FLOPs, is width or depth the better buy. Checks: CPU ok but for the FLOPs count (1.93 times); GPU ok (runs,
+determinism, resume) but for the FLOPs count (1.69 times, 1.827e8 reported). Queued first; behind it babylm of
+3 x 2048 and seed 1 of counts on 6 x 768.
+
 24 Dec, 00:30. Rung 1: the smallest tables on 3 x 512, `-n4-r16` (2^16 places an order, about 90 MB in all)
 1.8360 / 1.6469 at 3.16 / 10 MB against no counts' 1.8639 / 1.6648: +0.028, +0.018, projected -0.002, fails;
 0.017 behind the full tables at 10 MB (1.6301). Stopped at 14.1 MB. `-r18` (about 150 MB) at 22.4 MB 1.5296
