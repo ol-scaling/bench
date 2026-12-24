@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 17:15 (tick). Rung 2: `-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 768, 124.1 M FLOPs, seed 0)
+ends 100 MB at 1.3719, 0.006 behind the same stack without normalization at 1e-3 falling (`-sched`
+`c768-l6-fast-h20-s6e4`, 1.3663, 124.0 M) and 0.010 ahead of its half rate (1.3814): at 6 layers the
+normalized recipe does not pay; `s6e4` without normalization stays the 6 x 768 setting.
+Rung 3: babylm of `-sched` `c768-l6-fast-h20-s6e4` ends 100 MB at 1.0003 against the half rate's 1.0035
+(+0.003, where enwik9 gave +0.015); 6 x 1024 at the half rate stays babylm's best (0.9991).
+`python3 local/ladder_rules.py`: same family 300/357 wins kept by the 0.005 bar at 10 MB (85%), unchanged.
+Where the open runs stand: 3 x 2048 `s6e4-norm` (301 M FLOPs) at 79.4 MB 1.3719, against 3 x 1024's recipe
+1.3903 and 6 x 768 `s6e4` 1.3900 at the same count (+0.018): on course to be the best at 100 MB. Its seed 1
+took the GPU freed at 17:14. 8 x 768 at 63.1 MB 1.4232 against 6 layers' 1.4175 (-0.006, closing). Counts on
+3 x 512 at 70.8 MB 1.4007 against 1.4307 (+0.030); seed 1 of counts on 3 x 768 at 3.16 MB 1.8378 (seed 0
+1.8341).
+New step: the counts beside the widest net. `-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4` (3 x 2048, 1e-3
+falling with settle 6e4, normalized, orders 1 to 4); control `-norm` `c2048-fast-h20-s6e4-norm` (1.9553 /
+1.6860 at 3.16 / 10 MB). The question is whether the counts' gain, 0.022 to 0.030 at 50 to 80 MB on 512 to
+1024 cells, holds beside a net three times the work.
+
 23 Dec, 16:30. Rung 1, two rate schedules under normalization on 3 x 768 (`-norm`, seed 0, 58.8 M FLOPs;
 3.16 / 10 MB) against `c768-fast-h20-lr2e-3-s2e4-norm` 1.8724 / 1.6614: `c768-fast-h20-lr4e-3-s5e3-norm`
 (twice the start, a quarter of the settle) 1.8787 / 1.6657, gaps -0.006, -0.004, projected -0.000, fails;
