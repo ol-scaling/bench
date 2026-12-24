@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 16:30. Rung 1, two rate schedules under normalization on 3 x 768 (`-norm`, seed 0, 58.8 M FLOPs;
+3.16 / 10 MB) against `c768-fast-h20-lr2e-3-s2e4-norm` 1.8724 / 1.6614: `c768-fast-h20-lr4e-3-s5e3-norm`
+(twice the start, a quarter of the settle) 1.8787 / 1.6657, gaps -0.006, -0.004, projected -0.000, fails;
+`c768-fast-h20-lr2e-3-s6e4-norm` (the same start, three times the settle) 1.8804 / 1.6689, gaps -0.008, -0.008,
+projected -0.007, fails. Both stopped at 17.8 MB (1.5859 and 1.5870). 2e-3 with settle 2e4 stays the recipe.
+The freed GPUs took seed 1 of 3 x 768 with counts and seed 1 of the same without. Queued: seed 1 of counts on
+3 x 1024 (`-norm-counts-fast`).
+Where the open runs stand, same byte counts: counts on 3 x 768 at 79.4 MB 1.3781; on 3 x 1024 at 56.2 MB 1.4082
+against 1.4295 (+0.021); on 3 x 512 at 63.1 MB 1.4113 against 1.4413 (+0.030); on 6 x 768 at 28.2 MB 1.4971
+against 1.5263 (+0.029). `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 70.8 MB 1.4058 against seed 0's 1.4046.
+3 x 2048 `s6e4-norm` at 79.4 MB 1.3719 against the half rate's 1.4154 (+0.044).
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 63.1 MB 1.4236 against 1.4246 without normalization.
+
 23 Dec, 14:30. Rung 1, the orders of the count tables on 3 x 768 (`-norm-counts-fast`, the normalized 2e-3
 recipe, seed 0; 3.16 / 10 MB): orders 1 to 2 (`-n2`) 1.8498 / 1.6474, orders 1 to 4 (`-n4`) 1.8341 / 1.6292,
 orders 1 to 6 (`-n6`) 1.8315 / 1.6261, no counts 1.8724 / 1.6614. `-n2` against no counts: +0.023, +0.014,
