@@ -3074,3 +3074,21 @@ at 5e-4 (`f512-h20-lr5e-4-n4`, 1.3905) and behind 256 cells at 1e-3 (1.4247); it
 for good. On the normalised LSTM at 1e-3 (not yet a submission), sound: 1024 cells with counts 1.3919 at 79.4 MB,
 without 1.4124 at 89.1 MB; 512 cells 1.4035 / 1.4288.
 
+23 Dec, 17:30. Counts on the normalised LSTM, all runs ended. Not yet a submission: the code is
+`rnn-bptt-lstm-vocab-counts` joined with `rnn-bptt-lstm-norm` (branch rnn-bptt-lstm, not on main), checked to the
+bit against both; its logs are kept outside the repo until that parent is here. Enwik9 100 MB, seed 0, 3 layers,
+lr 1e-3, tokens with the rule, fast part, a window of 20, normalised bounded dense LSTM; without / with counts:
+
+| Cells | FLOPs | Without counts | With counts | `rnn-bptt-lstm-vocab-counts`, with counts |
+|---|---|---|---|---|
+| 64 | 2.4 M | 1.5794 | 1.4739 | 1.4776 |
+| 90 | 3.6 M | | 1.4545 | 1.4600 |
+| 180 | 8.1 M | 1.4803 | 1.4207 | 1.4293 |
+| 256 | 12.8 M | | 1.4065 | 1.4247 |
+| 512 | 34.1 M | 1.4163 | 1.3839 | 1.4425 at 1e-3 (a bad stretch), 1.3905 at 5e-4 |
+| 1024 | 102.2 M | 1.3988 | **1.3705** | broke down at 1e-3 and, with the fast part, at 5e-4 |
+
+No run of this line broke down at 1e-3, at any width, with or without counts: the normalisation is what holds
+the wide nets, as its submission says. The counts are worth 0.105 at 64 cells, 0.060 at 180, 0.032 at 512 and
+0.028 at 1024. Babylm, 64 cells, with counts: 1.0492.
+
