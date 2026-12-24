@@ -1,0 +1,28 @@
+identity: 5cce8d28ca85bbd56936696d4c479a2bda7183d4143624203c30a53cfa40898b
+harness: 1
+seed: 0
+submission:
+  name: transformer-window-vocab
+  code: 4d55a93f7605cf8732e0c5f7dad1fdb7c91c41f0ac913d85230cd0cf4cd3625d
+config:
+  name: l6w768-s128-lr1e-4
+  values:
+    layers: 6
+    width: 768
+    heads: 8
+    context: 256
+    stride: 128
+    lr: 0.0001
+    warmup: 100
+    weight_decay: 0.1
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 299495424.0

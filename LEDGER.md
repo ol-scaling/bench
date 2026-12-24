@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 11:30. Rung 3: babylm, counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`,
+58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 0.9979 against 1.0079 without counts (+0.010; the lead
+was +0.003 at 50 MB and grew again). Confirmed, and the lowest babylm score so far (6 x 1024 at 197 M: 0.9991).
+Rung 1, the larger tables (`-r22`, about 1.4 GB): beside 3 x 1024 1.8443 / 1.6299 against 1.8437 / 1.6310
+(-0.001, +0.001, projected +0.0045): fails, stopped at 10 MB. Beside 6 x 768 1.8554 / 1.6414 against 1.8560 /
+1.6428 (+0.001, +0.001, projected +0.003): under the bar too, but kept as the one test of this at 100 MB, my
+judgment and not the rule's: on 3 x 512 the same tables led by 0.002 at 10 MB and lead by 0.008 at 79.4 MB
+(1.3805 against 1.3886), so the 3 to 10 MB projection misses a gain that comes as the tables fill.
+Transformer at 139.3 M: `l6w512-s128-lr3e-4` 2.6972 at 3.16 MB, 2.5022 at 7.9 MB; `-lr1e-4` 2.7471 at 3.16 MB
+(LSTM 6 x 768: 1.9130 / 1.6836 at 3.16 / 10 MB). The freed GPU took `l6w768-s128-lr1e-4`.
+
 24 Dec, 10:30. Rung 2 seed: counts on 3 x 1024 (`-norm-counts-fast` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`),
 seed 1, end 100 MB at 1.3516 (seed 0, run in `-norm-counts`, 1.3491) against 1.3672 without counts (seed 0
 1.3681): +0.016 and +0.019, 92.9 M FLOPs, 400 MB of tables uncharged. Its GPU took seed 1 of counts beside
