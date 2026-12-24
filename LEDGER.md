@@ -221,6 +221,15 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 05:45 (tick). No run reached a rung's length since 04:30; nothing stopped or promoted, the control
+table is unchanged. Step: counts beside 3 x 1536, the width that beat 6 x 1024 at rung 1
+(`-norm-counts-fast` `c1536-fast-h20-lr2e-3-s2e4-norm-n4`, the control's config plus `counts: 4`). Gate on the
+GPU: ok (runs, determinism, resume) but for the FLOPs count (reported 1.827e8, counted 1.83 times). Queued first,
+ahead of seed 1 of 3 x 1536 and babylm of counts on 3 x 1024; control: 3 x 1536 without counts, now at 14.1 MB
+1.6132. Notes brought up to date: the counts' Outcome (lead by width, table sizes) and their row in IDEAS.md.
+Open: counts on 6 x 768 at 89.1 MB 1.3589; 3 x 2048 under the 2e-3 recipe at 89.1 MB 1.3647; babylm 3 x 768 at
+44.7 MB with counts 1.0342, without 1.0377 (+0.004).
+
 24 Dec, 04:30. Rung 1, three verdicts, all pass and run on to 100 MB.
 3 x 1536 normalized recipe (`-norm` `c1536-fast-h20-lr2e-3-s2e4-norm`, 182.7 M FLOPs) 1.9077 / 1.6675 at
 3.16 / 10 MB against 6 x 1024 at matched FLOPs (197.2 M) 1.9139 / 1.6975: +0.006, +0.030, projected +0.078.

@@ -63,3 +63,25 @@ without counts that has finished 100 MB (the best, 6 x 768 at 124.0 M FLOPs, has
 The orders, 3 x 768 at 3.16 / 10 MB: orders 1 to 2 1.8498 / 1.6474 (fails against no counts, projected -0.003),
 orders 1 to 4 1.8341 / 1.6292, orders 1 to 6 1.8315 / 1.6261 (+0.003 on orders 1 to 4, projected +0.004, under
 the bar). Orders 1 to 4 stay.
+
+24 Dec, by width at 100 MB (seed 0; every score with counts carries about 400 MB of tables that the FLOPs do
+not count):
+
+| net | FLOPs | with counts | without | lead |
+|---|---|---|---|---|
+| 3 x 512 | 32.0 M | 1.3694 | 1.3984 | +0.029 |
+| 3 x 768 | 58.8 M | 1.3577 | 1.3791 | +0.021 |
+| 3 x 1024 (run in the parent, `-norm-counts`) | 92.9 M | 1.3491 | 1.3681 | +0.019 |
+
+The lead shrinks as the net grows, slowly. The best net without counts, 3 x 2048 (`s6e4-norm`, 301.5 M), ends
+at 1.3463, so counts on 3 x 1024 come within 0.003 of it at a third of the FLOPs. Counts beside 3 x 2048 at
+3.16 / 10 MB: 1.9147 / 1.6573 against 1.9553 / 1.6860 (+0.041, +0.029, projected +0.0049, a hair under the
+bar; kept running, +0.022 at 22.4 MB). Counts on 6 x 768 (`s6e4`), 3.16 / 10 MB 1.8560 / 1.6428 against 1.9130 /
+1.6836; seed 1 1.8692 / 1.6512 against 1.9087 / 1.6839 (projected +0.019). Counts beside 3 x 1536
+(`c1536-fast-h20-lr2e-3-s2e4-norm-n4`) start on 24 Dec.
+
+The tables' size, 3 x 512 at 3.16 / 10 MB (the usual 2^20 places an order: 1.8254 / 1.6301; no counts:
+1.8639 / 1.6648): a sixteenth of the places (`-r16`, about 90 MB) 1.8360 / 1.6469 fails
+against no counts and was stopped; a quarter (`-r18`, about 150 MB) 1.8276 / 1.6366 passes, and is 0.010 behind
+the usual tables at 50 MB; four times the places (`-r22`, about 1.4 GB) 1.8249 / 1.6279, projected +0.0056 on the
+usual tables, just over the bar.
