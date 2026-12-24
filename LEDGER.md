@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 23:30. Rung 2: `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, 301.5 M FLOPs, seed 0) ends 100 MB at
+1.3463: the lowest score so far, against the half rate without normalization 1.3963 (+0.050), 3 x 1024 under
+the recipe 1.3681, 6 x 768 `s6e4` 1.3663 and counts on 3 x 768 1.3577 (58.8 M). Width pays again once the
+rate and the normalization are right. Earned rung 3: babylm queued (behind the two babylm lines of 3 x 768).
+Seed 1 at 17.8 MB.
+Rung 1: counts beside 3 x 2048 (`-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4`, seed 0) 1.9147 / 1.6573 at
+3.16 / 10 MB against 1.9553 / 1.6860: +0.041, +0.029, projected +0.0049, a hair under the 0.005 bar. Kept
+running all the same, and said so: the same counts met their projection at 100 MB on 512 and 768 cells
+(+0.027 projected, +0.029 found; +0.020, +0.021), and a miss by 0.0001 is inside one seed's spread at this
+width (0.016 at 10 MB).
+Rung 1: the smaller tables on 3 x 512, `-n4-r18` (2^18 places, about 150 MB) 1.8276 / 1.6366 against the full
+tables' 1.8254 / 1.6301 (-0.002, -0.007; -0.008 at 15.8 MB) and no counts' 1.8639 / 1.6648 (+0.036, +0.028,
+projected +0.012: passes against no counts). A quarter of the places keeps four fifths of the gain at 10 MB;
+the loss grows as the tables fill. Runs on to 100 MB, where it matters. `-r16` started 22:54: 1.8360 at 3.16 MB.
+
 23 Dec, 22:30. Rung 2 seed: `-sched` `c768-l6-fast-h20-s6e4` seed 1 ends 100 MB at 1.3673 (seed 0 1.3663;
 124.0 M FLOPs): the best net without counts holds over two seeds. Its GPU took the smaller tables' first
 config (`-n4-r18`, 2^18 places): 2.0453 / 1.8276 at 1 / 3.16 MB against the full tables' 2.0448 / 1.8254

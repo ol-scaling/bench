@@ -98,3 +98,14 @@ Earned: 1 GB, and the recipe on 4 x 1024 and 6 x 768 (`c1024-l4-fast-h20-lr2e-3-
 22 Dec, 17:25. Rung 1 at 3 x 2048: `c2048-fast-h20-s6e4-norm` 1.9553, 1.6860 at 3.16, 10 MB against 1.9591,
 1.7079 for `c2048-fast-h20-lr5e-4`: +0.004, +0.022, projected +0.058, passed. Added: the winner's recipe at
 that width, `c2048-fast-h20-lr2e-3-s2e4-norm`.
+
+23 Dec, rung 2 (enwik9, 100 MB). The recipe (normalization, 2e-3 falling with settle 2e4) by width, 3 layers:
+512 cells 1.3984 (32.0 M FLOPs; half rate without normalization 1.4426), 768 cells 1.3791 (58.8 M; 1.4191),
+1024 cells 1.3681, 1.3672, 1.3665 over three seeds (92.9 M; 1.4041). 4 x 1024: 1.3684 (127.7 M), level with 3
+layers. 6 x 768: 1.3719 (124.1 M), behind the same stack without normalization at 1e-3 falling (1.3663,
+1.3673): at 6 layers the normalization does not pay. Two other schedules on 3 x 768 (4e-3 with settle 5e3,
+2e-3 with settle 6e4) failed rung 1.
+
+23 Dec, 3 x 2048, `c2048-fast-h20-s6e4-norm` (301.5 M FLOPs, seed 0): 1.3463 at 100 MB, against 1.3963 for the
+half rate without normalization (+0.050) and 1.3681 for 3 x 1024 under the recipe. The lowest score of a net
+without counts. Seed 1 runs (0.016 behind seed 0 at 10 MB); babylm is queued.
