@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 09:40. Rung 3 control: babylm, 3 x 768 normalized recipe without counts (`-norm`
+`c768-fast-h20-lr2e-3-s2e4-norm`, 58.8 M) ends 100 MB at 1.0079; the same net with counts is at 79.4 MB 1.0171
+against 1.0233 here (+0.006). `c1024-fast-h20-lr2e-3-s2e4-norm-n4-r22` passed its GPU gate (ok but for the FLOPs
+count, 1.84 times) and took the freed GPU at 09:28.
+
 24 Dec, 09:30 (tick). Rung 2: a quarter of the table places on 3 x 512 (`-n4-r18`, about 150 MB, 32.0 M FLOPs)
 ends 100 MB at 1.3799: 0.011 behind the usual tables (1.3694), 0.019 ahead of no counts (1.3984). The tables'
 size matters at every length; no promotion. Its seed 1 at 3.16 / 10 MB 1.8314 / 1.6377 (seed 0 1.8276 / 1.6366).
