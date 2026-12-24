@@ -32,6 +32,13 @@ Added 23 Dec: `c768-l6-fast-h20-s6e4-n4`, counts on the line's best net (`-sched
 6 x 768 without normalization: 1.9130, 1.6836, 1.3663); and, to see which orders the gain comes from,
 `c768-fast-h20-lr2e-3-s2e4-norm-n2` (orders 1 and 2) and `-n6` (orders 1 to 6) beside `-n4`.
 
+Added 23 Dec, later: `c2048-fast-h20-s6e4-norm-n4`, counts beside the widest net (control `-norm`
+`c2048-fast-h20-s6e4-norm`: 1.9553, 1.6860). And the tables' memory, which the FLOPs do not count: at the
+default 2^20 places an order the tables hold about 400 MB (340 MB for orders 2 to 4, 67 MB for order 1).
+`c512-fast-h20-lr2e-3-s2e4-norm-n4-r18` has 2^18 places (about 150 MB in all) and `-r16` 2^16 (about 90 MB),
+against `c512-fast-h20-lr2e-3-s2e4-norm-n4` (1.8254, 1.6301, 1.3694) and no counts (1.8639, 1.6648, 1.3984).
+Fewer places means more contexts thrown out; the question is how much of the gain the memory buys.
+
 ## Outcome
 
 Speed, 3 x 1024 on a shared GPU: 2.36 ms a token without counts, 3.63 with the parent's counting, 2.95 here: the

@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 21:15 (tick). No run reached its length since 20:30; nothing stopped. Rung 1, seed 1 of 3 x 2048
+`s6e4-norm` (301.5 M): 1.9925 / 1.7015 at 3.16 / 10 MB against seed 0's 1.9553 / 1.6860: the seeds differ by
+0.037 and 0.016, closing; the control for the counts beside it is seed 0.
+Where the open runs stand: counts beside 3 x 2048 at 3.16 / 5.62 MB 1.9147 / 1.7767 against 1.9553 / 1.8111
+(+0.041, +0.034); 3 x 2048 `s6e4-norm` at 89.1 MB 1.3611; `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 89.1 MB
+1.3813 against seed 0's 1.3802.
+New step: the tables' memory, which the FLOPs do not count (about 400 MB at the default 2^20 places an order).
+Two configs in `-norm-counts-fast` on 3 x 512: `c512-fast-h20-lr2e-3-s2e4-norm-n4-r18` (2^18 places, about
+150 MB in all) and `-r16` (2^16, about 90 MB), against `-n4` (1.8254 / 1.6301 / 1.3694) and no counts (1.8639 /
+1.6648 / 1.3984). Checks: CPU ok but for the FLOPs count (1.90 times); GPU ok but for the FLOPs count (1.84
+and 1.71 times, 3.199e7 reported). Queued ahead of the two babylm lines.
+
 23 Dec, 20:30. Rung 2: counts on 3 x 512 (`-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
 32.0 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3694 against 1.3984 without counts (+0.029; rung 1
 projected +0.027). With counts, 512 cells are level with 3 x 1024 without (1.3681, 92.9 M). Its seed 1 took
