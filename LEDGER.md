@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 13:15 (tick). No run reached a rung's length since 12:45; nothing stopped or promoted; the control
+table is unchanged. This tick's step is the one of 12:45 (`transformer-window-vocab-counts`). Its first numbers,
+1 MB: with counts 2.3507 (`-n4`) and 2.3491 (`-s1e4-n4`) against 2.8757 without (+0.53); the LSTM 6 x 768 at
+1 MB: 2.1102 with counts, 2.1922 without. Open: transformer `l6w768-s128-lr1e-4` at 8.9 MB 2.4977; counts on
+6 x 768 seed 1 at 50.1 MB 1.4219 (seed 0 1.4191); `-n4-r22` on 3 x 512 seed 1 at 50.1 MB 1.4253 (seed 0 1.4257;
+the usual tables 1.4325 and 1.4320); 3 x 1536 at 50.1 MB 1.4307 (3 x 2048 `s6e4-norm` 1.4291, 6 x 1024 1.4512).
+
 24 Dec, 12:45. Transformer at the best LSTM's FLOPs, 3.16 / 10 MB (`transformer-window-vocab`, 139.3 M):
 `l6w512-s128-lr3e-4` 2.6972 / 2.4429, `l6w512-s128-lr1e-4` 2.7471 / 2.4669, against the LSTM 6 x 768 `s6e4`
 (124.0 M) 1.9130 / 1.6836: 0.78 and 0.76 behind. By the rule both fail; they are kept to 100 MB as the reference
