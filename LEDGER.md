@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 15:35. Rung 1, transformer with counts (`transformer-window-vocab-counts`, 139.3 M), 3.16 / 10 MB:
+`l6w512-s128-lr3e-4-n4` 2.1702 / 1.9945 and `l6w512-s128-lr3e-4-s1e4-n4` 2.1681 / 1.9879 against the control
+without counts 2.6972 / 2.4429: +0.527, +0.448 (projected +0.29) and +0.529, +0.455 (projected +0.31). Both pass
+and run on. The falling rate on top: +0.002, +0.007, projected +0.016. Against the LSTM 6 x 768 with counts
+(1.8560 / 1.6428) the transformer with counts is 0.31 and 0.35 behind; without counts at 28.2 MB it is at 2.1632
+(lr 1e-4) and 2.1843 (lr 3e-4).
+Rung 1 seed: counts beside 3 x 1536, seed 1, 1.8701 / 1.6400 against the control's seed 1 1.9075 / 1.6668:
++0.037, +0.027, projected +0.006 (seed 0: +0.0054); it waits in the queue after being stopped at 12:40.
+Open: larger tables beside 6 x 768 at 28.2 MB 1.4935; counts on 6 x 768 seed 1 at 63.1 MB 1.3965; babylm at
+10 MB: counts on 6 x 768 1.1989 against 1.2077, counts on 3 x 1024 1.1999 against 1.2125.
+
 24 Dec, 15:30. Outside references on the first 100 MB of enwik9 (enwik8), checked against the sources (Bellard's
 NNCP papers of 2019 and 2021, cmix's page, Mahoney's table), bits a byte:
 - NNCP v1 (2019), LSTM, one pass, each symbol trained on once: 1.34 (16,791,077 bytes; 2019-11 release 1.30,
