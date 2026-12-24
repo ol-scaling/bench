@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 15:30. Outside references on the first 100 MB of enwik9 (enwik8), checked against the sources (Bellard's
+NNCP papers of 2019 and 2021, cmix's page, Mahoney's table), bits a byte:
+- NNCP v1 (2019), LSTM, one pass, each symbol trained on once: 1.34 (16,791,077 bytes; 2019-11 release 1.30,
+  16,292,774). Layer-normalized LSTM with dense connections, windows of 20, Adam beta1 0 / beta2 0.9999: this
+  line's skeleton. Not our rules in two things: the 16k-symbol vocabulary is built by passes over the whole file
+  before the model starts, and 16 places of the file are read side by side (batch 16).
+- NNCP v1's transformer, one pass: 1.45, behind its LSTM. NNCP v2 (2021) says the transformer's "convergence is
+  still slower than our previous LSTM model", and gets 1.20 by retraining on data already read ("an equivalent
+  of 20 epochs": the past 10 M symbols every 500 k). v3.2: 1.19 (14,915,298). That is replay.
+- cmix v21: 1.17 (14,623,723), "a single pass, one bit at a time", with an English dictionary from a Hutter
+  prize entry (outside knowledge).
+Ours at 100 MB: 1.3456 (6 x 768 with counts), tokens grown online, one place at a time, no replay.
+Scheduled by the user for the next research tick, in place of the tick's listed order: a rotated second moment
+(Adam in the eigenbasis of each weight matrix's Kronecker factors, as SOAP; no damping gate) on the LSTM line,
+3 x 512, rung 1 against `c512-fast-h20-lr2e-3-s2e4-norm` (1.8639 / 1.6648), first at the control's rate. Read
+the SOAP paper and code first (IDEAS.md, point 6); FOOF, the simpler whitening, failed rung 1 on this line.
+
 24 Dec, 14:30. Rung 2: four times the table places on 3 x 512 (`-n4-r22`, about 1.4 GB uncharged, 32.0 M FLOPs,
 seed 0) end 100 MB at 1.3607 against the usual tables' 1.3694 (+0.009) and 1.3984 without counts. The rung 1
 projection said +0.0056: for the tables' size it reads low, the gain comes as the tables fill. Win: babylm
