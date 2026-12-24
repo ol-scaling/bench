@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 14:30. Rung 2: four times the table places on 3 x 512 (`-n4-r22`, about 1.4 GB uncharged, 32.0 M FLOPs,
+seed 0) end 100 MB at 1.3607 against the usual tables' 1.3694 (+0.009) and 1.3984 without counts. The rung 1
+projection said +0.0056: for the tables' size it reads low, the gain comes as the tables fill. Win: babylm
+queued (rung 3; controls there are still to run for 3 x 512 with the usual tables). So the same tables beside
+3 x 1024, stopped at 10 MB on 11:30 by a projection of +0.0045, are put back in the queue first and carry on from
+their checkpoint. Beside 6 x 768 at 22.4 MB: 1.5176 against 1.5208 (+0.003; on 3 x 512 it was +0.005 there).
+Transformer at 22.4 MB: 2.2281 (lr 1e-4), 2.2380 (lr 3e-4); with counts 2.0518 at 7.1 MB (`-n4`), 2.0046 at
+8.9 MB (`-s1e4-n4`). Counts beside 3 x 2048 at 50.1 MB 1.4131 against 1.4291 (+0.016). babylm 3 x 2048 at
+50.1 MB 1.0242 (6 x 768 `s6e4` 1.0258 there).
+
 24 Dec, 13:30. Rung 1: the wider transformer `l6w768-s128-lr1e-4` (299.5 M) 2.7398 / 2.4708 at 3.16 / 10 MB
 against `l6w512-s128-lr1e-4` (139.3 M) 2.7471 / 2.4669: +0.007, -0.004, projected -0.026 at twice the FLOPs.
 Stopped at 10 MB: width is not what holds the transformer back here. The two rates at 512 are level at 17.8 MB
