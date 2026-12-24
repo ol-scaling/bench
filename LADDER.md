@@ -108,6 +108,7 @@ each loss by under 0.01 and between two widths.
 | LSTM on tokens, 3 x 1024, layer normalization, fast weights, clip 5, window 20, lr 5e-4, 92.9 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c1024-fast-h20-lr5e-4-norm` | 1.9585 | 1.7075 | 1.3870 |
 | LSTM on tokens, 3 x 1024, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 92.9 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` | 1.8835 | 1.6627 | 1.3681 |
 | The same with count tables of orders 1 to 4 beside it (400 MB of tables not in the FLOPs), 92.9 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` | 1.8437 | 1.6310 | 1.3491 |
+| 6 x 768, `s6e4`, with count tables of orders 1 to 4 beside it (400 MB of tables not in the FLOPs), 124.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4` | 1.8560 | 1.6428 | 1.3456 |
 | LSTM on tokens, 4 x 1024, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 127.7 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` | 1.9183 | 1.6768 | 1.3684 |
 | LSTM on tokens, 3 x 768, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 58.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c768-fast-h20-lr2e-3-s2e4-norm` | 1.8724 | 1.6614 | 1.3791 |
 | The same with count tables of orders 1 to 4 beside it (400 MB of tables not in the FLOPs), 58.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4` | 1.8341 | 1.6292 | 1.3577 |

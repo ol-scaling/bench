@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 07:30. Rung 2: counts on 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`, seed 0, 124.0 M FLOPs,
+400 MB of tables uncharged) end 100 MB at 1.3456 against 1.3663 without counts (+0.021; seed 1 of the control
+1.3673). The lowest 100 MB score so far, a hair under 3 x 2048 without counts (1.3463 at 301.5 M). Win: babylm
+queued (rung 3; control 6 x 768 `s6e4` 1.0003). Its seed 1 is at 22.4 MB 1.5254 (seed 0 1.5208).
+Rung 2 seed: counts on 3 x 512, seed 1, 1.3689 (seed 0 1.3694) against 1.3984 without counts.
+Freed GPUs took seed 1 of 3 x 1536 and seed 1 of `-n4-r22`. `ladder_rules.py`: unchanged in substance (the
+3 to 10 MB projection keeps 328 of 357 wins).
+Open: counts beside 3 x 1536 at 3.16 MB 1.8693 against 1.9077 (+0.038); `-n4-r18` at 79.4 MB 1.3991 against the
+usual tables' 1.3886 (-0.011); counts beside 3 x 2048 at 31.6 MB 1.4775; babylm 3 x 768 with counts at 63.1 MB
+1.0044.
+
 24 Dec, 06:30. Rung 2 seed: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`), seed 1,
 end 100 MB at 1.3585 (seed 0 1.3577) against 1.3802 without counts (seed 0 1.3791): +0.022 and +0.021, 58.8 M
 FLOPs, 400 MB of tables uncharged. Its GPU took counts beside 3 x 1536 (started 05:44, at 2.5 MB).
