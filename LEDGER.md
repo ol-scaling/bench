@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 03:30. Rung 2 seed: `-norm` `c768-fast-h20-lr2e-3-s2e4-norm` seed 1 ends 100 MB at 1.3802 (seed 0
+1.3791; 58.8 M FLOPs). Its GPU took the larger tables (`-n4-r22`, started 02:54). Also queued at 02:30 and not
+written then: babylm of counts on 3 x 1024 (`-norm-counts-fast`), rung 3 for its 1.3491.
+Where the open runs stand: counts on 3 x 768, seed 1, at 79.4 MB 1.3790 (seed 0 1.3781); counts on 6 x 768 at
+79.4 MB 1.3680 against 1.3900 (+0.022); 3 x 1536 at 3.16 / 5.62 MB 1.9077 / 1.7804 against 6 x 1024's 1.9139 /
+1.7954 (+0.006, +0.015); `-n4-r18` at 50.1 MB 1.4425 against the full tables' 1.4325 (-0.010). babylm, 3 x 768
+at 22.4 MB: with counts 1.1160, without 1.1211 (+0.005; it was +0.010 at 10 MB).
+
 24 Dec, 02:30. Rung 2: counts on 3 x 1024 (`-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
 92.9 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3491 against 1.3681 without counts (+0.019; rung 1
 projected +0.016). Second only to 3 x 2048 without counts (1.3463, 301.5 M). The counts' gain at 100 MB by
