@@ -1,0 +1,13 @@
+layers: 6
+width: 512
+heads: 8
+context: 256
+stride: 128
+lr: 3e-4
+warmup: 100
+weight_decay: 0.1
+vocabulary: 4096
+rate: 2.5
+exclude: true
+share: true
+counts: 4

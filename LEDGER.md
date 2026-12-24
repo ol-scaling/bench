@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 12:45. Transformer at the best LSTM's FLOPs, 3.16 / 10 MB (`transformer-window-vocab`, 139.3 M):
+`l6w512-s128-lr3e-4` 2.6972 / 2.4429, `l6w512-s128-lr1e-4` 2.7471 / 2.4669, against the LSTM 6 x 768 `s6e4`
+(124.0 M) 1.9130 / 1.6836: 0.78 and 0.76 behind. By the rule both fail; they are kept to 100 MB as the reference
+the user asked for (the byte transformer `l8w512-s64` went from 2.107 at 10 MB to 1.717 at 100 MB). The lower rate
+is closing on the higher (0.050 behind at 3.16 MB, 0.024 at 10 MB). `l6w768-s128-lr1e-4` (299.5 M) 2.7398 at
+3.16 MB.
+Step 2 of that comparison, new submission `transformer-window-vocab-counts`: the count tables (class `Counts`,
+the LSTM line's text) and the falling rate beside the transformer; trust and concentrations learned in the net's
+own AdamW step at `count_lr` 1e-2. Checked on the CPU: with counts 0 it is the parent to the bit over 3000
+tokens; the count scores in the loss equal those given at prediction. Gate on the CPU (3000 bytes,
+`l6w512-s128-lr3e-4-s1e4-n4`): ok (runs, determinism, resume) but for the FLOPs count (2.02 times over 3 blocks).
+Configs: `l6w512-s128-lr3e-4-n4` and `l6w512-s128-lr3e-4-s1e4-n4`; control `l6w512-s128-lr3e-4`.
+Gate on the GPU (20000 bytes, the second config): ok but for the FLOPs count (1.93 times); 4.5255 bits a byte
+over those bytes against the parent's 4.6858. Both started 12:40. To free their GPUs the two seed 1 runs at 1536
+cells were stopped (3 x 1536 at 22.4 MB, its rung 1 seed verdict already written; counts beside it at 8.9 MB) and
+put back at the end of the queue, where they carry on from their checkpoints.
+
 24 Dec, 11:30. Rung 3: babylm, counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`,
 58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 0.9979 against 1.0079 without counts (+0.010; the lead
 was +0.003 at 50 MB and grew again). Confirmed, and the lowest babylm score so far (6 x 1024 at 197 M: 0.9991).
