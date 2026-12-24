@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+23 Dec, 22:30. Rung 2 seed: `-sched` `c768-l6-fast-h20-s6e4` seed 1 ends 100 MB at 1.3673 (seed 0 1.3663;
+124.0 M FLOPs): the best net without counts holds over two seeds. Its GPU took the smaller tables' first
+config (`-n4-r18`, 2^18 places): 2.0453 / 1.8276 at 1 / 3.16 MB against the full tables' 2.0448 / 1.8254
+(-0.002 so far). Counts on 6 x 768 at 56.2 MB 1.4080 against 1.4320 (+0.024); counts on 3 x 1024 at 79.4 MB
+1.3704 against 1.3903 (+0.020).
+
 23 Dec, 21:15 (tick). No run reached its length since 20:30; nothing stopped. Rung 1, seed 1 of 3 x 2048
 `s6e4-norm` (301.5 M): 1.9925 / 1.7015 at 3.16 / 10 MB against seed 0's 1.9553 / 1.6860: the seeds differ by
 0.037 and 0.016, closing; the control for the counts beside it is seed 0.
