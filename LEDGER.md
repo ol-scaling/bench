@@ -236,7 +236,9 @@ took the GPU freed at 17:14. 8 x 768 at 63.1 MB 1.4232 against 6 layers' 1.4175 
 New step: the counts beside the widest net. `-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4` (3 x 2048, 1e-3
 falling with settle 6e4, normalized, orders 1 to 4); control `-norm` `c2048-fast-h20-s6e4-norm` (1.9553 /
 1.6860 at 3.16 / 10 MB). The question is whether the counts' gain, 0.022 to 0.030 at 50 to 80 MB on 512 to
-1024 cells, holds beside a net three times the work.
+1024 cells, holds beside a net three times the work. Check on a GPU (20000 bytes): ok (runs, determinism,
+resume) but for the FLOPs count (1.76 times, 3.015e8 reported). Queued, with seed 1 of counts on 3 x 512
+behind it.
 
 23 Dec, 16:30. Rung 1, two rate schedules under normalization on 3 x 768 (`-norm`, seed 0, 58.8 M FLOPs;
 3.16 / 10 MB) against `c768-fast-h20-lr2e-3-s2e4-norm` 1.8724 / 1.6614: `c768-fast-h20-lr4e-3-s5e3-norm`
