@@ -221,6 +221,16 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 02:30. Rung 2: counts on 3 x 1024 (`-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+92.9 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3491 against 1.3681 without counts (+0.019; rung 1
+projected +0.016). Second only to 3 x 2048 without counts (1.3463, 301.5 M). The counts' gain at 100 MB by
+width: +0.029 at 512 cells, +0.021 at 768, +0.019 at 1024: it shrinks as the net grows, slowly.
+Seed 1 of counts on 6 x 768 took the GPU. Queue was empty: added the tables' size the other way,
+`-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22` (2^22 places an order, about 1.4 GB), against
+the default's 1.8254 / 1.6301 / 1.3694: does more memory buy more.
+babylm, 3 x 768: with counts 1.3284 / 1.1902 at 3.16 / 10 MB, without 1.3428 / 1.1999 (+0.014, +0.010).
+3 x 1536 at 3.16 MB 1.9077 against 6 x 1024's 1.9139.
+
 24 Dec, 01:40. Rung 4: `-overlap` `c512-fast-h20-lr5e-4` (3 x 512 at the half rate, 31.5 M FLOPs, seed 0)
 ends the whole of enwik9, 1 GB, at 1.1546, sound to the end (the first 512 run broke at 280 MB at 1e-3). Along
 the way: 1.4443 at 100 MB, 1.3798 at 200, 1.3124 at 398, 1.1328 at 562 (an easy stretch of the file), 1.1401
