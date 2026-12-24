@@ -221,6 +221,19 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 08:30. Rung 2: 3 x 2048 under the 3-layer recipe (`-norm` `c2048-fast-h20-lr2e-3-s2e4-norm`, 301.5 M)
+ends 100 MB at 1.3502, behind `s6e4-norm` at the same size (1.3463) by 0.004 though ahead of it until 22 MB:
+`s6e4-norm` stays the recipe at 2048 cells; no promotion.
+Rung 1: counts beside 3 x 1536 (`-norm-counts-fast` `c1536-fast-h20-lr2e-3-s2e4-norm-n4`, 182.7 M) 1.8693 /
+1.6401 against 1.9077 / 1.6675: +0.038, +0.027, projected +0.0054: passes by a hair, runs on; seed 1 queued.
+Rung 1: `-n4-r22` seed 1 on 3 x 512 1.8274 / 1.6282 against the usual tables' seed 1 1.8282 / 1.6310: +0.001,
++0.003, projected +0.007, passes; seed 0 at 50.1 MB 1.4257 against 1.4325 (+0.007, growing). Step from that:
+the larger tables beside the best net, `c768-l6-fast-h20-s6e4-n4-r22` (control `c768-l6-fast-h20-s6e4-n4`,
+1.8560 / 1.6428 / 1.3456), in its GPU gate.
+Open: `-n4-r18` at 89.1 MB 1.3916; counts on 3 x 1024 seed 1 at 89.1 MB 1.3643; counts beside 3 x 2048 at
+35.5 MB 1.4579; babylm 3 x 768 without counts at 79.4 MB 1.0233, with counts at 70.8 MB 1.0137. The two 1 GB
+runs move slowly with 16 runs on the nodes: 435 MB and 276 MB.
+
 24 Dec, 07:30. Rung 2: counts on 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`, seed 0, 124.0 M FLOPs,
 400 MB of tables uncharged) end 100 MB at 1.3456 against 1.3663 without counts (+0.021; seed 1 of the control
 1.3673). The lowest 100 MB score so far, a hair under 3 x 2048 without counts (1.3463 at 301.5 M). Win: babylm
