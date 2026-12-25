@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 23:35. Rung 2, seed: counts on 6 x 768 `s6e4`, seed 1 (124.0 M, about 400 MB of tables uncharged): 1.3471
+at 100 MB (seed 0 1.3456; without counts 1.3663 and 1.3673).
+babylm, 10 MB: window 10 with p2 ends at 1.1894 against 1.1855 without thinking (behind by 0.004). Window 5
+without thinking at 3.16 MB: 1.2793 (window 10: 1.3000; window 5 with p4: 1.2988).
+Queued for rung 1 on enwik9 (the shorter window, enwik9 first): `-ponder` `c512-fast-h10-lr2e-3-s2e4-norm-p1`
+and `c512-fast-h5-...-p1` (the parent's code to the bit), against `c512-fast-h20-lr2e-3-s2e4-norm`
+(1.8639 / 1.6648 / 1.3984, 32 M).
+
 24 Dec, 23:25. The window in steps held at 20 (babylm, 3 x 512, seed 0; bits a byte at 0.1, 0.316, 1, 3.16, 5,
 10 MB):
 - window 10, no thinking (36.1 M): 2.0253, 1.5855, 1.4333, 1.3000, 1.2603, 1.1855
