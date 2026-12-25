@@ -221,6 +221,13 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 01:30. babylm, 10 MB: window 20 with a change every 10 tokens (`-ponder` `c512-fast-h20-st10-...-p1`,
+44.6 M): 1.1787, the best 10 MB of babylm on the line: ahead of the window of 10 (1.1855, 36.1 M) by 0.007 and
+of the window of 20 without overlap (1.2012, 32 M) by 0.023. Every 5 (69.9 M) at 5.6 MB: 1.2453.
+enwik9, window 10 (`c512-fast-h10-lr2e-3-s2e4-norm-p1`, 36.1 M) at 1, 3.16 MB: 2.0670, 1.8457 against the
+window of 20 (2.0913, 1.8639): ahead by 0.024, 0.018; verdict at 10 MB. Window 5 and the matched rate started
+01:15 and 01:22. Queued first: the overlap on enwik9 (`c512-fast-h20-st10-...-p1`, to 100 MB, judged at 10).
+
 25 Dec, 01:20 (tick). Rung 2: `-norm` `c1536-fast-h20-lr2e-3-s2e4-norm` (3 x 1536, 182.7 M), seed 0: 1.3537 at
 100 MB: ahead of 6 x 1024 (1.3735) and 3 x 1024 (1.3681), behind 3 x 2048 `s6e4-norm` (1.3463, 301.5 M) and
 6 x 768 `s6e4` (1.3663 at 124.0 M is behind it). Row added to LADDER.md. Counts beside it at 70.8 MB: 1.3790.
