@@ -1,0 +1,36 @@
+identity: 07394dcc8fa7e72d76f9496f45d169e218737ba71e7fda868ac011f88f93b678
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-norm-vocab-counts
+  code: fe641784d114925f5b7f367b9662702ca4c3cdcf62eb418f3fa7e80307ad8d7e
+config:
+  name: a180-n4
+  values:
+    cells: 180
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    norm: true
+    bound: true
+    dense: true
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    counts: 4
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 8147368.88

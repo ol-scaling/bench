@@ -3526,3 +3526,8 @@ No run of this line broke down at 1e-3, at any width, with or without counts: th
 the wide nets, as its submission says. The counts are worth 0.105 at 64 cells, 0.060 at 180, 0.032 at 512 and
 0.028 at 1024. Babylm, 64 cells, with counts: 1.0492.
 
+
+24 Dec, 23:30. `rnn-bptt-lstm-norm` is on main (merge f1e3a5b), so the table of 23 Dec, 17:30 is now a submission,
+`rnn-bptt-lstm-norm-vocab-counts`: the same code (hash fe641784), the same eleven runs, moved in with their logs;
+no number changed. Its idea.md has the table without and with counts, the checks against both parents, and what
+the counts cost in memory.
