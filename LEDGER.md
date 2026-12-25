@@ -249,6 +249,14 @@ sizes). `l12w256-h20-lr2e-3-s2e4-m0` stopped at 5.6 MB: 0.09 behind the same net
 goes to `l12w512-...-m0`. The two requeued lines still wait (no GPU has freed); node2's disk is still full.
 babylm, stride 10 against its control at 10, 22.4, 35.5 MB: ahead by 0.023, 0.014, 0.008: the lead shrinks.
 
+25 Dec, 11:35. `rnn-bptt-mlstm-vocab` with the LSTM line's Adam: 12 x 256 (35.0 M) 2.018 at 10 MB; 3 x 512
+(38.3 M) 2.045, 1.914 at 10, 22.4 MB; the control 1.665, 1.554: 0.35 to 0.38 behind, level. 12 x 512 (133.2 M)
+at 1, 3.16 MB: 2.486, 2.287, behind 12 x 256 (2.418, 2.227) so far, as the larger LSTMs are early. The AdamW
+line `l12w256-h20-lr3e-4` stopped at 12.6 MB: 2.577 at 10 MB, 0.56 behind the same net with the other Adam.
+The full disk on node2: the launcher (cluster script, not in the repository) now keeps temporary files in
+memory, so a start no longer depends on the node's disk; `-m0-wd0` started on node2 after it. Queued:
+`l24w256-h20-lr1e-3-s2e4-m0` (new config, about 66 M).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
