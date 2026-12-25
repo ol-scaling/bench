@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 17:45 (tick). No run reached a rung's length since 15:35; 16 of 16 GPUs busy, nothing stopped or
+promoted.
+New step, the optimizer one scheduled at 15:30: `rnn-bptt-lstm-vocab-graph-norm-rotate`, SOAP (Vyas et al.
+2024; paper and code read first) on each layer's W: Adam's division in the eigenbases of the running means of
+G G' and G' G, refreshed every `rotate` changes by a power step and a QR. Beside SOAP as published: beta1 0 and
+beta2 0.9999, the first change taken with identity bases instead of skipped, refresh every 100 or 1000 changes
+instead of 10. The table, the scores' weights, biases and gains are stepped as before. Checks: `rotate` 0 gives
+the parent's weights to the bit; bases orthonormal to 1e-6; in a small run the statistics' off-diagonal share is
+0.75 in the weights' basis and 0.10 in the eigenbasis; `harness.check` on CPU and GPU ok (runs, determinism,
+resume) but for the FLOPs count (1.91 and 1.68 times). Cost: 711 M FLOPs a byte at 3 x 512 against the
+parent's 32 M (the step rotated back is two full products a layer and a change), so rung 1 asks first what it
+buys a byte; a cheap form is built only if that is large. Queued first: `c512-fast-h20-lr2e-3-s2e4-norm-q100`
+and `-q1000`, against `c512-fast-h20-lr2e-3-s2e4-norm` (1.8639 / 1.6648) and, for the FLOPs, 3 x 2048
+(1.9553 / 1.6860). Queue: 6 lines, no GPU free.
+
 24 Dec, 15:35. Rung 1, transformer with counts (`transformer-window-vocab-counts`, 139.3 M), 3.16 / 10 MB:
 `l6w512-s128-lr3e-4-n4` 2.1702 / 1.9945 and `l6w512-s128-lr3e-4-s1e4-n4` 2.1681 / 1.9879 against the control
 without counts 2.6972 / 2.4429: +0.527, +0.448 (projected +0.29) and +0.529, +0.455 (projected +0.31). Both pass
