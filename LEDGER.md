@@ -275,6 +275,18 @@ from byte N (before N the control bit for bit; the step starts as a no-op), N = 
 bars 1.3984 (not harmful) and about 1.38 (as good as width at the same FLOPs). The control's checkpoints at
 1, 10, 100 MB exist but belong to its run: a scored run cannot start from them.
 
+25 Dec, 14:50. The user: go. New: `rnn-bptt-lstm-vocab-graph-norm-ponder-late` (parent `-ponder`): the control
+to the bit for the first `after` tokens, then a second step a token; the second step's flag starts shut
+(`shut` on the forget part, its negative on the in part) and is added after the normalizing (before it, as in
+the parent, a constant is normalized away: found when `shut` changed nothing). Checks: the parent's scores
+with `ponder` 1 to the bit before the take-over; stopped and carried on, the same scores on both sides of it;
+the flag's step against a finite difference 23 of 24; `harness.check` CPU and GPU (the GPU one on
+`...-p2-a2e3-sh4`, which takes over inside the 20000 bytes): ok but for the FLOPs count (2.02 and 1.61 times).
+Queued first, enwik9 to 100 MB, 3 x 512 with 2 steps: after 4 M tokens (about 10 MB) and 8 M (about 20 MB)
+with shut 4; after 4 M with shut 0; from the first token. Bars at 100 MB: 1.3984 (the control) and about 1.38
+(what width buys at the same FLOPs). Stopped to make room, and queued again at the back (they carry on from
+their checkpoints): the second seeds of counts beside 3 x 2048 and 3 x 1536.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
