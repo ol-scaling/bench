@@ -300,6 +300,15 @@ counts beside 3 x 2048 and 3 x 1536. No new count runs; the results so far stay 
 without counts at 100 MB: enwik9 1.3463 (3 x 2048), babylm 0.9924 (3 x 2048). Queued behind the two
 `-ponder-late` lines: mLSTM without weight decay at two more shapes (`l12w512-...-m0-wd0`, `l3w512-...-m0-wd0`).
 
+25 Dec, 15:30. `-ponder-late`, `...-p2-a4e6-sh4` (the second step from about 10 MB, shut 4) against the
+control at 11.2, 12.6, 14.1, 15.8 MB: 1.6481, 1.6353, 1.6215, 1.6057 against 1.6481, 1.6335, 1.6191, 1.6032.
+Over each stretch alone (bits a byte between the points): behind by 0.017 (11.2 to 12.6 MB), 0.007, 0.003
+(14.1 to 15.8 MB): the take-over costs, and the cost is going away; not ahead yet. `...-a8e6-sh4` is the
+control's to the digit at 17.8 MB (its take-over is at about 20 MB). From the first token (`...-a0-sh0`):
+2.1296, 1.8875 at 1, 3.16 MB (control 2.0913, 1.8639), behind as on babylm. mLSTM: 12 x 512 without weight
+decay 2.4502 at 1 MB (with: 2.4861); 24 x 256 2.2402 at 3.16 MB (12 x 256: 2.2273). babylm stride 10: 1.0379
+at 89 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
