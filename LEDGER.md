@@ -236,6 +236,12 @@ fall (that pair differs only in the betas). Still 0.33 to 0.36 behind the LSTM. 
 The tick's step (configs): `m0` at 2e-3 (the LSTM line's rate), without weight decay (`-wd0`), and at two other
 shapes, `l12w512-...-m0` (133 M) and `l3w512-...-m0` (38 M): queued first.
 
+25 Dec, 09:35. Two lines failed at the start on node2 (`l12w512-h20-lr1e-3-s2e4-m0`, `-m0-wd0`, five tries
+each): node2's own disk was full (72 MB left), torch could not write a temporary file there, fell back to the
+working folder, and the harness's guard refused that. Not the code; requeued once, first in the queue. The disk
+is other users' files. `rnn-bptt-mlstm-vocab` with the LSTM line's Adam: 12 x 256 at 1e-3 2.227 at 3.16 MB
+(control 1.864); at 2e-3 2.826 at 0.316 MB (1e-3: 2.714), slower so far; 3 x 512 2.438 at 1 MB (12 x 256: 2.418).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
