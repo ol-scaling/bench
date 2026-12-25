@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 00:30. babylm, 10 MB, 3 x 512, seed 0:
+- window 5, no thinking (44.4 M): 1.8482, 1.5204, 1.3967, 1.2793, 1.1857 at 0.1, 0.316, 1, 3.16, 10 MB: ahead
+  of the window of 10 up to 3.16 MB (0.021 there) and level with it at 10 MB (1.1855); both 0.016 ahead of 20.
+- window 5 with p4 (82.6 M): 1.1988 at 10 MB, 0.013 behind its control.
+- target on every step (`-ponder-each`): window 10, p2, each 1 (64.0 M): 2.0664, 1.6086, 1.4455, 1.3098,
+  1.2163 at 8.9 MB: behind p2 without it (2.0409, 1.6008, 1.4414, 1.3073) and the control. Window 20, p2: 1.5127,
+  1.3544 at 1, 3.16 MB against 1.5084, 1.3518 without. Window 5, p4: 1.9227, 1.5606, 1.4203 at 0.1, 0.316, 1 MB
+  against 1.9492, 1.5779, 1.4258 without: a little ahead there, still behind no thinking (1.3967).
+So on 3 layers neither the count of steps at equal path nor a target on every step puts thinking ahead.
+The user's question, a window of 20 with changes every 10 or 5 against the shorter window: queued first
+(`-ponder` `c512-fast-h20-st10-...-p1`, 44.6 M, and `-st5-`), babylm 10 MB. On enwik9 at 3 x 256 (19 Dec) a
+change every 10 was ahead by 0.051, 0.031, 0.014 at 1, 3.16, 10 MB and every 5 behind at 10 MB.
+The two 1 GB runs are alive: `-sched` at 554 MB, `-norm` at 393 MB.
+
 24 Dec, 23:35. Rung 2, seed: counts on 6 x 768 `s6e4`, seed 1 (124.0 M, about 400 MB of tables uncharged): 1.3471
 at 100 MB (seed 0 1.3456; without counts 1.3663 and 1.3673).
 babylm, 10 MB: window 10 with p2 ends at 1.1894 against 1.1855 without thinking (behind by 0.004). Window 5
