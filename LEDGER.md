@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 21:20 (tick). The tick's new step is the one of 20:40 (`-ponder`, the loops step of the order); no
+second one. Rung 2: counts with larger tables (`-r22`, 1.4 GB uncharged) on 3 x 512, seed 1: 1.3601 at 100 MB
+(seed 0 1.3607; usual tables 1.3694 and 1.3689; no counts 1.3984; 32 M FLOPs).
+`-ponder` on babylm so far, bits a byte at 0.1, 0.316, 1, 3.16 MB: control (32 M) 2.2278, 1.6823, 1.4846,
+1.3361; p2 (44.7 M) 2.3249, 1.7299, 1.5084, 1.3518 (behind by 0.097, 0.048, 0.024, 0.016); p4 (70.1 M) 2.5680,
+1.8490, 1.5710, 1.3902 (behind by 0.340, 0.167, 0.086, 0.054). Behind from the start, the gap halving with each
+step of the scale; at the FLOPs of p2 and p4 the wider nets are behind the control too (3 x 768 1.3428 at
+3.16 MB). Verdict at 10 MB.
+`-rotate` q100 at 22.4 MB: 1.5558 against 1.5535, still 0.002 behind.
+Open at 79 MB: 3 x 1536 1.3775; 3 x 2048 seed 1 1.3768 (stopped at 20:38, resumable); counts on 6 x 768 seed 1
+at 89 MB 1.3605.
+
 24 Dec, 20:40. New step at the user's request: `rnn-bptt-lstm-vocab-graph-norm-ponder`, a fixed count of
 thinking steps a token (`ponder` p: the whole stack run p times on each token, same weights, a learned flag row
 for the later steps, scores after the last; no learned halting). Literature read first (Graves 2016: no gain
