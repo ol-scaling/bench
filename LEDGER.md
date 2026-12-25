@@ -221,6 +221,21 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 09:20 (tick). Rung 2, enwik9, 100 MB:
+- counts beside 3 x 2048 (`-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4`, 301.5 M, about 400 MB of tables
+  uncharged), seed 0: 1.3342, the best enwik9 score (without counts 1.3463; `-r22` beside 6 x 768 1.3394).
+- 3 x 2048 `s6e4-norm`, seed 1: 1.3509 (seed 0 1.3463).
+`python3 local/ladder_rules.py`: the rule holds as before (90%, 94%, 95%).
+`rnn-bptt-mlstm-vocab`: the slow start is AdamW's settings, not the net. `l12w256-h20-lr1e-3-s2e4-m0` (no first
+moment, beta2 0.9999, the falling rate: the LSTM line's) at 0.316, 1, 2 MB: 2.714, 2.418, 2.302, against 3.017,
+2.822, 2.781 with beta 0.9 / 0.95 at the same rate and fall, and the control's 2.437, 2.091, 1.946. Not the
+fall (that pair differs only in the betas). Still 0.33 to 0.36 behind the LSTM. By size under the first settings
+(1 MB): 12 x 512 2.759, 3 x 512 2.823, 12 x 256 2.791: nothing to read. Stopped as beaten by the same net's
+`m0`: `-lr1e-3-b0` (2.815 at 3.16 MB), `-lr3e-4-b0` (2.708), `l3w512-h20-lr1e-3` (2.779), `l12w512-h20-lr3e-4`
+(2.716 at 1.4 MB). Kept: `-lr3e-4` (2.678 at 3.16 MB) as the AdamW line, and `m0`.
+The tick's step (configs): `m0` at 2e-3 (the LSTM line's rate), without weight decay (`-wd0`), and at two other
+shapes, `l12w512-...-m0` (133 M) and `l3w512-...-m0` (38 M): queued first.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).

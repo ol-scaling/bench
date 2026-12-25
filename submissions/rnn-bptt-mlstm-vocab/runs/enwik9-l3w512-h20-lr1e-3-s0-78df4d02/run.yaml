@@ -1,0 +1,30 @@
+identity: 78df4d02e2d771110365f993d672b8ecad6f87a136bb6db032a906bdc3227896
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-mlstm-vocab
+  code: 0f614fa33e93b7f257f7b27d0ce162f11b683a0395666baa5901979f5f0b4fd5
+config:
+  name: l3w512-h20-lr1e-3
+  values:
+    layers: 3
+    width: 512
+    heads: 4
+    horizon: 20
+    lr: 0.001
+    beta1: 0.9
+    beta2: 0.95
+    warmup: 750
+    weight_decay: 0.1
+    clip: 0.5
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 38325452.8
