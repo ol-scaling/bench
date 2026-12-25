@@ -1,0 +1,30 @@
+identity: a58669423c9684fd9a81a8faf7068ddb4c63755da3b09383a5d3a1afad6c38ea
+harness: 1
+seed: 0
+submission:
+  name: transformer-window-vocab-counts
+  code: 73bbb53726d70b251bc2ccc071eac7a83276cac4cb647946984dcdd34e645396
+config:
+  name: l6w512-s128-lr3e-4-s1e4-n4
+  values:
+    layers: 6
+    width: 512
+    heads: 8
+    context: 256
+    stride: 128
+    lr: 0.0003
+    warmup: 100
+    weight_decay: 0.1
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    counts: 4
+    settle: 10000.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 139299126.4

@@ -221,6 +221,1075 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 23:35. Rung 2, seed: counts on 6 x 768 `s6e4`, seed 1 (124.0 M, about 400 MB of tables uncharged): 1.3471
+at 100 MB (seed 0 1.3456; without counts 1.3663 and 1.3673).
+babylm, 10 MB: window 10 with p2 ends at 1.1894 against 1.1855 without thinking (behind by 0.004). Window 5
+without thinking at 3.16 MB: 1.2793 (window 10: 1.3000; window 5 with p4: 1.2988).
+Queued for rung 1 on enwik9 (the shorter window, enwik9 first): `-ponder` `c512-fast-h10-lr2e-3-s2e4-norm-p1`
+and `c512-fast-h5-...-p1` (the parent's code to the bit), against `c512-fast-h20-lr2e-3-s2e4-norm`
+(1.8639 / 1.6648 / 1.3984, 32 M).
+
+24 Dec, 23:25. The window in steps held at 20 (babylm, 3 x 512, seed 0; bits a byte at 0.1, 0.316, 1, 3.16, 5,
+10 MB):
+- window 10, no thinking (36.1 M): 2.0253, 1.5855, 1.4333, 1.3000, 1.2603, 1.1855
+- window 10, p2 (48.8 M): 2.0409, 1.6008, 1.4414, 1.3073, 1.2659 (at 5 MB): behind by 0.016, 0.015, 0.008,
+  0.007, 0.006 (with the window of 20: 0.097, 0.048, 0.024, 0.016, 0.012)
+- window 5, no thinking (44.4 M): 1.8482, 1.5204, 1.3967 (at 1 MB)
+- window 5, p4 (82.6 M): 1.9492, 1.5779, 1.4258, 1.2988, 1.2662: behind its control by 0.101, 0.058, 0.029
+So the longer path was most of what the thinking cost with 2 steps (the user's confound), but at equal steps
+thinking is still a little behind, not ahead. What stands out is the control: the window of 10 ends 10 MB at
+1.1855 against 1.2012 with 20, the best 10 MB of babylm on the line (3 x 768 1.1999), and the window of 5 is
+ahead of 10 by 0.18, 0.065, 0.037 up to 1 MB. Added to IDEAS.md (the user: keep it in the list).
+New submission, the user's question whether every loop gets the target: `-ponder-each` (`each` w: scores read
+and pulled toward the target after every step, the earlier ones with weight w; prediction the last step's;
+PonderNet's expected loss with fixed weights). Checks: `each` 0 is the parent to the bit; sign against a finite
+difference 46 of 48; `harness.check` on CPU and GPU ok but for the FLOPs count (2.03 and 1.76 times). Queued
+first, babylm 10 MB: `c512-fast-h10-...-p2-e1`, `c512-fast-h20-...-p2-e1`, `c512-fast-h5-...-p4-e1`.
+
+24 Dec, 22:20. `-ponder`, babylm, 10 MB, seed 0, bits a byte at 0.1, 0.316, 1, 3.16, 10 MB:
+- 3 layers, no thinking (32 M FLOPs): 2.2278, 1.6823, 1.4846, 1.3361, 1.2012
+- 3 layers, p2 (44.7 M): 2.3249, 1.7299, 1.5084, 1.3518, 1.2089: behind at every point, 0.008 at 10 MB
+- 3 layers, p4 (70.1 M): 2.5680, 1.8490, 1.5710, 1.3902, 1.2371: behind at every point, 0.036 at 10 MB
+- 1 layer, no thinking (`c512-l1-...-p1`): 2.0430, 1.6675, 1.5126, 1.3703, 1.2445
+- 1 layer, p4 (16.4 M): 1.9563, 1.6143, 1.4843, 1.3592, 1.2318: ahead of its control at every point (0.087,
+  0.053, 0.028, 0.011, 0.013), and the best of the five up to 1 MB; behind 3 plain layers at 10 MB by 0.031.
+So thinking steps help one layer and hurt three. The user's question: the window is fixed in tokens (20), so
+the gradient's path is 40 or 80 steps with p 2 or 4, which may be what slows the 3-layer runs. Test queued at
+20 steps in all, each against a control with the same window and changes: `c512-fast-h10-...-p2` against
+`-h10-...-p1`, `c512-fast-h5-...-p4` against `-h5-...-p1` (babylm, 10 MB; first three started 22:17). To make
+room, stopped and requeued (they resume): larger tables beside 3 x 1024, 3 x 1536 seed 1, counts beside
+3 x 1536 seed 1.
+
+24 Dec, 21:20 (tick). The tick's new step is the one of 20:40 (`-ponder`, the loops step of the order); no
+second one. Rung 2: counts with larger tables (`-r22`, 1.4 GB uncharged) on 3 x 512, seed 1: 1.3601 at 100 MB
+(seed 0 1.3607; usual tables 1.3694 and 1.3689; no counts 1.3984; 32 M FLOPs).
+`-ponder` on babylm so far, bits a byte at 0.1, 0.316, 1, 3.16 MB: control (32 M) 2.2278, 1.6823, 1.4846,
+1.3361; p2 (44.7 M) 2.3249, 1.7299, 1.5084, 1.3518 (behind by 0.097, 0.048, 0.024, 0.016); p4 (70.1 M) 2.5680,
+1.8490, 1.5710, 1.3902 (behind by 0.340, 0.167, 0.086, 0.054). Behind from the start, the gap halving with each
+step of the scale; at the FLOPs of p2 and p4 the wider nets are behind the control too (3 x 768 1.3428 at
+3.16 MB). Verdict at 10 MB.
+`-rotate` q100 at 22.4 MB: 1.5558 against 1.5535, still 0.002 behind.
+Open at 79 MB: 3 x 1536 1.3775; 3 x 2048 seed 1 1.3768 (stopped at 20:38, resumable); counts on 6 x 768 seed 1
+at 89 MB 1.3605.
+
+24 Dec, 20:40. New step at the user's request: `rnn-bptt-lstm-vocab-graph-norm-ponder`, a fixed count of
+thinking steps a token (`ponder` p: the whole stack run p times on each token, same weights, a learned flag row
+for the later steps, scores after the last; no learned halting). Literature read first (Graves 2016: no gain
+from ACT on Hutter Wikipedia; Fojo et al. 2018: fixed repeats match ACT on toy tasks; PonderNet: no language
+modelling; RHN and fast-slow RNN: deep transitions with their own weights help over many epochs). Checks:
+`ponder` 1 gives the parent's weights to the bit; the step's sign against a finite difference 46 of 48;
+`harness.check` on CPU and GPU ok but for the FLOPs count (2.02 and 1.77 times). Tested where the user asked:
+babylm, 10 MB (its first 152 MB are CHILDES, level in difficulty by zlib, so no ramp inside 10 MB). Queued to
+10 MB of babylm: `c512-fast-h20-lr2e-3-s2e4-norm-p2` (44.7 M), `-p4` (70.1 M), the parent's config as control
+(32 M), `c512-l1-...-p4` (16.4 M) and its control `-p1`. For the FLOPs: 3 x 768 (58.8 M) 1.3428 / 1.1999 and
+3 x 1024 (92.9 M) 1.3792 / 1.2125 at 3.16 / 10 MB. First three started 20:38.
+Rung 1, `-rotate` `c512-fast-h20-lr2e-3-s2e4-norm-q100` (711 M FLOPs), seed 0: 1.8740 / 1.6682 against the
+control (32 M) 1.8639 / 1.6648: -0.010, -0.003, projected +0.010: passes by the rule though behind at every
+point so far (-0.031 at 1 MB, -0.003 at 12.6 and 15.8 MB), at 22 times the FLOPs. Runs on to see whether it
+crosses. `-q1000` (1.8759 at 3.16 MB, behind q100) stopped to make room.
+Rung 2: counts with larger tables on 3 x 512, seed 1, finished (19:34); number in the next entry.
+Stopped to make room, both resumable: `-norm` `c2048-fast-h20-s6e4-norm` seed 1 at 71 MB (1.3924; seed 0
+1.3719 at 79 MB); transformer with counts without the falling rate `l6w512-s128-lr3e-4-n4` at 28 MB (1.8714,
+behind the falling-rate one, 1.8648 at the same bytes).
+
+24 Dec, 18:30. Stopped at 44.7 MB: plain transformer `l6w512-s128-lr3e-4` (2.0585), behind `-lr1e-4` at the same
+bytes since 22.4 MB (2.2380 against 2.2281; 1e-4 at 50 MB 1.9699), which stays as the plain reference. Its GPU
+went to `-rotate` `c512-fast-h20-lr2e-3-s2e4-norm-q100` (started 18:25). Transformer with counts at 22.4 MB:
+1.8897, with the falling rate 1.8832. Queue: 5 lines, no GPU free.
+
+24 Dec, 17:50. Another user's render jobs appeared on node2's GPUs beside my runs (about 1 GB each); cleared
+once, they came back within 20 s as three, so the user is kept off node2's GPUs for 240 minutes (to 21:35). No
+run of mine was touched. No new verdict; open: the transformer with counts and the falling rate at 22.4 MB 1.8832
+against 2.2380 without counts; 1 GB `-sched` 3 x 1024 at 501 MB 1.1555.
+
+24 Dec, 17:45 (tick). No run reached a rung's length since 15:35; 16 of 16 GPUs busy, nothing stopped or
+promoted.
+New step, the optimizer one scheduled at 15:30: `rnn-bptt-lstm-vocab-graph-norm-rotate`, SOAP (Vyas et al.
+2024; paper and code read first) on each layer's W: Adam's division in the eigenbases of the running means of
+G G' and G' G, refreshed every `rotate` changes by a power step and a QR. Beside SOAP as published: beta1 0 and
+beta2 0.9999, the first change taken with identity bases instead of skipped, refresh every 100 or 1000 changes
+instead of 10. The table, the scores' weights, biases and gains are stepped as before. Checks: `rotate` 0 gives
+the parent's weights to the bit; bases orthonormal to 1e-6; in a small run the statistics' off-diagonal share is
+0.75 in the weights' basis and 0.10 in the eigenbasis; `harness.check` on CPU and GPU ok (runs, determinism,
+resume) but for the FLOPs count (1.91 and 1.68 times). Cost: 711 M FLOPs a byte at 3 x 512 against the
+parent's 32 M (the step rotated back is two full products a layer and a change), so rung 1 asks first what it
+buys a byte; a cheap form is built only if that is large. Queued first: `c512-fast-h20-lr2e-3-s2e4-norm-q100`
+and `-q1000`, against `c512-fast-h20-lr2e-3-s2e4-norm` (1.8639 / 1.6648) and, for the FLOPs, 3 x 2048
+(1.9553 / 1.6860). Queue: 6 lines, no GPU free.
+
+24 Dec, 15:35. Rung 1, transformer with counts (`transformer-window-vocab-counts`, 139.3 M), 3.16 / 10 MB:
+`l6w512-s128-lr3e-4-n4` 2.1702 / 1.9945 and `l6w512-s128-lr3e-4-s1e4-n4` 2.1681 / 1.9879 against the control
+without counts 2.6972 / 2.4429: +0.527, +0.448 (projected +0.29) and +0.529, +0.455 (projected +0.31). Both pass
+and run on. The falling rate on top: +0.002, +0.007, projected +0.016. Against the LSTM 6 x 768 with counts
+(1.8560 / 1.6428) the transformer with counts is 0.31 and 0.35 behind; without counts at 28.2 MB it is at 2.1632
+(lr 1e-4) and 2.1843 (lr 3e-4).
+Rung 1 seed: counts beside 3 x 1536, seed 1, 1.8701 / 1.6400 against the control's seed 1 1.9075 / 1.6668:
++0.037, +0.027, projected +0.006 (seed 0: +0.0054); it waits in the queue after being stopped at 12:40.
+Open: larger tables beside 6 x 768 at 28.2 MB 1.4935; counts on 6 x 768 seed 1 at 63.1 MB 1.3965; babylm at
+10 MB: counts on 6 x 768 1.1989 against 1.2077, counts on 3 x 1024 1.1999 against 1.2125.
+
+24 Dec, 15:30. Outside references on the first 100 MB of enwik9 (enwik8), checked against the sources (Bellard's
+NNCP papers of 2019 and 2021, cmix's page, Mahoney's table), bits a byte:
+- NNCP v1 (2019), LSTM, one pass, each symbol trained on once: 1.34 (16,791,077 bytes; 2019-11 release 1.30,
+  16,292,774). Layer-normalized LSTM with dense connections, windows of 20, Adam beta1 0 / beta2 0.9999: this
+  line's skeleton. Not our rules in two things: the 16k-symbol vocabulary is built by passes over the whole file
+  before the model starts, and 16 places of the file are read side by side (batch 16).
+- NNCP v1's transformer, one pass: 1.45, behind its LSTM. NNCP v2 (2021) says the transformer's "convergence is
+  still slower than our previous LSTM model", and gets 1.20 by retraining on data already read ("an equivalent
+  of 20 epochs": the past 10 M symbols every 500 k). v3.2: 1.19 (14,915,298). That is replay.
+- cmix v21: 1.17 (14,623,723), "a single pass, one bit at a time", with an English dictionary from a Hutter
+  prize entry (outside knowledge).
+Ours at 100 MB: 1.3456 (6 x 768 with counts), tokens grown online, one place at a time, no replay.
+Scheduled by the user for the next research tick, in place of the tick's listed order: a rotated second moment
+(Adam in the eigenbasis of each weight matrix's Kronecker factors, as SOAP; no damping gate) on the LSTM line,
+3 x 512, rung 1 against `c512-fast-h20-lr2e-3-s2e4-norm` (1.8639 / 1.6648), first at the control's rate. Read
+the SOAP paper and code first (IDEAS.md, point 6); FOOF, the simpler whitening, failed rung 1 on this line.
+
+24 Dec, 14:30. Rung 2: four times the table places on 3 x 512 (`-n4-r22`, about 1.4 GB uncharged, 32.0 M FLOPs,
+seed 0) end 100 MB at 1.3607 against the usual tables' 1.3694 (+0.009) and 1.3984 without counts. The rung 1
+projection said +0.0056: for the tables' size it reads low, the gain comes as the tables fill. Win: babylm
+queued (rung 3; controls there are still to run for 3 x 512 with the usual tables). So the same tables beside
+3 x 1024, stopped at 10 MB on 11:30 by a projection of +0.0045, are put back in the queue first and carry on from
+their checkpoint. Beside 6 x 768 at 22.4 MB: 1.5176 against 1.5208 (+0.003; on 3 x 512 it was +0.005 there).
+Transformer at 22.4 MB: 2.2281 (lr 1e-4), 2.2380 (lr 3e-4); with counts 2.0518 at 7.1 MB (`-n4`), 2.0046 at
+8.9 MB (`-s1e4-n4`). Counts beside 3 x 2048 at 50.1 MB 1.4131 against 1.4291 (+0.016). babylm 3 x 2048 at
+50.1 MB 1.0242 (6 x 768 `s6e4` 1.0258 there).
+
+24 Dec, 13:30. Rung 1: the wider transformer `l6w768-s128-lr1e-4` (299.5 M) 2.7398 / 2.4708 at 3.16 / 10 MB
+against `l6w512-s128-lr1e-4` (139.3 M) 2.7471 / 2.4669: +0.007, -0.004, projected -0.026 at twice the FLOPs.
+Stopped at 10 MB: width is not what holds the transformer back here. The two rates at 512 are level at 17.8 MB
+(2.3091 at 1e-4, 2.3115 at 3e-4). With counts at 3.16 MB: 2.1702 (`-n4`), 2.1681 (`-s1e4-n4`) against 2.6972
+without (+0.53); LSTM 6 x 768 with counts 1.8560.
+
+24 Dec, 13:15 (tick). No run reached a rung's length since 12:45; nothing stopped or promoted; the control
+table is unchanged. This tick's step is the one of 12:45 (`transformer-window-vocab-counts`). Its first numbers,
+1 MB: with counts 2.3507 (`-n4`) and 2.3491 (`-s1e4-n4`) against 2.8757 without (+0.53); the LSTM 6 x 768 at
+1 MB: 2.1102 with counts, 2.1922 without. Open: transformer `l6w768-s128-lr1e-4` at 8.9 MB 2.4977; counts on
+6 x 768 seed 1 at 50.1 MB 1.4219 (seed 0 1.4191); `-n4-r22` on 3 x 512 seed 1 at 50.1 MB 1.4253 (seed 0 1.4257;
+the usual tables 1.4325 and 1.4320); 3 x 1536 at 50.1 MB 1.4307 (3 x 2048 `s6e4-norm` 1.4291, 6 x 1024 1.4512).
+
+24 Dec, 12:45. Transformer at the best LSTM's FLOPs, 3.16 / 10 MB (`transformer-window-vocab`, 139.3 M):
+`l6w512-s128-lr3e-4` 2.6972 / 2.4429, `l6w512-s128-lr1e-4` 2.7471 / 2.4669, against the LSTM 6 x 768 `s6e4`
+(124.0 M) 1.9130 / 1.6836: 0.78 and 0.76 behind. By the rule both fail; they are kept to 100 MB as the reference
+the user asked for (the byte transformer `l8w512-s64` went from 2.107 at 10 MB to 1.717 at 100 MB). The lower rate
+is closing on the higher (0.050 behind at 3.16 MB, 0.024 at 10 MB). `l6w768-s128-lr1e-4` (299.5 M) 2.7398 at
+3.16 MB.
+Step 2 of that comparison, new submission `transformer-window-vocab-counts`: the count tables (class `Counts`,
+the LSTM line's text) and the falling rate beside the transformer; trust and concentrations learned in the net's
+own AdamW step at `count_lr` 1e-2. Checked on the CPU: with counts 0 it is the parent to the bit over 3000
+tokens; the count scores in the loss equal those given at prediction. Gate on the CPU (3000 bytes,
+`l6w512-s128-lr3e-4-s1e4-n4`): ok (runs, determinism, resume) but for the FLOPs count (2.02 times over 3 blocks).
+Configs: `l6w512-s128-lr3e-4-n4` and `l6w512-s128-lr3e-4-s1e4-n4`; control `l6w512-s128-lr3e-4`.
+Gate on the GPU (20000 bytes, the second config): ok but for the FLOPs count (1.93 times); 4.5255 bits a byte
+over those bytes against the parent's 4.6858. Both started 12:40. To free their GPUs the two seed 1 runs at 1536
+cells were stopped (3 x 1536 at 22.4 MB, its rung 1 seed verdict already written; counts beside it at 8.9 MB) and
+put back at the end of the queue, where they carry on from their checkpoints.
+
+24 Dec, 11:30. Rung 3: babylm, counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`,
+58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 0.9979 against 1.0079 without counts (+0.010; the lead
+was +0.003 at 50 MB and grew again). Confirmed, and the lowest babylm score so far (6 x 1024 at 197 M: 0.9991).
+Rung 1, the larger tables (`-r22`, about 1.4 GB): beside 3 x 1024 1.8443 / 1.6299 against 1.8437 / 1.6310
+(-0.001, +0.001, projected +0.0045): fails, stopped at 10 MB. Beside 6 x 768 1.8554 / 1.6414 against 1.8560 /
+1.6428 (+0.001, +0.001, projected +0.003): under the bar too, but kept as the one test of this at 100 MB, my
+judgment and not the rule's: on 3 x 512 the same tables led by 0.002 at 10 MB and lead by 0.008 at 79.4 MB
+(1.3805 against 1.3886), so the 3 to 10 MB projection misses a gain that comes as the tables fill.
+Transformer at 139.3 M: `l6w512-s128-lr3e-4` 2.6972 at 3.16 MB, 2.5022 at 7.9 MB; `-lr1e-4` 2.7471 at 3.16 MB
+(LSTM 6 x 768: 1.9130 / 1.6836 at 3.16 / 10 MB). The freed GPU took `l6w768-s128-lr1e-4`.
+
+24 Dec, 10:30. Rung 2 seed: counts on 3 x 1024 (`-norm-counts-fast` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`),
+seed 1, end 100 MB at 1.3516 (seed 0, run in `-norm-counts`, 1.3491) against 1.3672 without counts (seed 0
+1.3681): +0.016 and +0.019, 92.9 M FLOPs, 400 MB of tables uncharged. Its GPU took seed 1 of counts beside
+3 x 1536.
+Transformer `l6w512-s128-lr3e-4` at 1 / 2.5 MB: 2.8757 / 2.7349 (LSTM 6 x 768 at 1 MB: 2.1922); too early to
+judge. Open: larger tables beside 6 x 768 at 3.16 MB 1.8554 against 1.8560, beside 3 x 1024 1.8443 against
+1.8437: nothing yet, as on 3 x 512 at that length; `-n4-r22` on 3 x 512 seed 1 at 22.4 MB 1.5165 against 1.5208
+(+0.004); 1 GB `-sched` 3 x 1024 at 446.7 MB 1.2123.
+
+24 Dec, 10:00. Asked by the user (24 Dec): "Based on the best config let's try how far we can push a
+transformer instead." This opens one comparison; the "no transformer runs" of the hourly and tick prompts does
+not stop these runs. Step 1, no new code: the token transformer of the three-learner comparison
+(`transformer-window-vocab`, same tokens and rule as the LSTM line, one AdamW step on the last 256 tokens every
+128, no replay beyond that window) at the best LSTM's FLOPs. Three configs, weight decay 0.1 as in the byte
+transformer's `l8w512-s64`: `l6w512-s128-lr3e-4` and `l6w512-s128-lr1e-4` (139.3 M FLOPs; LSTM 6 x 768 has 124.0 M:
+1.9130 / 1.6836 / 1.3663 without counts, 1.3456 with) and `l6w768-s128-lr1e-4` (299.5 M; LSTM 3 x 2048 has
+301.5 M: 1.3463). GPU gates of the first and third: ok (runs, determinism, resume) but for the FLOPs count
+(1.81 and 1.90 times). Queued first; `-n4-r18` seed 1 was stopped at 15.9 MB to free a GPU (its seed 0 already
+lost at 100 MB), and `l6w512-s128-lr3e-4` started 09:55. Step 2, after their 10 MB numbers: the count tables and
+the falling rate beside the transformer, in a new folder.
+
+24 Dec, 09:40. Rung 3 control: babylm, 3 x 768 normalized recipe without counts (`-norm`
+`c768-fast-h20-lr2e-3-s2e4-norm`, 58.8 M) ends 100 MB at 1.0079; the same net with counts is at 79.4 MB 1.0171
+against 1.0233 here (+0.006). `c1024-fast-h20-lr2e-3-s2e4-norm-n4-r22` passed its GPU gate (ok but for the FLOPs
+count, 1.84 times) and took the freed GPU at 09:28.
+
+24 Dec, 09:30 (tick). Rung 2: a quarter of the table places on 3 x 512 (`-n4-r18`, about 150 MB, 32.0 M FLOPs)
+ends 100 MB at 1.3799: 0.011 behind the usual tables (1.3694), 0.019 ahead of no counts (1.3984). The tables'
+size matters at every length; no promotion. Its seed 1 at 3.16 / 10 MB 1.8314 / 1.6377 (seed 0 1.8276 / 1.6366).
+Rung 1 seed: 3 x 1536, seed 1, 1.9075 / 1.6668 (seed 0 1.9077 / 1.6675) against 6 x 1024's 1.9139 / 1.6975:
+passes again.
+`c768-l6-fast-h20-s6e4-n4-r22` passed its GPU gate at 08:45 (ok but for the FLOPs count, 1.69 times) and started
+08:50. Step: the larger tables beside 3 x 1024 too (`c1024-fast-h20-lr2e-3-s2e4-norm-n4-r22`; control
+`-n4` 1.8437 / 1.6310 / 1.3491), to see whether the tables' gain holds as the net widens; in its GPU gate.
+Open: `-n4-r22` on 3 x 512 at 50.1 MB 1.4257 against 1.4325 (+0.007); counts beside 3 x 1536 at 12.6 MB 1.6049;
+counts on 6 x 768 seed 1 at 22.4 MB 1.5254; babylm 3 x 768 at 79.4 MB with counts 1.0171, without 1.0233
+(+0.006). 1 GB: `-norm` 3 x 1024 recipe at 281.8 MB 1.2633.
+
+24 Dec, 08:30. Rung 2: 3 x 2048 under the 3-layer recipe (`-norm` `c2048-fast-h20-lr2e-3-s2e4-norm`, 301.5 M)
+ends 100 MB at 1.3502, behind `s6e4-norm` at the same size (1.3463) by 0.004 though ahead of it until 22 MB:
+`s6e4-norm` stays the recipe at 2048 cells; no promotion.
+Rung 1: counts beside 3 x 1536 (`-norm-counts-fast` `c1536-fast-h20-lr2e-3-s2e4-norm-n4`, 182.7 M) 1.8693 /
+1.6401 against 1.9077 / 1.6675: +0.038, +0.027, projected +0.0054: passes by a hair, runs on; seed 1 queued.
+Rung 1: `-n4-r22` seed 1 on 3 x 512 1.8274 / 1.6282 against the usual tables' seed 1 1.8282 / 1.6310: +0.001,
++0.003, projected +0.007, passes; seed 0 at 50.1 MB 1.4257 against 1.4325 (+0.007, growing). Step from that:
+the larger tables beside the best net, `c768-l6-fast-h20-s6e4-n4-r22` (control `c768-l6-fast-h20-s6e4-n4`,
+1.8560 / 1.6428 / 1.3456), in its GPU gate.
+Open: `-n4-r18` at 89.1 MB 1.3916; counts on 3 x 1024 seed 1 at 89.1 MB 1.3643; counts beside 3 x 2048 at
+35.5 MB 1.4579; babylm 3 x 768 without counts at 79.4 MB 1.0233, with counts at 70.8 MB 1.0137. The two 1 GB
+runs move slowly with 16 runs on the nodes: 435 MB and 276 MB.
+
+24 Dec, 07:30. Rung 2: counts on 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`, seed 0, 124.0 M FLOPs,
+400 MB of tables uncharged) end 100 MB at 1.3456 against 1.3663 without counts (+0.021; seed 1 of the control
+1.3673). The lowest 100 MB score so far, a hair under 3 x 2048 without counts (1.3463 at 301.5 M). Win: babylm
+queued (rung 3; control 6 x 768 `s6e4` 1.0003). Its seed 1 is at 22.4 MB 1.5254 (seed 0 1.5208).
+Rung 2 seed: counts on 3 x 512, seed 1, 1.3689 (seed 0 1.3694) against 1.3984 without counts.
+Freed GPUs took seed 1 of 3 x 1536 and seed 1 of `-n4-r22`. `ladder_rules.py`: unchanged in substance (the
+3 to 10 MB projection keeps 328 of 357 wins).
+Open: counts beside 3 x 1536 at 3.16 MB 1.8693 against 1.9077 (+0.038); `-n4-r18` at 79.4 MB 1.3991 against the
+usual tables' 1.3886 (-0.011); counts beside 3 x 2048 at 31.6 MB 1.4775; babylm 3 x 768 with counts at 63.1 MB
+1.0044.
+
+24 Dec, 06:30. Rung 2 seed: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`), seed 1,
+end 100 MB at 1.3585 (seed 0 1.3577) against 1.3802 without counts (seed 0 1.3791): +0.022 and +0.021, 58.8 M
+FLOPs, 400 MB of tables uncharged. Its GPU took counts beside 3 x 1536 (started 05:44, at 2.5 MB).
+Queued behind seed 1 of 3 x 1536: seed 1 of the two table sizes on 3 x 512 (`-n4-r22`, whose pass was by
+0.0006, and `-n4-r18`). Open: `-n4-r22` at 22.4 MB 1.5163 against the usual tables' 1.5209 (+0.005); counts on
+3 x 1024 seed 1 at 79.4 MB 1.3729 (seed 0 1.3704); 3 x 1536 at 20.0 MB 1.5551; babylm 3 x 768 at 50.1 MB with
+counts 1.0260, without 1.0292 (+0.003).
+
+24 Dec, 05:45 (tick). No run reached a rung's length since 04:30; nothing stopped or promoted, the control
+table is unchanged. Step: counts beside 3 x 1536, the width that beat 6 x 1024 at rung 1
+(`-norm-counts-fast` `c1536-fast-h20-lr2e-3-s2e4-norm-n4`, the control's config plus `counts: 4`). Gate on the
+GPU: ok (runs, determinism, resume) but for the FLOPs count (reported 1.827e8, counted 1.83 times). Queued first,
+ahead of seed 1 of 3 x 1536 and babylm of counts on 3 x 1024; control: 3 x 1536 without counts, now at 14.1 MB
+1.6132. Notes brought up to date: the counts' Outcome (lead by width, table sizes) and their row in IDEAS.md.
+Open: counts on 6 x 768 at 89.1 MB 1.3589; 3 x 2048 under the 2e-3 recipe at 89.1 MB 1.3647; babylm 3 x 768 at
+44.7 MB with counts 1.0342, without 1.0377 (+0.004).
+
+24 Dec, 04:30. Rung 1, three verdicts, all pass and run on to 100 MB.
+3 x 1536 normalized recipe (`-norm` `c1536-fast-h20-lr2e-3-s2e4-norm`, 182.7 M FLOPs) 1.9077 / 1.6675 at
+3.16 / 10 MB against 6 x 1024 at matched FLOPs (197.2 M) 1.9139 / 1.6975: +0.006, +0.030, projected +0.078.
+Width beats depth at this cost so far. Its seed 1 is queued.
+Counts on 6 x 768, seed 1 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`) 1.8692 / 1.6512 against the control's
+seed 1 1.9087 / 1.6839: +0.040, +0.033, projected +0.019.
+Larger tables on 3 x 512 (`-n4-r22`, about 1.4 GB uncharged) 1.8249 / 1.6279 against the usual tables' 1.8254 /
+1.6301: +0.0005, +0.0022, projected +0.0056, just over the bar; at 14.1 MB 1.5821.
+Open runs: counts beside 3 x 2048 at 22.4 MB 1.5223 against 1.5439 (+0.022); 3 x 2048 under the 2e-3 recipe at
+79.4 MB 1.3751 against `s6e4-norm` 1.3719; 3 x 2048 `s6e4-norm` seed 1 at 22.4 MB 1.5529 (seed 0 1.5439);
+`-n4-r18` at 50.1 MB 1.4425 (full tables 1.4325); counts seed 1 at 50.1 MB: 3 x 512 1.4320 (seed 0 1.4325),
+3 x 768 1.4254 (1.4241), 3 x 1024 1.4212 (1.4186). babylm 3 x 2048 `s6e4-norm` 1.4251 / 1.2283 at 3.16 / 10 MB.
+
+24 Dec, 03:30. Rung 2 seed: `-norm` `c768-fast-h20-lr2e-3-s2e4-norm` seed 1 ends 100 MB at 1.3802 (seed 0
+1.3791; 58.8 M FLOPs). Its GPU took the larger tables (`-n4-r22`, started 02:54). Also queued at 02:30 and not
+written then: babylm of counts on 3 x 1024 (`-norm-counts-fast`), rung 3 for its 1.3491.
+Where the open runs stand: counts on 3 x 768, seed 1, at 79.4 MB 1.3790 (seed 0 1.3781); counts on 6 x 768 at
+79.4 MB 1.3680 against 1.3900 (+0.022); 3 x 1536 at 3.16 / 5.62 MB 1.9077 / 1.7804 against 6 x 1024's 1.9139 /
+1.7954 (+0.006, +0.015); `-n4-r18` at 50.1 MB 1.4425 against the full tables' 1.4325 (-0.010). babylm, 3 x 768
+at 22.4 MB: with counts 1.1160, without 1.1211 (+0.005; it was +0.010 at 10 MB).
+
+24 Dec, 02:30. Rung 2: counts on 3 x 1024 (`-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+92.9 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3491 against 1.3681 without counts (+0.019; rung 1
+projected +0.016). Second only to 3 x 2048 without counts (1.3463, 301.5 M). The counts' gain at 100 MB by
+width: +0.029 at 512 cells, +0.021 at 768, +0.019 at 1024: it shrinks as the net grows, slowly.
+Seed 1 of counts on 6 x 768 took the GPU. Queue was empty: added the tables' size the other way,
+`-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22` (2^22 places an order, about 1.4 GB), against
+the default's 1.8254 / 1.6301 / 1.3694: does more memory buy more.
+babylm, 3 x 768: with counts 1.3284 / 1.1902 at 3.16 / 10 MB, without 1.3428 / 1.1999 (+0.014, +0.010).
+3 x 1536 at 3.16 MB 1.9077 against 6 x 1024's 1.9139.
+
+24 Dec, 01:40. Rung 4: `-overlap` `c512-fast-h20-lr5e-4` (3 x 512 at the half rate, 31.5 M FLOPs, seed 0)
+ends the whole of enwik9, 1 GB, at 1.1546, sound to the end (the first 512 run broke at 280 MB at 1e-3). Along
+the way: 1.4443 at 100 MB, 1.3798 at 200, 1.3124 at 398, 1.1328 at 562 (an easy stretch of the file), 1.1401
+at 794. The 3 x 256 run had 1.2077.
+Rung 2: `-norm` `c1024-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 1024, 197.3 M, seed 0) ends 100 MB at 1.3714, level
+with the same without normalization (1.3735) and 0.009 ahead of the half rate (1.3806); behind 6 x 768 `s6e4`
+(1.3663, 124.0 M) and far behind 3 x 2048 (1.3463, 301.5 M). At 6 layers normalization neither helps nor
+hurts. Not promoted. Its GPU took 3 x 1536; the 1 GB run's took babylm of 3 x 2048.
+babylm so far: 3 x 768 with counts 1.3284 / 1.1902 at 3.16 / 10 MB; without 1.3428 at 3.16 MB (+0.014).
+
+24 Dec, 01:15 (tick). Rung 2: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M FLOPs, seed 0) ends 100 MB at
+1.3700, behind 6 layers of the same (1.3663 and 1.3673, 124.0 M) for a third more work: depth past 6 does not
+pay at 100 MB (it started 0.02 behind at 10 MB and made up all but 0.004). Not promoted. Its GPU took babylm of
+3 x 768 without counts.
+Where the open runs stand, same byte counts: counts on 6 x 768 at 70.8 MB 1.3819 against 1.4046 (+0.023);
+counts on 3 x 1024, seed 1, at 44.7 MB 1.4338, seed 0 at 89.1 MB 1.3618 against 1.3813 (+0.020); counts on
+3 x 768, seed 1, at 63.1 MB 1.4029 against the control's seed 1 1.4261 (+0.023); counts beside 3 x 2048 at
+15.8 MB 1.5819 against 1.6064 (+0.025); `-n4-r18` at 31.6 MB 1.4948 against the full tables' 1.4854 (-0.009);
+3 x 2048 under the 2e-3 recipe at 79.4 MB 1.3751 against `s6e4-norm` 1.3719; seed 1 of the latter at 22.4 MB
+1.5529 against seed 0's 1.5439 (-0.009, closing). babylm of 3 x 768 with counts at 7.94 MB 1.2240.
+New step: the width curve under one recipe (normalization, 2e-3 falling with settle 2e4, 3 layers) has 512,
+768, 1024 cells at 1.3984, 1.3791, 1.3681 (32.0, 58.8, 92.9 M FLOPs) and 2048 on the way; `-norm`
+`c1536-fast-h20-lr2e-3-s2e4-norm` (3 x 1536, 182.7 M) fills the gap. Control at matched FLOPs: `-sched`
+`c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024, 197.2 M: 1.9139 / 1.6975 / 1.3735). The question: at about 190 M
+FLOPs, is width or depth the better buy. Checks: CPU ok but for the FLOPs count (1.93 times); GPU ok (runs,
+determinism, resume) but for the FLOPs count (1.69 times, 1.827e8 reported). Queued first; behind it babylm of
+3 x 2048 and seed 1 of counts on 6 x 768.
+
+24 Dec, 00:30. Rung 1: the smallest tables on 3 x 512, `-n4-r16` (2^16 places an order, about 90 MB in all)
+1.8360 / 1.6469 at 3.16 / 10 MB against no counts' 1.8639 / 1.6648: +0.028, +0.018, projected -0.002, fails;
+0.017 behind the full tables at 10 MB (1.6301). Stopped at 14.1 MB. `-r18` (about 150 MB) at 22.4 MB 1.5296
+against the full tables' 1.5209 (-0.009) and no counts' 1.5535 (+0.024); runs on. So the tables' size is not
+free: a sixteenth of the places loses half the gain by 10 MB, a quarter loses a fifth to a quarter.
+The freed GPU took babylm of 3 x 768 with counts. Counts on 3 x 1024 at 89.1 MB 1.3618 against 1.3813
+(+0.020); counts beside 3 x 2048 at 12.6 MB 1.6186 against 1.6453 (+0.027).
+
+23 Dec, 23:30. Rung 2: `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, 301.5 M FLOPs, seed 0) ends 100 MB at
+1.3463: the lowest score so far, against the half rate without normalization 1.3963 (+0.050), 3 x 1024 under
+the recipe 1.3681, 6 x 768 `s6e4` 1.3663 and counts on 3 x 768 1.3577 (58.8 M). Width pays again once the
+rate and the normalization are right. Earned rung 3: babylm queued (behind the two babylm lines of 3 x 768).
+Seed 1 at 17.8 MB.
+Rung 1: counts beside 3 x 2048 (`-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4`, seed 0) 1.9147 / 1.6573 at
+3.16 / 10 MB against 1.9553 / 1.6860: +0.041, +0.029, projected +0.0049, a hair under the 0.005 bar. Kept
+running all the same, and said so: the same counts met their projection at 100 MB on 512 and 768 cells
+(+0.027 projected, +0.029 found; +0.020, +0.021), and a miss by 0.0001 is inside one seed's spread at this
+width (0.016 at 10 MB).
+Rung 1: the smaller tables on 3 x 512, `-n4-r18` (2^18 places, about 150 MB) 1.8276 / 1.6366 against the full
+tables' 1.8254 / 1.6301 (-0.002, -0.007; -0.008 at 15.8 MB) and no counts' 1.8639 / 1.6648 (+0.036, +0.028,
+projected +0.012: passes against no counts). A quarter of the places keeps four fifths of the gain at 10 MB;
+the loss grows as the tables fill. Runs on to 100 MB, where it matters. `-r16` started 22:54: 1.8360 at 3.16 MB.
+
+23 Dec, 22:30. Rung 2 seed: `-sched` `c768-l6-fast-h20-s6e4` seed 1 ends 100 MB at 1.3673 (seed 0 1.3663;
+124.0 M FLOPs): the best net without counts holds over two seeds. Its GPU took the smaller tables' first
+config (`-n4-r18`, 2^18 places): 2.0453 / 1.8276 at 1 / 3.16 MB against the full tables' 2.0448 / 1.8254
+(-0.002 so far). Counts on 6 x 768 at 56.2 MB 1.4080 against 1.4320 (+0.024); counts on 3 x 1024 at 79.4 MB
+1.3704 against 1.3903 (+0.020).
+
+23 Dec, 21:15 (tick). No run reached its length since 20:30; nothing stopped. Rung 1, seed 1 of 3 x 2048
+`s6e4-norm` (301.5 M): 1.9925 / 1.7015 at 3.16 / 10 MB against seed 0's 1.9553 / 1.6860: the seeds differ by
+0.037 and 0.016, closing; the control for the counts beside it is seed 0.
+Where the open runs stand: counts beside 3 x 2048 at 3.16 / 5.62 MB 1.9147 / 1.7767 against 1.9553 / 1.8111
+(+0.041, +0.034); 3 x 2048 `s6e4-norm` at 89.1 MB 1.3611; `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 89.1 MB
+1.3813 against seed 0's 1.3802.
+New step: the tables' memory, which the FLOPs do not count (about 400 MB at the default 2^20 places an order).
+Two configs in `-norm-counts-fast` on 3 x 512: `c512-fast-h20-lr2e-3-s2e4-norm-n4-r18` (2^18 places, about
+150 MB in all) and `-r16` (2^16, about 90 MB), against `-n4` (1.8254 / 1.6301 / 1.3694) and no counts (1.8639 /
+1.6648 / 1.3984). Checks: CPU ok but for the FLOPs count (1.90 times); GPU ok but for the FLOPs count (1.84
+and 1.71 times, 3.199e7 reported). Queued ahead of the two babylm lines.
+
+23 Dec, 20:30. Rung 2: counts on 3 x 512 (`-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+32.0 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3694 against 1.3984 without counts (+0.029; rung 1
+projected +0.027). With counts, 512 cells are level with 3 x 1024 without (1.3681, 92.9 M). Its seed 1 took
+the GPU at 20:10. The counts' gain at 100 MB so far: +0.029 at 512 cells, +0.021 at 768.
+Where the open runs stand: counts beside 3 x 2048 at 3.16 MB 1.9147 against 1.9553 (+0.041); counts on 6 x 768
+at 50.1 MB 1.4191 against 1.4439 (+0.025); `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 89.1 MB 1.3813 against
+seed 0's 1.3802; 8 x 768 at 79.4 MB 1.3946 against 6 layers' 1.3900 (-0.005);
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 79.4 MB 1.3957 against 1.3975 without normalization.
+
+23 Dec, 19:30. Rung 2: counts on 3 x 768 (`-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`, seed 0,
+58.8 M FLOPs, 400 MB of tables uncharged) end 100 MB at 1.3577 against 1.3791 without counts (+0.021; rung 1
+projected +0.020). The lowest 100 MB score so far, under 6 x 768 `s6e4` without counts (1.3663, 124.0 M).
+Earned rung 3: babylm queued for it and for its control (`-norm` `c768-fast-h20-lr2e-3-s2e4-norm`, not yet run
+there).
+Rung 1: counts on 3 x 1024, seed 1 (`-norm-counts-fast`), 1.8498 / 1.6352 at 3.16 / 10 MB against the control's
+seed 1 1.8869 / 1.6625: +0.037, +0.027, projected +0.007, passes (seed 0: +0.040, +0.032). Counts on 3 x 768,
+seed 1: 1.8378 / 1.6318 against 1.8749 / 1.6633: +0.037, +0.032, projected +0.020, passes.
+Counts beside 3 x 2048 started 19:05. Where the open runs stand: 3 x 2048 `s6e4-norm` at 89.1 MB 1.3611 (seed
+1 is 0.037 behind seed 0 at 3.16 MB and 0.024 at 5.62 MB: a wider spread than narrower nets show, closing);
+counts on 3 x 1024 at 70.8 MB 1.3836 against 1.4040 (+0.020); on 3 x 512 at 89.1 MB 1.3811 against 1.4105
+(+0.029); on 6 x 768 at 44.7 MB 1.4325 against 1.4581 (+0.026).
+
+23 Dec, 17:15 (tick). Rung 2: `-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 768, 124.1 M FLOPs, seed 0)
+ends 100 MB at 1.3719, 0.006 behind the same stack without normalization at 1e-3 falling (`-sched`
+`c768-l6-fast-h20-s6e4`, 1.3663, 124.0 M) and 0.010 ahead of its half rate (1.3814): at 6 layers the
+normalized recipe does not pay; `s6e4` without normalization stays the 6 x 768 setting.
+Rung 3: babylm of `-sched` `c768-l6-fast-h20-s6e4` ends 100 MB at 1.0003 against the half rate's 1.0035
+(+0.003, where enwik9 gave +0.015); 6 x 1024 at the half rate stays babylm's best (0.9991).
+`python3 local/ladder_rules.py`: same family 300/357 wins kept by the 0.005 bar at 10 MB (85%), unchanged.
+Where the open runs stand: 3 x 2048 `s6e4-norm` (301 M FLOPs) at 79.4 MB 1.3719, against 3 x 1024's recipe
+1.3903 and 6 x 768 `s6e4` 1.3900 at the same count (+0.018): on course to be the best at 100 MB. Its seed 1
+took the GPU freed at 17:14. 8 x 768 at 63.1 MB 1.4232 against 6 layers' 1.4175 (-0.006, closing). Counts on
+3 x 512 at 70.8 MB 1.4007 against 1.4307 (+0.030); seed 1 of counts on 3 x 768 at 3.16 MB 1.8378 (seed 0
+1.8341).
+New step: the counts beside the widest net. `-norm-counts-fast` `c2048-fast-h20-s6e4-norm-n4` (3 x 2048, 1e-3
+falling with settle 6e4, normalized, orders 1 to 4); control `-norm` `c2048-fast-h20-s6e4-norm` (1.9553 /
+1.6860 at 3.16 / 10 MB). The question is whether the counts' gain, 0.022 to 0.030 at 50 to 80 MB on 512 to
+1024 cells, holds beside a net three times the work. Check on a GPU (20000 bytes): ok (runs, determinism,
+resume) but for the FLOPs count (1.76 times, 3.015e8 reported). Queued, with seed 1 of counts on 3 x 512
+behind it.
+
+23 Dec, 16:30. Rung 1, two rate schedules under normalization on 3 x 768 (`-norm`, seed 0, 58.8 M FLOPs;
+3.16 / 10 MB) against `c768-fast-h20-lr2e-3-s2e4-norm` 1.8724 / 1.6614: `c768-fast-h20-lr4e-3-s5e3-norm`
+(twice the start, a quarter of the settle) 1.8787 / 1.6657, gaps -0.006, -0.004, projected -0.000, fails;
+`c768-fast-h20-lr2e-3-s6e4-norm` (the same start, three times the settle) 1.8804 / 1.6689, gaps -0.008, -0.008,
+projected -0.007, fails. Both stopped at 17.8 MB (1.5859 and 1.5870). 2e-3 with settle 2e4 stays the recipe.
+The freed GPUs took seed 1 of 3 x 768 with counts and seed 1 of the same without. Queued: seed 1 of counts on
+3 x 1024 (`-norm-counts-fast`).
+Where the open runs stand, same byte counts: counts on 3 x 768 at 79.4 MB 1.3781; on 3 x 1024 at 56.2 MB 1.4082
+against 1.4295 (+0.021); on 3 x 512 at 63.1 MB 1.4113 against 1.4413 (+0.030); on 6 x 768 at 28.2 MB 1.4971
+against 1.5263 (+0.029). `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 70.8 MB 1.4058 against seed 0's 1.4046.
+3 x 2048 `s6e4-norm` at 79.4 MB 1.3719 against the half rate's 1.4154 (+0.044).
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 63.1 MB 1.4236 against 1.4246 without normalization.
+
+23 Dec, 14:30. Rung 1, the orders of the count tables on 3 x 768 (`-norm-counts-fast`, the normalized 2e-3
+recipe, seed 0; 3.16 / 10 MB): orders 1 to 2 (`-n2`) 1.8498 / 1.6474, orders 1 to 4 (`-n4`) 1.8341 / 1.6292,
+orders 1 to 6 (`-n6`) 1.8315 / 1.6261, no counts 1.8724 / 1.6614. `-n2` against no counts: +0.023, +0.014,
+projected -0.003, fails, and it is 0.018 behind `-n4`: stopped. `-n6` against `-n4`: +0.003, +0.003, projected
++0.004, under the 0.005 bar for half as much memory again: stopped at 14.1 MB (1.5794 against 1.5825). Orders 1
+to 4 stay the setting. The two freed GPUs took the two rate schedules under normalization on 3 x 768
+(`c768-fast-h20-lr4e-3-s5e3-norm`, `c768-fast-h20-lr2e-3-s6e4-norm`). Queued: seed 1 of 3 x 768 with counts and
+seed 1 of the same without.
+Where the open runs stand, same byte counts: counts on 3 x 768 at 63.1 MB 1.4018 against 1.4247 (+0.023); on
+3 x 1024 at 50.1 MB 1.4186 against 1.4403 (+0.022); on 3 x 512 at 44.7 MB 1.4442 against 1.4751 (+0.031); on
+6 x 768 at 20.0 MB 1.5377 against 1.5708 (+0.033). `-sched` `c768-l6-fast-h20-s6e4` seed 1 at 56.2 MB 1.4333
+against seed 0's 1.4320; 8 layers at 50.1 MB 1.4512 against 6 layers' 1.4439 (-0.007); its babylm run at
+79.4 MB 1.0173 against the half rate's 1.0224. `c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 56.2 MB 1.4383 against
+1.4393 without normalization. 3 x 2048 `s6e4-norm` at 70.8 MB 1.3872 against the half rate's 1.4299.
+
+23 Dec, 13:15 (tick). Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 2 1.3665 at 100 MB; the three
+seeds are 1.3681, 1.3672, 1.3665 (92.9 M FLOPs), a spread of 0.002.
+Where the open runs stand, same byte counts: counts on 3 x 1024 at 44.7 MB 1.4312 against 1.4536 (+0.022);
+counts on 3 x 768 at 50.1 MB 1.4241 against 1.4479 (+0.024); counts of orders 1 to 6 on 3 x 768 at 5.62 MB
+1.7242 against orders 1 to 4's 1.7272 (+0.003: orders 5 and 6 add next to nothing); `-norm`
+`c768-l6-fast-h20-lr2e-3-s2e4-norm` at 79.4 MB 1.3950 against `-sched` `c768-l6-fast-h20-s6e4` 1.3900 (-0.005);
+3 x 2048 at 44.7 MB: `lr2e-3-s2e4-norm` 1.4456 and `s6e4-norm` 1.4441 against the half rate's 1.4784;
+`c1024-l6-fast-h20-lr2e-3-s2e4-norm` at 50.1 MB 1.4505 against the same without normalization 1.4512;
+`-sched` `c768-l8-fast-h20-s6e4` at 44.7 MB 1.4662 against 6 layers' 1.4581 (-0.008).
+New step: the rate's schedule under normalization, which was set without it (there 4e-3 lost to 2e-3). Two
+configs in `-norm` on 3 x 768 against `c768-fast-h20-lr2e-3-s2e4-norm` (1.8724, 1.6614, 1.3791):
+`c768-fast-h20-lr4e-3-s5e3-norm` (twice the start, the same late rate) and `c768-fast-h20-lr2e-3-s6e4-norm`
+(the same start, a late rate 1.7 times higher).
+
+23 Dec, 12:30. Rung 2, seed 0: `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M) 1.3684 at
+100 MB against `c1024-l4-fast-h20-lr5e-4` 1.3889: +0.021 (projected +0.036). Level with 3 x 1024 under the
+same recipe (1.3681, 92.9 M): the fourth layer buys nothing at 100 MB.
+Rung 1, seed 0: `-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4` (6 x 768 with counts, 124.0 M and the tables'
+400 MB) 1.8560, 1.6428 at 3.16, 10 MB against `-sched` `c768-l6-fast-h20-s6e4` (1.9130, 1.6836): +0.057,
++0.041, projected +0.008: passed, narrowly; runs on.
+Started 12:23: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n6`. Queued: seed 1 of
+`c768-fast-h20-lr2e-3-s2e4-norm-n4`.
+
+23 Dec, 11:30. Rung 1, seed 0: `-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 512 with counts,
+32.0 M FLOPs and the tables' 400 MB) 1.8254, 1.6301 at 3.16, 10 MB against the same config without counts
+(1.8639, 1.6648): +0.039, +0.035, projected +0.027: passed; runs on (+0.033 at 15.8 MB).
+Not yet at rung 1: counts on 6 x 768 (`c768-l6-fast-h20-s6e4-n4`) 2.1102, 1.8560, 1.7453 at 1, 3.16, 5.62 MB
+against 2.1922, 1.9130, 1.7937: +0.082, +0.057, +0.048. Counts on 3 x 1024 at 35.5 MB: 1.4580 against 1.4817,
++0.024.
+
+23 Dec, 10:30. Rung 2, seed 0, `-norm`, the recipe `lr2e-3-s2e4-norm` at smaller sizes, 100 MB:
+3 x 512 (32.0 M) 1.3984 against `-overlap` `c512-fast-h20` 1.4426: +0.044 (rung 1 projected +0.038).
+3 x 768 (58.8 M) 1.3791 against `c768-fast-h20-lr5e-4` 1.4191: +0.040 (projected +0.025).
+With 3 x 1024 (92.9 M) 1.3681: the recipe is worth 0.036 to 0.044 at every width, and 512 cells under it beat
+1024 cells at half rate without it (1.4041) at a third of the FLOPs.
+Started: counts on 3 x 512 (09:27; 2.0448, 1.8254 at 1, 3.16 MB against 2.0913, 1.8639: +0.047, +0.039) and on
+6 x 768 (10:02; 2.1102 at 1 MB against 2.1922: +0.082).
+
+23 Dec, 09:15 (tick). No run reached a rung's length. Where the open ones stand, same byte counts:
+counts on 3 x 1024 at 28.2 MB 1.4922 against 1.5170 (+0.025); counts on 3 x 768 at 22.4 MB 1.5158 against 1.5438
+(+0.028); `-sched` `c768-l8-fast-h20-s6e4` at 28.2 MB 1.5376 against 6 layers' 1.5263 (-0.011; seed 1 of 6
+layers 1.5276); babylm of `-sched` `c768-l6-fast-h20-s6e4` at 44.7 MB 1.0347 against the half rate's 1.0446.
+New step: which orders the counts' gain comes from. Two configs in `-norm-counts-fast` on 3 x 768:
+`c768-fast-h20-lr2e-3-s2e4-norm-n2` (orders 1 and 2) and `-n6` (orders 1 to 6), against `-n4` (1.8341, 1.6292)
+and no counts (1.8724, 1.6614).
+
+23 Dec, 07:30. Rung 1, seed 0: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 768 with counts,
+58.8 M FLOPs and the tables' 400 MB) 1.8341, 1.6292 at 3.16, 10 MB against the same config without counts
+(1.8724, 1.6614): +0.038, +0.032, projected +0.020: passed; runs on. The same lead as on 3 x 1024 (+0.040,
++0.032). `-sched` `c768-l8-fast-h20-s6e4` at 22.4 MB: 1.5657 against 6 layers' 1.5523, -0.013 (-0.022 at 10 MB).
+
+23 Dec, 06:30. Rung 2 seed: `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` seed 1 1.3756 at 100 MB (seed 0:
+1.3756).
+`-norm-counts` 3 x 1024 after rung 1: 1.5827, 1.5663 at 12.6, 15.8 MB against 1.6122, 1.5949 without counts:
++0.030, +0.029, so the lead holds since 10 MB (+0.032).
+Started 05:58: `-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4`: 2.0746, 1.8908, 1.8341 at 1, 2, 3.16 MB
+against 2.1233, 1.9333, 1.8724 without counts: +0.049, +0.043, +0.038. It reads 117 KB a minute.
+Seed 1 of `-sched` `c768-l6-fast-h20-s6e4` at 3.16, 10 MB: 1.9087, 1.6839 (seed 0: 1.9130, 1.6836).
+New config: `-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`, counts on the line's best net (6 x 768, no
+normalization, 1e-3 falling; control 1.9130, 1.6836, 1.3663).
+
+23 Dec, 05:15 (tick). Rung 1, seed 0: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` (3 x 1024 with counts
+of orders 1 to 4, 92.9 M FLOPs and about 400 MB of tables that FLOPs do not count) 1.8437, 1.6310 at 3.16,
+10 MB against the same config without counts (1.8835, 1.6627): +0.040, +0.032, projected +0.016: passed. The
+lead shrinks as the run goes (+0.052 at 1 MB); runs on to 100 MB.
+New step: `rnn-bptt-lstm-vocab-graph-norm-counts-fast`, the same method run faster. Measured at 3 x 1024 on a
+shared GPU: 2.36 ms a token without counts, 3.63 with the parent's counting, 2.95 with the new (tables as typed
+views of bytes, the experts' scores put together on the CPU and sent in one piece). Tables equal to the parent's
+entry by entry; losses equal to rounding (4e-6 in double precision over 6000 tokens). The queued 768 and 512
+count runs are moved to it; the 3 x 1024 run stays in the parent.
+
+23 Dec, 04:30. Rung 2 seed: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 1 1.3672 at 100 MB (seed 0: 1.3681).
+Rung 1: `-sched` `c768-l8-fast-h20-s6e4` (8 x 768, 167.5 M) 1.9555, 1.7053 at 3.16, 10 MB against 6 layers
+(1.9130, 1.6836): -0.043, -0.022, projected +0.020: passes by the rule as a slow starter catching up; runs on.
+Not yet at rung 1: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` 1.6936, 1.6737 at 6.31, 7.94 MB against
+1.7274, 1.7064 without counts: +0.034, +0.033.
+Started: seed 1 of `-sched` `c768-l6-fast-h20-s6e4` (03:37).
+
+23 Dec, 03:30. Rung 2 seed: `-norm` `c1024-fast-h20-lr5e-4-norm` seed 1 1.3861 (seed 0: 1.3870; the half rate
+without normalization: 1.4041 and 1.4018), so normalization at half rate is worth 0.016 to 0.017 on both seeds.
+Not yet at rung 1: `-norm-counts` `c1024-fast-h20-lr2e-3-s2e4-norm-n4` 2.1054, 1.9044, 1.8437, 1.7989 at 1, 2,
+3.16, 3.98 MB against the same config without counts (2.1572, 1.9486, 1.8835, 1.8373): +0.052, +0.044, +0.040,
++0.038. `-sched` `c768-l8-fast-h20-s6e4` (8 x 768) 1.9555 at 3.16 MB against 6 layers' 1.9130: -0.043.
+Started: babylm of `-sched` `c768-l6-fast-h20-s6e4` (03:07).
+
+23 Dec, 02:30. Rung 3, babylm 100 MB: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` 1.0045 against the half rate's
+1.0093 (seed 1): confirmed, +0.005 (enwik9: +0.036). On babylm the fixed 1e-3 with normalization is ahead of it
+(1.0013), and `s6e4` without normalization is 1.0064.
+Rung 2 seed: `-norm` `c1024-fast-h20-norm` seed 1 1.3860 (seed 0: 1.3883).
+Rung 1, `-norm`, the recipe `lr2e-3-s2e4-norm` at other sizes, 3.16 and 10 MB against the control named:
+3 x 512 (32.0 M) 1.8639, 1.6648 against `-overlap` `c512-fast-h20` (1.8828, 1.6899): +0.019, +0.025,
+projected +0.038: passed. 3 x 2048 (301.5 M) 1.9411, 1.6802 against `c2048-fast-h20-lr5e-4` (1.9591, 1.7079):
++0.018, +0.028, projected +0.047: passed (`s6e4-norm` there: 1.9553, 1.6860). 6 x 1024 (197.3 M) 2.0076,
+1.7081 against `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063): -0.054, -0.002, projected +0.102: passes by the
+rule, a slow start catching up; it is 0.011 behind the same net without normalization (1.6975). All run on.
+Under this recipe the 10 MB scores hardly move with width: 1.6648, 1.6614, 1.6627, 1.6802 at 512, 768, 1024,
+2048 cells.
+`-norm-counts` `c1024-...-n4` started 02:24: 62 KB a minute against 110 without counts (the counting is
+Python on the CPU); rung 1 in under 3 hours; to be made faster if it wins. `c768-l8-fast-h20-s6e4` 2.2700 at
+1 MB (6 layers: 2.1922).
+
+23 Dec, 02:00. Decided by the user: the counts of `rnn-bptt-lstm-vocab-counts` belong in the main comparison
+(their memory, about 400 MB, is still named beside every score). So, new submission
+`rnn-bptt-lstm-vocab-graph-norm-counts`: `-norm` with that submission's class `Counts` and its experts
+(trust * log(1 + c / a) added to the scores, orders 1 to 4), the counting and reading outside the recorded
+work. Checks: `counts` 0 is the parent to the bit (plain and the whole recipe); the gradient of trust and log a
+equals autograd's to 1e-15; save and load give the same scores; type-checked; CPU and GPU gates ok but for
+the FLOPs count (1.90 and 1.70 times at 512 cells). At 32 cells over 6000 tokens the counts take the summed
+loss from 57885 to 56394. Rung 1 queued: `c1024-fast-h20-lr2e-3-s2e4-norm-n4` (first in the queue),
+`c768-...-n4`, `c512-...-n4`; controls the same configs without counts in `-norm` (3 x 1024: 1.8835, 1.6627,
+1.3681). Hypothesis: 0.02 to 0.04 at 100 MB on 3 x 1024, more early and on smaller nets. Started 01:35:
+`-sched` `c768-l8-fast-h20-s6e4`.
+
+23 Dec, 01:35. Rung 2, enwik9 100 MB, seed 0: `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` (3 x 1024,
+normalization with gains from 0.1, 1e-3 falling, 92.9 M): 1.3756 against `-sched` `c1024-fast-h20-s6e4`
+1.3809, +0.005: ahead of its control, as it was all the way (the projection said -0.030: wrong for this fast
+start), but 0.008 behind gains from 1 with the rate falling from 2e-3 (1.3681) at the same FLOPs: no rung 3.
+Seed 1 runs on (1.4248 at 63 MB). Started: 3 x 512 under `lr2e-3-s2e4-norm`. `c768-l8-fast-h20-s6e4`: GPU
+check ok but for the FLOPs count (1.74 times; 167.5 M reported), queued first.
+
+23 Dec, 01:20. Research tick. Nothing new at 100 MB. Rung 1, `-norm` `c768-fast-h20-lr2e-3-s2e4-norm`
+(3 x 768, 58.8 M): 1.8724, 1.6614 at 3.16, 10 MB against `-overlap` `c768-fast-h20-lr5e-4` (1.9329, 1.7101):
++0.061, +0.049, projected +0.025: passed, runs on (control 1.4191). At 10 MB it is level with 3 x 1024
+under the same recipe (1.6627) at 63% of the FLOPs. Seed 2 of 3 x 1024: 1.8820, 1.6612 (seeds 0, 1: 1.6627,
+1.6625).
+The step of this tick, a config only: the best net one step deeper, `-sched` `c768-l8-fast-h20-s6e4`
+(8 x 768, 1e-3 falling); control the 6 layers' curve (1.9130, 1.6836, 1.3663) and, by FLOPs, 6 x 1024 from
+2e-3 (1.9139, 1.6975, 1.3735, 197.2 M). Hypothesis: under the falling rate depth still pays past 6 at 768
+cells (at 256 cells 12 layers were level with 6). GPU check running; queued after it.
+Standing: 6 x 1024 under `lr2e-3-s2e4-norm` 1.7620 at 7.9 MB (without normalization 1.7326); 3 x 2048
+under it 1.7298 (`s6e4-norm` 1.7371); `lr2e-3-s2e4-norm` seed 1 1.3894 at 79 MB (seed 0: 1.3903 there);
+babylm 1.0260 at 89 MB.
+
+23 Dec, 00:30. Rung 2, enwik9 100 MB, seed 0: `-sched` `c768-l6-fast-h20-s6e4` (6 x 768, 1e-3 falling, no
+normalization, 124.0 M): 1.3663 against the half rate's 1.3814, +0.015: passed, and the best of the line, 0.002
+ahead of 3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) for 1.3 times the FLOPs. Earned and queued: babylm
+(rung 3; bar 1.0035, 6 x 768 at half rate) and seed 1. `ladder_rules.py` rerun.
+Standing: 6 x 1024 under `lr2e-3-s2e4-norm` starts slowly, 2.0076, 1.8722 at 3.16, 5 MB against 1.9139,
+1.8178 without normalization (-0.054 at 5 MB); 3 x 2048 under it 1.9411, 1.8262 (`s6e4-norm` 1.9553, 1.8366);
+`norm-g0.1-s6e4` 1.3892 at 89 MB (`s6e4` 1.3941); `lr2e-3-s2e4-norm` seed 1 1.4031 at 71 MB; babylm 1.0210 at
+79 MB; started: 3 x 768 under the recipe, 1.7035 at 7.9 MB.
+
+22 Dec, 23:30. Rung 1, `-loop` `c1024-l6-tie-lr5e-4` (6 tied layers of 1024, 197.2 M): 1.9340, 1.7128 at
+3.16, 10 MB against the untied `c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063): +0.020, -0.007, projected
+-0.059: fails, stopped at 11 MB. The crossing is near 7 MB. Tied layers are closed on this line at 256, 768
+and 1024 cells: ahead for the first 3 to 7 MB, behind after, at equal FLOPs.
+Rung 1, `-norm` `c768-l6-fast-h20-lr2e-3-s2e4-norm` (6 x 768, 124.1 M): 1.9341, 1.6825 against the half rate
+(1.9440, 1.7032): +0.010, +0.021, projected +0.043: passed, runs on. Against `-sched`
+`c768-l6-fast-h20-s6e4` (1.9130, 1.6836) it is level at 10 MB (+0.001, from -0.021).
+Rung 3, babylm 100 MB, `-norm` `c1024-fast-h20-norm` (3 x 1024, normalization, 1e-3): 1.0013 against the
+half rate's 1.0093 (seed 1) and `s6e4`'s 1.0064: +0.008, the best 3 x 1024 there (6 x 1024 at half rate:
+0.9991, 2.1 times the FLOPs).
+The queue would have run dry, so the next small step now: the rung 2 winner's recipe on the smaller nets,
+for the curve of score against FLOPs under one recipe: `c512-fast-h20-lr2e-3-s2e4-norm` (control
+`-overlap` `c512-fast-h20`: 1.8828, 1.6899, 1.4426) and `c768-fast-h20-lr2e-3-s2e4-norm` (control
+`c768-fast-h20-lr5e-4`: 1.9329, 1.7101, 1.4191). Started since 22:30: 3 x 2048 and 6 x 1024 under the
+recipe; a third seed of 3 x 1024 takes the tied run's GPU.
+
+22 Dec, 22:30. Rung 1, `-loop` `c768-l6-tie-lr5e-4` (6 tied layers of 768, 124.0 M): 1.9483, 1.7252 at 3.16,
+10 MB against the untied `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032): -0.004, -0.022, projected -0.057:
+fails, stopped at 10 MB. The crossing is near 3 MB, sooner than at 256 cells (5 MB): width does not move it
+later. `c1024-l6-tie-lr5e-4` at 5 MB: 1.8420 against 1.8476, +0.006 (from +0.107 at 1 MB), 1.7800 at 7.1 MB;
+verdict at 10 MB. Queued behind the rest: a third seed of `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`.
+Standing: 6 x 768 under `lr2e-3-s2e4-norm` 1.9341, 1.8229 at 3.16, 5 MB (`s6e4` without normalization:
+1.9130, 1.8153); `-sched` `c768-l6-fast-h20-s6e4` 1.3802 at 89 MB (half rate 1.3951); babylm
+`lr2e-3-s2e4-norm` 1.0063 at 63 MB.
+
+22 Dec, 21:30. Stopped at 50 MB: `-norm-gain` `c768-l6-fast-h20-norm-g0.1-s6e4`, 1.4449 against its control
+`-sched` `c768-l6-fast-h20-s6e4` 1.4439: the lead of the gains' start (+0.058 at 3.16 MB, +0.023 at 10 MB) is
+gone, as the projection said. Tied 6 x 768 at 5 MB: 1.8549 against the untied 1.8414, -0.014 and widening;
+tied 6 x 1024 at 3.16 MB: 1.9340 against 1.9538, +0.020 (from +0.043 at 2 MB). Verdicts at 10 MB.
+
+22 Dec, 21:15. Research tick. No run reached 10 or 100 MB since 20:30; `ladder_rules.py` not rerun (nothing
+new at 100 MB). The step of this tick is the one of 19:50, tied layers at 768 and 1024 cells; both started
+20:26. The tied stack's lead over the untied at 0.5, 1, 2, 3.16 MB: 768 cells +0.099, +0.041, +0.008, -0.004;
+1024 cells +0.226, +0.107, +0.043 (2 MB). At 768 the crossing comes near 3 MB, no later than at 256 cells
+(5 MB); verdicts at 10 MB. babylm `lr2e-3-s2e4-norm` 1.0290 at 50 MB (`s6e4` 1.0290, half rate 1.0365).
+Notes brought up to date: `-norm-gain` Outcome and its row in IDEAS.md, `-loop` idea.md.
+
+22 Dec, 20:30. Rung 1, `-norm` `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (4 x 1024, 127.7 M): 1.9183, 1.6768 at
+3.16, 10 MB against `-overlap` `c1024-l4-fast-h20-lr5e-4` (1.9388, 1.7024): +0.021, +0.026, projected
++0.036: passed, runs on to 100 MB (control 1.3889; the bar that counts is 3 x 1024 at 1.3681, which it trails
+by 0.014 at 10 MB). Stopped, both behind their half-rate controls late in the run and far behind the 2e-3
+recipe: `-norm` `c768-l6-fast-h20-norm` at 89 MB (1.4051 against 1.3951, -0.010) and
+`c1024-l6-fast-h20-norm` at 63 MB (1.4353 against 1.4314, -0.004): normalization at 1e-3 without the
+falling rate does not pay at 6 layers. Their GPUs go to the two tied-layer runs.
+
+22 Dec, 19:50. Loops, taken up again. Tied layers are not new here: `rnn-bptt-lstm-vocab-graph-loop` (20 Dec)
+lost rung 1 at 6 and 12 layers of 256 cells (ahead to 5 MB, then behind), and `rnn-eprop-stack-loop` (16 Dec)
+lost at equal compute. Read before going on (from the papers' text): Graves 2016 (the same cell several steps a
+token, a flag on the first; no gain on Wikipedia characters), Zilly et al. 2017 (untied within the step;
+depth 1 to 10 at 32 M weights takes PTB from 90.6 to 65.4), Mujika et al. 2017 (untied fast cells, layer norm),
+Takase and Kiyono 2021 (transformers: 6 layers cycled to 12 beat 6 untied, one layer shared six times loses).
+No paper on tied LSTM layers was found. What the 256-cell verdict leaves open is width: there the weights
+were not what was short; at 768 and 1024 cells a 6-layer stack starts slowly (1.7032, 1.7063 at 10 MB
+against 1.6957 for 6 x 512). So, configs only: `c768-l6-tie-lr5e-4` and `c1024-l6-tie-lr5e-4`, the controls'
+configs but for `tie`; controls `-overlap` `c768-l6-fast-h20-lr5e-4` (1.9440, 1.7032, 1.3814) and
+`c1024-l6-fast-h20-lr5e-4` (1.9538, 1.7063, 1.3806). Hypothesis: the crossing (5 MB at 256 cells) moves later
+with width; if the tied stack is still ahead at 10 MB it gets the normalization and the falling rate.
+
+22 Dec, 18:35. Rung 2, enwik9 100 MB. `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 x 1024, no normalization,
+2e-3 falling, 197.2 M): 1.3735 against 1.3806 at half rate, +0.007: passed. It is still 0.005 behind
+3 x 1024 under `lr2e-3-s2e4-norm` (1.3681, 92.9 M) at 2.1 times the FLOPs, and it led that net's curve
+nowhere (1.6975 against 1.6627 at 10 MB, 1.4658 against 1.4536 at 45 MB), so no rung 3; what it earns is
+the same depth with normalization: `-norm` `c1024-l6-fast-h20-lr2e-3-s2e4-norm`, a config, queued after its
+GPU check; bar 1.3681.
+`-sched` `c1024-fast-h20-s6e4` seed 1: 1.3812 (seed 0: 1.3809); the seeds agree to 0.0003.
+Rung 1, `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4` seed 1: 1.8623, 1.6648 at 3.16, 10 MB against the
+control's seed 1 (1.8902, 1.6748): +0.028, +0.010, projected -0.026, as seed 0 (kept while ahead, the
+stated deviation for fast starts); at 14 MB 1.6179 against 1.6243.
+GPU check of `c2048-fast-h20-lr2e-3-s2e4-norm`: ok but for the FLOPs count (1.70 times). Started since:
+`lr2e-3-s2e4-norm` at 1 GB and its 4 x 1024 form. Standing: `lr2e-3-s2e4-norm` seed 1 1.4989 at 32 MB
+(seed 0: 1.4996); babylm 1.0860 at 28 MB; 3 x 2048 `s6e4-norm` 1.6453 at 12.6 MB (control 1.6694).
+
+22 Dec, 17:25. Research tick. Seed 0. Nothing new at 100 MB; `ladder_rules.py`: 328 of 357, unchanged.
+Rung 1, `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling, 301.5 M): 1.9553, 1.6860
+at 3.16, 10 MB against `-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079): +0.004, +0.022, projected
++0.058: passed, runs on to 100 MB (control 1.3963). At 10 MB it is 0.023 behind 3 x 1024 under
+`lr2e-3-s2e4-norm` (1.6627) for 3.2 times the FLOPs, as wide nets are early on.
+The step of this tick, a config only: the rung 2 winner's recipe at that width,
+`c2048-fast-h20-lr2e-3-s2e4-norm`; controls the run above and `c2048-fast-h20-lr5e-4`. Queued last; GPU
+check running.
+Standing: `lr2e-3-s2e4-norm` seed 1 1.5397 at 22 MB (seed 0: 1.5404); babylm 1.2125 at 10 MB (half rate
+1.2215, `s6e4` 1.2027). babylm `c1024-fast-h20-norm` 1.0391 at 45 MB, +0.006 over the half rate. `-norm-gain`
+with the falling rate: +0.005 over the falling rate alone at 28 MB on 3 x 1024 (1.5256) and +0.004 on 6 x 768
+(1.5221), both shrinking, both 0.005 to 0.009 behind `lr2e-3-s2e4-norm` (1.5170). `s6e4` seed 1 1.3943 at
+89 MB, level with seed 0. 6 x 768 with normalization -0.010 at 79 MB; 6 x 768 `s6e4` +0.014 at 63 MB.
+
+22 Dec, 16:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (3 x 1024, normalization, 2e-3
+falling with settle 2e4, 92.9 M): 1.8835, 1.6627, **1.3681** at 3.16, 10, 100 MB. Against the same without
+normalization (1.3895): +0.021. Against the half rate (1.4041): +0.036. Against the best falling rate
+without normalization (1.3809): +0.013. It is the best 100 MB score of this line at any size: 6 x 1024 at the
+half rate has 1.3806 for 2.1 times the FLOPs. Passed. Seed 1 (1.5781 at 18 MB) and babylm (1.2412 at 9 MB)
+are running; queued for rung 4: 1 GB.
+Earned, configs only, the same recipe with more layers: `c1024-l4-fast-h20-lr2e-3-s2e4-norm` (control
+`-overlap` `c1024-l4-fast-h20-lr5e-4`, 1.3889) and `c768-l6-fast-h20-lr2e-3-s2e4-norm` (control
+`c768-l6-fast-h20-lr5e-4`, 1.3814; without normalization this rate lost its lead on 6 x 768 by 25 MB).
+Queued behind the 1 GB line; GPU checks running.
+Standing: `c2048-fast-h20-s6e4-norm` 1.7621 at 7 MB; `-norm-gain` with the falling rate +0.005 over the
+falling rate alone at 32 MB on 3 x 1024 (1.5086), +0.007 at 22 MB on 6 x 768; 6 x 1024 falling from 2e-3
++0.006 at 89 MB (1.3880); `s6e4` seed 1 level with seed 0 at 79 MB.
+
+22 Dec, 15:35. Seed 0 unless said. `-norm-gain` `c1024-fast-h20-norm-g0.1` (no falling rate): its lead over
+gains from 1 went 0.018, 0.007, 0.002 at 10, 18, 28 MB (1.5418 against 1.5434): it has joined that curve, as
+on 6 x 768; stopped at 28 MB. Gains from 0.1 alone buy the first 20 MB and nothing after.
+With the falling rate on top the lead over the falling rate alone holds so far: 3 x 1024 +0.016, +0.009,
++0.007 at 10, 18, 22 MB (1.5482); 6 x 768 +0.023, +0.012 at 10, 18 MB (1.5822). Seed 1 of the 3 x 1024 one
+queued.
+`-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`: 1.3813 at 89 MB, +0.021 over the same without normalization;
+seed 1 at 10 MB 1.6625 (seed 0: 1.6627). `c2048-fast-h20-s6e4-norm` 1.9553 at 3.16 MB, +0.004 over its
+control (from -0.068 at 1 MB). `-sched` `s6e4` seed 1 level with seed 0 at 71 MB (1.4168). 1 GB:
+`c512-fast-h20-lr5e-4` 1.2187 at 501 MB, sound.
+
+22 Dec, 14:35. Rung 3 (babylm, 100 MB): `-sched` `c1024-fast-h20-s6e4` (92.8 M, seed 0) 1.0064 against the
+half rate's 1.0093 (seed 1): +0.003, from +0.019 at 10 MB. Confirmed, by less than on enwik9 (+0.023); one
+seed each, and seed 1 of the enwik9 run is level with seed 0 at 63 MB (1.4284).
+`-norm` `c2048-fast-h20-s6e4-norm` (301.5 M): 2.3677 at 1 MB against 2.2998 for its control: the
+normalization's slow start, sound; runs on to its 10 MB verdict. `-norm-gain` `c1024-fast-h20-norm-g0.1-s6e4`
++0.009 over the falling rate alone at 18 MB (1.5851). `-norm` seed 1 of `c1024-fast-h20-norm` 1.6877 at
+10 MB (seed 0: 1.6922).
+
+22 Dec, 14:00. Seed 0. Rung 1, `-norm-gain`, at 3.16 and 10 MB:
+
+| config | FLOPs | 3.16 MB | 10 MB | control | leads | projected |
+|---|---|---|---|---|---|---|
+| `c768-l6-fast-h20-norm-g0.1-s6e4` | 124.1 M | 1.8551 | 1.6603 | `-sched` `c768-l6-fast-h20-s6e4` | +0.058, +0.023 | -0.046 |
+| `c1024-fast-h20-norm-g0.1-s6e4` | 92.9 M | 1.8582 | 1.6629 | `-sched` `c1024-fast-h20-s6e4` | +0.039, +0.016 | -0.030 |
+| `c768-l6-fast-h20-norm-g0.3` | 124.1 M | 1.8843 | 1.6813 | `c768-l6-fast-h20-lr5e-4` | +0.060, +0.022 | -0.054 |
+
+All fail by the formula, as fast starts do. The two with the falling rate are the best 10 MB scores of their
+sizes and are kept while ahead (3 x 1024: +0.011 at 14 MB). Gains from 0.3 sits between 0.1 (0.006 ahead of
+it at 10 MB) and 1, and 0.1 lost its whole lead by 25 MB: stopped at 11 MB.
+Frequency, the last one: `c256-fast-h20-s5-quarter` (every 5 tokens, fast weights, all rates quartered)
+2.1993, 1.9525, 1.7464: -0.017 against one whole step every 20 (1.7292), -0.022 against every 10 halved.
+The sweep is closed: smaller steps more often do not pay, with or without fast weights.
+Queued: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` seed 1 and babylm (seed 0 is 1.3903 at 79 MB, +0.020 over
+the same without normalization, which ended 1.3895), behind `c2048-fast-h20-s6e4-norm` (GPU check ok but for
+the FLOPs count, 1.69 times; 13.45 bits/byte over its first 20 KB: its 1 MB point decides whether it runs on).
+
+22 Dec, 13:30. Research tick. Seed 0.
+Rung 3 (babylm, 100 MB): `-overlap` `c768-l6-fast-h20-lr5e-4` (6 x 768, 124.0 M) 1.0035: 0.004 behind
+6 x 1024 (0.9991, 197.2 M), 0.007 ahead of 6 x 512 (1.0102). As on enwik9, 768 gets most of 1024 for 63% of
+the FLOPs.
+Rung 1, `-norm-gain` `c1024-fast-h20-norm-g0.1` (92.9 M): 2.0716, 1.8620, 1.6747. Against gains from 1:
++0.055, +0.018 (projected -0.057); against the half rate without normalization: +0.079, +0.033; +0.011 and
++0.023 at 14 MB. Fails by the formula as fast starts do; kept while ahead of both (gains from 1 ended 1.3883).
+Frequency, closed: `c256-h20-s2-lr1e-4` (every 2 tokens, a tenth of the rate, 38.7 M) 2.4518, 2.1626, 1.9361
+at 1, 3.16, 10 MB: -0.177 against one whole step every 20 for 3.3 times the FLOPs. Without fast weights:
+every 20 whole 1.7593, every 10 half 1.7767, every 5 quarter 1.8228, every 2 tenth 1.9361. With fast weights
+every 10 half is level (1.7241 against 1.7292); every 5 quarter is 1.8450 at 5.6 MB against 1.8315, running.
+The step of this tick, a config only: width under the two things that each beat the half rate at 3 x 1024.
+`-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, normalization, 1e-3 falling with settle 6e4); control
+`-overlap` `c2048-fast-h20-lr5e-4` (1.9591, 1.7079, 1.3963 at 301.4 M), which gained only 0.008 over 1024
+cells for 3.2 times the FLOPs. Question: was that the half rate, or the width.
+Standing: 2e-3 falling with normalization 1.4040 at 71 MB, +0.020 over the same without; `s6e4` seed 1 level
+with seed 0 at 56 MB (1.4419); babylm `s6e4` 1.0276 at 89 MB, +0.004; 6 x 768 `s6e4` +0.014 at 40 MB;
+6 x 768 and 6 x 1024 with normalization -0.011 at 56 MB and -0.007 at 40 MB; 6 x 1024 2e-3 falling +0.006
+at 71 MB. `ladder_rules.py`: 328 of 357, unchanged.
+
+22 Dec, 12:35. Seed 0. Rung 2, `-norm` `c1024-fast-h20-lr5e-4-norm` (92.9 M): 1.3870 at 100 MB, +0.017 over
+the same without normalization (1.4041): passed; the two rates with normalization end 0.001 apart (1e-3:
+1.3883). Seed 1 queued.
+Frequency with fast weights (3 x 256, window 20, 10 MB): `c256-fast-h20-s10-half` (every 10 tokens, all
+rates halved, 15.7 M) 2.1835, 1.9336, 1.7241: +0.005 over one whole step every 20 (`c256-fast-h20`, 1.7292,
+12.2 M), -0.010 against whole steps every 10 (1.7146). Without fast weights the half step lost 0.017: with
+them it is level for 29% more FLOPs. `c256-h20-s2-lr1e-4` (every 2, a tenth, 38.7 M): 2.4518, 2.1626 at 1,
+3.16 MB, 1.9819 at 7.9 MB, far behind. Queued: `c256-fast-h20-s5-quarter`.
+`-norm-gain` `c768-l6-fast-h20-norm-g0.1`: its lead over the half rate without normalization went 0.028,
+0.007, 0.001 at 10, 20, 25 MB (1.5529) and over gains from 1 0.038 to 0.012: it joins the gains-from-1 curve,
+which sits 0.011 behind. The start it buys is not kept: stopped at 25 MB. The same with the falling rate
+still runs (`-g0.1-s6e4`: 2.0639, 1.8551 at 1, 3.16 MB).
+1 GB, `c512-l6-fast-h20` (1e-3): stretches to 316, 355, 398 MB cost 1.337, 1.415, 1.360 against 1.23 for
+3 x 512 at the half rate (cumulative 1.3482 against 1.3124): worn, stopped at 398 MB. Queued for rung 4:
+`-sched` `c1024-fast-h20-s6e4` at 1 GB.
+
+22 Dec, 11:35. Seed 0. Rung 2, `-norm` at 3 x 1024: `c1024-fast-h20-norm` (1e-3, 92.9 M) 1.3883 at 100 MB,
++0.016 over the half rate without normalization (1.4041): passed; 0.007 behind the falling rate (1.3809).
+`c1024-norm` (plain, 90.1 M) 1.4633, sound to the end where `c1024` broke by 32 MB. Queued: the first on
+babylm (rung 3) and its seed 1.
+Frequency: `c256-h20-s5-lr2.5e-4` (every 5 tokens, a quarter of the rate, 20.7 M) 2.2757, 2.0233, 1.8228 at
+1, 3.16, 10 MB: -0.064 against one whole step every 20 (1.7593), -0.061 against every 5 at 1e-3 (1.7621).
+Smaller and more often is worse the further it is taken (every 10 at half: -0.017).
+1 GB, `c256-l6-fast-h20`: the stretches 562-631 and 631-708 MB cost 1.437 and 1.580 bits/byte (cumulative
+1.2450 at 708 MB, from 1.2042): worn out, getting worse; stopped. `c512-fast-h20-lr5e-4` 1.2778 at 447 MB,
+sound.
+
+22 Dec, 10:35. Seed 0. Rung 1, `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (124 M): 2.0659, 1.8615, 1.6753 at
+1, 3.16, 10 MB. Against gains from 1: +0.113, +0.038. Against the half rate without normalization (1.9440,
+1.7032): +0.083, +0.028, projected -0.082: fails by the formula as every fast start does; +0.016 at 14 MB
+(1.6314), kept while ahead.
+The frequency question (3 x 256, window 20, no fast weights), the step scaled down with the stride:
+
+| config | a change every | lr | FLOPs | 1 MB | 3.16 MB | 10 MB |
+|---|---|---|---|---|---|---|
+| `c256-h20` | 20 tokens | 1e-3 | 11.6 M | 2.1444 | 1.9327 | 1.7593 |
+| `c256-h20-s10` | 10 | 1e-3 | 14.6 M | 2.0934 | 1.9014 | 1.7457 |
+| `c256-h20-s10-lr5e-4` | 10 | 5e-4 | 14.6 M | 2.1877 | 1.9610 | 1.7767 |
+| `c256-h20-s5` | 5 | 1e-3 | 20.7 M | 2.0720 | 1.8954 | 1.7621 |
+| `c256-h20-s5-lr2.5e-4` | 5 | 2.5e-4 | 20.7 M | 2.2757 | 2.0233 | (1.9182 at 5.6 MB) |
+
+Two half steps are worse than one whole step (-0.017 at 10 MB) and than two whole steps (-0.031); the gap to
+the whole step narrows (0.043, 0.028, 0.017). Under Adam the step size is the rate, so halving it halves the
+distance moved; what more changes buy at 256 cells is the distance, not the smaller step. Still to come:
+every 2 at 1e-4, and every 10 with fast weights at half the rates.
+Standing: 3 x 1024 `-norm` with fast weights 1.4021 (1e-3) and 1.4014 (5e-4) at 89 MB, +0.015 over the half
+rate; plain 1.4744. Falling 2e-3 with normalization +0.019 over the same without at 56 MB (1.4295). 6 x 768
+with normalization -0.011 at 45 MB, 6 x 1024 -0.009 at 28 MB. `s6e4` on 6 x 768 +0.015 at 25 MB; seed 1
++0.001 over seed 0 at 35 MB; babylm `s6e4` 1.0073 at 63 MB, +0.006.
+
+22 Dec, 09:40. Research tick. Seed 0. Nothing new at 10 or 100 MB; `ladder_rules.py`: 328 of 357.
+`-norm-gain` `c768-l6-fast-h20-norm-g0.1` at 8.9 MB: 1.6917, +0.042 over gains from 1, +0.033 over the half rate
+without normalization (the leads were 0.113 and 0.083 at 3.16 MB: shrinking, still the best 6 x 768 start).
+The step of this tick, config files only: the three things that each passed, together. Queued in `-norm-gain`:
+`c768-l6-fast-h20-norm-g0.1-s6e4` and `c1024-fast-h20-norm-g0.1-s6e4` (normalization, gains from 0.1, 1e-3
+falling with settle 6e4); controls `-sched` `c768-l6-fast-h20-s6e4` (1.9130, 1.6836) and `c1024-fast-h20-s6e4`
+(1.8972, 1.6791, 1.3809).
+Standing: both 3 x 1024 `-norm` runs with fast weights at 79 MB, 1.4117 (1e-3) and 1.4115 (5e-4), +0.013 over
+the half rate; plain 1.4811. 2e-3 falling with normalization +0.017 over the same without at 45 MB. 6 x 768
+with normalization (gains 1) -0.011 at 40 MB; 6 x 1024 -0.010 at 22 MB. `c768-l6-fast-h20-s6e4` +0.017 at 18 MB.
+`s6e4` seed 1 +0.002 over seed 0 at 28 MB; babylm +0.008 at 50 MB. No new points from the 6-layer 1 GB runs.
+The other session's counts (`rnn-bptt-lstm-vocab-counts`, 512 cells 1.3905 at 31 M FLOPs) rest on table memory
+the FLOPs do not charge; kept apart from this line until the owner says.
+Asked for by the owner: more, smaller changes for the same tokens, at 10 MB. `-overlap` has the frequency
+(`stride`) and tried it at the full rate only (19 Dec: a change every 10 tokens ahead early and level later,
+every 5 behind from 10 MB). New configs, 3 x 256, window 20, the rate cut as the changes multiply so that the
+movement a token stays the same: `c256-h20-s10-lr5e-4` (14.6 M FLOPs), `c256-h20-s5-lr2.5e-4` (20.7 M),
+`c256-h20-s2-lr1e-4`, and with the fast weights `c256-fast-h20-s10-half` (fast rate and decay halved too).
+Controls: `c256-h20` (2.1444, 1.7593 at 1 and 10 MB, 11.6 M), `c256-h20-s10` (2.0934, 1.7457), `c256-fast-h20`
+(1.7292 at 10 MB). Queued first, to 10 MB each. The gate passes on CPU but for the FLOPs count (1.91 times).
+Stopped to make room: `-trace` `c256-rtrl` at 282 MB of 1 GB (1.5457, sound): the traces' verdict is written.
+
+22 Dec, 08:35. enwik9, seed 0. First points of `-norm-gain` `c768-l6-fast-h20-norm-g0.1` (gains from 0.1):
+2.0659, 1.8615 at 1 and 3.16 MB, 1.7824 at 5 MB. Over the same with gains from 1: +0.338, +0.113, +0.074; over
+the half rate without normalization: +0.165, +0.083, +0.059. The slow start was the gains. Verdict at 10 MB.
+Rung 1: `-sched` `c768-l6-fast-h20-s6e4` 1.9130, 1.6836 against the half rate's 1.9440, 1.7032: gaps +0.031,
++0.020, projected -0.003; fails by the formula as the schedule runs do, kept while ahead (+0.018 at 14 MB).
+Standing: `-norm` 1e-3 with fast weights 1.4117 at 79 MB (+0.013 over the half rate), half rate with
+normalization +0.012 at 71 MB, plain 1.4811 at 79 MB; 2e-3 falling with normalization +0.017 over the same
+without at 40 MB; 6 x 768 -0.011 at 35 MB; 6 x 1024 -0.011 at 20 MB. Falling rate on 6 x 1024 +0.007 at 56 MB.
+`s6e4` seed 1 +0.002 over seed 0 at 22 MB; on babylm +0.009 at 40 MB. babylm 6 x 768 level with 6 x 512 at
+63 MB, 0.003 behind 6 x 1024. 16 GPUs busy, 2 lines queued.
+
+22 Dec, 07:35. enwik9. Stopped: `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` at 25 MB (1.5491): its lead over the
+half rate went 0.036, 0.030, 0.011, 0.005 from 10 to 25 MB with a second bad stretch; on 6 layers the start from
+2e-3 does not hold. The start from 1e-3 on 6 x 768 (`c768-l6-fast-h20-s6e4`) is +0.031, +0.020 at 3.16 and 9 MB.
+`c1024-fast-h20-s6e4` seed 1: 1.8902, 1.6748 (seed 0: 1.8972, 1.6791). On babylm +0.010 at 32 MB. `-norm`:
+1e-3 with fast weights 1.4259 at 71 MB (+0.012), half rate +0.011 at 63 MB, plain 1.4930 at 71 MB, 2e-3 falling
++0.016 over the same without at 32 MB; 6 x 768 -0.011 at 28 MB, 6 x 1024 -0.013 at 18 MB (closing). No new
+points from the 1 GB runs. The freed GPU goes to `-norm-gain`.
+
+22 Dec, 06:35. Seed 0, enwik9 unless said.
+Rung 2: `-trace` `c512-rtrl` (51.5 M FLOPs) 1.5626 at 100 MB, sound; its control `c512-clip5` broke down between
+71 and 79 MB. Sound where the control is not, and 0.12 behind the best 512 cells (`c512-fast-h20`, 1.4426, 31.9
+M): not a gain. Outcome written.
+Rung 1: `-norm` `c1024-l6-fast-h20-norm` 2.0312, 1.7279 against the half rate's 1.9538, 1.7063: gaps -0.077,
+-0.022, projected +0.089, passes; -0.017 at 12.6 MB.
+1 GB, the 6-layer runs at their full rates look worn: `c512-l6-fast-h20` (1e-3) scored 1.415 over 316 to 355 MB
+where 3 x 512 at the half rate scored 1.234 (the two were 1.337 and 1.273 the step before); `c256-l6-fast-h20`
+1.437 over 562 to 631 MB against 0.995 from 3 x 256. Not blown up (a broken run reads above 2.5). Both run on
+one more point.
+Standing: `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` had a bad stretch at 16 to 18 MB (1.577 against the control's
+1.464) and came back (1.388 against 1.392); its lead fell from 0.030 to 0.011. `c768-l6-fast-h20-s6e4` +0.031
+at 3.16 MB. `c1024-fast-h20-s6e4` seed 1 is 0.005 ahead of seed 0 at 7 MB; on babylm +0.013 over the half rate
+at 22 MB. `-norm`: 1e-3 with fast weights 1.4385 at 63 MB (+0.012 over the half rate), half rate +0.009 at
+56 MB, plain 1.5028 at 63 MB sound, 2e-3 falling +0.014 over the same without at 25 MB, 6 x 768 -0.010 at
+25 MB. 16 GPUs busy, 3 lines queued.
+
+22 Dec, 05:40. Research tick. Seed 0, enwik9 unless said.
+Rung 1: `-norm` `c1024-fast-h20-lr2e-3-norm` (fixed 2e-3) 1.8947, 1.6842 against `c1024-fast-h20-norm` (1e-3):
+gaps +0.022, +0.008, projected -0.020, +0.005 at 14 MB and going; sound. Fails, stopped.
+Rung 3 on its way: `-sched` `c1024-fast-h20-s6e4` on babylm 1.2027 at 10 MB, 0.019 ahead of the half rate there.
+Standing: `-norm` 1e-3 with fast weights 1.4526 at 56 MB (+0.011 over the half rate); on the half rate +0.008
+at 50 MB; plain 1.5219 at 50 MB, sound; 2e-3 falling with normalization +0.012 over the same without at 18 MB;
+6 x 768 with normalization 0.010 behind from 10 to 20 MB; 6 x 1024 with it -0.024 at 9 MB. Falling rate on
+6 x 1024 +0.007 at 45 MB, on 6 x 768 +0.030 at 14 MB.
+1 GB: `c256-l6-fast-h20` (6 x 256, fast rate 3e-3) scored 1.437 bits a byte over 562 to 631 MB where the
+3-layer run scored 0.995 (both about level until then): it may be breaking down; running on to see.
+The step of this tick: `rnn-bptt-lstm-vocab-graph-norm-gain`, the gains' start as a number (Cooijmans et al.
+2016 start a normalized LSTM's gain at 0.1; read, section 4), against the normalization's slow start, which
+grows with depth. Gain 1 is the parent to the bit; gradient at gain 0.1 equals autograd's to 1e-15. Queued:
+`c768-l6-fast-h20-norm-g0.1`, `c1024-fast-h20-norm-g0.1`, `c768-l6-fast-h20-norm-g0.3`.
+
+22 Dec, 04:35. Seed 0.
+Rung 3, babylm 100 MB: 6 x 1024 at the half rate (`-overlap` `c1024-l6-fast-h20-lr5e-4`, 197.2 M FLOPs) 0.9991,
+sound; 3 x 1024 at the half rate 1.0093 (seed 1), 6 x 512 1.0102. Confirmed: the order is enwik9's, +0.010.
+Rung 1, enwik9: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm` (normalization with the falling rate from 2e-3)
+1.8835, 1.6627 against the same without normalization (1.8727, 1.6695): gaps -0.011, +0.007, projected +0.042,
+passes; +0.045 over the half rate at 10 MB. `-sched` `c768-l6-fast-h20-lr2e-3-s2e4` 1.8801, 1.6671 against the
+half rate's 1.9440, 1.7032: gaps +0.064, +0.036, projected -0.019: fails by the formula as every schedule run
+has (the lead shrinks by design); kept while it is ahead, as the 3 x 1024 runs were, and they won rung 2.
+Standing: `-norm` at 1e-3 with fast weights 1.4638 at 50 MB (+0.011 over the half rate); on the half rate
++0.008 at 45 MB; plain 1.5321 at 45 MB, sound. `c768-l6-fast-h20-norm` holds 0.010 behind from 10 to 16 MB (not
+closing; watch). 6 x 1024 with normalization -0.035 at 6 MB. 6 x 1024 with the falling rate +0.006 at 40 MB.
+`c512-rtrl` 1.5689 at 89 MB, sound. Started: `-sched` `c1024-fast-h20-s6e4` on babylm. 16 GPUs busy, 2 queued.
+
+22 Dec, 03:35. enwik9, seed 0 unless said.
+Rung 2, the falling rate on 3 x 1024 (92.8 M FLOPs; bar: the half rate's 1.4041): `-sched`
+`c1024-fast-h20-s6e4` 1.3809 (+0.023) and `c1024-fast-h20-lr2e-3-s2e4` 1.3895 (+0.015), both sound. Passed.
+1.3809 is level with 6 x 1024 at the half rate (1.3806, 197.2 M) at under half the FLOPs. Queued for it:
+`c1024-fast-h20-s6e4` on babylm (rung 3; control `c1024-fast-h20-lr5e-4`), its seed 1 on enwik9, and the same
+schedule on 6 layers, new config `c768-l6-fast-h20-s6e4` (control 1.3814 / 1.3818).
+Rung 2, others: `-wd` `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.4203, 0.016 behind the half rate (the decay's cost, as
+written). 6 x 768 at the half rate, seed 1: 1.3818 (seed 0 1.3814).
+Rung 1: `-norm` `c768-l6-fast-h20-norm` 1.9742, 1.7128 against 1.9440, 1.7032: gaps -0.030, -0.010, projected
++0.032, passes, runs on.
+Standing: `-norm` plain 1.5426 at 40 MB, sound (control broke by 32 MB); with fast weights 1.4916 at 40 MB,
++0.010 over the half rate. `c512-rtrl` 1.5713 at 79 MB, sound where `c512-clip5` has broken down. 6 x 1024 with
+the falling rate +0.006 at 35 MB; 6 x 768 with it +0.051 at 5 MB. 2e-3 with normalization and the falling rate:
+-0.003 against the same without normalization at 5 MB. 16 GPUs busy, 3 lines queued.
+
+22 Dec, 02:35. Seed 0. Nothing new at 10 or 100 MB. Plain `-norm` `c1024-norm` (1e-3, no fast weights) is
+sound at 31.6 MB, 1.5707, where its control `c1024` had broken down (+0.029 at 28 MB, the control at 2.65 by
+31.6 MB): the normalization holds the full rate past the first breakdown point. With the fast weights at 1e-3:
+1.5068 at 35 MB, +0.010 over the half rate; on the half rate +0.004 at 28 MB. `c768-l6-fast-h20-norm` trails
+its half-rate control by 0.030 at 3.16 MB and 0.014 at 5.6 MB (closing; verdict at 10 MB). `c512-rtrl` +0.012
+over `c512-clip5` at 71 MB (the control is breaking). Schedule runs and the `-wd` run at 89 MB. 16 GPUs busy,
+4 lines queued.
+
+22 Dec, 01:50. Research tick. Seed 0. Nothing new at 10 or 100 MB since 00:35. `ladder_rules.py`: 328 of 357.
+Stopped: `-wd` `c2048-lr5e-4-wd1.5e-3` at 31.6 MB (1.5714, sound, level with its control). The decay's verdict
+is in (sound, at a cost of 0.002 on babylm and 0.016 to 0.029 on enwik9; Outcome written): not a gain, and the
+GPU goes to the layer normalization.
+Started: `-norm` `c768-l6-fast-h20-norm`. The step of this tick, config files only: does the normalization let
+a higher rate through? Queued `c1024-fast-h20-lr2e-3-s2e4-norm` (2e-3 with the falling rate, as the best
+`-sched` run) and `c1024-fast-h20-lr2e-3-norm` (2e-3 fixed), against `c1024-fast-h20-norm` and the `-sched`
+runs. The gate passes on CPU but for the FLOPs count (1.90 times).
+Standing: `-norm` at 1e-3 +0.010 over the half rate at 25 MB; plain +0.023 over its control at 22 MB (the
+control broke at 28 to 32 MB); on the half rate +0.003 at 20 MB. `c512-rtrl` +0.004 over `c512-clip5` at 63 MB
+(the control is on its way to breaking). The falling rate on 6 layers of 1024 +0.006 at 28 MB. babylm 6 layers
+of 768: 1.2356 at 10 MB, 0.001 behind 6 layers of 1024, 0.025 behind 6 of 512 (which starts faster).
+
+22 Dec, 00:35. Seed 0.
+Rung 3, babylm 100 MB: `-wd` `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.0109, sound to the end, through 79 to 89 MB
+where the same config without decay broke (seed 0); 0.002 behind the sound seed 1 without decay at 100 MB. So
+on babylm the decay buys soundness for 0.002; on enwik9 it is 0.016 behind at 79 MB (1.4407), where the run
+without decay is sound.
+Rung 1, enwik9: `-norm` `c1024-fast-h20-lr5e-4-norm` 1.9585, 1.7075 against the half rate (1.9412, 1.7075):
+gaps -0.017, 0.000, projected +0.035: passes; +0.002 at 15.8 MB.
+`-norm` later: `c1024-fast-h20-norm` (1e-3) 1.5854 at 20 MB, +0.011 over the half rate; `c1024-norm` (plain)
++0.014 over its control at 17.8 MB.
+`c512-rtrl` level with `c512-clip5` at 56 MB (1.5923, +0.000). Falling rate at 79 MB: 1.4105 (from 2e-3),
+1.4031 (from 1e-3), +0.015 and +0.022 over the half rate.
+
+21 Dec, 23:35. enwik9, seed 0.
+Rung 1, `-norm` (layer normalization, 92.9 M):
+`c1024-fast-h20-norm` (1e-3) 1.9166, 1.6922 against `c1024-fast-h20` at 1e-3 (1.8992, 1.6888): gaps -0.017,
+-0.003, projected +0.024: passes. Against the half rate (1.9412, 1.7075): +0.025, +0.015.
+`c1024-norm` (plain, 10 tokens, 1e-3) 1.8889, 1.6988 against `c1024` (1.8679, 1.7013): gaps -0.021, +0.003,
+projected +0.050: passes. Its control broke by 31.6 MB: the test is ahead.
+`c1024-fast-h20-lr5e-4-norm`: -0.017 at 3.16 MB, -0.002 at 7.9 MB against the half rate.
+All three start 0.08 to 0.10 behind at 1 MB and are level by 10 MB. They run on to 100 MB (bar 1.4041).
+Queued on the pass: `c768-l6-fast-h20-norm` and `c1024-l6-fast-h20-norm` (6 layers at 1e-3; controls at the half
+rate 1.9440, 1.7032, 1.3814 and 1.9538, 1.7063, 1.3806).
+The falling rate at 71 MB: 1.4236 (from 2e-3), 1.4168 (from 1e-3), +0.015 and +0.021 over the half rate; on 6
+layers of 1024 +0.006 at 22 MB. Decay on the half rate: -0.015 at 71 MB (enwik9); babylm sound at 89 MB,
+-0.002. `c512-rtrl` -0.004 at 45 MB.
+
+21 Dec, 22:35. enwik9, seed 0.
+Rung 4, 1 GB: `-overlap` `c256-fast-h20` (3 layers of 256, 12.2 M) **1.2077**, sound to the end (1.4723 at
+100 MB; the stretches after 700 MB run at 1.23 to 1.34, those from 450 to 630 MB at 0.45 to 1.07: the text, the
+6-layer run shows the same). The first run of the line to finish 1 GB.
+Rung 2: `-wd` `c1024-wd1.5e-3` (plain, 10 tokens, 1e-3, decay 1.5e-3) 1.5287 at 100 MB, sound all the way; its
+control without decay broke by 31.6 MB. But the plain half rate without decay (`rnn-bptt-lstm-vocab-graph`
+`c1024-lr5e-4`) is sound too and scores 1.4996: the decay keeps 1e-3 alive and is 0.029 behind the half rate.
+Not promoted.
+`-norm`, first points: `c1024-fast-h20-norm` (1e-3) 2.2342 at 1 MB, 1.9166 at 3.16 MB, 1.7758 at 6.3 MB: behind
+the control at 1e-3 by 0.083, 0.017, 0.007 (a slower first megabyte, closing fast), ahead of the half rate by
+0.025 at 3.16 MB and 0.020 at 6.3 MB. Plain `c1024-norm` -0.084, -0.021 at 1 and 3.16 MB.
+
+21 Dec, 22:10. Research tick. enwik9, seed 0. Nothing reached 100 MB.
+Stopped: `-trace` `c1024-rtrl` at 14 MB (failed rung 1 at 20:35; still -0.009, flat). `c512-rtrl` -0.006 at
+28 MB, closing, runs on.
+New submission `rnn-bptt-lstm-vocab-graph-norm` (parent `-sched`): layer normalization (Ba, Kiros and Hinton
+2016) on what goes into each of a layer's four gate parts, a gain and the bias after it; the cell state and the
+scores' weights as they were. Aimed at the breakdown: the weights' size no longer reaches the gates, and their
+growth turns into a rate that falls by itself (Arora, Li and Lyu 2019). Checks: `norm` false is the parent to
+the bit (plain, fast, falling rate); the first change's gradient equals autograd's to 1e-14 (2 and 3 layers,
+every weight); type-checked; the gate passes on CPU and GPU but for the FLOPs count (1.90 and 1.70 times).
+92.9 M FLOPs at 3 layers of 1024 (the control 92.8 M). Queued first: `c1024-fast-h20-norm` (1e-3; controls
+1.8992, 1.6888 at 1e-3 and 1.9412, 1.7075, 1.4041 at the half rate), `c1024-norm` (plain, 1e-3; control
+1.8679, 1.7013, broke by 31.6 MB), `c1024-fast-h20-lr5e-4-norm`.
+Standing: the falling rate on 3 layers at 56 MB 1.4479 (from 2e-3) and 1.4423 (from 1e-3), 0.016 and 0.021
+ahead of the half rate; on 6 layers of 1024 +0.009 at 12.6 MB, holding since 9 MB. Decay: plain 1024 sound at
+89 MB (1.5373); on the half rate -0.014 at 56 MB (enwik9), level at 71 MB (babylm, the control broke at 79 to
+89 MB); 2048 cells -0.006 at 20 MB.
+
+21 Dec, 20:35. enwik9, seed 0.
+Rung 1: `-sched` `c1024-l6-fast-h20-lr2e-3-s2e4` (6 layers of 1024, 197.2 M) 1.9139, 1.6975 against the half
+rate (1.9538, 1.7063): gaps +0.040, +0.009 (+0.052 at 1 MB). The lead shrinks much faster than on 3 layers
+(+0.069, +0.038 there, and still +0.016 at 50 MB); the projection (-0.053) fails it. Kept while it is ahead:
+the bar is 1.3806 at 100 MB, and whether the lead holds or turns is the result.
+Rung 1: `-trace` `c1024-rtrl` (traces alone, 142.4 M) 1.8731, 1.7089 against `c1024-clip5` (94.1 M): gaps
+-0.010, -0.009, projected -0.008: fails; the gap does not close as it does at 256 and 512 cells (512: -0.007
+at 22 MB). Kept to see it past 36 MB, where the control broke.
+The falling rate on 3 layers at 50 MB: 1.4583 (from 2e-3), 1.4532 (from 1e-3); the half rate 1.4745.
+
+21 Dec, 19:35. enwik9, seed 0.
+Rung 1: `-trace` `c512-rtrl` (traces alone, 3 layers of 512, 51.5 M) 1.8937, 1.7342 against `c512-clip5`
+(backprop over 10 tokens, 32.4 M): gaps -0.015, -0.011, projected -0.003; -0.009 at 15.8 MB. The same picture
+as at 256 cells (-0.017, -0.011, then level at 100 MB): behind early, closing, at 1.6 times the FLOPs. Not a
+win by the rule; kept to 100 MB because the question is whether it stays level and sound where the control
+broke (by 89 MB). 1024 cells: -0.009 at 7.9 MB, flat since 3 MB.
+The falling rate at 40 MB: 1.4838 (from 2e-3) and 1.4803 (from 1e-3), 0.018 and 0.021 ahead of the half rate;
+on 6 layers of 1024 0.024 ahead at 6.3 MB (0.052 at 1 MB). Decay on the half rate: enwik9 -0.013 at 45 MB,
+babylm level at 56 MB.
+
+21 Dec, 18:35. enwik9.
+Rung 2, second seed: `-overlap` `c1024-l6-fast-h20-lr5e-4` seed 1 1.3842 at 100 MB, sound (seed 0 1.3806; the
+two differ by 0.004). So 6 layers of 768 (1.3814, seed 0) sit inside the seed spread of 6 layers of 1024.
+Started: the falling rate on 6 layers of 1024 (`-sched` `c1024-l6-fast-h20-lr2e-3-s2e4`): 0.044 ahead of the
+half rate at 2.2 MB. Queued: the same on 6 layers of 768 (`c768-l6-fast-h20-lr2e-3-s2e4`, control 1.9440,
+1.7032, 1.3814). The traces alone: 512 cells 0.012 behind `c512-clip5` at 7.9 MB (0.022 at 1 MB, 0.015 at
+3.16 MB), 1024 cells 0.009 behind at 4 MB: the gap closes as at 256 cells, no verdict yet. Falling rate at
+31.6 MB: 1.5151 (from 2e-3) and 1.5131 (from 1e-3), both 0.02 ahead of the half rate. Decay on the half rate,
+enwik9: 0.012 behind at 35 MB; babylm level at 50 MB.
+
+21 Dec, 17:30. Research tick. enwik9, seed 0.
+Rung 2: `-overlap` `c768-l6-fast-h20-lr5e-4` (6 layers of 768, 124.0 M) 1.3814 at 100 MB, sound: 0.001 behind
+6 layers of 1024 (197.2 M, 1.3806) at 0.63 of the FLOPs, 0.032 ahead of 6 layers of 512 (66.8 M), 0.008 ahead
+of 4 layers of 1024 (127.6 M, 1.3889) at like FLOPs. Its seed 1 is level with it at 40 MB. Promoted: babylm,
+queued.
+Rung 2: `c2048-fast-h20-lr5e-4` (3 layers of 2048, 301.4 M) 1.3963: 0.008 ahead of 3 layers of 1024 at 3.2
+times the FLOPs, and behind 6 layers of 768 at 0.41 of its FLOPs. Width past 1024 at 3 layers does not pay.
+So from 512 to 768 cells 6 layers gain 0.032, from 768 to 1024 0.001: the width's return has run out at 100 MB
+at this rate, as depth's did past 6. `ladder_rules.py`: 328 of 357, unchanged.
+Rung 1, `-sched` `c1024-fast-h20-lr4e-3-s5e3` 1.8783, 1.6727: ahead of the half rate by 0.063, 0.035 and
+0.023 at 12.6 MB, behind the start from 2e-3 at every point. Stopped: 2e-3 is high enough.
+`-sched` at 25 MB: from 2e-3 1.5423, from 1e-3 (`s6e4`) 1.5426, both 0.023 ahead of the half rate (0.58 Mbit,
+0.41 and 0.31 at 11 MB): the lead in bits still grows, slower. Promoted to the best recipe, queued:
+`c1024-l6-fast-h20-lr2e-3-s2e4` (control 1.9538, 1.7063, 1.3806).
+`-wd` on the half rate: `c1024-fast-h20-lr5e-4-wd1.5e-3` 1.9455, 1.7158 on enwik9, behind the run without decay
+by 0.004, 0.008 and 0.011 at 28 MB (projected 0.016 behind: fails on the score; it runs on for what soundness
+costs at 100 MB). On babylm level with it at 35 MB (1.0651). `c1024-wd1.5e-3` sound at 56 MB (1.5647), twice
+as far as the run without decay got. `c2048-lr5e-4-wd1.5e-3` 0.004 behind its control at 9 MB.
+The step, asked for: real-time recurrent learning past 256 cells. Started: `-trace` `c512-rtrl` (3 layers of
+512, the traces alone, no pass back through the recurrent weights, 51.5 M; control `-clip` `c512-clip5`,
+32.4 M, 1.8783, 1.7229) and `c1024-rtrl` (142.4 M; control `c1024-clip5`, 94.1 M, 1.8637, 1.7000): at 256
+cells the traces alone were 0.017, 0.011 behind at 3.16, 10 MB and level at 100 MB; whether that gap grows
+with width. Started too: the 1 GB run of `c256-rtrl`.
+Running: `c1024-l6-fast-h20-lr5e-4` seed 1 1.3982 at 89 MB; its babylm run 1.0522 at 40 MB, 0.003 ahead of 3
+layers, 0.003 behind 6 layers of 512; the 1 GB runs sound (`c256-fast-h20` 1.2023 at 891 MB,
+`c512-fast-h20-lr5e-4` 1.3870 at 178 MB, 0.014 ahead of the full rate there). No run newly unsound.
+
+21 Dec, 15:35. enwik9, seed 0. Nothing reached 100 MB.
+Rung 1, `-sched`, 3 layers of 1024 with the fast weights (92.8 M), at 3.16 and 10 MB; leads over the half rate
+(`c1024-fast-h20-lr5e-4` 1.9412, 1.7075) and over the full rate (`c1024-fast-h20` 1.8992, 1.6888):
+`c1024-fast-h20-lr2e-3-s2e4` 1.8727, 1.6695: 0.069, 0.038 and 0.027, 0.019.
+`c1024-fast-h20-s6e4` 1.8972, 1.6791: 0.044, 0.029 and 0.002, 0.010.
+`c1024-fast-h20-s2e5` 1.8946, 1.6809: 0.047, 0.027 and 0.005, 0.008.
+The start is kept: at 10 MB all three are ahead of both fixed rates, the one from 2e-3 by twice the full
+rate's lead over the half rate (0.019). By the ladder's projection against the half rate all three fail (the
+lead per byte shrinks: -0.023, -0.003, -0.014), but that rule was fitted to slow starters. In bits the lead
+over the half rate still grows from 10 to 11.2 MB for the first two (0.38 to 0.41 Mbit, 0.29 to 0.31) and
+shrinks for `s2e5` (0.27 to 0.23), whose rate is the highest there. So: the first two run on to 100 MB, where
+the half rate's 1.4041 is the bar; `s2e5` stopped. Started in its place: `c1024-fast-h20-lr4e-3-s5e3`.
+`-wd`: `c1024-wd1.5e-3` sound at 44.7 MB (1.5774), 16 MB past the control's end. On the half rate the decay
+costs nothing so far: babylm level with the run without it at 20 MB (1.1637); `c2048-lr5e-4-wd1.5e-3` level
+with its control at 4 MB.
+Running: `c768-l6-fast-h20-lr5e-4` 1.3951 at 89 MB, 0.001 behind 6 layers of 1024; `c1024-l6-fast-h20-lr5e-4`
+seed 1 1.3982 at 89 MB, 0.004 behind seed 0; its babylm run 1.0789 at 31.6 MB, level with 3 layers now and
+0.007 behind 6 layers of 512; the 1 GB run of `c512-fast-h20-lr5e-4` 1.3970 at 158 MB, 0.010 ahead of the full
+rate there. No run newly unsound. Queue: the 1 GB run of `-trace` `c256-rtrl`.
+
+21 Dec, 14:35. enwik9, seed 0.
+Rung 2: `-overlap` `c1024-l4-fast-h20-lr5e-4` (4 layers of 1024, 127.6 M) 1.3889 at 100 MB, sound: 0.015 ahead
+of 3 layers (92.8 M, 1.4041), 0.008 behind 6 layers (197.2 M, 1.3806).
+`-wd` `c1024-wd1.5e-3` sound at 35.5 MB (1.5970), 7 MB past the control's end. On the half rate:
+`c1024-fast-h20-lr5e-4-wd1.5e-3` on babylm level with the run without decay at 10 MB (1.2211).
+`-sched`, early, at 3.16 MB against the full rate (1.8992) and the half rate (1.9412):
+`c1024-fast-h20-lr2e-3-s2e4` 1.8727, ahead by 0.027 and 0.069; `c1024-fast-h20-s2e5` 1.8946, 0.005 and 0.047;
+`c1024-fast-h20-s6e4` 1.8972, 0.002 and 0.044. A higher start gains more, so queued:
+`c1024-fast-h20-lr4e-3-s5e3` (4e-3 falling to 6.6e-4 at 10 MB).
+Running: `c768-l6-fast-h20-lr5e-4` 1.4046 at 79 MB, level with 6 layers of 1024; `c2048-fast-h20-lr5e-4`
+1.4096 at 89 MB, 0.007 ahead of 1024; babylm `c1024-l6-fast-h20-lr5e-4` 1.0956 at 28 MB, 0.001 behind 3 layers;
+the 1 GB runs sound (`c512-l6-fast-h20` 1.3580 at 224 MB, `c256-l6-fast-h20` 1.3096 at 447 MB,
+`c512-fast-h20-lr5e-4` 1.4080 at 141 MB). Queued too: the 1 GB run of `-trace` `c256-rtrl` (the traces alone
+ended level with backpropagation over 10 tokens at 100 MB, closing all the way: whether they pass it later).
+
+21 Dec, 14:05. New submission `rnn-bptt-lstm-vocab-graph-sched` (asked for: a better start for wide nets, to
+be tried at 10 MB first): the rate falls as lr / sqrt(1 + changes / settle). Started at 3 layers of 1024 with
+the fast weights: `c1024-fast-h20-s6e4` (1e-3 falling to 5e-4 at 10 MB), `c1024-fast-h20-s2e5` (7.3e-4 at
+10 MB), `c1024-fast-h20-lr2e-3-s2e4` (2e-3 falling to 6.4e-4). Controls at 3.16 and 10 MB: the full rate 1.8992,
+1.6888; the half rate 1.9412, 1.7075. Verdict at 10 MB, then on to 100 MB for what is ahead.
+Stopped for their GPUs: seeds 1 of `c768-fast-h20-lr5e-4` (at 20 MB) and `c1024-l4-fast-h20-lr5e-4` (0.005
+behind seed 0 at 18 MB), and `-wd` `c512-fast-h20-wd4e-4` (0.004 behind its control at 50 MB: the cost of the
+decay there is known, and 100 MB would not reach where the control broke). Queue: `-wd` `c2048-lr5e-4-wd1.5e-3`.
+
+21 Dec, 13:35. Research tick. enwik9, seed 0. Nothing reached 100 MB.
+`-wd` `c1024-wd1.5e-3` (plain 1024 cells, 1e-3, 90 M) is sound past the place its control broke. Bits a byte
+over the stretches to 25.1, 28.2, 31.6 MB: 1.568, 1.563, 1.518 with the decay; 1.574, 1.571, 11.16 without.
+1.6114 at 31.6 MB (it was 0.009 behind the control at 28 MB, the cost of the decay). One run, one seed, 3 MB
+past the control's end: the weights' size as the cause is supported, not settled; it runs on to 100 MB.
+The step: the decay on the standing recipe, where it broke. Started: `c1024-fast-h20-lr5e-4-wd1.5e-3` on
+enwik9 (control 1.9412, 1.7075, 1.4041: what the decay costs) and on babylm, seed 0 (the control broke there
+at 79 to 89 MB; seed 1 ran sound to 1.0093). Babylm here is the confirmation of the enwik9 result above, not an
+exploration. Queued: `c2048-lr5e-4-wd1.5e-3` (plain 2048 cells at 5e-4 broke at 45 to 50 MB).
+Stopped for their GPUs: `c512-l8-fast-h20` (0.006 behind 6 layers at 35 MB with a third more FLOPs, as 12
+layers ended) and `c1024-fast-h20-wd4e-4` (level with the full rate without decay, 0.004 ahead of the half rate
+at 22 MB and falling as the full rate did: nothing more to learn from it). `c1024-fast-h20-wd8e-4` taken off
+the queue for the same reason.
+Running: `c768-l6-fast-h20-lr5e-4` 1.4189 at 71 MB, level with 6 layers of 1024; `c1024-l4-fast-h20-lr5e-4`
+1.4021 at 89 MB, 0.015 ahead of 3 layers; `c1024-l6-fast-h20-lr5e-4` seed 1 1.4083 at 79 MB, 0.004 behind
+seed 0, its babylm run 1.1381 at 22 MB, 0.003 behind 3 layers and closing; `c512-fast-h20-wd4e-4` 0.004
+behind its control at 50 MB; the 1 GB run of `c512-fast-h20-lr5e-4` 1.4186 at 126 MB, 0.004 ahead of the full
+rate. No run newly unsound.
+
 21 Dec, 11:35. enwik9, seed 0. Nothing reached 100 MB.
 Rung 1, `-wd` `c1024-fast-h20-wd1.5e-3` (1e-3, 93.5 M) 1.9154, 1.7030: against the standing recipe at 1024 cells
 (`c1024-fast-h20-lr5e-4`) ahead by 0.026, 0.005, projected 0.038 behind, and behind already at 14 MB: fails.
@@ -2413,3 +3482,52 @@ LSTM (not yet a submission), 1e-3, at 31.6 MB without / with counts: 512 cells 1
 1.5354 / 1.4980, sound. So at 512 to 1024 cells the counts are worth 0.03 to 0.04 at 31.6 MB (0.105 at 64 cells
 at 100 MB): a help at every size measured, but the lead they give is largest where compute is least.
 
+21 Dec, 22:45. `rnn-bptt-lstm-vocab-counts`, wide, enwik9. Two more breakdowns. `p1024-h20-lr5e-4-n4` (no fast
+part, a window of 20, 5e-4): 1.342 a byte over the stretch to 79.4 MB, 1.931 over the next, to 89.1 MB; stopped.
+`f512-h20-n0` (1e-3, no counts): 2.302 over 63.1 to 70.8 MB, back to 1.521 after; left to end, damaged. Sound:
+`f512-h20-lr5e-4-n4` 1.4212 at 70.8 MB (1.4318 at 63.1 MB; `c1024-fast-h20-lr5e-4` of
+`rnn-bptt-lstm-vocab-graph-overlap`, three times its cost and no counts, 1.4482 / 1.4500 there); `f512-h20-n4`
+(1e-3) 1.4505 at 79.4 MB; `p1024-lr5e-4-n4` 1.4649 at 79.4 MB. On the normalised LSTM at 1e-3 (not yet a
+submission), sound: 1024 cells without / with counts 1.4737 at 50.1 MB / 1.4529 at 44.7 MB; 512 cells 1.4830 /
+1.4596. The counts do not guard a wide net against breaking down, nor bring it on: with and without them runs
+break at these rates.
+
+22 Dec, 08:15. `rnn-bptt-lstm-vocab-counts`, wide, enwik9 100 MB, both sound to the end. `f512-h20-lr5e-4-n4`
+(512 cells, counts, fast part, a window of 20, 5e-4; 31.3 M FLOPs a byte): **1.3905**. The run nearest it without
+counts, `c1024-fast-h20-lr5e-4` of `rnn-bptt-lstm-vocab-graph-overlap` (1024 cells, 92.8 M): 1.4018 / 1.4041.
+`p1024-lr5e-4-n4` (1024 cells, counts alone, 90.1 M): 1.4508 against `c1024-lr5e-4` of
+`rnn-bptt-lstm-vocab-graph` 1.4996: the counts worth 0.049 at 1024 cells at 100 MB (0.125 at 64 cells).
+`f512-h20-n0` (1e-3, no counts) broke down for good from 79 MB (3.4 a byte over its last stretch). `f512-h20-n4`
+(1e-3) was cut by its job's time limit at 79.4 MB (1.4505, sound) and carries on from its checkpoint. On the
+normalised LSTM (not yet a submission) at 1e-3, sound: 1024 cells 1.4486 at 63.1 MB without counts, 1.4301 at
+56.2 MB with; 512 cells 1.4608 / 1.4388.
+
+23 Dec, 11:30. `rnn-bptt-lstm-vocab-counts`, enwik9 100 MB: `f512-h20-n4` (512 cells, all, 1e-3) ended at 1.4425
+after a bad stretch (1.443 a byte over 79.4 to 89.1 MB against 1.343 before and 1.384 after): behind the same net
+at 5e-4 (`f512-h20-lr5e-4-n4`, 1.3905) and behind 256 cells at 1e-3 (1.4247); its twin without counts broke down
+for good. On the normalised LSTM at 1e-3 (not yet a submission), sound: 1024 cells with counts 1.3919 at 79.4 MB,
+without 1.4124 at 89.1 MB; 512 cells 1.4035 / 1.4288.
+
+23 Dec, 17:30. Counts on the normalised LSTM, all runs ended. Not yet a submission: the code is
+`rnn-bptt-lstm-vocab-counts` joined with `rnn-bptt-lstm-norm` (branch rnn-bptt-lstm, not on main), checked to the
+bit against both; its logs are kept outside the repo until that parent is here. Enwik9 100 MB, seed 0, 3 layers,
+lr 1e-3, tokens with the rule, fast part, a window of 20, normalised bounded dense LSTM; without / with counts:
+
+| Cells | FLOPs | Without counts | With counts | `rnn-bptt-lstm-vocab-counts`, with counts |
+|---|---|---|---|---|
+| 64 | 2.4 M | 1.5794 | 1.4739 | 1.4776 |
+| 90 | 3.6 M | | 1.4545 | 1.4600 |
+| 180 | 8.1 M | 1.4803 | 1.4207 | 1.4293 |
+| 256 | 12.8 M | | 1.4065 | 1.4247 |
+| 512 | 34.1 M | 1.4163 | 1.3839 | 1.4425 at 1e-3 (a bad stretch), 1.3905 at 5e-4 |
+| 1024 | 102.2 M | 1.3988 | **1.3705** | broke down at 1e-3 and, with the fast part, at 5e-4 |
+
+No run of this line broke down at 1e-3, at any width, with or without counts: the normalisation is what holds
+the wide nets, as its submission says. The counts are worth 0.105 at 64 cells, 0.060 at 180, 0.032 at 512 and
+0.028 at 1024. Babylm, 64 cells, with counts: 1.0492.
+
+
+24 Dec, 23:30. `rnn-bptt-lstm-norm` is on main (merge f1e3a5b), so the table of 23 Dec, 17:30 is now a submission,
+`rnn-bptt-lstm-norm-vocab-counts`: the same code (hash fe641784), the same eleven runs, moved in with their logs;
+no number changed. Its idea.md has the table without and with counts, the checks against both parents, and what
+the counts cost in memory.

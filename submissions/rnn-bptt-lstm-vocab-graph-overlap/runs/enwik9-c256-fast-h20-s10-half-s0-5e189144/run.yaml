@@ -1,0 +1,32 @@
+identity: 5e189144655275b61ca2a85e4148a47bd0f1793af56747494b8ee6b2ccae4e4a
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-overlap
+  code: 824633b47ee241da7aefc001a3fdb6ed06916bcc2e04a27c9c93e7711d5175ce
+config:
+  name: c256-fast-h20-s10-half
+  values:
+    cells: 256
+    layers: 3
+    horizon: 20
+    stride: 10
+    lr: 0.0005
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.0015
+    fast_decay: 0.005
+    meta: 0.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
+cost:
+  flops_per_byte: 15729827.84

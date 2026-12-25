@@ -1,0 +1,35 @@
+identity: afdf3131aa651b3f4459b235e603b78ae08d141bbb122c133c212c8f4a0b8bcf
+harness: 1
+seed: 1
+submission:
+  name: rnn-bptt-lstm-vocab-graph-norm-counts-fast
+  code: 312aa82f533a21855a36fdb092c57263a9b45e574d0aac5a600e05e6d3848a49
+config:
+  name: c512-fast-h20-lr2e-3-s2e4-norm-n4-r18
+  values:
+    cells: 512
+    layers: 3
+    horizon: 20
+    lr: 0.002
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+    settle: 20000.0
+    norm: true
+    counts: 4
+    count_rows: 262144
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 31986771.2
