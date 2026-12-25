@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 01:20 (tick). Rung 2: `-norm` `c1536-fast-h20-lr2e-3-s2e4-norm` (3 x 1536, 182.7 M), seed 0: 1.3537 at
+100 MB: ahead of 6 x 1024 (1.3735) and 3 x 1024 (1.3681), behind 3 x 2048 `s6e4-norm` (1.3463, 301.5 M) and
+6 x 768 `s6e4` (1.3663 at 124.0 M is behind it). Row added to LADDER.md. Counts beside it at 70.8 MB: 1.3790.
+`-ponder-each` on babylm, 10 MB: window 10, p2, each 1: 1.1913 (p2 alone 1.1894, no thinking 1.1855); window 20,
+p2, each 1: 1.2120 (p2 alone 1.2089, no thinking 1.2012). The target on every step is behind the last step's
+target alone by 0.002 to 0.003, and thinking stays behind no thinking. Closed for 3 layers but for the p4 run
+still going (1.2958 at 3.16 MB against 1.2988 without and 1.2793 with no thinking).
+Overlap against the shorter window (babylm, 3 x 512; 0.1, 0.316, 1, 3.16 MB): window 20 with a change every 10
+(44.6 M) 2.0122, 1.5781, 1.4283, 1.2950 against window 10 (36.1 M) 2.0253, 1.5855, 1.4333, 1.3000: ahead by
+0.013, 0.007, 0.005, 0.005. Every 5 (69.9 M) 1.4138, 1.2825 at 1, 3.16 MB against window 5 (44.4 M) 1.3967,
+1.2793: behind. Verdicts at 10 MB.
+The tick's step (configs only, the shorter window on enwik9): the falling rate counts changes, so a window of 10
+halves the bytes over which it falls; `-ponder` `c512-fast-h10-lr2e-3-s4e4-norm-p1` (settle doubled: the same
+rate at the same byte as the window of 20) queued beside `c512-fast-h10-...-s2e4-...-p1` (running, 1.9225 at
+2 MB) and `-h5-`, all against `c512-fast-h20-lr2e-3-s2e4-norm` (1.8639 / 1.6648 / 1.3984).
+`-rotate` q100 (711 M) against its control (32 M) at 31.6, 50.1, 63.1 MB: 1.5189, 1.4644, 1.4425 against
+1.5169, 1.4631, 1.4413: behind by 0.002, 0.001, 0.001, as at every point since 1 MB (0.031 there). The rung 1
+projection (+0.010) was wrong here: the gap closed to 0.001 and stayed. Stopped at 63 MB; closed: Adam in the
+eigenbasis of W's gradient statistics buys nothing a byte on this line, at 22 times the FLOPs.
+
 25 Dec, 00:30. babylm, 10 MB, 3 x 512, seed 0:
 - window 5, no thinking (44.4 M): 1.8482, 1.5204, 1.3967, 1.2793, 1.1857 at 0.1, 0.316, 1, 3.16, 10 MB: ahead
   of the window of 10 up to 3.16 MB (0.021 there) and level with it at 10 MB (1.1855); both 0.016 ahead of 20.

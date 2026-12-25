@@ -47,4 +47,18 @@ runs, determinism and resume ok, FLOPs counted 1.91 times the reported, as with 
 
 ## Outcome
 
-Pending.
+Fails. enwik9, seed 0, 3 x 512, bits a byte against the control `c512-fast-h20-lr2e-3-s2e4-norm` (32 M FLOPs):
+
+| MB | q100 (711 M) | q1000 (686 M) | control | q100's lead |
+|---|---|---|---|---|
+| 1 | 2.1223 | 2.1302 | 2.0913 | -0.031 |
+| 3.16 | 1.8740 | 1.8759 | 1.8639 | -0.010 |
+| 10 | 1.6682 | 1.6678 | 1.6648 | -0.003 |
+| 31.6 | 1.5189 | | 1.5169 | -0.002 |
+| 63.1 | 1.4425 | | 1.4413 | -0.001 |
+
+Behind at every point; the gap closed to 0.001 and stayed there. By the rung 1 formula q100 passed (+0.010
+projected), which was wrong: a slow start closing is not a crossing. q1000 stopped at 10 MB, q100 at 63 MB. At
+22 times the FLOPs Adam in the eigenbasis of W's gradient statistics buys nothing a byte here; with FOOF
+(whitened inputs, failed) that is two second-order scalings of W that do not help this line. Not tried: SOAP's
+own betas (0.95, 0.95) and refresh every 10, which would need a first moment the recorded line does not have.

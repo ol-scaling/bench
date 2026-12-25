@@ -41,4 +41,28 @@ ok, FLOPs counted 2.02 times the reported (as with every token submission).
 
 ## Outcome
 
-Pending.
+babylm, 10 MB, seed 0, bits a byte (window in tokens; steps = window x ponder):
+
+| layers | window | ponder | FLOPs | 0.1 MB | 0.316 MB | 1 MB | 3.16 MB | 10 MB |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 20 | 1 | 32.0 M | 2.2278 | 1.6823 | 1.4846 | 1.3361 | 1.2012 |
+| 3 | 20 | 2 | 44.7 M | 2.3249 | 1.7299 | 1.5084 | 1.3518 | 1.2089 |
+| 3 | 20 | 4 | 70.1 M | 2.5680 | 1.8490 | 1.5710 | 1.3902 | 1.2371 |
+| 1 | 20 | 1 | | 2.0430 | 1.6675 | 1.5126 | 1.3703 | 1.2445 |
+| 1 | 20 | 4 | 16.4 M | 1.9563 | 1.6143 | 1.4843 | 1.3592 | 1.2318 |
+| 3 | 10 | 1 | 36.1 M | 2.0253 | 1.5855 | 1.4333 | 1.3000 | 1.1855 |
+| 3 | 10 | 2 | 48.8 M | 2.0409 | 1.6008 | 1.4414 | 1.3073 | 1.1894 |
+| 3 | 5 | 1 | 44.4 M | 1.8482 | 1.5204 | 1.3967 | 1.2793 | 1.1857 |
+| 3 | 5 | 4 | 82.6 M | 1.9492 | 1.5779 | 1.4258 | 1.2988 | 1.1988 |
+
+- One layer: thinking helps at every point (0.013 at 10 MB), and up to 1 MB one layer with 4 steps is ahead of
+  3 plain layers at half their FLOPs; at 10 MB 3 plain layers are 0.031 ahead of it.
+- Three layers: thinking is behind at every point. Most of the cost with 2 steps was the longer path of the
+  gradient (the user's confound): at 20 steps in all it is 0.004 behind at 10 MB, against 0.008 with 40.
+  With 4 steps it is 0.013 behind at equal steps.
+- What the controls show: a shorter window (more changes of the weights) is the gain. Window 10 ends 10 MB at
+  1.1855 and window 5 at 1.1857 against 1.2012 with 20; window 5 leads up to 3.16 MB. The falling rate counts
+  changes, so the shorter windows also had a rate falling sooner; not yet separated.
+
+Follow-ups: `-ponder-each` (the target on every step); the shorter window on enwik9 and against overlapping
+windows (configs `-h10-`, `-h5-`, `-h20-st10-`, `-h20-st5-`, `-h10-...-s4e4-` here, all with `ponder` 1).
