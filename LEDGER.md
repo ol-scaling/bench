@@ -221,6 +221,10 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 05:30. Rung 3, babylm, 100 MB: counts beside 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`,
+124.0 M, about 400 MB of tables uncharged), seed 0: 0.9898, the best babylm score (without counts 1.0003;
+3 x 2048 without counts 0.9924 at 301.5 M). 3 x 3072 started 05:20 (625.9 M FLOPs a byte), so its config runs.
+
 25 Dec, 05:20 (tick). No run reached a verdict. Going: counts beside 3 x 1536 1.3560 and beside 3 x 2048 1.3483
 at 89 MB, `-r22` beside 6 x 768 1.3529 at 89 MB; babylm 3 x 1536 1.2096 at 10 MB (3 x 2048 had 1.2283).
 The tick's step (no new code): the change every 5 on enwik9 gains bits up to about 5 MB (0.12 M bits banked) and
