@@ -3342,6 +3342,7 @@ at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest 
 | 21 Dec | `l3-256`, 12.70 M | `l3-180`, 6.72 M | 2 | 1.496 / 1.543 | win; does not degrade late | lowest byte run in the repo; 360 cells queued |
 | 21 Dec | `l5-128`, 8.37 M | `l3-180`, `l3-256` | 2 | 1.527 / 1.543, 1.496 | on the width line | depth closed at this size |
 | 21 Dec | `l3-90-d1m`; `-d3m`; `-d10m` | `l3-90` | 2 | 1.671; 1.665; 1.659 / 1.669 | level | a schedule on the slow rate is not needed at 90 cells |
+| 25 Dec | `l3-180` seed 1 | `l3-180` seed 0 | 2 | 1.542 / 1.543 | seeds agree | babylm `l3-180`: 1.049 (`l3-90`: 1.111) |
 | 21 Dec | `l3-180-d3m` | `l3-180` | 2 | 1.526 / 1.543 | win, small, one seed | check at 256 |
 | 20 Dec | `l3-90`, babylm, 2.05 M | parent `l3-90-h20`, 1.80 M | 3 | 1.111 / 1.144 | win, confirmed | under the byte transformer at 289 M (1.129) |
 | 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
@@ -3358,6 +3359,7 @@ Controls are the parent's (`rnn-bptt-lstm-norm`) configs of the same size. The e
 | 24 Dec | `l3-90`, 2.05 M | parent `l3-90` | 2 | 1.570 / 1.669 | win | babylm: 1.062 / 1.111 |
 | 24 Dec | `l3-128`, 3.70 M | parent `l3-128` | 2 | 1.522 / 1.596 | win | none |
 | 24 Dec | `l3-180`, 6.72 M | parent `l3-180` | 2 | 1.481 / 1.543 | win; the gain shrinks with width (0.099, 0.074, 0.062) | `l3-256` running; babylm 1.016 |
+| 25 Dec | `l3-256`, 12.70 M | parent `l3-256` | 2 | 1.445 / 1.496 | win (0.051; predicted 1.42 to 1.46) | lowest byte run in the repo; babylm `l3-180`: 1.016 / 1.049 |
 | 22 Dec | `l3-90-m11` (11 orders, 3 to 32) | `l3-90` | 1 | 1.735 / 1.745 | level: the orders saturate | none |
 
 ## Closed

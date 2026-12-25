@@ -92,11 +92,11 @@ of them, down to 3, add 0.010. The runs to 100 MB are on their way.
 |---|---|---|---|---|---|
 | `l3-90` | 2.05 M | **1.570** | 1.669 (-0.099) | **1.062** | 1.111 (-0.049) |
 | `l3-128` | 3.70 M | **1.522** | 1.596 (-0.074) | | |
-| `l3-180` | 6.72 M | **1.481** | 1.543 (-0.062) | **1.016** | (parent at 89 MB, running) |
-| `l3-256` | 12.70 M | running | 1.496 | | |
+| `l3-180` | 6.72 M | **1.481** | 1.543 (-0.062) | **1.016** | 1.049 (-0.033) |
+| `l3-256` | 12.70 M | **1.445** | 1.496 (-0.051) | | |
 
 Predicted: `l3-90` 1.55 to 1.59 (held); `l3-180` 1.46 to 1.50 (held); the gain shrinks with width (0.099, 0.074,
-0.062) and stays over 0.04 (so far). On babylm, which has few exact repeats of markup, the gain at 90 cells is
+0.062, 0.051) and stays over 0.04. `l3-256` was predicted at 1.42 to 1.46. On babylm, which has few exact repeats of markup, the gain at 90 cells is
 half of enwik9's, as expected, and not zero. The gain at 100 MB is smaller than at 10 MB (0.099 against 0.129 at
 90 cells): the net learns part of what the experts know.
 
