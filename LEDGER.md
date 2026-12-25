@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 23:25. The window in steps held at 20 (babylm, 3 x 512, seed 0; bits a byte at 0.1, 0.316, 1, 3.16, 5,
+10 MB):
+- window 10, no thinking (36.1 M): 2.0253, 1.5855, 1.4333, 1.3000, 1.2603, 1.1855
+- window 10, p2 (48.8 M): 2.0409, 1.6008, 1.4414, 1.3073, 1.2659 (at 5 MB): behind by 0.016, 0.015, 0.008,
+  0.007, 0.006 (with the window of 20: 0.097, 0.048, 0.024, 0.016, 0.012)
+- window 5, no thinking (44.4 M): 1.8482, 1.5204, 1.3967 (at 1 MB)
+- window 5, p4 (82.6 M): 1.9492, 1.5779, 1.4258, 1.2988, 1.2662: behind its control by 0.101, 0.058, 0.029
+So the longer path was most of what the thinking cost with 2 steps (the user's confound), but at equal steps
+thinking is still a little behind, not ahead. What stands out is the control: the window of 10 ends 10 MB at
+1.1855 against 1.2012 with 20, the best 10 MB of babylm on the line (3 x 768 1.1999), and the window of 5 is
+ahead of 10 by 0.18, 0.065, 0.037 up to 1 MB. Added to IDEAS.md (the user: keep it in the list).
+New submission, the user's question whether every loop gets the target: `-ponder-each` (`each` w: scores read
+and pulled toward the target after every step, the earlier ones with weight w; prediction the last step's;
+PonderNet's expected loss with fixed weights). Checks: `each` 0 is the parent to the bit; sign against a finite
+difference 46 of 48; `harness.check` on CPU and GPU ok but for the FLOPs count (2.03 and 1.76 times). Queued
+first, babylm 10 MB: `c512-fast-h10-...-p2-e1`, `c512-fast-h20-...-p2-e1`, `c512-fast-h5-...-p4-e1`.
+
 24 Dec, 22:20. `-ponder`, babylm, 10 MB, seed 0, bits a byte at 0.1, 0.316, 1, 3.16, 10 MB:
 - 3 layers, no thinking (32 M FLOPs): 2.2278, 1.6823, 1.4846, 1.3361, 1.2012
 - 3 layers, p2 (44.7 M): 2.3249, 1.7299, 1.5084, 1.3518, 1.2089: behind at every point, 0.008 at 10 MB

@@ -164,6 +164,11 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
     possible replacement for clipping by the norm.
 - Rules with no backward pass (target propagation, forward-forward, predictive coding).
 - Several learners or seeds in one process, to fill a GPU a small net leaves idle.
+- A shorter window early: more compute where the stream is new. On babylm the 3 x 512 net with a window of 10
+  tokens (a change every 10) is ahead of the same net with 20 by 0.20, 0.10 and 0.05 at 0.1, 0.316 and 1 MB, for
+  36 M against 32 M FLOPs a byte (24 Dec, `-ponder` controls). To do: where it ends at 10 and 100 MB, the same
+  on enwik9, a window of 5, and a window that grows as the run goes (short while everything is new, long once
+  the changes are small), next to the falling rate.
 
 ## Open questions
 
