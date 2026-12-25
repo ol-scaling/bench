@@ -293,6 +293,13 @@ give 2.0913, 1.8639, 1.7601, the control's to the digit, on the GPU. mLSTM (`m0`
 decay 1.9663 at 10 MB (with: 2.0176; the control 1.6648); 24 x 256 (66.6 M) 2.4408 at 1 MB; 3 x 512 1.7992 at
 50 MB (control 1.4631: 0.34 behind).
 
+25 Dec, 14:50. The user: the counts are not principled; the direction is stopped for now. Stopped (their
+checkpoints stay): babylm counts beside 3 x 1536 (1.0468 at 35.5 MB), `-r22` beside 3 x 1024 seed 0 (1.3782 at
+70.8 MB) and seed 1 (1.4050 at 56.2 MB). Taken off the queue: the second seeds of `-r22` beside 6 x 768 and of
+counts beside 3 x 2048 and 3 x 1536. No new count runs; the results so far stay as a record. Best scores
+without counts at 100 MB: enwik9 1.3463 (3 x 2048), babylm 0.9924 (3 x 2048). Queued behind the two
+`-ponder-late` lines: mLSTM without weight decay at two more shapes (`l12w512-...-m0-wd0`, `l3w512-...-m0-wd0`).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
