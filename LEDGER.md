@@ -263,6 +263,18 @@ memory, so a start no longer depends on the node's disk; `-m0-wd0` started on no
 1.6860, 3 x 1536 1.6675): behind at 10 MB as each larger size has been. babylm, stride 10 against its control
 at 50 MB: 1.0312 against 1.0365, ahead by 0.005.
 
+25 Dec, 13:20 (tick). No run reached its rung's length. `rnn-bptt-mlstm-vocab` (`m0`) at 10 MB: 12 x 512
+(133.2 M) 2.0832, 12 x 256 (35.0 M) 2.0176, 3 x 512 (38.3 M) 2.0448; the control 1.6648. Four times the FLOPs
+is 0.066 behind at 10 MB (the LSTM: 3 x 1024 level with 3 x 512 there, 3 x 1536 0.003 behind); the sizes are
+compared again at 31.6 and 100 MB. 3 x 512 at 39.8 MB: 1.830. Without weight decay 2.0789 at 5.62 MB against
+2.1234: ahead by 0.045.
+The tick's step is held for the user's word: loops that start late. Discussed with the user: the loop tests
+were all judged at 10 MB, where the net is short of data, not of size; wider nets pass 3 x 512 between 10 and
+22 MB on both datasets. Plan put to the user: a new submission on the LSTM line, an extra cell step per token
+from byte N (before N the control bit for bit; the step starts as a no-op), N = 0, 10 MB, 20 MB, to 100 MB;
+bars 1.3984 (not harmful) and about 1.38 (as good as width at the same FLOPs). The control's checkpoints at
+1, 10, 100 MB exist but belong to its run: a scored run cannot start from them.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
