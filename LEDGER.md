@@ -221,6 +221,17 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 04:30. Rung 1, enwik9: window 20 with a change every 5 (`-ponder` `c512-fast-h20-st5-...-p1`, 69.9 M),
+seed 0: 2.0290, 1.8260, 1.7382, 1.6911, 1.6564 at 1, 3.16, 5.6, 7.9, 10 MB: ahead of the control by 0.062, 0.038,
+0.022, 0.014, 0.008; projected -0.052. Fails; stopped at 10 MB. Windows and overlap on enwik9 are closed: every
+one of five is an early gain gone by about 10 MB.
+Rung 3, babylm, 100 MB: counts beside 3 x 1024 (`-norm-counts-fast` `c1024-fast-h20-lr2e-3-s2e4-norm-n4`,
+92.9 M, about 400 MB of tables uncharged), seed 0: 0.9953 (without counts 1.0045; 3 x 2048 without 0.9924).
+Scale, next size: `-norm` `c3072-fast-h20-s6e4-norm` (3 x 3072) queued first, to 100 MB of enwik9 against
+3 x 2048 (1.9553 / 1.6860 / 1.3463); about three days. Its config timed out in the CPU gate (too slow there);
+the code is the gated one. Also queued: counts beside 3 x 1536 on babylm (waits on the enwik9 verdict, 1.3560
+at 89 MB against 1.3537 at 100 without).
+
 25 Dec, 03:30. Rung 1, enwik9, 3 x 512, seed 0, against the same control (2.0913, 1.8639, 1.6648):
 - window 10 with `s4e4`: 2.0754, 1.8525, 1.6627: ahead by 0.016, 0.011, 0.002; projected -0.016; level at
   12.6 MB. Fails; stopped at 17.8 MB.
