@@ -275,7 +275,7 @@ from byte N (before N the control bit for bit; the step starts as a no-op), N = 
 bars 1.3984 (not harmful) and about 1.38 (as good as width at the same FLOPs). The control's checkpoints at
 1, 10, 100 MB exist but belong to its run: a scored run cannot start from them.
 
-25 Dec, 14:50. The user: go. New: `rnn-bptt-lstm-vocab-graph-norm-ponder-late` (parent `-ponder`): the control
+25 Dec, 13:50. The user: go. New: `rnn-bptt-lstm-vocab-graph-norm-ponder-late` (parent `-ponder`): the control
 to the bit for the first `after` tokens, then a second step a token; the second step's flag starts shut
 (`shut` on the forget part, its negative on the in part) and is added after the normalizing (before it, as in
 the parent, a constant is normalized away: found when `shut` changed nothing). Checks: the parent's scores
@@ -286,6 +286,12 @@ Queued first, enwik9 to 100 MB, 3 x 512 with 2 steps: after 4 M tokens (about 10
 with shut 4; after 4 M with shut 0; from the first token. Bars at 100 MB: 1.3984 (the control) and about 1.38
 (what width buys at the same FLOPs). Stopped to make room, and queued again at the back (they carry on from
 their checkpoints): the second seeds of counts beside 3 x 2048 and 3 x 1536.
+
+25 Dec, 14:30. babylm, 100 MB: the control `c512-fast-h20-lr2e-3-s2e4-norm` (32.0 M), seed 0: 1.0176 (it is
+what the stride-10 run, at 1.0220 at 70.8 MB, is held against). `-ponder-late`: both runs at 1, 3.16, 5.62 MB
+give 2.0913, 1.8639, 1.7601, the control's to the digit, on the GPU. mLSTM (`m0`): 12 x 256 without weight
+decay 1.9663 at 10 MB (with: 2.0176; the control 1.6648); 24 x 256 (66.6 M) 2.4408 at 1 MB; 3 x 512 1.7992 at
+50 MB (control 1.4631: 0.34 behind).
 
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
