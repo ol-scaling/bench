@@ -221,6 +221,18 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 03:30. Rung 1, enwik9, 3 x 512, seed 0, against the same control (2.0913, 1.8639, 1.6648):
+- window 10 with `s4e4`: 2.0754, 1.8525, 1.6627: ahead by 0.016, 0.011, 0.002; projected -0.016; level at
+  12.6 MB. Fails; stopped at 17.8 MB.
+- window 20 with a change every 10 (44.6 M): 2.0961, 1.8587, 1.6634: -0.005, +0.005, +0.001; projected -0.006.
+  Fails; stopped at 11.2 MB. (On babylm it was 0.023 ahead at 10 MB.)
+- a change every 5 (69.9 M): 2.0290, 1.8260 at 1, 3.16 MB (ahead by 0.062, 0.038), 1.7548 at 5 MB against
+  1.7790. Going; verdict at 10 MB.
+Rung 3, babylm, 100 MB: `-norm` `c2048-fast-h20-s6e4-norm` (3 x 2048, 301.5 M), seed 0: 0.9924, the best
+babylm score (counts on 3 x 768: 0.9979 at 54.1 M).
+Queued: `-r22` beside 6 x 768 seed 1; babylm 3 x 1536 (rung 3 after its 1.3537); counts beside 3 x 2048 seed 1;
+`-r22` beside 3 x 1024 seed 1.
+
 25 Dec, 02:30. Rung 1, enwik9, 3 x 512, seed 0, against `c512-fast-h20-lr2e-3-s2e4-norm` (32 M; 2.0913, 1.8639,
 1.6648 at 1, 3.16, 10 MB):
 - window 10 (`-ponder` `c512-fast-h10-lr2e-3-s2e4-norm-p1`, 36.1 M): 2.0670, 1.8457, 1.6601: ahead by 0.024,
