@@ -221,6 +221,20 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 22:20. `-ponder`, babylm, 10 MB, seed 0, bits a byte at 0.1, 0.316, 1, 3.16, 10 MB:
+- 3 layers, no thinking (32 M FLOPs): 2.2278, 1.6823, 1.4846, 1.3361, 1.2012
+- 3 layers, p2 (44.7 M): 2.3249, 1.7299, 1.5084, 1.3518, 1.2089: behind at every point, 0.008 at 10 MB
+- 3 layers, p4 (70.1 M): 2.5680, 1.8490, 1.5710, 1.3902, 1.2371: behind at every point, 0.036 at 10 MB
+- 1 layer, no thinking (`c512-l1-...-p1`): 2.0430, 1.6675, 1.5126, 1.3703, 1.2445
+- 1 layer, p4 (16.4 M): 1.9563, 1.6143, 1.4843, 1.3592, 1.2318: ahead of its control at every point (0.087,
+  0.053, 0.028, 0.011, 0.013), and the best of the five up to 1 MB; behind 3 plain layers at 10 MB by 0.031.
+So thinking steps help one layer and hurt three. The user's question: the window is fixed in tokens (20), so
+the gradient's path is 40 or 80 steps with p 2 or 4, which may be what slows the 3-layer runs. Test queued at
+20 steps in all, each against a control with the same window and changes: `c512-fast-h10-...-p2` against
+`-h10-...-p1`, `c512-fast-h5-...-p4` against `-h5-...-p1` (babylm, 10 MB; first three started 22:17). To make
+room, stopped and requeued (they resume): larger tables beside 3 x 1024, 3 x 1536 seed 1, counts beside
+3 x 1536 seed 1.
+
 24 Dec, 21:20 (tick). The tick's new step is the one of 20:40 (`-ponder`, the loops step of the order); no
 second one. Rung 2: counts with larger tables (`-r22`, 1.4 GB uncharged) on 3 x 512, seed 1: 1.3601 at 100 MB
 (seed 0 1.3607; usual tables 1.3694 and 1.3689; no counts 1.3984; 32 M FLOPs).
