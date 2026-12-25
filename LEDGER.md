@@ -242,6 +242,13 @@ working folder, and the harness's guard refused that. Not the code; requeued onc
 is other users' files. `rnn-bptt-mlstm-vocab` with the LSTM line's Adam: 12 x 256 at 1e-3 2.227 at 3.16 MB
 (control 1.864); at 2e-3 2.826 at 0.316 MB (1e-3: 2.714), slower so far; 3 x 512 2.438 at 1 MB (12 x 256: 2.418).
 
+25 Dec, 10:30. `rnn-bptt-mlstm-vocab` with the LSTM line's Adam, at 1, 3.16, 5.62, 10 MB: 3 x 512 (38.3 M) 2.438,
+2.243, 2.144, 2.045; 12 x 256 at 1e-3 (35.0 M) 2.418, 2.227, 2.123; the control 2.091, 1.864, 1.760, 1.665. The
+gap stays at 0.36 to 0.38 from 1 to 10 MB: not closing, not widening. Not stopped (a new net is judged by its
+sizes). `l12w256-h20-lr2e-3-s2e4-m0` stopped at 5.6 MB: 0.09 behind the same net at 1e-3 at every point; its GPU
+goes to `l12w512-...-m0`. The two requeued lines still wait (no GPU has freed); node2's disk is still full.
+babylm, stride 10 against its control at 10, 22.4, 35.5 MB: ahead by 0.023, 0.014, 0.008: the lead shrinks.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
