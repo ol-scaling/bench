@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 18:30. Stopped at 44.7 MB: plain transformer `l6w512-s128-lr3e-4` (2.0585), behind `-lr1e-4` at the same
+bytes since 22.4 MB (2.2380 against 2.2281; 1e-4 at 50 MB 1.9699), which stays as the plain reference. Its GPU
+went to `-rotate` `c512-fast-h20-lr2e-3-s2e4-norm-q100` (started 18:25). Transformer with counts at 22.4 MB:
+1.8897, with the falling rate 1.8832. Queue: 5 lines, no GPU free.
+
 24 Dec, 17:50. Another user's render jobs appeared on node2's GPUs beside my runs (about 1 GB each); cleared
 once, they came back within 20 s as three, so the user is kept off node2's GPUs for 240 minutes (to 21:35). No
 run of mine was touched. No new verdict; open: the transformer with counts and the falling rate at 22.4 MB 1.8832
