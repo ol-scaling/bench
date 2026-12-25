@@ -3287,12 +3287,13 @@ are in the submission's `idea.md`.
 | 18 Dec | `l3-180`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.182 / 1.355 | win, confirmed | level with the transformer at 124 M (1.176) |
 | 18 Dec | `l3-128`, 3.19 M | same | 2 | 1.785 / 2.023 | win | none |
 | 17 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128-lr3e-4-d1m`, 11.05 M | 1 | 1.820 / 2.099 | win | rung 2 below |
-| 18 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128`, 11.05 M | 2 | 1.723 / 1.902 | win | level with the transformer at 289 M (1.724); the lead over e-prop shrinks with length at every size |
+| 18 Dec | `l3-256`, 10.78 M | `l4-1k-f32-fb128`, 11.05 M | 2 | 1.723 / 1.902 | win | level with the transformer at 289 M (1.724); the lead over e-prop shrinks with length at every size. 19 Dec: the run degrades from 79 MB on (behind `l3-180` there) and does not continue from its checkpoint; not a result to build on |
 | 17 Dec | `l3-360`, 20.17 M | `l4-1k-f32-fb256-lr3e-4-d1m`, 18.12 M | 1 | 1.787 / 2.015 | win | not carried on: slow on a CPU |
 | 17 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 1 | 1.353 / 1.530 | win | rung 3 below |
 | 18 Dec | `l3-90`, babylm | `l4-1k-lr6e-4-d1m`, 5.74 M | 3 | 1.224 / 1.355 | win, confirmed | transformer at 19.3 M: 1.231 |
 | 17 Dec | window 1 / 2 / 5 / 20 / 40 (`l3-90-h*`) | `l3-90` (window 10) | 1 | 2.487, 2.226, 2.042, 1.984, 2.011 / 1.989 | lose, lose, lose, level, lose | credit is the gain; 20 is level and cheaper |
 | 18 Dec | `l3-90-h20`, 1.60 M | `l3-90`, 1.79 M, 3 seeds | 2 | 1.809 / 1.839 | win | the window of 20 is the better default at 100 MB |
+| 19 Dec | `l3-90-h40` (seed 1), 1.50 M | `l3-90-h20`, 1.60 M | 2 | 1.802 / 1.809 | level | windows over 20 closed |
 | 17 Dec | `l3-90-sgd`; `l3-90-adam-m` | `l3-90` | 1 | 2.048; 2.057 / 1.989 | lose | none |
 | 17 Dec | `l3-90-lr3e-3`; `l3-90-lr3e-4` | `l3-90` | 1 | 2.034; 2.103 / 1.989 | lose | 3e-3 is 0.09 ahead at 1 MB: no constant fits both ends |
 
@@ -3307,7 +3308,11 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l3-90`, 2.19 M, 3 seeds | parent `l3-90`, 3 seeds | 2 | 1.747 / 1.839 | win | seeds 0.005 apart |
 | 18 Dec | `l3-90`, babylm | parent `l3-90` | 3 | 1.157 / 1.224 | win, confirmed | under the transformer at 124 M (1.176) |
 | 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M | 1 | 1.923 / 1.988 | win (equal FLOPs) | rung 2 below |
-| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | under every run in the repo at 100 MB but `transformer-pretrain` `l10w640` (1.678, 560 M); babylm and seeds to queue |
+| 18 Dec | `l3-90-h20`, 1.80 M | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.716 / 1.839 | win (equal FLOPs) | one seed; superseded by the row below |
+| 19 Dec | `l3-90-h20`, 1.80 M, 3 seeds | parent `l3-90`, 1.79 M, 3 seeds | 2 | 1.728 / 1.839 | win (equal FLOPs) | seeds 1.716, 1.732, 1.737 |
+| 19 Dec | `l3-90-h20`, babylm | parent `l3-90-h20`, 1.60 M | 3 | 1.144 / 1.209 | win, confirmed | none |
+| 19 Dec | `l3-180-h20`, 5.78 M | `l3-180`, 6.82 M | 2 | 1.667 / 1.674 | level, at 15% fewer FLOPs | predicted 1.645; lowest byte run in the repo until `rnn-bptt-lstm-norm` finishes |
+| 19 Dec | `l3-90-h40`, 1.60 M | `l3-90-h20`, 1.80 M, 3 seeds | 2 | 1.722 / 1.728 | level | a window of 40 is 0.039 behind at 10 MB and level at 100 MB; closed |
 | 18 Dec | `l3-180`, 6.82 M | parent `l3-180`, 5.75 M | 2 | 1.674 / 1.748 | win | under every run in the repo at 100 MB (`transformer-pretrain` `l10w640`: 1.678 at 560 M) |
 | 18 Dec | `l3-128`, 3.85 M | parent `l3-128`, 3.19 M | 2 | 1.703 / 1.785 | win | none |
 | 18 Dec | `l1-90`, 0.57 M | parent `l1-90`, 0.45 M | 1 | 2.176 / 2.271 | win | rung 2 below |
@@ -3320,6 +3325,40 @@ of 10; `l3-90-h20` (1.80 M) is at the parent's `l3-90` FLOPs (1.79 M).
 | 18 Dec | `l3-90-fixed3e-3` (rate not learned) | `l3-90` | 1 | 1.914 / 1.927 | level | the search is not needed |
 | 18 Dec | fixed, decay 1e-3 / 1e-1 / 1e-4 | `l3-90-fixed3e-3` (1e-2) | 1 | 1.918, 1.946, 1.982 / 1.914 | level, lose, lose | without forgetting it is the parent |
 | 18 Dec | fixed, on recurrent / scores / tables only | `l3-90-fixed3e-3` | 1 | 1.925, 1.952, 1.957 / 1.914 | lose | none |
+
+## The fast-weights LSTM with normalised parts (`rnn-bptt-lstm-norm`)
+
+Controls are the parent's (`rnn-bptt-lstm-fast`) configs at the same window (20). Why: the parents' weights walk
+at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest net broke; see the fork's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 19 Dec | `l3-90`, 2.05 M, seeds 1, 2 | parent `l3-90-h20`, 1.80 M, 3 seeds | 1 | 1.875 / 1.927 | win | 100 MB running (seed 0) |
+| 19 Dec | `l3-90-norm`; `-bound`; `-dense`; `-nb` | parent `l3-90-h20` | 1 | 1.892; 1.913; 1.914; 1.886 / 1.927 | each a win | normalisation is most of it |
+| 19 Dec | `l3-90-lr3e-3` | `l3-90` | 1 | 1.884 / 1.875 | level | with normalisation the rate matters little between 1e-3 and 3e-3 |
+| 21 Dec | `l3-90`, 2.05 M | parent `l3-90-h20`, 1.80 M, 3 seeds | 2 | 1.669 / 1.728 | win | level with the byte transformer at 560 M (1.678) |
+| 21 Dec | `l3-128`, 3.70 M | parent `l3-128`, 3.85 M | 2 | 1.596 / 1.703 | win | none |
+| 21 Dec | `l3-180`, 6.72 M | parent `l3-180-h20`, 5.78 M | 2 | 1.543 / 1.667 | win | seeds and babylm queued |
+| 21 Dec | `l3-256`, 12.70 M | `l3-180`, 6.72 M | 2 | 1.496 / 1.543 | win; does not degrade late | lowest byte run in the repo; 360 cells queued |
+| 21 Dec | `l5-128`, 8.37 M | `l3-180`, `l3-256` | 2 | 1.527 / 1.543, 1.496 | on the width line | depth closed at this size |
+| 21 Dec | `l3-90-d1m`; `-d3m`; `-d10m` | `l3-90` | 2 | 1.671; 1.665; 1.659 / 1.669 | level | a schedule on the slow rate is not needed at 90 cells |
+| 21 Dec | `l3-180-d3m` | `l3-180` | 2 | 1.526 / 1.543 | win, small, one seed | check at 256 |
+| 20 Dec | `l3-90`, babylm, 2.05 M | parent `l3-90-h20`, 1.80 M | 3 | 1.111 / 1.144 | win, confirmed | under the byte transformer at 289 M (1.129) |
+| 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |
+
+## The normalised LSTM with experts for what followed long contexts (`rnn-bptt-lstm-match`)
+
+Controls are the parent's (`rnn-bptt-lstm-norm`) configs of the same size. The experts cost 420 FLOPs a byte and
+8 MB of memory an order, which the FLOPs axis does not charge; see the fork's `idea.md`.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 22 Dec | `l3-90` (7 orders, 4 to 32), 2.05 M, seeds 1, 2 | parent `l3-90`, 3 seeds | 1 | 1.745 / 1.874 | win | 100 MB running at 90, 128, 180, 256 cells; babylm |
+| 22 Dec | `l3-90-m12`; `-m12-24`; `-m8-16-32`; `-m6-12-24` | parent `l3-90` | 1 | 1.817; 1.814; 1.783; 1.770 / 1.874 | each a win | the short orders carry most of it |
+| 24 Dec | `l3-90`, 2.05 M | parent `l3-90` | 2 | 1.570 / 1.669 | win | babylm: 1.062 / 1.111 |
+| 24 Dec | `l3-128`, 3.70 M | parent `l3-128` | 2 | 1.522 / 1.596 | win | none |
+| 24 Dec | `l3-180`, 6.72 M | parent `l3-180` | 2 | 1.481 / 1.543 | win; the gain shrinks with width (0.099, 0.074, 0.062) | `l3-256` running; babylm 1.016 |
+| 22 Dec | `l3-90-m11` (11 orders, 3 to 32) | `l3-90` | 1 | 1.735 / 1.745 | level: the orders saturate | none |
 
 ## Closed
 

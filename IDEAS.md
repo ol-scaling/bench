@@ -69,7 +69,11 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 | Transformer on tokens or chunks | `transformer-tokens`, `-chunks` | behind | 0.6 bits behind the plain one |
 | Recurrent net, backprop through a short past | `rnn-bptt` | mixed | small nets only |
 | A small dense LSTM stack, exact backprop through windows of 10 bytes | `rnn-bptt-lstm` | works | 100 MB: 1.748 at 5.75 M FLOPs (e-prop 2.023), 1.839 at 1.8 M, 1.911 at 1.1 M |
-| Its weights as a slow part and a fast decaying part, the fast rate learned | `rnn-bptt-lstm-fast` | works | 100 MB: 1.674 at 6.8 M FLOPs (best in the repo), 1.716 at 1.8 M; parent 1.748 and 1.839 |
+| Its weights as a slow part and a fast decaying part, the fast rate learned | `rnn-bptt-lstm-fast` | works | 100 MB: 1.674 at 6.8 M FLOPs (best in the repo), 1.728 at 1.8 M (3 seeds); parent 1.748 and 1.839 |
+| The same net made not to depend on the size of its weights (normalised parts, bounded cell, dense layers) | `rnn-bptt-lstm-norm` | works | 100 MB, bytes: 1.669 at 2.0 M FLOPs, 1.543 at 6.7 M, 1.496 at 12.7 M (parent 1.728, 1.667, broken); width pays 0.07 to 0.12 an e-fold of FLOPs |
+| Beside that net, the byte that followed the last 4 to 32 bytes the last time (one byte a context, fixed memory), added to the scores with a trust learned by the net's gradient; built after measuring that the net keeps no text (0.07 to 0.11 bits of headroom at 100 MB) | `rnn-bptt-lstm-match` | works | 100 MB bytes: 1.570 / 1.522 / 1.481 at 90 / 128 / 180 cells against 1.669 / 1.596 / 1.543; babylm 1.062 against 1.111; 420 FLOPs a byte more; rests on memory the axis does not charge |
+| A fixed random sparse mask on its weights, wider at the same FLOPs | (dev, THEORY 25 of the author's notes) | does not work | on the dense net's FLOPs line at 10 MB: readout and tables grow with the cells |
+| A second LSTM stack on a slower clock beside it | (dev, in `rnn-bptt-lstm-norm`'s idea.md) | does not work | 1.950 to 1.961 against 1.958 at 5 MB, four periods |
 | Recurrent net, e-prop, wide and sparse | `rnn-eprop` | works | cheapest a byte; to 32768 units |
 | SnAp-2 on the same net | `rnn-snap` | mixed | a little better than e-prop at one size, far slower |
 | E-prop's step recorded as CUDA graphs | `rnn-eprop-fast` | mixed | 1.3 times as fast at 4096 units, nothing at 16384 |
