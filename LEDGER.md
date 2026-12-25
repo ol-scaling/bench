@@ -257,6 +257,12 @@ The full disk on node2: the launcher (cluster script, not in the repository) now
 memory, so a start no longer depends on the node's disk; `-m0-wd0` started on node2 after it. Queued:
 `l24w256-h20-lr1e-3-s2e4-m0` (new config, about 66 M).
 
+25 Dec, 12:30. Nothing ended. `rnn-bptt-mlstm-vocab`: without weight decay (`-m0-wd0`) 2.403, 2.192 at 1,
+3.16 MB against 2.418, 2.227 with 0.1: ahead by 0.035 and growing; 3 x 512 at 31.6 MB 1.867 (control 1.517:
+0.35 behind); 12 x 512 at 5.62 MB 2.186 (12 x 256: 2.123). 3 x 3072 (625.9 M) at 10 MB: 1.7149 (3 x 2048
+1.6860, 3 x 1536 1.6675): behind at 10 MB as each larger size has been. babylm, stride 10 against its control
+at 50 MB: 1.0312 against 1.0365, ahead by 0.005.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
