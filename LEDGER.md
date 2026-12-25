@@ -221,6 +221,11 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 17:50. Another user's render jobs appeared on node2's GPUs beside my runs (about 1 GB each); cleared
+once, they came back within 20 s as three, so the user is kept off node2's GPUs for 240 minutes (to 21:35). No
+run of mine was touched. No new verdict; open: the transformer with counts and the falling rate at 22.4 MB 1.8832
+against 2.2380 without counts; 1 GB `-sched` 3 x 1024 at 501 MB 1.1555.
+
 24 Dec, 17:45 (tick). No run reached a rung's length since 15:35; 16 of 16 GPUs busy, nothing stopped or
 promoted.
 New step, the optimizer one scheduled at 15:30: `rnn-bptt-lstm-vocab-graph-norm-rotate`, SOAP (Vyas et al.
