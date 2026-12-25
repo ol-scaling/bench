@@ -221,6 +221,28 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 07:45. Rung 2, enwik9, 100 MB, seed 0:
+- `-r22` beside 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4-r22`, 124.0 M, about 1.4 GB of tables
+  uncharged): 1.3394, the best enwik9 score (the usual tables 1.3456, 400 MB; without counts 1.3663).
+- counts beside 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-n4`, 182.7 M, about 400 MB uncharged): 1.3427
+  (without counts 1.3537).
+New step, asked for by the user ("modern and scalable rnns, not reinvent the wheels"): `rnn-bptt-mlstm-vocab`, the
+reference xLSTM (mLSTM blocks of xLSTM 7B, NX-AI's `xLSTMLarge`) on the same tokens, rule and window of 20,
+by autograd and AdamW. Read first: xLSTM, xLSTM 7B, minGRU/minLSTM, Hawk/Griffin (RG-LRU), HGRN2, Mamba, RWKV and
+the online-learning papers on diagonal recurrences; none reports these cells with short windows and one pass.
+Checked: the state after 7 steps equals the reference's step to the bit, the block's output to 2e-7; the window
+worked out at once equals the steps (4e-6 on scores, 3e-5 on gradients of size 5); the recorded change of the
+weights equals the unrecorded (9e-6 on weights after 150 changes); CPU gate ok but for the FLOPs count (2.15
+times); GPU gate started 07:36, result at the next entry. Speed: stepping the window took 66 ms a change (33
+bytes a second in a run); at once and recorded 12 ms, about 900 bytes a second (10 MB in 3 hours).
+Rung 1, started 07:31 on node2 (three second seeds stopped for them and queued again at the back):
+`l12w256-h20-lr1e-3`, `-lr3e-4`, `-lr1e-4` (35.0 M FLOPs), with `-lr1e-3-s2e4` first in the queue, against
+`-norm` `c512-fast-h20-lr2e-3-s2e4-norm` (32.0 M; 2.0913, 1.8639, 1.6648). At 0.18 MB: 2.994 at 1e-3 against
+the control's 2.538: too early to say.
+HAIC, at the user's word: the code and data were there already (the same harness); `l12w512-h20-lr3e-4`,
+`l12w512-h20-lr1e-3` (133 M) and `l24w256-h20-lr3e-4` submitted as jobs 204125 to 204127, waiting (the queue
+gives about 15 hours); `local/tick.sh` fetches their logs.
+
 25 Dec, 05:30. Rung 3, babylm, 100 MB: counts beside 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4`,
 124.0 M, about 400 MB of tables uncharged), seed 0: 0.9898, the best babylm score (without counts 1.0003;
 3 x 2048 without counts 0.9924 at 301.5 M). 3 x 3072 started 05:20 (625.9 M FLOPs a byte), so its config runs.
