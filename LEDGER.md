@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+24 Dec, 20:40. New step at the user's request: `rnn-bptt-lstm-vocab-graph-norm-ponder`, a fixed count of
+thinking steps a token (`ponder` p: the whole stack run p times on each token, same weights, a learned flag row
+for the later steps, scores after the last; no learned halting). Literature read first (Graves 2016: no gain
+from ACT on Hutter Wikipedia; Fojo et al. 2018: fixed repeats match ACT on toy tasks; PonderNet: no language
+modelling; RHN and fast-slow RNN: deep transitions with their own weights help over many epochs). Checks:
+`ponder` 1 gives the parent's weights to the bit; the step's sign against a finite difference 46 of 48;
+`harness.check` on CPU and GPU ok but for the FLOPs count (2.02 and 1.77 times). Tested where the user asked:
+babylm, 10 MB (its first 152 MB are CHILDES, level in difficulty by zlib, so no ramp inside 10 MB). Queued to
+10 MB of babylm: `c512-fast-h20-lr2e-3-s2e4-norm-p2` (44.7 M), `-p4` (70.1 M), the parent's config as control
+(32 M), `c512-l1-...-p4` (16.4 M) and its control `-p1`. For the FLOPs: 3 x 768 (58.8 M) 1.3428 / 1.1999 and
+3 x 1024 (92.9 M) 1.3792 / 1.2125 at 3.16 / 10 MB. First three started 20:38.
+Rung 1, `-rotate` `c512-fast-h20-lr2e-3-s2e4-norm-q100` (711 M FLOPs), seed 0: 1.8740 / 1.6682 against the
+control (32 M) 1.8639 / 1.6648: -0.010, -0.003, projected +0.010: passes by the rule though behind at every
+point so far (-0.031 at 1 MB, -0.003 at 12.6 and 15.8 MB), at 22 times the FLOPs. Runs on to see whether it
+crosses. `-q1000` (1.8759 at 3.16 MB, behind q100) stopped to make room.
+Rung 2: counts with larger tables on 3 x 512, seed 1, finished (19:34); number in the next entry.
+Stopped to make room, both resumable: `-norm` `c2048-fast-h20-s6e4-norm` seed 1 at 71 MB (1.3924; seed 0
+1.3719 at 79 MB); transformer with counts without the falling rate `l6w512-s128-lr3e-4-n4` at 28 MB (1.8714,
+behind the falling-rate one, 1.8648 at the same bytes).
+
 24 Dec, 18:30. Stopped at 44.7 MB: plain transformer `l6w512-s128-lr3e-4` (2.0585), behind `-lr1e-4` at the same
 bytes since 22.4 MB (2.2380 against 2.2281; 1e-4 at 50 MB 1.9699), which stays as the plain reference. Its GPU
 went to `-rotate` `c512-fast-h20-lr2e-3-s2e4-norm-q100` (started 18:25). Transformer with counts at 22.4 MB:
