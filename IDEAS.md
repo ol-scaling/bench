@@ -171,9 +171,13 @@ States: **works** (on the frontier somewhere), **mixed**, **behind** (tried, wor
 - Several learners or seeds in one process, to fill a GPU a small net leaves idle.
 - A shorter window early: more compute where the stream is new. On babylm the 3 x 512 net with a window of 10
   tokens (a change every 10) is ahead of the same net with 20 by 0.20, 0.10 and 0.05 at 0.1, 0.316 and 1 MB, for
-  36 M against 32 M FLOPs a byte (24 Dec, `-ponder` controls). To do: where it ends at 10 and 100 MB, the same
-  on enwik9, a window of 5, and a window that grows as the run goes (short while everything is new, long once
-  the changes are small), next to the falling rate.
+  36 M against 32 M FLOPs a byte (24 Dec, `-ponder` controls). Done since (25 Dec): on babylm at 10 MB a window
+  of 10 or 5 ends 0.016 ahead, and a window of 20 with a change every 10 tokens 0.023 ahead (1.1787, the best).
+  On enwik9 all five (windows 10 and 5, 10 with the rate matched a byte, 20 with a change every 10 or 5) lead
+  early and are level by about 10 MB: with a change every 5 the lead is 0.062, 0.038, 0.008 at 1, 3.16, 10 MB,
+  and past 5 MB it loses bits to the control. So what is banked is about 0.12 M bits, 0.001 a byte at 100 MB:
+  a schedule (short or overlapping early, plain later) can keep that and no more. To do: whether babylm holds
+  its gain to 100 MB (queued), and why the frequent changes lose later.
 
 ## Open questions
 

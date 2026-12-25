@@ -221,6 +221,14 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 05:20 (tick). No run reached a verdict. Going: counts beside 3 x 1536 1.3560 and beside 3 x 2048 1.3483
+at 89 MB, `-r22` beside 6 x 768 1.3529 at 89 MB; babylm 3 x 1536 1.2096 at 10 MB (3 x 2048 had 1.2283).
+The tick's step (no new code): the change every 5 on enwik9 gains bits up to about 5 MB (0.12 M bits banked) and
+loses them after, so an early-only schedule is worth about 0.001 at 100 MB there: not built. Written into
+IDEAS.md. What is open is babylm, where the gain held to 10 MB: `-ponder` `c512-fast-h20-st10-...-p1` and its
+control `-norm` `c512-fast-h20-lr2e-3-s2e4-norm` queued to 100 MB of babylm (both go on from 10 MB). This is the
+user's babylm thread, not a rung 3 (the idea failed rung 1 on enwik9).
+
 25 Dec, 04:30. Rung 1, enwik9: window 20 with a change every 5 (`-ponder` `c512-fast-h20-st5-...-p1`, 69.9 M),
 seed 0: 2.0290, 1.8260, 1.7382, 1.6911, 1.6564 at 1, 3.16, 5.6, 7.9, 10 MB: ahead of the control by 0.062, 0.038,
 0.022, 0.014, 0.008; projected -0.052. Fails; stopped at 10 MB. Windows and overlap on enwik9 are closed: every
