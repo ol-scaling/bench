@@ -2286,6 +2286,9 @@ Controls are the parent's (`rnn-bptt-lstm-norm`) configs of the same size. The e
 |---|---|---|---|---|---|---|
 | 22 Dec | `l3-90` (7 orders, 4 to 32), 2.05 M, seeds 1, 2 | parent `l3-90`, 3 seeds | 1 | 1.745 / 1.874 | win | 100 MB running at 90, 128, 180, 256 cells; babylm |
 | 22 Dec | `l3-90-m12`; `-m12-24`; `-m8-16-32`; `-m6-12-24` | parent `l3-90` | 1 | 1.817; 1.814; 1.783; 1.770 / 1.874 | each a win | the short orders carry most of it |
+| 24 Dec | `l3-90`, 2.05 M | parent `l3-90` | 2 | 1.570 / 1.669 | win | babylm: 1.062 / 1.111 |
+| 24 Dec | `l3-128`, 3.70 M | parent `l3-128` | 2 | 1.522 / 1.596 | win | none |
+| 24 Dec | `l3-180`, 6.72 M | parent `l3-180` | 2 | 1.481 / 1.543 | win; the gain shrinks with width (0.099, 0.074, 0.062) | `l3-256` running; babylm 1.016 |
 | 22 Dec | `l3-90-m11` (11 orders, 3 to 32) | `l3-90` | 1 | 1.735 / 1.745 | level: the orders saturate | none |
 
 ## Closed

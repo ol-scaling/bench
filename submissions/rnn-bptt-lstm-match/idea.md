@@ -86,6 +86,20 @@ but stays over 0.04 at 256. `l3-90-m11` (11 orders from 3) within 0.015 of `l3-9
 Predicted for `l3-90`: 1.748 +- 0.005; for `l3-90-m11`: within 0.015 of it (0.010). The orders saturate: four more
 of them, down to 3, add 0.010. The runs to 100 MB are on their way.
 
+### Official runs, 100 MB (24 Dec; one seed each; 7 orders)
+
+| Config | FLOPs | enwik9 | parent, same size | babylm | parent |
+|---|---|---|---|---|---|
+| `l3-90` | 2.05 M | **1.570** | 1.669 (-0.099) | **1.062** | 1.111 (-0.049) |
+| `l3-128` | 3.70 M | **1.522** | 1.596 (-0.074) | | |
+| `l3-180` | 6.72 M | **1.481** | 1.543 (-0.062) | **1.016** | (parent at 89 MB, running) |
+| `l3-256` | 12.70 M | running | 1.496 | | |
+
+Predicted: `l3-90` 1.55 to 1.59 (held); `l3-180` 1.46 to 1.50 (held); the gain shrinks with width (0.099, 0.074,
+0.062) and stays over 0.04 (so far). On babylm, which has few exact repeats of markup, the gain at 90 cells is
+half of enwik9's, as expected, and not zero. The gain at 100 MB is smaller than at 10 MB (0.099 against 0.129 at
+90 cells): the net learns part of what the experts know.
+
 ## Limits
 
 - The gain is bought with memory the FLOPs axis does not see; a reader who charges memory should read the parent's
