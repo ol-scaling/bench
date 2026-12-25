@@ -221,6 +221,26 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 02:30. Rung 1, enwik9, 3 x 512, seed 0, against `c512-fast-h20-lr2e-3-s2e4-norm` (32 M; 2.0913, 1.8639,
+1.6648 at 1, 3.16, 10 MB):
+- window 10 (`-ponder` `c512-fast-h10-lr2e-3-s2e4-norm-p1`, 36.1 M): 2.0670, 1.8457, 1.6601: ahead by 0.024,
+  0.018, 0.005; projected -0.022 (0.002 ahead at 12.6 MB). Fails; stopped at 12.6 MB.
+- window 5 (`-h5-`, 44.4 M): 2.0464, 1.8460 at 1, 3.16 MB (ahead by 0.045, 0.018), 1.7312 at 7.1 MB against
+  1.7239: behind by 0.007. Fails; stopped at 7.1 MB.
+- window 10 with the rate falling as slowly a byte as the control's (`-h10-...-s4e4-`): 2.0754, 1.8525, 1.6791
+  at 1, 3.16, 8.9 MB against 2.0913, 1.8639, 1.6822: ahead by 0.016, 0.011, 0.003; behind the same window with
+  `s2e4` throughout, so the sooner fall was not what cost the shorter window its lead. Verdict at 10 MB.
+- window 20 with a change every 10 (`-h20-st10-`, 44.6 M): 1.8719 at 2.8 MB against 1.8771. Going.
+So on enwik9 the shorter window is an early gain that is gone by 10 MB, unlike babylm, where it held to 10 MB.
+babylm, 10 MB: window 20 with a change every 5 (69.9 M): 1.1825: behind every 10 (1.1787, 44.6 M), ahead of
+the window of 5 (1.1857). `-ponder-each` window 5, p4, each 1 (127.9 M): 1.1962 (p4 alone 1.1988, no thinking
+1.1857). Thinking on 3 layers is closed: behind no thinking in all six pairs.
+The one transformer comparison, `transformer-window-vocab` `l6w512-s128-lr1e-4` (139.3 M), seed 0: 1.7864 at
+100 MB (2.4669 at 10 MB); the LSTM at 124.0 M (6 x 768) has 1.3663. With counts and a falling rate: 1.7470 at
+70.8 MB, going.
+Queued: `-h20-st5-` on enwik9 (judged at 10 MB), and second seeds: counts beside 3 x 1536, 3 x 2048 `s6e4-norm`
+(from 79 MB), `-r22` beside 6 x 768.
+
 25 Dec, 01:30. babylm, 10 MB: window 20 with a change every 10 tokens (`-ponder` `c512-fast-h20-st10-...-p1`,
 44.6 M): 1.1787, the best 10 MB of babylm on the line: ahead of the window of 10 (1.1855, 36.1 M) by 0.007 and
 of the window of 20 without overlap (1.2012, 32 M) by 0.023. Every 5 (69.9 M) at 5.6 MB: 1.2453.

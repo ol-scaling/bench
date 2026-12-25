@@ -1,0 +1,35 @@
+identity: 16d972dff04a5cc412f5b400ecaff3ffbd49e254d62993a8f443406dc65bf5c1
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-norm-ponder
+  code: 8c644c9c7d7478257c9211f6e8ab3a3b7c783665fe1b721b1c9ae88dab9eab7b
+config:
+  name: c512-fast-h20-st5-lr2e-3-s2e4-norm-p1
+  values:
+    cells: 512
+    layers: 3
+    horizon: 20
+    stride: 5
+    lr: 0.002
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+    settle: 20000.0
+    norm: true
+    ponder: 1
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 69860966.4
