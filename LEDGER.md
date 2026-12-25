@@ -221,6 +221,12 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 07:50. The transformer comparison ends: `transformer-window-vocab-counts` `l6w512-s128-lr3e-4-s1e4-n4`
+(139.3 M, counts beside it and a falling rate), seed 0: 1.7051 at 100 MB (plain 1.7864; the LSTM at 124.0 M
+1.3663 without counts, 1.3456 with). `rnn-bptt-mlstm-vocab` at 0.316 and 0.5 MB: 3.021, 2.947 at 1e-3; 3.010 at
+3e-4; 3.084, 2.990 at 1e-4, against the control's 2.437, 2.286: far behind and the three rates alike. Verdict at
+10 MB. `-lr1e-3-s2e4` started 07:42.
+
 25 Dec, 07:45. Rung 2, enwik9, 100 MB, seed 0:
 - `-r22` beside 6 x 768 (`-norm-counts-fast` `c768-l6-fast-h20-s6e4-n4-r22`, 124.0 M, about 1.4 GB of tables
   uncharged): 1.3394, the best enwik9 score (the usual tables 1.3456, 400 MB; without counts 1.3663).
