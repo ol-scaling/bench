@@ -1,0 +1,15 @@
+layers: 12
+width: 256
+heads: 4
+horizon: 20
+lr: 3e-4
+beta1: 0.9
+beta2: 0.95
+warmup: 750
+weight_decay: 0.1
+clip: 0.5
+vocabulary: 4096
+rate: 2.5
+exclude: true
+share: true
+input_bias: 0.0

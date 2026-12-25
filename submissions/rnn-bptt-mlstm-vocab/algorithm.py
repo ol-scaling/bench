@@ -14,6 +14,11 @@ recurrence is a number a head times the old state. Its start (gate weights 0, in
 bias from 3 to 6, the small and the depth-scaled normal elsewhere) is the reference's in Hugging Face transformers
 (models/xlstm/modeling_xlstm.py). Not the reference's: the scores have a bias (the tokens' rule needs one).
 
+`input_bias`: the input gate's bias at the start. -10 is xLSTM 7B's, chosen for sequences that begin from an empty
+state (m = 0) and last a few thousand tokens. On a stream the state is never emptied: m settles at about the bias,
+and h is divided by exp(-m), exp(10) at -10, until the gates have learned their way up. 0 is close to the first
+xLSTM's start (a normal of width 0.1 around 0: xlstm/blocks/mlstm/cell.py), where m settles near 0.
+
 Learning: every `horizon` tokens one step of AdamW on the window just read, the exact gradient of its loss by
 autograd, the state the window started from taken as given (truncated backpropagation, as in the LSTM line). The
 state carried on is the one made as the tokens were predicted. `settle`: lr / sqrt(1 + changes / settle), as in
@@ -213,7 +218,7 @@ def rms(x: Tensor) -> Tensor:
 
 class Block(nn.Module):
     """x + mLSTM(norm(x)), then x + net(norm(x)): the reference's mLSTMBlock."""
-    def __init__(self, width: int, heads: int, layers: int) -> None:
+    def __init__(self, width: int, heads: int, layers: int, input_bias: float) -> None:
         super().__init__()
         keys = width // 2                                                  # qk_dim_factor 0.5; values: width
         if keys % heads or width % heads:
@@ -235,7 +240,7 @@ class Block(nn.Module):
             self.down.weight.normal_(0.0, 2 / layers / math.sqrt(wide))
             self.i.weight.zero_()
             self.f.weight.zero_()
-            self.i.bias.fill_(-10.0)
+            self.i.bias.fill_(input_bias)
             self.f.bias.copy_(torch.linspace(3.0, 6.0, heads))
 
     def forward(self, x: Tensor, state: State, steps: bool = True) -> tuple[Tensor, Optional[State]]:
@@ -294,10 +299,10 @@ class Block(nn.Module):
 
 class Net(nn.Module):
     """The reference's xLSTMLarge: a table, the blocks, a norm, the scores (capped)."""
-    def __init__(self, layers: int, width: int, heads: int, values: int = BYTES) -> None:
+    def __init__(self, layers: int, width: int, heads: int, values: int = BYTES, input_bias: float = -10.0) -> None:
         super().__init__()
         self.byte = nn.Embedding(values, width)
-        self.blocks = nn.ModuleList(Block(width, heads, layers) for _ in range(layers))
+        self.blocks = nn.ModuleList(Block(width, heads, layers, input_bias) for _ in range(layers))
         self.scale = nn.Parameter(torch.ones(width))
         self.head = nn.Linear(width, values)
         with torch.no_grad():
@@ -330,12 +335,12 @@ class Algorithm:
                  lr: float = 1e-3, beta1: float = 0.9, beta2: float = 0.95, warmup: int = 750,
                  weight_decay: float = 0.1, settle: float = 0.0, clip: float = 0.5, graph: bool = True,
                  vocabulary: int = 256, grow: int = 256, merges: int = 4, longest: int = 16, rate: float = 1.0,
-                 exclude: bool = False, share: bool = False) -> None:
+                 exclude: bool = False, share: bool = False, input_bias: float = -10.0) -> None:
         self.layers, self.width, self.heads, self.horizon = layers, width, heads, horizon
         self.lr, self.warmup, self.settle, self.clip = lr, warmup, settle, clip
         V = self.vocabulary = vocabulary
         self.rate = rate
-        self.model = Net(layers, width, heads, V).to(device)
+        self.model = Net(layers, width, heads, V, input_bias).to(device)
         self.tokens = Tokens(device, V, grow, merges, longest, exclude, share)
         self.ruled: Tensor = torch.zeros(horizon + 1, dtype=torch.bool, device=device)   # was the rule applied to it?
         self.rule: bool = False                                            # is it, to the token that comes next?

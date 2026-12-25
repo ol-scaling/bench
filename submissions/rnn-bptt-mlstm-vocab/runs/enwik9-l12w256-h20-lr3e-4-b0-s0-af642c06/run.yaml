@@ -1,11 +1,11 @@
-identity: 1a1d7f4e5887502595f86690817c074ea985fe0f2eccf1e58695f5c060955bc9
+identity: af642c06856f01a70b81d50430ef9ac80b612abc976dac0eb2bf96c19edca42d
 harness: 1
 seed: 0
 submission:
   name: rnn-bptt-mlstm-vocab
-  code: 527474a6f8eb8b088a1ce9e6d515e07d7627f24c6fbea46e64b43e9437405c49
+  code: 0f614fa33e93b7f257f7b27d0ce162f11b683a0395666baa5901979f5f0b4fd5
 config:
-  name: l12w256-h20-lr3e-4
+  name: l12w256-h20-lr3e-4-b0
   values:
     layers: 12
     width: 256
@@ -21,6 +21,7 @@ config:
     rate: 2.5
     exclude: true
     share: true
+    input_bias: 0.0
 dataset:
   name: enwik9
   checked:

@@ -221,6 +221,23 @@ of `l4-1k-lr6e-4-d1m`: 2.036 at 89 MB (the seeds were 2.053 and 2.052 at 71 MB).
 at 79 MB. The page reads the published results and shows `rnn-eprop-stack` and `-decay` (checked in
 enwik9.json).
 
+25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
+`c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
+babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
+`rnn-bptt-mlstm-vocab`, first runs (input gate bias -10, 35.0 M) at 1 and 3.16 MB: 2.840, 2.796 at 1e-3; 2.791,
+2.678 at 3e-4; 2.857, 2.714 at 1e-4; 2.822, 2.740 at 1e-3 falling; the control 2.091, 1.864. About 0.8 behind
+and falling slowly, the rates alike. Tried: the stream never empties the state, so m settles at the bias and h is
+divided by exp(10); new argument `input_bias` (the code changed: those four runs were stopped at 3.5 MB and
+their folders removed, the numbers above are theirs) and `-b0` configs. It is not that: at 0.2 and 0.316 MB
+3.052, 3.039 with bias 0 at 3e-4 against 3.010 at 0.316 MB with -10. What it matches is the transformer on the
+same tokens (2.922, 2.747 at 1, 3.16 MB at 1e-4; 1.786 at 100 MB): a deep net of blocks under AdamW starts
+slowly on a stream. The user: being behind is fine if it scales better; so no stop at 10 MB, and sizes next.
+Running: `l12w256-h20-lr3e-4-b0`, `-lr1e-3-b0`, `-lr3e-4` (-10). Queued first: `-lr1e-3-s2e4-m0` (the LSTM
+line's Adam: no first moment, beta2 0.9999, the falling rate), `l3w512-h20-lr1e-3` (3 wide blocks, 38 M),
+`l12w512-h20-lr3e-4` (133 M), `l24w256-h20-lr3e-4`. `-lr1e-4-b0` stopped at 0.3 MB for a GPU. HAIC jobs
+cancelled (the code changed); to be submitted again once a config is worth its wait. GPU gate of the first
+version: ok but for the FLOPs count (1.96 times).
+
 25 Dec, 07:50. The transformer comparison ends: `transformer-window-vocab-counts` `l6w512-s128-lr3e-4-s1e4-n4`
 (139.3 M, counts beside it and a falling rate), seed 0: 1.7051 at 100 MB (plain 1.7864; the LSTM at 124.0 M
 1.3663 without counts, 1.3456 with). `rnn-bptt-mlstm-vocab` at 0.316 and 0.5 MB: 3.021, 2.947 at 1e-3; 3.010 at
