@@ -1,0 +1,40 @@
+identity: 2cb7aa73648b07f958f000d618f99b4df4ddf0b18358e832bd81269c3aa79cf1
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-match-tell
+  code: f4e15cdb7ef288441b0806ae625209855014e3aeb25eecee5bcedd03903f5346
+config:
+  name: l3-90
+  values:
+    cells: 90
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    norm: true
+    bound: true
+    dense: true
+    match:
+    - 4
+    - 6
+    - 8
+    - 12
+    - 16
+    - 24
+    - 32
+    tell: both
+dataset:
+  name: babylm
+  checked:
+    bytes: 100000000
+    sha256: c852f4076d48d6cf07f0875edbb971c3ff8c9ad3aa5593aa1e54ce79b5a94075
+cost:
+  flops_per_byte: 2162213.5

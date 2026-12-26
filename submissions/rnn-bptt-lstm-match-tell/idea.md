@@ -62,7 +62,23 @@ under the parent's 1.062 by 0.01 to 0.04.
 
 ## Results
 
-Filled as the runs finish.
+### Official runs, enwik9, 10 MB (26 Dec). Parent `rnn-bptt-lstm-match` `l3-90`: 1.745 (two seeds)
+
+| Config | what the net is told | FLOPs | 10 MB | against the parent |
+|---|---|---|---|---|
+| `l3-90-run` | each order's run only | 2.08 M | 1.752 | +0.007 |
+| `l3-90-byte` | the named bytes only | 2.13 M | 1.668 | -0.077 |
+| `l3-90`, seeds 1 and 2 | both | 2.16 M | **1.666** (1.666, 1.666) | -0.079 |
+| `l3-90-m12-24` | both, orders 12 and 24 only | 2.13 M | 1.804 | -0.010 against the parent's `l3-90-m12-24` (1.814) |
+
+Predicted: `l3-90` 1.666 +- 0.005 (held); the byte carries most of it, over 0.05 (held: all of it); the run
+under 0.03 (held: nothing). With the long orders alone the gain is 0.010: nearly all of it comes from being told
+what followed the last 4 to 8 bytes. So what the net gains is a short-context memory it can weigh by its own
+state, not knowledge of long repeats: one byte a context, which a trust by order and run uses badly (it cannot
+tell a context whose continuation varies from one whose continuation is fixed) and the net uses well.
+
+Development, on top of `l3-90`: a second step on every byte with the memory's word at both steps: 1.734 against
+1.739 at 5 MB for 1.7 times the recurrent work. The loop stays closed.
 
 ## Limits
 

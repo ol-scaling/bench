@@ -3362,6 +3362,17 @@ Controls are the parent's (`rnn-bptt-lstm-norm`) configs of the same size. The e
 | 25 Dec | `l3-256`, 12.70 M | parent `l3-256` | 2 | 1.445 / 1.496 | win (0.051; predicted 1.42 to 1.46) | lowest byte run in the repo; babylm `l3-180`: 1.016 / 1.049 |
 | 22 Dec | `l3-90-m11` (11 orders, 3 to 32) | `l3-90` | 1 | 1.735 / 1.745 | level: the orders saturate | none |
 
+## The memory's word told to the net (`rnn-bptt-lstm-match-tell`)
+
+Controls are the parent's (`rnn-bptt-lstm-match`) configs of the same size. 4% more FLOPs. The fork's `idea.md`
+has the loop and pondering tests (development code) that came before it: none paid.
+
+| Date | Experiment | Control | Rung | Result | Verdict | Next |
+|---|---|---|---|---|---|---|
+| 26 Dec | `l3-90`, 2.16 M, seeds 1, 2 | parent `l3-90`, 2.05 M, 2 seeds | 1 | 1.666 / 1.745 | win | 100 MB running at 90, 128, 180, 256 cells; babylm |
+| 26 Dec | `l3-90-byte`; `l3-90-run` | parent `l3-90` | 1 | 1.668; 1.752 / 1.745 | the named byte is all of it | none |
+| 26 Dec | `l3-90-m12-24` | parent `l3-90-m12-24` | 1 | 1.804 / 1.814 | small: the gain is in the orders 4 to 8 | none |
+
 ## Closed
 
 Transformers (`transformer-pretrain`, `-window`, `-chunks`): prior art, measured, no more runs (user, 15 Dec). Best
