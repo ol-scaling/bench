@@ -1,0 +1,17 @@
+cells: 90
+layers: 3
+horizon: 20
+lr: 1e-3
+opt: adam
+beta1: 0.0
+beta2: 0.9999
+fast_lr: 1e-3
+fast_decay: 2e-2
+fast_on: all
+meta: 1e-3
+meta_each: false
+norm: true
+bound: true
+dense: true
+match: [4, 6, 8, 12, 16, 24, 32]
+tell: none
