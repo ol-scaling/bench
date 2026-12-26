@@ -380,6 +380,14 @@ the sooner it pays, so one earlier still is queued: `...-p2-a2e5-sh8` (about 0.6
 1.4999 against 1.5005 at 35.5 MB (-0.0062 on the last slice; two steps had -0.0055 there); `p2-a0-sh0` 1.4419
 against 1.4413 at 63.1 MB. Four and six steps and the 3 x 1024 run have not reached their take-over.
 
+25 Dec, 23:30. No run reached 100 MB. `-ponder-late`: `p2-a1e6-sh8` at 17.8 MB 1.5839 against 1.5886, 0.0047
+ahead on the whole stream (-0.0083 a byte on the last slice): as far ahead at 18 MB as `p2-a4e6-sh4` is at 79.4 MB
+(1.4138 against 1.4183, -0.0086 on the last slice). Seed 1 of `p2-a4e6-sh4` at 56.2 MB 1.4518 against its control's
+1.4546. `p2-a4e6-sh8` 1.4502 against 1.4535 at 56.2 MB; `p2-a8e6-sh4` 1.4170 against 1.4183 at 79.4 MB;
+`p2-a0-sh0` level at 70.8 MB (1.4307); `p3-a4e6-sh4` 1.4860 against 1.4873 at 39.8 MB (two steps: 1.4861 there).
+The take-over costs more with more steps, on the first slice: 0.017 (two), 0.019 (three), 0.025 (four), 0.032
+(six); on 3 x 1024 with two steps 0.017.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
