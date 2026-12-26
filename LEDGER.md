@@ -427,6 +427,14 @@ and six steps -0.0029 on their last slices; 3 x 1024 with two steps level at 28.
 Rung 3 started: `p2-a1e6-sh8` on babylm. Queued: `...-p2-a2e4-sh8` (the second step from about 60 KB, softened:
 the earlier the take-over the better so far) and seed 1 of `p2-a2e5-sh8`.
 
+26 Dec, 03:30. No run reached 100 MB. The matched control so far: 3 x 640 (44.5 M) 1.5884 at 17.8 MB, level with
+3 x 512 (1.5886); the late loop at the same FLOPs is ahead of both there (`p2-a2e5-sh8` 1.5790, `p2-a1e6-sh8`
+1.5839). `p2-a1e6-sh8` seed 0 at 50.1 MB 1.4550 against 1.4631 (0.0081 ahead); its seed 1 (slurm) at 31.6 MB 1.5124
+against the control's seed 1 at 1.5188. Three steps with the early take-over (`p3-a1e6-sh8`, slurm) 1.5471 at
+22.4 MB, where two steps had 1.5473: level again. Rung 3: `p2-a1e6-sh8` on babylm at 14.1 MB 1.1992 against 1.2010,
+-0.0045 a byte on the last slice. 3 x 1024 with two steps ahead on the whole stream at 31.6 MB, 1.4991 against
+1.4996. Seed 1 of `p2-a4e6-sh4` at 89.1 MB 1.4061 against 1.4111.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
