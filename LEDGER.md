@@ -309,6 +309,16 @@ control's to the digit at 17.8 MB (its take-over is at about 20 MB). From the fi
 decay 2.4502 at 1 MB (with: 2.4861); 24 x 256 2.2402 at 3.16 MB (12 x 256: 2.2273). babylm stride 10: 1.0379
 at 89 MB.
 
+25 Dec, 16:30. babylm, 100 MB: stride 10 (`-ponder` `c512-fast-h20-st10-lr2e-3-s2e4-norm-p1`, 44.6 M), seed 0:
+1.0167 against the control's 1.0176 (32.0 M): 0.001 for 1.4 times the FLOPs. Fails: the lead of 0.023 at
+10 MB is an early one on babylm too. Overlap closed.
+`-ponder-late` against the control, a stretch at a time (bits a byte, the run less the control):
+`...-a4e6-sh4`: +0.017, +0.007, +0.003, +0.002, -0.001, -0.002 over the stretches from 11.2 to 22.4 MB; at
+22.4 MB 1.5551 against 1.5535. Ahead on the last two stretches. `...-a8e6-sh4`: the control's to the digit
+through 22.4 MB, then +0.016 on its first stretch, as the other. `...-a4e6-sh0`: +0.052, +0.026, +0.016: the
+shut start is worth having. From the first token: 1.6443 at 12.6 MB (control 1.6335), +0.003 on the last
+stretch. Queued: `...-a4e6-sh8` (shut 8: does a softer start cost less).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
