@@ -393,6 +393,14 @@ Four `-ponder-late` runs submitted there, all with the early softer take-over (a
 to 100 MB: seed 1 of `...-p2-a1e6-sh8`; `...-p3-a1e6-sh8` and `...-p4-a1e6-sh8` (the number of steps again, where
 the take-over is cheap); `c1024-...-p2-a1e6-sh8` (the larger width). Waiting in that queue at 00:10.
 
+26 Dec, 00:30. No run reached 100 MB. `-ponder-late`: `p2-a4e6-sh4` seed 0 at 89.1 MB 1.4055 against 1.4105
+(-0.0095 a byte on the last slice); seed 1 at 63.1 MB 1.4388 against its control's 1.4422. `p2-a1e6-sh8` at 28.2 MB
+1.5265 against 1.5330, 0.0065 ahead (-0.0099 on the last slice). `p2-a4e6-sh8` 1.4375 against 1.4413 at 63.1 MB;
+`p2-a8e6-sh4` 1.4086 against 1.4105 at 89.1 MB; `p2-a0-sh0` 1.4179 against 1.4183 at 79.4 MB. Steps: `p3-a4e6-sh4`
+at 50.1 MB 1.4604 against 1.4631 (two steps: 1.4607 there; -0.0080 on the last slice against -0.0071); four steps
+first below the control on 17.8-20 MB (-0.0011; two steps -0.0013 there); six steps +0.0033 on 15.8-17.8 MB.
+3 x 1024 with two steps: +0.0005 on 15.8-17.8 MB (3 x 512: +0.0015 there). The four slurm jobs still wait.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
