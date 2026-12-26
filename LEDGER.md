@@ -388,6 +388,11 @@ ahead on the whole stream (-0.0083 a byte on the last slice): as far ahead at 18
 The take-over costs more with more steps, on the first slice: 0.017 (two), 0.019 (three), 0.025 (four), 0.032
 (six); on 3 x 1024 with two steps 0.017.
 
+26 Dec, 00:10. The slurm cluster had no job of this session since the mLSTM ones were cancelled (the user asked).
+Four `-ponder-late` runs submitted there, all with the early softer take-over (about 2.8 MB, `shut` 8), enwik9
+to 100 MB: seed 1 of `...-p2-a1e6-sh8`; `...-p3-a1e6-sh8` and `...-p4-a1e6-sh8` (the number of steps again, where
+the take-over is cheap); `c1024-...-p2-a1e6-sh8` (the larger width). Waiting in that queue at 00:10.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
