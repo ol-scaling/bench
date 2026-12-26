@@ -366,6 +366,11 @@ start costs less) and `...-p3-a4e6-sh8`; queued behind the late loop on 3 x 1024
 the tick have started (the late loop on 3 x 1024, `p2-a1e6-sh8`, `p3-a4e6-sh8`). `-ponder-late` `p2-a4e6-sh8` at
 39.8 MB: 1.4855 against 1.4873, ahead of `sh4` at the same place (1.4861).
 
+25 Dec, 21:35. The user: try more loops and look for a sweet spot, with `p2-a4e6-sh4` as the baseline. Configs
+`...-p4-a4e6-sh4` and `...-p6-a4e6-sh4` (the baseline's take-over and softening; three steps already runs), both
+started 21:28. To free their GPUs the last two mLSTM runs (mine) were stopped: 12 x 256 without weight decay at
+44.7 MB (1.7234) and 12 x 512 without weight decay at 22.4 MB (1.8539); the wider one was behind at every count.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
