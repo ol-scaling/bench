@@ -1,0 +1,37 @@
+identity: 9e9daf5bba67f3d78967ad569a309369c09dab6d742df49edd07f620120a461f
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-norm-vocab-counts-gate
+  code: c1b4e7d95c2bf532a0e77c8681145105f8163209b9bd9319a34e9c5813713292
+config:
+  name: g64
+  values:
+    cells: 64
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    norm: true
+    bound: true
+    dense: true
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    counts: 4
+    gate: true
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 2433489.2

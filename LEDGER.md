@@ -3831,3 +3831,11 @@ the wide nets, as its submission says. The counts are worth 0.105 at 64 cells, 0
 `rnn-bptt-lstm-norm-vocab-counts`: the same code (hash fe641784), the same eleven runs, moved in with their logs;
 no number changed. Its idea.md has the table without and with counts, the checks against both parents, and what
 the counts cost in memory.
+
+25 Dec, 23:00. `rnn-bptt-lstm-norm-vocab-counts-gate`, new: the trust of each order of counts is its number for
+the context's size plus G h, read from the net's outputs (G from 0; with `gate: false` the parent to the bit).
+No memory added; 2.432 M -> 2.433 M FLOPs a byte at 64 cells. Enwik9 100 MB, seed 0, parent / gate: 64 cells
+1.4739 / 1.4468; 90 cells 1.4545 / 1.4290; 180 cells 1.4207 / 1.3984; 256 cells 1.4065 / 1.3872. At 10 MB, 64
+cells, seeds 0, 1, 2: 1.6630, 1.6620, 1.6627 (parent 1.6932). Babylm 100 MB, 64 cells: 1.0492 / 1.0406. Without
+counts the same nets are at 1.5794 (64 cells) and 1.4803 (180). The gain falls slowly with width (0.027, 0.026,
+0.022, 0.019). 512 cells (cpu) and 1024 cells (a GPU) are running: 0.016 ahead at 39.8 MB, 0.029 at 28.2 MB.
