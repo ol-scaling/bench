@@ -50,8 +50,14 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   there the run is ahead of the control by more on every slice (`p2-a4e6-sh4`: -0.0095 a byte on 79-89 MB).
 - A second seed of `p2-a4e6-sh4` against the control's second seed shows the same.
 - The softened start matters: without it (`sh0`) the take-over costs three times as much.
-- Earlier is better: `p2-a1e6-sh8` (from about 2.8 MB) is 0.007 ahead on the whole stream at 35.5 MB.
+- Earlier is better, down to about 0.6 MB: `p2-a1e6-sh8` (from about 2.8 MB) 1.3889 at 100 MB, seed 1 1.3897
+  (0.0094 and 0.0092 ahead of the control's two seeds); `p2-a2e5-sh8` (from about 0.6 MB) 1.4299 at 63.1 MB
+  against the control's 1.4413; `p2-a2e4-sh8` (from about 60 KB) no better than that, stopped at 17.8 MB.
+- Three steps from 11 MB (`p3-a4e6-sh4`, 57.4 M) 1.3920 at 100 MB: 0.0008 better than two for 28% more FLOPs.
 - More steps cost more at the take-over (first slice: 0.017 two, 0.019 three, 0.025 four, 0.032 six); three steps
   are level with two at 50 MB.
 - Not shown yet: that this beats the same FLOPs spent on width. Between 3 x 512 (32.0 M, 1.3984) and 3 x 1024
-  (92.9 M, 1.3681) a straight line in log FLOPs gives about 1.389 at 44.7 M; a 3 x 640 control (44.5 M) is queued.
+  (92.9 M, 1.3681) a straight line in log FLOPs gives about 1.389 at 44.7 M, which the take-over at 2.8 MB
+  equals. The measured control 3 x 640 (44.5 M) is at 1.4221 at 70.8 MB (seed 1: 1.4223) and heads for about
+  1.3885: level with the take-over at 2.8 MB, about 0.002 behind the one at 0.6 MB if both keep their pace.
+  The loop is so far as good as width at the same FLOPs, not better by a clear margin.

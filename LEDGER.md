@@ -487,6 +487,17 @@ The loop on 3 x 2048 1.7732 against 1.7844 at 6.3 MB.
 Queued: seed 1 of the loop on 3 x 2048; `c640-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` (the loop on the matched
 width, to see whether the two gains add).
 
+26 Dec, 09:20 (tick). Rung 2, enwik9, 100 MB: `p2-a1e6-sh8` (two steps from 2.8 MB, 44.7 M) 1.3889, seed 1 1.3897,
+against the control's 1.3984 and 1.3989 (32.0 M): 0.0094 and 0.0092 ahead, and 0.004 ahead of the take-over at
+11 MB (1.3928). That equals the width line at 44.7 M (about 1.389). The measured width control 3 x 640 (44.5 M)
+is at 1.4221 at 70.8 MB (seed 1 1.4223; control 1.4307) and gains 0.013 a byte on the control now, the loop
+0.011: it heads for about 1.3885, level with this loop. `p2-a2e5-sh8` 1.4299 at 63.1 MB (control 1.4413, 3 x 640
+1.4332) heads for about 1.387. So the loop is as good as width at the same FLOPs, not clearly better.
+Others: the loop on 3 x 2048 1.7251 against 1.7371 at 7.9 MB; on 3 x 1024 from 0.6 MB 1.7591 against 1.7677 at
+5.6 MB, from 11 MB 1.4254 against 1.4295 at 56.2 MB; the loop on 3 x 640 started 08:33; babylm `p2-a1e6-sh8`
+1.0195 against 1.0248 at 70.8 MB. 1 GB runs: `-norm c1024` 1.0369 at 631 MB; `-sched c1024 s6e4` 1.0678 at
+794 MB. `local/ladder_rules.py` rerun: the rung 1 rule calls 328 of 357 pairs right (89%), unchanged.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
