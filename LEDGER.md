@@ -510,6 +510,15 @@ Rung 1 (10 MB, against the same width without the loop): 3 x 2048 `p2-a2e5-sh8` 
 Queued: `c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` (the size between, control 1.3537); seed 2 of
 `p2-a2e5-sh8`.
 
+26 Dec, 12:30. Rung 2, enwik9, 100 MB, seed 0 (control 1.3984 at 32.0 M): the matched width control 3 x 640
+(44.5 M) 1.3883 (seed 1: 1.3886), against the loop `p2-a1e6-sh8` at 1.3889 (seed 1: 1.3897; 44.7 M): width ahead
+by 0.0006 and 0.0011, level within the spread of seeds. Three steps from 2.8 MB (`p3-a1e6-sh8`, 57.4 M) 1.3877,
+0.0012 better than two; three steps from 11 MB with the softer start (`p3-a4e6-sh8`) 1.3918 (`sh4`: 1.3920).
+In flight: `p2-a2e5-sh8` 1.3989 at 89.1 MB (control 1.4105, 3 x 640 1.4009): 0.002 ahead of width; the loop on
+3 x 640 1.5206 at 28.2 MB against 3 x 640's 1.5295; on 3 x 2048 1.6127 against 1.6264 at 14.1 MB; on 3 x 1024
+1.5463 against 1.5574 at 20.0 MB.
+Queued: seed 1 of the loop on 3 x 640 and on 3 x 1536.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
