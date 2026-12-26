@@ -371,6 +371,15 @@ the tick have started (the late loop on 3 x 1024, `p2-a1e6-sh8`, `p3-a4e6-sh8`).
 started 21:28. To free their GPUs the last two mLSTM runs (mine) were stopped: 12 x 256 without weight decay at
 44.7 MB (1.7234) and 12 x 512 without weight decay at 22.4 MB (1.8539); the wider one was behind at every count.
 
+25 Dec, 22:30. No run reached 100 MB. `-ponder-late` `p2-a1e6-sh8` (take-over at about 2.8 MB, softer start) is
+ahead of the control on the whole stream already at 10 MB: 1.6624 against 1.6648, -0.0056 a byte on the last slice
+(the second pass from the first byte, not softened, was +0.004 a byte there). The earlier the softened take-over,
+the sooner it pays, so one earlier still is queued: `...-p2-a2e5-sh8` (about 0.6 MB). `p2-a4e6-sh4` seed 0 at
+70.8 MB 1.4267 against 1.4307 (-0.0085 on the last slice); seed 1 at 44.7 MB 1.4747 against its control's 1.4765;
+`p2-a4e6-sh8` 1.4727 against 1.4751 at 44.7 MB; `p2-a8e6-sh4` 1.4300 against 1.4307 at 70.8 MB; `p3-a4e6-sh4`
+1.4999 against 1.5005 at 35.5 MB (-0.0062 on the last slice; two steps had -0.0055 there); `p2-a0-sh0` 1.4419
+against 1.4413 at 63.1 MB. Four and six steps and the 3 x 1024 run have not reached their take-over.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
