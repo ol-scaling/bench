@@ -330,6 +330,17 @@ back. `...-a8e6-sh4`: +0.016, +0.006, +0.004 after its take-over (1.5193 against
 The tick's step (configs): three steps a token late (`...-p3-a4e6-sh4`), and seed 1 of `...-p2-a4e6-sh4` with
 seed 1 of the control (there was none: the gain is a few thousandths and seeds of 3 x 2048 differ by 0.005).
 
+25 Dec, 18:30. Rung 2, enwik9, 100 MB: `rnn-bptt-mlstm-vocab` `l3w512-h20-lr1e-3-s2e4-m0` (seed 0) 1.7189 against
+the LSTM control's 1.3984: 0.32 behind, the gap closing slowly (0.38 at 10 MB, 0.35 at 31.6 MB). Not promoted;
+the mLSTM runs without weight decay and the deeper ones go on only for the comparison of slopes. `-ponder-late`
+`p2-a4e6-sh4` (seed 0): ahead of the control on seven slices running, -0.0058 a byte on 35.5-39.8 MB, and ahead on
+the whole stream for the first time, 1.4861 against 1.4873 at 39.8 MB. `p2-a8e6-sh4`: first slice below the control
+(-0.0010 on 35.5-39.8 MB), 1.4892 against 1.4873. `p2-a0-sh0`: three slices below, -0.0015 on 25.1-28.2 MB, 1.5378
+against 1.5330. `p2-a4e6-sh8`: the take-over cost 0.0104 on its first slice against 0.0171 for `sh4`. The control's
+seed 1 started at 18:23. Queued: the same late loop on 3 x 1024 (`c1024-fast-h20-lr2e-3-s2e4-norm-p2-a4e6-sh4`,
+control: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`, 1.3681 at 100 MB), to see whether the second pass pays at a
+larger width as well.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
