@@ -432,8 +432,19 @@ the earlier the take-over the better so far) and seed 1 of `p2-a2e5-sh8`.
 1.5839). `p2-a1e6-sh8` seed 0 at 50.1 MB 1.4550 against 1.4631 (0.0081 ahead); its seed 1 (slurm) at 31.6 MB 1.5124
 against the control's seed 1 at 1.5188. Three steps with the early take-over (`p3-a1e6-sh8`, slurm) 1.5471 at
 22.4 MB, where two steps had 1.5479: 0.0008 ahead of two. Rung 3: `p2-a1e6-sh8` on babylm at 14.1 MB 1.1992
-against 1.2010, -0.0045 a byte on the last slice. 3 x 1024 with two steps ahead on the whole stream at 31.6 MB, 1.4991 against
-1.4996. Seed 1 of `p2-a4e6-sh4` at 89.1 MB 1.4061 against 1.4111.
+against 1.2010, -0.0045 a byte on the last slice. 3 x 1024 with two steps ahead on the whole stream at 31.6 MB,
+1.4991 against 1.4996. Seed 1 of `p2-a4e6-sh4` at 89.1 MB 1.4061 against 1.4111.
+
+26 Dec, 04:30. Rung 2, enwik9, 100 MB, `-ponder-late` (44.7 M FLOPs): `p2-a4e6-sh4` seed 1 **1.3934** against the
+control's seed 1 at 1.3989 (0.0055 ahead; seed 0 was 0.0056 ahead: the two seeds agree to a ten-thousandth);
+`p2-a4e6-sh8` seed 0 1.3928, the same as `sh4` (the softer start costs less at the take-over and gains a little
+less after). Running: `p2-a1e6-sh8` at 63.1 MB 1.4327 against 1.4413 (0.0086 ahead), seed 1 at 39.8 MB 1.4818
+against 1.4888; `p2-a2e5-sh8` at 25.1 MB 1.5329 against 1.5431 (0.0102 ahead; -0.0120 a byte on the last slice);
+`p3-a1e6-sh8` 1.5093 against 1.5169 at 31.6 MB; `p3-a4e6-sh4` 1.4261 against 1.4307 at 70.8 MB (two steps: 1.4267);
+four steps 1.4864 against 1.4873 at 39.8 MB (two: 1.4861); six steps 1.5182 against 1.5169 at 31.6 MB. 3 x 1024
+with two steps 1.4804 against 1.4817 at 35.5 MB. The matched control 3 x 640: 1.5295 at 28.2 MB (3 x 512 1.5330;
+`p2-a1e6-sh8` 1.5265 there), seed 1 1.5507 at 22.4 MB. babylm `p2-a1e6-sh8` 1.0997 against 1.1031 at 25.1 MB.
+Queued: `c1024-...-p2-a2e5-sh8` (the earliest good take-over on the larger width).
 
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
