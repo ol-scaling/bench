@@ -346,6 +346,21 @@ larger width as well.
 `p2-a4e6-sh8` ahead on the whole stream already at 28.2 MB, 1.5326 against 1.5330; `p3-a4e6-sh4` 1.5443 against
 1.5431 at 25.1 MB (-0.0038 on the last slice); `p2-a0-sh0` 1.4774 against 1.4751 at 44.7 MB (-0.0031).
 
+25 Dec, 21:20 (tick). No run reached its rung's length since 18:30. `-ponder-late`, each against the control of its
+own seed: `p2-a4e6-sh4` seed 0 at 63.1 MB 1.4379 against 1.4413 (-0.0080 a byte on the last slice); seed 1 at
+35.5 MB 1.5018 against the control's seed 1 at 1.5023 (-0.0055 on the last slice): the second seed agrees.
+`p2-a8e6-sh4` level at 63.1 MB, 1.4412 against 1.4413 (-0.0047); `p2-a4e6-sh8` 1.4992 against 1.5005 at 35.5 MB
+(-0.0054); `p3-a4e6-sh4` 1.5335 against 1.5330 at 28.2 MB (-0.0046, as two steps at the same place: no sign yet
+that a third step adds); `p2-a0-sh0` 1.4647 against 1.4631 at 50.1 MB (-0.0035).
+`rnn-bptt-mlstm-vocab` slopes, gap to the LSTM control at 3.16 / 10 / 20 MB: 12 x 256 without weight decay 0.328 /
+0.302 / 0.279 (0.253 at 39.8 MB); 12 x 512 without weight decay 0.374 / 0.342 / 0.308; 3 x 512 without weight decay
+0.363 / 0.349 / 0.332 (0.305 at 50.1 MB); 24 x 256 (weight decay 0.1) 0.376 / 0.354 at 3.16 / 10 MB. Twice the
+width is behind the narrower net at every count so far, and all are 0.25 or more behind the LSTM. Stopped (mine):
+24 x 256 at 17.8 MB and 3 x 512 without weight decay at 50.1 MB; 12 x 256 and 12 x 512 without weight decay run on
+as the one pair for the slope.
+The tick's step (configs): `...-p2-a1e6-sh8` (take-over at about 2.8 MB with the softer start, since the softer
+start costs less) and `...-p3-a4e6-sh8`; queued behind the late loop on 3 x 1024.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
