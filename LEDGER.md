@@ -519,6 +519,15 @@ In flight: `p2-a2e5-sh8` 1.3989 at 89.1 MB (control 1.4105, 3 x 640 1.4009): 0.0
 1.5463 against 1.5574 at 20.0 MB.
 Queued: seed 1 of the loop on 3 x 640 and on 3 x 1536.
 
+26 Dec, 13:15 (tick). No run reached 100 MB since 12:30. The loop (`p2-a2e5-sh8`) against the same width without
+it, each at its furthest place: 3 x 512 1.3989 against 1.4105 at 89.1 MB (seed 1: 1.4443 against 1.4546 at
+56.2 MB); 3 x 640 1.4864 against 1.4956 at 35.5 MB; 3 x 1024 1.5171 against 1.5285 at 25.1 MB (from 2.8 MB:
+1.4717 against 1.4817 at 35.5 MB; from 11 MB: 1.3844 against 1.3903 at 79.4 MB); 3 x 1536 1.7950 against 1.8032
+at 5.0 MB; 3 x 2048 1.5925 against 1.6064 at 15.8 MB (seed 1: 1.8838 against 1.8941 at 4.5 MB). The gain is
+0.009 to 0.014 at every width, on the last slice 0.010 to 0.016 a byte.
+The tick's step is the size curve of the loop (3 x 640, 3 x 1536 added today, with second seeds), no new
+submission. `local/ladder_rules.py` rerun: 328 of 357 (89%), unchanged.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).

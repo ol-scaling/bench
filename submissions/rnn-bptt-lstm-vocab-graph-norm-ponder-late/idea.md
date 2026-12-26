@@ -58,6 +58,10 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   are level with two at 50 MB.
 - Not shown yet: that this beats the same FLOPs spent on width. Between 3 x 512 (32.0 M, 1.3984) and 3 x 1024
   (92.9 M, 1.3681) a straight line in log FLOPs gives about 1.389 at 44.7 M, which the take-over at 2.8 MB
-  equals. The measured control 3 x 640 (44.5 M) is at 1.4221 at 70.8 MB (seed 1: 1.4223) and heads for about
-  1.3885: level with the take-over at 2.8 MB, about 0.002 behind the one at 0.6 MB if both keep their pace.
-  The loop is so far as good as width at the same FLOPs, not better by a clear margin.
+  equals. The measured control 3 x 640 (44.5 M) ends at 1.3883 (seed 1: 1.3886): level with the take-over at
+  2.8 MB (1.3889, 1.3897) within the spread of seeds. At 3 x 512 the loop is as good as width at the same FLOPs,
+  not better.
+- Three steps from 2.8 MB (`p3-a1e6-sh8`, 57.4 M) 1.3877; from 11 MB with `sh8` 1.3918.
+- babylm, 100 MB: `p2-a1e6-sh8` 1.0118 against the control's 1.0176.
+- On wider stacks the gain over the same width without the loop does not shrink (in flight, 26 Dec 13:15):
+  3 x 640 0.009 at 35.5 MB, 3 x 1024 0.011 at 25.1 MB, 3 x 1536 0.008 at 5.0 MB, 3 x 2048 0.014 at 15.8 MB.
