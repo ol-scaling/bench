@@ -319,6 +319,17 @@ through 22.4 MB, then +0.016 on its first stretch, as the other. `...-a4e6-sh0`:
 shut start is worth having. From the first token: 1.6443 at 12.6 MB (control 1.6335), +0.003 on the last
 stretch. Queued: `...-a4e6-sh8` (shut 8: does a softer start cost less).
 
+25 Dec, 17:20 (tick). No run reached its rung's length since 16:30. `-ponder-late` a stretch at a time (the
+run less the control, bits a byte): `...-a4e6-sh4` -0.001, -0.002, -0.004, -0.004 over 17.8 to 28.2 MB, four
+stretches ahead and by more each time; at 28.2 MB 1.5334 against 1.5330, the take-over's cost nearly paid
+back. `...-a8e6-sh4`: +0.016, +0.006, +0.004 after its take-over (1.5193 against 1.5169 at 31.6 MB).
+`...-a4e6-sh0`: +0.005 at 22.4 MB, stopped (the shut start is better at every stretch). From the first token:
++0.001 at 20 MB (1.5764 against 1.5691). mLSTM (`m0`): without weight decay 12 x 256 1.8276 at 22.4 MB (with
+1.8816), 3 x 512 2.0135 at 10 MB (with 2.0448); the two with weight decay at 12 x 256 and 12 x 512 stopped
+(35.5 and 22.4 MB) as beaten by the same nets without; 3 x 512 with is left to end (1.7445 at 79.4 MB).
+The tick's step (configs): three steps a token late (`...-p3-a4e6-sh4`), and seed 1 of `...-p2-a4e6-sh4` with
+seed 1 of the control (there was none: the gain is a few thousandths and seeds of 3 x 2048 differ by 0.005).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
