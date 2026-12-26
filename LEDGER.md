@@ -467,6 +467,17 @@ Seed 1 of `p2-a1e6-sh8` at 50.1 MB 1.4565 against its control's 1.4643. 3 x 1024
 The tick's step (a config): the loop on the best pure LSTM, `c2048-fast-h20-s6e4-norm-p2-a2e5-sh8` (3 x 2048,
 control 1.3463 at 100 MB, seed 1 1.3509), queued first.
 
+26 Dec, 06:30. No run reached 100 MB. Width is closing on the loop: at 44.7 MB the matched control 3 x 640 is at
+1.4687 (seed 1: 1.4688), `p2-a1e6-sh8` at 1.4673, the control at 1.4751; the loop's lead over 3 x 640 went from
+0.0037 at 22.4 MB to 0.0014. At 39.8 MB `p2-a2e5-sh8` 1.4765 against 3 x 640's 1.4816 (0.0051 ahead, from 0.0081
+at 22.4 MB). Both gain about 0.011 to 0.012 a byte on the control now, so the take-over at 2.8 MB and width look
+set to tie at 100 MB, and the one at 0.6 MB to stay a little ahead.
+Rung 1, `p2-a2e4-sh8`: 1.5803 at 17.8 MB against `a2e5`'s 1.5790 (control 1.5886): no gain over the take-over at
+0.6 MB at any place after 7 MB. Stopped (mine) at 17.8 MB; its GPU goes to seed 1 of `p2-a2e5-sh8`.
+Others: `p2-a1e6-sh8` 1.4093 at 79.4 MB (control 1.4183), seed 1 1.4339 at 63.1 MB (1.4422); three steps
+(`p3-a4e6-sh4`) 1.4048 at 89.1 MB (control 1.4105); 3 x 1024 with two steps 1.4508 against 1.4536 at 44.7 MB;
+babylm `p2-a1e6-sh8` 1.0402 against 1.0448 at 44.7 MB; the loop on 3 x 2048 1.9 MB past its take-over.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
