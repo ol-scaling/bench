@@ -42,7 +42,10 @@ finite difference of the window's loss: 23 of 24 signs. `harness.check`: see the
 In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `rnn-bptt-lstm-vocab-graph-norm`
 `c512-fast-h20-lr2e-3-s2e4-norm` (32.0 M FLOPs a byte; 1.3984 at 100 MB). Two steps cost 44.7 M.
 
-- First run at 100 MB: `p2-a8e6-sh4` (second step from about 22 MB) 1.3958 against 1.3984.
+- At 100 MB: `p2-a4e6-sh4` (second step from about 11 MB) 1.3928, seed 1 1.3934 against the control's seed 1 at
+  1.3989; `p2-a4e6-sh8` 1.3928; `p2-a8e6-sh4` (from about 22 MB) 1.3958; `p2-a0-sh0` (from the first byte, not
+  softened) 1.3970.
+- Two steps are the sweet spot: three, four and six steps are within 0.001 of two at equal places.
 - The take-over costs 0.01 to 0.02 a byte on its first slice, is paid back within about 10 MB of text, and from
   there the run is ahead of the control by more on every slice (`p2-a4e6-sh4`: -0.0095 a byte on 79-89 MB).
 - A second seed of `p2-a4e6-sh4` against the control's second seed shows the same.

@@ -446,6 +446,27 @@ with two steps 1.4804 against 1.4817 at 35.5 MB. The matched control 3 x 640: 1.
 `p2-a1e6-sh8` 1.5265 there), seed 1 1.5507 at 22.4 MB. babylm `p2-a1e6-sh8` 1.0997 against 1.1031 at 25.1 MB.
 Queued: `c1024-...-p2-a2e5-sh8` (the earliest good take-over on the larger width).
 
+26 Dec, 05:20 (tick). No run reached 100 MB since 04:30. `-ponder-late` on enwik9, seed 0, the whole stream at
+equal places (control 3 x 512, 32.0 M; the matched control 3 x 640, 44.5 M; two steps 44.7 M):
+
+| at | control | 3 x 640 | `p2-a4e6-sh4` | `p2-a1e6-sh8` | `p2-a2e5-sh8` |
+|---|---|---|---|---|---|
+| 22.4 MB | 1.5535 | 1.5516 | 1.5551 | 1.5479 | 1.5435 |
+| 31.6 MB | 1.5169 | 1.5127 | 1.5169 | 1.5101 | 1.5064 |
+| 35.5 MB | 1.5005 | 1.4956 | 1.4999 | 1.4934 | |
+
+The early take-overs are ahead of width at the same FLOPs so far (0.006 at 31.6 MB for `a2e5`); the take-over at
+11 MB is not. `p2-a2e4-sh8` (from about 60 KB) 1.6967 at 7.9 MB, the same as `a2e5` (1.6966): nothing more to gain
+from an earlier take-over than 0.6 MB.
+The number of steps, take-over at 11 MB (`sh4`), the whole stream: at 35.5 MB two 1.4999, three 1.4999, four 1.5003,
+six 1.5011; at 44.7 MB two 1.4733, three 1.4731, four 1.4734; at 79.4 MB two 1.4138, three 1.4132. With the early
+take-over (`a1e6-sh8`) at 39.8 MB two 1.4799, three 1.4789. More steps than two buy at most 0.001 for 28% to 185%
+more FLOPs: two is the sweet spot. Stopped (mine): six steps at 35.5 MB.
+Seed 1 of `p2-a1e6-sh8` at 50.1 MB 1.4565 against its control's 1.4643. 3 x 1024 with two steps 1.4651 against
+1.4671 at 39.8 MB (-0.0080 a byte on the last slice). babylm `p2-a1e6-sh8` 1.0576 against 1.0618 at 35.5 MB.
+The tick's step (a config): the loop on the best pure LSTM, `c2048-fast-h20-s6e4-norm-p2-a2e5-sh8` (3 x 2048,
+control 1.3463 at 100 MB, seed 1 1.3509), queued first.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
