@@ -341,6 +341,11 @@ seed 1 started at 18:23. Queued: the same late loop on 3 x 1024 (`c1024-fast-h20
 control: `-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`, 1.3681 at 100 MB), to see whether the second pass pays at a
 larger width as well.
 
+25 Dec, 20:30. No run reached its rung's length. `-ponder-late` `p2-a4e6-sh4` (seed 0) at 56.2 MB: 1.4506 against
+1.4535, -0.0073 a byte on the last slice. `p2-a8e6-sh4` 1.4540 against 1.4535 (-0.0038 on the last slice);
+`p2-a4e6-sh8` ahead on the whole stream already at 28.2 MB, 1.5326 against 1.5330; `p3-a4e6-sh4` 1.5443 against
+1.5431 at 25.1 MB (-0.0038 on the last slice); `p2-a0-sh0` 1.4774 against 1.4751 at 44.7 MB (-0.0031).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
