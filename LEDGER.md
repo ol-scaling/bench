@@ -431,8 +431,8 @@ the earlier the take-over the better so far) and seed 1 of `p2-a2e5-sh8`.
 3 x 512 (1.5886); the late loop at the same FLOPs is ahead of both there (`p2-a2e5-sh8` 1.5790, `p2-a1e6-sh8`
 1.5839). `p2-a1e6-sh8` seed 0 at 50.1 MB 1.4550 against 1.4631 (0.0081 ahead); its seed 1 (slurm) at 31.6 MB 1.5124
 against the control's seed 1 at 1.5188. Three steps with the early take-over (`p3-a1e6-sh8`, slurm) 1.5471 at
-22.4 MB, where two steps had 1.5473: level again. Rung 3: `p2-a1e6-sh8` on babylm at 14.1 MB 1.1992 against 1.2010,
--0.0045 a byte on the last slice. 3 x 1024 with two steps ahead on the whole stream at 31.6 MB, 1.4991 against
+22.4 MB, where two steps had 1.5479: 0.0008 ahead of two. Rung 3: `p2-a1e6-sh8` on babylm at 14.1 MB 1.1992
+against 1.2010, -0.0045 a byte on the last slice. 3 x 1024 with two steps ahead on the whole stream at 31.6 MB, 1.4991 against
 1.4996. Seed 1 of `p2-a4e6-sh4` at 89.1 MB 1.4061 against 1.4111.
 
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
