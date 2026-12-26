@@ -416,6 +416,17 @@ The tick's step: the matched control itself, `-norm` `c640-fast-h20-lr2e-3-s2e4-
 seeds 0 and 1, queued; with it rung 3 for the late loop (`p2-a1e6-sh8` on babylm, control 1.0176) and a third
 seed of `p2-a1e6-sh8`.
 
+26 Dec, 02:30. Rung 2, enwik9, 100 MB, `-ponder-late` (44.7 M FLOPs) against the control's 1.3984 (32.0 M; the
+control's seed 1: 1.3989): `p2-a4e6-sh4` seed 0 **1.3928** (0.0056 ahead; -0.0095 a byte on the last slice);
+`p2-a8e6-sh4` 1.3958; `p2-a0-sh0` 1.3970. All three win on the score; none reaches the line for width at the same
+FLOPs (about 1.389), whose own run (3 x 640, seeds 0 and 1) started at 01:37 and 02:17.
+Running: `p2-a1e6-sh8` at 44.7 MB 1.4673 against 1.4751 (0.0078 ahead, -0.0105 on the last slice); `p2-a2e5-sh8`
+(from about 0.6 MB) at 8.9 MB 1.6736 against 1.6822, 0.0086 ahead already; seed 1 of `p2-a4e6-sh4` at 79.4 MB
+1.4145 against 1.4190; `p3-a4e6-sh4` 1.4374 against 1.4413 at 63.1 MB (two steps there: 1.4379); four steps -0.0044
+and six steps -0.0029 on their last slices; 3 x 1024 with two steps level at 28.2 MB, -0.0049 on the last slice.
+Rung 3 started: `p2-a1e6-sh8` on babylm. Queued: `...-p2-a2e4-sh8` (the second step from about 60 KB, softened:
+the earlier the take-over the better so far) and seed 1 of `p2-a2e5-sh8`.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
