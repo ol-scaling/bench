@@ -1,0 +1,44 @@
+identity: 4c75ff53c4435d2e9bf4ce1748eb56cd466279ddeb4e91d4ab815fdd3178d0a2
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-match-tell
+  code: f4e15cdb7ef288441b0806ae625209855014e3aeb25eecee5bcedd03903f5346
+config:
+  name: l3-90-m11
+  values:
+    cells: 90
+    layers: 3
+    horizon: 20
+    lr: 0.001
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    fast_lr: 0.001
+    fast_decay: 0.02
+    fast_on: all
+    meta: 0.001
+    meta_each: false
+    norm: true
+    bound: true
+    dense: true
+    match:
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 10
+    - 12
+    - 16
+    - 24
+    - 32
+    tell: both
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 2189135.5

@@ -3343,6 +3343,9 @@ at a fixed step (rms 0.9 at 10 MB, 3.0 at 100 MB at every width) and the widest 
 | 21 Dec | `l5-128`, 8.37 M | `l3-180`, `l3-256` | 2 | 1.527 / 1.543, 1.496 | on the width line | depth closed at this size |
 | 21 Dec | `l3-90-d1m`; `-d3m`; `-d10m` | `l3-90` | 2 | 1.671; 1.665; 1.659 / 1.669 | level | a schedule on the slow rate is not needed at 90 cells |
 | 25 Dec | `l3-180` seed 1 | `l3-180` seed 0 | 2 | 1.542 / 1.543 | seeds agree | babylm `l3-180`: 1.049 (`l3-90`: 1.111) |
+| 26 Dec | `l3-360`, 23.93 M | `l3-256`, 12.70 M | 2 | 1.453 / 1.496 | win: width still pays, 0.068 an e-fold | predicted 1.45 to 1.47 |
+| 26 Dec | `l3-256-d3m` | `l3-256` | 2 | 1.478 / 1.496 | win, small (as at 180 cells) | the falling rate belongs in the wide configs |
+| 26 Dec | babylm `l3-180`; `l3-256` | babylm `l3-90` | 2 | 1.049; 1.026 / 1.111 | width pays on babylm too | none |
 | 21 Dec | `l3-180-d3m` | `l3-180` | 2 | 1.526 / 1.543 | win, small, one seed | check at 256 |
 | 20 Dec | `l3-90`, babylm, 2.05 M | parent `l3-90-h20`, 1.80 M | 3 | 1.111 / 1.144 | win, confirmed | under the byte transformer at 289 M (1.129) |
 | 19 Dec | `l3-90-d1m` | `l3-90` | 1 | 1.870 / 1.875 | level | 100 MB running, where a falling rate should matter |

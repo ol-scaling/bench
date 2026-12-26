@@ -107,7 +107,19 @@ Every prediction held. What the table says:
   cells -0.017 (one constant, one seed). As derived: normalisation already lowers the relative rate of W and the
   tables as they grow, and what is left to schedule is small. Not worth a constant at 90; open at 180 and wider.
 
-babylm, 100 MB: `l3-90` 1.111 (above).
+### Later runs (22 to 26 Dec)
+
+| Config | FLOPs | enwik9 100 MB | note |
+|---|---|---|---|
+| `l3-360` | 23.93 M | **1.453** | predicted 1.45 to 1.47 from the slopes; 0.043 under `l3-256`: 0.068 bits an e-fold of FLOPs (the step before: 0.074) |
+| `l3-256-d3m` | 12.70 M | 1.478 | the falling slow rate: -0.018 against `l3-256` (at 180 cells -0.017, at 90 nothing) |
+| `l3-180`, seed 1 | 6.72 M | 1.542 | seed 0: 1.543 |
+| `l3-90`, seed 3 | 2.05 M | 1.665 | seed 0: 1.669 |
+
+The slope with width is still there at 360 cells (0.124, 0.089, 0.074, 0.068 an e-fold from 90 cells up): it
+falls slowly and has not stopped. The falling slow rate is worth 0.017 to 0.018 from 180 cells up.
+
+babylm, 100 MB: `l3-90` 1.111, `l3-180` 1.049, `l3-256` 1.026.
 
 ### Tried beside it and closed (development code, not runs of the benchmark)
 
