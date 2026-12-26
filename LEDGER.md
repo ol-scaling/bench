@@ -533,6 +533,14 @@ control's 1.3984 (0.0117 ahead), the matched width 3 x 640's 1.3883 (44.5 M; 0.0
 2.8 MB at 1.3877 (57.4 M). The best 3 x 512 score, and the first loop ahead of width at the same FLOPs, by
 little; seeds 1 and 2 are running (seed 1: 1.4443 against 1.4546 at 56.2 MB).
 
+26 Dec, 15:30. Rung 2, enwik9, 100 MB, seed 0: four steps from 11 MB (`p4-a4e6-sh4`, 70.2 M) 1.3920, the same as
+three (1.3920, 57.4 M) and 0.0008 better than two (1.3928, 44.7 M): nothing from the fourth step.
+In flight, the loop against the same width without it: 3 x 2048 1.5491 against 1.5634 at 20.0 MB (seed 1: 1.7120
+against 1.7254 at 8.9 MB); 3 x 1536 1.6375 against 1.6478 at 11.2 MB; 3 x 1024 1.4698 against 1.4817 at 35.5 MB
+(from 11 MB: 1.3747 against 1.3813 at 89.1 MB); 3 x 640 1.4466 against 1.4562 at 50.1 MB.
+Queued: rung 3 for `p2-a2e5-sh8` (babylm; control 1.0176, from 2.8 MB 1.0118); `p3-a2e5-sh8` (three steps from
+0.6 MB, a new config).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
