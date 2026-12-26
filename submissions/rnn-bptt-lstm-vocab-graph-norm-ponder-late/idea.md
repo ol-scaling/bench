@@ -39,4 +39,16 @@ finite difference of the window's loss: 23 of 24 signs. `harness.check`: see the
 
 ## Outcome
 
-Pending.
+In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `rnn-bptt-lstm-vocab-graph-norm`
+`c512-fast-h20-lr2e-3-s2e4-norm` (32.0 M FLOPs a byte; 1.3984 at 100 MB). Two steps cost 44.7 M.
+
+- First run at 100 MB: `p2-a8e6-sh4` (second step from about 22 MB) 1.3958 against 1.3984.
+- The take-over costs 0.01 to 0.02 a byte on its first slice, is paid back within about 10 MB of text, and from
+  there the run is ahead of the control by more on every slice (`p2-a4e6-sh4`: -0.0095 a byte on 79-89 MB).
+- A second seed of `p2-a4e6-sh4` against the control's second seed shows the same.
+- The softened start matters: without it (`sh0`) the take-over costs three times as much.
+- Earlier is better: `p2-a1e6-sh8` (from about 2.8 MB) is 0.007 ahead on the whole stream at 35.5 MB.
+- More steps cost more at the take-over (first slice: 0.017 two, 0.019 three, 0.025 four, 0.032 six); three steps
+  are level with two at 50 MB.
+- Not shown yet: that this beats the same FLOPs spent on width. Between 3 x 512 (32.0 M, 1.3984) and 3 x 1024
+  (92.9 M, 1.3681) a straight line in log FLOPs gives about 1.389 at 44.7 M; a 3 x 640 control (44.5 M) is queued.

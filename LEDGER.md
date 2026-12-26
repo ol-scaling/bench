@@ -401,6 +401,21 @@ at 50.1 MB 1.4604 against 1.4631 (two steps: 1.4607 there; -0.0080 on the last s
 first below the control on 17.8-20 MB (-0.0011; two steps -0.0013 there); six steps +0.0033 on 15.8-17.8 MB.
 3 x 1024 with two steps: +0.0005 on 15.8-17.8 MB (3 x 512: +0.0015 there). The four slurm jobs still wait.
 
+26 Dec, 01:30 (tick). Rung 2, enwik9, 100 MB. `-ponder-late` `p2-a8e6-sh4` (seed 0, 44.7 M FLOPs): 1.3958 against
+the control's 1.3984 (32.0 M): a win on the score, by 0.0026, with the second step running only from 22 MB.
+`-norm` `c1536-fast-h20-lr2e-3-s2e4-norm` seed 1 (182.7 M): 1.3538 (seed 0: 1.3537). `local/ladder_rules.py`
+rerun: the rung 1 rule calls 328 of 357 pairs right (89%).
+Running: `p2-a4e6-sh4` seed 0 at 89.1 MB 1.4055 against 1.4105, seed 1 at 70.8 MB 1.4275 against its control's
+1.4315; `p2-a1e6-sh8` at 35.5 MB 1.4934 against 1.5005 (0.007 ahead); `p2-a0-sh0` 1.4096 against 1.4105 at 89.1 MB;
+`p3-a4e6-sh4` 1.4604 against 1.4631 at 50.1 MB; four steps -0.0036 and six steps -0.0014 a byte on their last
+slices (22-25 MB), behind two steps there (-0.0035 and -0.0017 at the same places: level). 3 x 1024 with two
+steps: -0.0030 on 20-22.4 MB, ahead of what 3 x 512 had there (-0.0017). Two of the four slurm jobs run.
+A correction: the bar for "as good as width at the same FLOPs" was given as about 1.38; with 3 x 1024 at 92.9 M
+a straight line in log FLOPs gives about 1.389 at 44.7 M.
+The tick's step: the matched control itself, `-norm` `c640-fast-h20-lr2e-3-s2e4-norm` (3 x 640, 44.5 M FLOPs),
+seeds 0 and 1, queued; with it rung 3 for the late loop (`p2-a1e6-sh8` on babylm, control 1.0176) and a third
+seed of `p2-a1e6-sh8`.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
