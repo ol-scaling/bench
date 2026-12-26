@@ -1,0 +1,36 @@
+identity: 7d06ab8a26a2c7bcf8f1384c1a933959a1e618d95be475fc29a5d22afe52a7e6
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-norm-ponder-late
+  code: 21d7418ce02fb43526bda30f21cb058f76bafa21fba088bd20ab66f3cc919e37
+config:
+  name: c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8
+  values:
+    cells: 1536
+    layers: 3
+    horizon: 20
+    lr: 0.002
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+    settle: 20000.0
+    norm: true
+    ponder: 2
+    after: 200000
+    shut: 8.0
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 296341094.4
