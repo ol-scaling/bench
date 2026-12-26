@@ -528,6 +528,11 @@ at 5.0 MB; 3 x 2048 1.5925 against 1.6064 at 15.8 MB (seed 1: 1.8838 against 1.8
 The tick's step is the size curve of the loop (3 x 640, 3 x 1536 added today, with second seeds), no new
 submission. `local/ladder_rules.py` rerun: 328 of 357 (89%), unchanged.
 
+26 Dec, 13:30. Rung 2, enwik9, 100 MB, seed 0: `p2-a2e5-sh8` (two steps from 0.6 MB, 44.7 M) 1.3867 against the
+control's 1.3984 (0.0117 ahead), the matched width 3 x 640's 1.3883 (44.5 M; 0.0016 ahead) and three steps from
+2.8 MB at 1.3877 (57.4 M). The best 3 x 512 score, and the first loop ahead of width at the same FLOPs, by
+little; seeds 1 and 2 are running (seed 1: 1.4443 against 1.4546 at 56.2 MB).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
