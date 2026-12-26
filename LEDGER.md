@@ -498,6 +498,18 @@ Others: the loop on 3 x 2048 1.7251 against 1.7371 at 7.9 MB; on 3 x 1024 from 0
 1.0195 against 1.0248 at 70.8 MB. 1 GB runs: `-norm c1024` 1.0369 at 631 MB; `-sched c1024 s6e4` 1.0678 at
 794 MB. `local/ladder_rules.py` rerun: the rung 1 rule calls 328 of 357 pairs right (89%), unchanged.
 
+26 Dec, 11:30. Rung 2, enwik9, 100 MB: the matched width control 3 x 640 (44.5 M), seed 1: 1.3886 against the
+loop `p2-a1e6-sh8` seed 1 at 1.3897 (44.7 M) and the control's seed 1 at 1.3989: width 0.001 ahead of the loop from
+2.8 MB at the same FLOPs. Seed 0 of 3 x 640 at 89.1 MB 1.4009 (the loop 1.4012).
+Rung 3, babylm, 100 MB, seed 0: `p2-a1e6-sh8` 1.0118 against the control's 1.0176 (0.0058 ahead; 3 x 1536 at
+182.7 M 0.9974): the loop's gain carries over.
+Rung 1 (10 MB, against the same width without the loop): 3 x 2048 `p2-a2e5-sh8` 1.6320 against 1.6453 at 12.6 MB
+(0.0133 ahead, -0.0163 a byte on the last slice); 3 x 1024 `p2-a2e5-sh8` 1.5840 against 1.5949 at 15.8 MB;
+3 x 1024 `p2-a1e6-sh8` 1.5495 against 1.5574 at 20.0 MB; 3 x 640 `p2-a2e5-sh8` 1.5597 at 20.0 MB against 3 x 640's
+1.5680. All continue. The gain does not shrink with width.
+Queued: `c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` (the size between, control 1.3537); seed 2 of
+`p2-a2e5-sh8`.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
