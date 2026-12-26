@@ -478,6 +478,15 @@ Others: `p2-a1e6-sh8` 1.4093 at 79.4 MB (control 1.4183), seed 1 1.4339 at 63.1 
 (`p3-a4e6-sh4`) 1.4048 at 89.1 MB (control 1.4105); 3 x 1024 with two steps 1.4508 against 1.4536 at 44.7 MB;
 babylm `p2-a1e6-sh8` 1.0402 against 1.0448 at 44.7 MB; the loop on 3 x 2048 1.9 MB past its take-over.
 
+26 Dec, 08:30. Rung 2, enwik9, 100 MB, seed 0: three steps from 11 MB (`p3-a4e6-sh4`, 57.4 M) 1.3920 against two
+steps' 1.3928 (44.7 M) and the control's 1.3984 (32.0 M): 0.0008 for 28% more FLOPs, below what width buys (about
+1.384 at 57.4 M by the 3 x 512 to 3 x 1024 line). Two steps stays the choice.
+In flight at 63.1 MB: 3 x 640 1.4332 (seed 1: 1.4335), control 1.4413; at 56.2 MB `p2-a2e5-sh8` 1.4422 against
+3 x 640's 1.4460 (0.0038 ahead); at 89.1 MB `p2-a1e6-sh8` 1.4012 (seed 1: 1.4021 against its control's 1.4111).
+The loop on 3 x 2048 1.7732 against 1.7844 at 6.3 MB.
+Queued: seed 1 of the loop on 3 x 2048; `c640-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` (the loop on the matched
+width, to see whether the two gains add).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
