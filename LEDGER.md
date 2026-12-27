@@ -4071,3 +4071,8 @@ No memory added; 2.432 M -> 2.433 M FLOPs a byte at 64 cells. Enwik9 100 MB, see
 cells, seeds 0, 1, 2: 1.6630, 1.6620, 1.6627 (parent 1.6932). Babylm 100 MB, 64 cells: 1.0492 / 1.0406. Without
 counts the same nets are at 1.5794 (64 cells) and 1.4803 (180). The gain falls slowly with width (0.027, 0.026,
 0.022, 0.019). 512 cells (cpu) and 1024 cells (a GPU) are running: 0.016 ahead at 39.8 MB, 0.029 at 28.2 MB.
+
+27 Dec, 03:10. `rnn-bptt-lstm-norm-vocab-counts-gate`, the wide runs ended, enwik9 100 MB, seed 0, parent / gate:
+512 cells (34.2 M FLOPs a byte) 1.3839 / 1.3706; 1024 cells (102.3 M) 1.3705 / **1.3524**. Without counts the same
+nets are at 1.4163 and 1.3988. Neither broke down. The gate is worth 0.027, 0.026, 0.022, 0.019, 0.013, 0.018
+from 64 to 1024 cells.

@@ -29,9 +29,11 @@ counted FLOPs 0.83 over 200 kB).
 | 90 | 3.56 M | not run | 1.6793 / 1.5525 / 1.4545 | 1.6484 / 1.5243 / 1.4290 | 0.026 |
 | 180 | 8.15 M | 1.4803 | 1.6556 / 1.5247 / 1.4207 | 1.6266 / 1.5000 / 1.3984 | 0.022 |
 | 256 | 12.85 M | not run | 1.6498 / 1.5156 / 1.4065 | 1.6249 / 1.4940 / 1.3872 | 0.019 |
+| 512 | 34.16 M | 1.4163 | 1.6459 / 1.5016 / 1.3839 | 1.6229 / 1.4849 / 1.3706 | 0.013 |
+| 1024 | 102.27 M | 1.3988 | 1.6552 / 1.4980 / 1.3705 | 1.6098 / 1.4706 / 1.3524 | 0.018 |
 
-Seeds 0, 1, 2 at 64 cells, 10 MB: 1.6630, 1.6620, 1.6627. 512 and 1024 cells are running (at 39.8 MB and 28.2 MB
-the gate is 0.016 and 0.029 ahead of the parent); their logs are added when they end.
+Seeds 0, 1, 2 at 64 cells, 10 MB: 1.6630, 1.6620, 1.6627. The 1024-cell run was on a GPU, the others on CPUs; no
+run broke down.
 
 **babylm, 100 MB, 64 cells:** 1.0406 (the parent 1.0492): 0.009.
 
@@ -40,7 +42,7 @@ source shifts every 4 MB 1.4803 / 1.4028 / 1.3862; Python code 1.0798 / 0.9875 /
 1.4163 / 1.3891. The gate helps on each; nothing in it is of text.
 
 **Reading.** The gain is the same at 10 MB over three seeds (0.030 to 0.031), and it falls slowly with the
-length of the stream (0.030 at 10 MB, 0.027 at 100 MB at 64 cells) and with width (0.027, 0.026, 0.022, 0.019).
+length of the stream (0.030 at 10 MB, 0.027 at 100 MB at 64 cells) and with width (0.027, 0.026, 0.022, 0.019, then 0.013 and 0.018 at 512 and 1024 cells, one seed each).
 It adds to everything under it: 256 cells at 12.85 M FLOPs a byte end 100 MB at 1.3872, where the parent needs 512
 cells and 34 M (1.3839). What the counts as a whole are worth at 64 cells goes from 0.105 to 0.133.
 
