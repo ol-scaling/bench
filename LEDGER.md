@@ -603,6 +603,15 @@ The tick's step (configs, the user's sweep): layers 1, 2, 4, 6 by two and three 
 `harness.check` on CPU passes for the smallest and the largest but for the FLOPs count. To make room for the
 babylm runs, three steps on 3 x 512 and on 3 x 1024 were stopped and requeued (they resume from their checkpoints).
 
+27 Dec, 02:25. The start point of the loop at 10 MB, 3 x 512, two steps, softened, gap to the one-step control
+(minus is ahead). enwik9: from the first byte -0.0030 (and -0.0049 at 17.8 MB), from 60 KB -0.0081, from 0.6 MB
+-0.0087. babylm: from the first byte -0.0038, from 60 KB -0.0038, from 0.6 MB -0.0047 (at 14.1 MB the first two
+are at -0.0038 and -0.0041). So on enwik9 the start from the first byte loses about 0.005 to a short delay and has
+not caught up by 18 MB; on babylm the three starts are within 0.001 of each other. The enwik9 run from the first
+byte was stopped at 18 MB (its GPU went to the one-step control with 1 layer); the two babylm runs go on to 32 MB.
+Nothing new at 100 MB. Loop leads at equal bytes, for the record: 3 x 2048 -0.0154 at 44.7 MB (seed 1 -0.0154 at
+31.6 MB), 3 x 3072 -0.0133 at 8.9 MB, 3 x 1536 -0.0124 at 44.7 MB, 3 x 1024 from 0.6 MB -0.0128 at 89.1 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
