@@ -637,6 +637,13 @@ Rows added to LADDER.md for the loop on 3 x 1024 from 0.6 MB and on 3 x 640. Swe
 The tick's step: the three-step sweep runs had been pending on the other cluster for 4 hours, so the ones with 1
 and 2 layers were cancelled there and queued here (32 MB); those with 4 and 6 layers stay pending there.
 
+27 Dec, 06:30. Sweep, width 512, bits per byte at 31.6 MB (3 layers one step: 1.5169; with the loop 1.5064).
+1 layer: 1.6098; with the two-step loop 1.5886 (0.0212 ahead of 1 layer, still 0.072 behind 3 layers one step).
+2 layers: 1.5377 (the loop is 0.0128 ahead at 11.2 MB). 4 layers: 0.0056 ahead of 3 layers at 28.2 MB and
+widening. 6 layers: 0.0133 behind 3 layers at 17.8 MB, closing by half every doubling of the bytes.
+Rung 1, three steps on 3 x 1024 (`c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`): 0.0117 ahead of the one-step
+control at 10 MB against 0.0101 for two steps (0.0078 at 3.16 MB, projected 0.020); it runs on to 100 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
