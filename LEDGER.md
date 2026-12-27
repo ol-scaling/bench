@@ -644,6 +644,15 @@ widening. 6 layers: 0.0133 behind 3 layers at 17.8 MB, closing by half every dou
 Rung 1, three steps on 3 x 1024 (`c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`): 0.0117 ahead of the one-step
 control at 10 MB against 0.0101 for two steps (0.0078 at 3.16 MB, projected 0.020); it runs on to 100 MB.
 
+27 Dec, 07:25. Rung 2, 100 MB: the loop on 3 x 1024 from 0.6 MB, seed 1: 1.3546 against 1.3672, 0.0125 ahead
+(seed 0: 1.3551 against 1.3681). Sweep, width 512: 4 layers one step ended at 1.5107 at 31.6 MB, 0.0062 ahead of
+3 layers (1.5169); 6 layers is 0.0059 behind at 25.1 MB, closing; the loop is 0.0139 ahead on 2 layers at 22.4 MB
+and 0.0059 ahead on 4 layers at 7.9 MB. For comparison at width 1024, one step, from runs already made: 4 layers
+is 0.0056 behind 3 layers at 31.6 MB and level at 100 MB (1.3684 against 1.3681); 6 layers 0.0165 behind at
+31.6 MB and 0.0033 behind at 100 MB. So the fourth layer pays at width 512 by 32 MB and not at width 1024.
+Queued: three steps on 4 and 6 layers (they had been pending on the other cluster for 6 hours; cancelled there),
+and a second seed of 4 layers one step, all to 32 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
