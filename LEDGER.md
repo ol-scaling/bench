@@ -716,6 +716,13 @@ babylm, one step, at 31.6 MB: 2 layers 1.0859, 0.0110 behind 3 layers; 4 layers 
 (-0.0005); 6 layers +0.0105 at 15.8 MB, closing. The loop on 1 layer, babylm: 0.0106 ahead of 1 layer at 17.8 MB.
 Three steps on 3 x 2048 started at 13:27.
 
+27 Dec, 15:30. Sweep at 31.6 MB. enwik9, width 1024: 4 layers with two steps 1.4944, 0.0108 ahead of 4 x 1024
+one step (1.5052) and 0.0065 behind 3 x 1024 with two steps (1.4879); three steps on 3 x 1024 is at 1.4854. So
+at width 1024 three layers stay ahead of four at 32 MB, loop or not; at width 512 it is the other way round.
+babylm, width 512: 4 layers one step 1.0732, 0.0016 ahead of 3 layers (it was 0.0053 behind at 10 MB); 1 layer
+with two steps 1.1151, 0.0116 ahead of 1 layer (enwik9: 0.0212). In flight: three steps on 3 x 2048 0.0096 ahead
+of one step at 3.16 MB (two steps: 0.0083 there).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
