@@ -680,6 +680,15 @@ one step at 10 MB: 1 layer 0.0250, 3 layers 0.0101; 3 x 1024 0.0117. The loop on
 the best point of the grid so far at equal bytes); 4 x 1024 with the loop 0.0092 ahead of 4 x 1024 at 10 MB
 (0.0055 at 3.16 MB, projected 0.017); three steps on 3 x 1024 0.0140 ahead at 28.2 MB.
 
+27 Dec, 11:30. Rung 2, 100 MB: three steps on 3 x 512 from 0.6 MB (`c512-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`,
+57.4 M): 1.3855 against 1.3984, 0.0129 ahead; two steps (44.7 M) gave 1.3867, so the third step is worth 0.0012.
+Sweep, width 512, enwik9 at 31.6 MB: 4 layers with two steps 1.5023, the best point of the grid (4 layers one
+step 1.5107, 3 layers with two steps 1.5064, with three steps 1.5050). Three steps on 3 x 1024: 1.4854 at 31.6 MB,
+0.0142 ahead of one step and 0.0025 ahead of two steps. Looped against stacked at equal layer passes (the user
+asked), looped minus stacked at 31.6 MB: 1 layer x 2 against 2 layers +0.0509; 1 x 3 against 3 +0.0647; 2 x 2
+against 4 +0.0129; 3 x 2 against 6 -0.0123 (it was -0.0364 at 10 MB); at width 1024, 3 x 2 against 6 layers
+-0.0163 at 100 MB (-0.0282 at 31.6 MB). The stacked one closes in with bytes in every pair.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
