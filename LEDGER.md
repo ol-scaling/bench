@@ -583,6 +583,15 @@ and 3 x 1024 gives about 1.379 at 62 M, so level with width there. Four steps on
 (`p4-a1e6-sh8`, about 70 M): 1.3873 against 1.3984; three steps gave 1.3877 and two 1.3889, so steps past two
 still buy about nothing. Second seed of the loop on 3 x 1024 from 11 MB submitted on the other cluster.
 
+27 Dec, 00:25. Rung 3, babylm, 100 MB: the loop on 3 x 512 from 0.6 MB (`p2-a2e5-sh8`) 1.0105 against the
+control's 1.0176 (from 2.8 MB it was 1.0118). Rung 2, enwik9: seed 2 of `p2-a2e5-sh8` 1.3894 (seeds 0 and 1:
+1.3867, 1.3884; the control's two seeds 1.3984, 1.3989; no seed 2 of the control).
+User, 26 Dec: next is a sweep over layers, loops and width, every run capped at 32 MB, ranked by score at equal
+bytes with FLOPs set aside for now; then scale what still improves. The start of the loop is to be fixed first:
+a softened start from the first byte (`p2-a0-sh8`, started 00:19) against the start at 0.6 MB, read at 10 MB.
+Queued now, as they do not depend on that: the one-step layer controls at width 512, `rnn-bptt-lstm-vocab-graph-
+norm` `c512-l1/l2/l4/l6-fast-h20-lr2e-3-s2e4-norm`, to 32 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
