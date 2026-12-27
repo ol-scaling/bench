@@ -675,6 +675,11 @@ one step at 10 MB: 1 layer 0.0250, 3 layers 0.0101; 3 x 1024 0.0117. The loop on
 8.9 MB. No new config this tick: the grid on enwik9 has 6 points still running or queued and the babylm grid
 (13 runs) is behind them.
 
+27 Dec, 10:25. Sweep, width 512, enwik9 at 31.6 MB: 1 layer with three steps 1.5816 (two steps 1.5886, one step
+1.6098; 3 layers one step 1.5169). In flight: 4 layers with two steps 0.0083 ahead of 4 layers at 28.2 MB (1.5191,
+the best point of the grid so far at equal bytes); 4 x 1024 with the loop 0.0092 ahead of 4 x 1024 at 10 MB
+(0.0055 at 3.16 MB, projected 0.017); three steps on 3 x 1024 0.0140 ahead at 28.2 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).

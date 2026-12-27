@@ -70,9 +70,10 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   1.3684, 6 x 768 (124.1 M) 1.3719, and the line between 3 x 1024 and 3 x 1536 (182.7 M, 1.3537) about 1.361.
   Here the loop is ahead of depth and of width at equal FLOPs, on one seed.
 - On wider stacks the gain over the same width without the loop does not shrink. At 100 MB, taking over at
-  0.6 MB: 3 x 640 1.3778 against 1.3883 (seed 1: 1.3768 against 1.3886); 3 x 1024 1.3551 against 1.3681 (seed 1: 1.3546
-  against 1.3672); the take-over at 2.8 MB gave 1.3552 and, on seed 1, 1.3586, so 0.6 MB is the steadier start. In flight (27 Dec 05:15): 3 x 1536 0.013 ahead at 50.1 MB, 3 x 2048 0.016 at
-  50.1 MB (seed 1 0.016 at 35.5 MB), 3 x 3072 0.014 at 11.2 MB.
+  0.6 MB: 3 x 640 1.3778 against 1.3883 (seed 1: 1.3768 against 1.3886); 3 x 1024 1.3551 against 1.3681
+  (seed 1: 1.3546 against 1.3672); the take-over at 2.8 MB gave 1.3552 and, on seed 1, 1.3586, so 0.6 MB is the
+  steadier start. In flight (27 Dec 05:15): 3 x 1536 0.013 ahead at 50.1 MB, 3 x 2048 0.016 at 50.1 MB (seed 1
+  0.016 at 35.5 MB), 3 x 3072 0.014 at 11.2 MB.
 - Where the loop starts, at 10 MB on 3 x 512, lead over the control. enwik9: from the first byte (softened)
   0.0030, from 60 KB 0.0081, from 0.6 MB 0.0087. babylm: 0.0038, 0.0038, 0.0047. So a short delay matters on
   enwik9 and hardly on babylm. babylm at 100 MB from 0.6 MB: 1.0105 against 1.0176.
