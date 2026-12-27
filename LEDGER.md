@@ -541,6 +541,21 @@ against 1.7254 at 8.9 MB); 3 x 1536 1.6375 against 1.6478 at 11.2 MB; 3 x 1024 1
 Queued: rung 3 for `p2-a2e5-sh8` (babylm; control 1.0176, from 2.8 MB 1.0118); `p3-a2e5-sh8` (three steps from
 0.6 MB, a new config).
 
+26 Dec, 17:15 (tick). Rung 2, enwik9, 100 MB:
+- 3 x 1024 with two steps from 11 MB (`c1024-...-p2-a4e6-sh4`, seed 0) 1.3609 against the same width without the
+  loop at 1.3681 (92.9 M): 0.0071 ahead (3 x 512 with the same take-over: 0.0055). A straight line in log FLOPs
+  between 3 x 1024 and 3 x 1536 (182.7 M, 1.3537) gives about 1.361 at the loop's FLOPs (about 130 M, taken as
+  1.4 x the width's): level with width again for the late take-over.
+- `p2-a1e6-sh8` seed 2 1.3909 (seeds 0 and 1: 1.3889, 1.3897; no control with seed 2; 3 x 640 1.3883, 1.3886).
+In flight, the early take-over (`p2-a2e5-sh8`) against the same width without it: 3 x 512 seed 1 1.4006 against
+1.4111 at 89.1 MB; 3 x 640 1.4233 against 1.4332 at 63.1 MB; 3 x 1024 1.4414 against 1.4536 at 44.7 MB (from
+2.8 MB: 1.3919 against 1.4040 at 70.8 MB, 0.012 ahead, well past the late take-over's 0.006 at that place);
+3 x 1536 1.5836 against 1.5948 at 15.8 MB; 3 x 2048 1.5149 against 1.5297 at 25.1 MB (seed 1: 1.6443 against
+1.6584 at 12.6 MB). babylm `p2-a2e5-sh8` 1.1629 against 1.1687 at 17.8 MB.
+The tick's step (a config): the loop on the widest stack, `c3072-fast-h20-s6e4-norm-p2-a2e5-sh8` (its control is
+at 1.4306 at 50.1 MB). Also queued: babylm for the loop on 3 x 1024 (`c1024-...-p2-a2e5-sh8`).
+`local/ladder_rules.py` rerun: 328 of 357 (89%), unchanged.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
