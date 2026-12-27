@@ -63,5 +63,11 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   not better.
 - Three steps from 2.8 MB (`p3-a1e6-sh8`, 57.4 M) 1.3877; from 11 MB with `sh8` 1.3918.
 - babylm, 100 MB: `p2-a1e6-sh8` 1.0118 against the control's 1.0176.
-- On wider stacks the gain over the same width without the loop does not shrink (in flight, 26 Dec 13:15):
-  3 x 640 0.009 at 35.5 MB, 3 x 1024 0.011 at 25.1 MB, 3 x 1536 0.008 at 5.0 MB, 3 x 2048 0.014 at 15.8 MB.
+- The take-over at 0.6 MB (`p2-a2e5-sh8`) ends at 1.3867 at 100 MB, seed 1 1.3884 (controls 1.3984, 1.3989):
+  over two seeds level with 3 x 640 (1.3883, 1.3886). Four steps from 11 MB 1.3920, the same as three.
+- On 3 x 1024 (control 1.3681 at 92.9 M) the loop costs about 130 M (an estimate) and ends at 1.3609 taking over
+  at 11 MB and at 1.3552 taking over at 2.8 MB, seed 0. The same FLOPs spent otherwise: 4 x 1024 (127.7 M)
+  1.3684, 6 x 768 (124.1 M) 1.3719, and the line between 3 x 1024 and 3 x 1536 (182.7 M, 1.3537) about 1.361.
+  Here the loop is ahead of depth and of width at equal FLOPs, on one seed.
+- On wider stacks the gain over the same width without the loop does not shrink (in flight, 26 Dec 21:15):
+  3 x 640 0.010 at 89.1 MB, 3 x 1536 0.012 at 25.1 MB, 3 x 2048 0.015 at 31.6 MB (seed 1 0.015 at 20.0 MB).
