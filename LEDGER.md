@@ -577,6 +577,12 @@ cluster. Rows for 3 x 640 and the two loop runs added to LADDER.md; the idea's O
 The tick's step (a config): three steps on 3 x 1024 from 0.6 MB, `c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`,
 queued to 100 MB (at 3 x 512 the third step bought 0.001). `local/ladder_rules.py` rerun: 328 of 357 (89%).
 
+26 Dec, 22:25. Rung 2, enwik9, 100 MB, seed 0. The loop on 3 x 640 from 0.6 MB (`c640-...-p2-a2e5-sh8`, about
+62 M FLOPs/byte, an estimate): 1.3778 against 3 x 640's 1.3883 (0.0105 ahead); the width line between 3 x 640
+and 3 x 1024 gives about 1.379 at 62 M, so level with width there. Four steps on 3 x 512 from 2.8 MB
+(`p4-a1e6-sh8`, about 70 M): 1.3873 against 1.3984; three steps gave 1.3877 and two 1.3889, so steps past two
+still buy about nothing. Second seed of the loop on 3 x 1024 from 11 MB submitted on the other cluster.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
