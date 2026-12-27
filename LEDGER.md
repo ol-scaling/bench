@@ -709,6 +709,13 @@ The tick's step, towards the widest net with the loop: three steps on 3 x 2048
 (`c2048-fast-h20-s6e4-norm-p3-a2e5-sh8`), queued to 100 MB; its controls are one step (1.3463) and two steps (in
 flight, 0.0157 ahead at 63.1 MB).
 
+27 Dec, 14:30. Sweep, width 512, enwik9 at 31.6 MB: 6 layers with two steps 1.5095 (0.0092 ahead of 6 layers one
+step, 0.0072 behind 4 layers with two steps at 1.5023). 4 layers one step, seed 1: 1.5113, 0.0075 ahead of
+3 layers seed 1 (seed 0: 1.5107, 0.0062 ahead), so the fourth layer's gain at width 512 holds on both seeds.
+babylm, one step, at 31.6 MB: 2 layers 1.0859, 0.0110 behind 3 layers; 4 layers level with 3 layers at 25.1 MB
+(-0.0005); 6 layers +0.0105 at 15.8 MB, closing. The loop on 1 layer, babylm: 0.0106 ahead of 1 layer at 17.8 MB.
+Three steps on 3 x 2048 started at 13:27.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
