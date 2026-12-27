@@ -564,6 +564,12 @@ control at the same FLOPs is 1.3883 and 1.3886, so over two seeds the loop is le
 0.0148 (25.1 MB) and 0.0147 (seed 1, 15.8 MB); three steps from 0.6 MB 0.0101 (10.0 MB). The loop on 3 x 3072
 started 17:50.
 
+26 Dec, 20:25. Rung 2, enwik9, 100 MB: the loop on 3 x 1024 taking over at 2.8 MB (`c1024-...-p2-a1e6-sh8`,
+about 130 M FLOPs/byte, an estimate) ends at 1.3552 against the 3 x 1024 control's 1.3681 (0.0129 ahead, seed 0);
+from 11 MB it was 1.3609. The width line between 3 x 1024 (92.9 M, 1.3681) and 3 x 1536 (182.7 M, 1.3537) gives
+about 1.361 at 130 M, so here the loop is about 0.006 ahead of width at equal FLOPs, on one seed. Seed 1 queued
+(its control exists).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
