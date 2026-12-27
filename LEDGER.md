@@ -653,6 +653,19 @@ is 0.0056 behind 3 layers at 31.6 MB and level at 100 MB (1.3684 against 1.3681)
 Queued: three steps on 4 and 6 layers (they had been pending on the other cluster for 6 hours; cancelled there),
 and a second seed of 4 layers one step, all to 32 MB.
 
+27 Dec, 07:50. The user asked for the same sweep on babylm. Queued to 32 MB, width 512, the loop from 0.6 MB as on
+enwik9: one step with 1, 2, 4, 6 layers; two steps with 1, 2, 4, 6 layers; three steps with 1, 2, 3, 4, 6 layers
+(13 runs; 3 layers with one and two steps are at 100 MB already).
+
+27 Dec, 08:30. Rung 2, 100 MB: the loop on 3 x 1024 from 2.8 MB (`p2-a1e6-sh8`), seed 1: 1.3586 against 1.3672,
+0.0086 ahead (seed 0: 1.3552 against 1.3681, 0.0129); from 0.6 MB the two seeds gave 1.3551 and 1.3546. So on
+3 x 1024 the start at 0.6 MB is the steadier one, and the earlier "level" rested on seed 0 alone.
+Sweep, width 512, enwik9 at 31.6 MB: 6 layers one step 1.5187, 0.0018 behind 3 layers (1.5169) and 0.0080 behind
+4 layers (1.5107); 2 layers with the two-step loop 1.5236 (0.0141 ahead of 2 layers, 0.0067 behind 3 layers one
+step). In flight: three steps on 1 layer 0.0226 ahead of 1 layer at 6.3 MB (two steps: 0.0163 there); the loop on
+4 layers 0.0068 ahead at 14.1 MB, on 6 layers 0.0064 at 7.9 MB, on 4 x 1024 0.0082 at 6.3 MB.
+Queued on the other cluster: 4 and 6 layers of 512, one step, to 100 MB, to see where depth ends up.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
