@@ -689,6 +689,15 @@ asked), looped minus stacked at 31.6 MB: 1 layer x 2 against 2 layers +0.0509; 1
 against 4 +0.0129; 3 x 2 against 6 -0.0123 (it was -0.0364 at 10 MB); at width 1024, 3 x 2 against 6 layers
 -0.0163 at 100 MB (-0.0282 at 31.6 MB). The stacked one closes in with bytes in every pair.
 
+27 Dec, 12:25. Rung 4, 1 GB of enwik9, done: 3 x 1024 without layer normalization
+(`rnn-bptt-lstm-vocab-graph-sched` `c1024-fast-h20-s6e4`, seed 0): 1.0654 (1.3809 at 100 MB, 1.2692 at 316 MB).
+The same stack with layer normalization (`-norm` `c1024-fast-h20-lr2e-3-s2e4-norm`) is at 794 MB: 1.0544 there,
+1.2551 at 316 MB, so 0.014 ahead at 316 MB.
+Sweep, width 512, enwik9 at 31.6 MB: 2 layers with three steps 1.5204 (two steps 1.5236, one step 1.5377); against
+6 layers one step (1.5187), the same layer passes, it is 0.0017 behind. Second seed of 4 layers one step: 0.0019
+ahead of 3 layers (seed 1) at 10 MB, where seed 0 was 0.0026 behind; it runs on to 32 MB.
+The babylm sweep has started: 1 layer one step is 0.0432 behind 3 layers at 10 MB (enwik9: 0.0852).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
