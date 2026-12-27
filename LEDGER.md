@@ -628,6 +628,15 @@ closing); 6 layers +0.0486 at 5.6 MB, closing. The loop on 1 layer is 0.0163 ahe
 Queued, a sweep point at width 1024: the loop on 4 x 1024 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`,
 to 32 MB; its one-step control is at 100 MB already).
 
+27 Dec, 05:15 (tick). No new run at 100 MB since 04:40; `local/ladder_rules.py` unchanged, 328 of 357 (89%).
+Rows added to LADDER.md for the loop on 3 x 1024 from 0.6 MB and on 3 x 640. Sweep, width 512, one step against
+3 layers: 4 layers went ahead at 17.8 MB (-0.0023, from +0.0193 at 3.16 MB); 2 layers +0.0203 at 28.2 MB;
+6 layers +0.0312 at 8.9 MB, closing. The loop on 1 layer: 0.0185 ahead of 1 layer at 10 MB, 0.0197 at 14.1 MB
+(on 3 layers the lead at 10 MB is 0.0087). Three steps on 3 x 512: 0.0125 ahead at 56.2 MB (two steps: 0.0117 at
+100 MB). Loop leads in flight: 3 x 2048 0.0155 at 50.1 MB, 3 x 1536 0.0126 at 50.1 MB, 3 x 3072 0.0137 at 11.2 MB.
+The tick's step: the three-step sweep runs had been pending on the other cluster for 4 hours, so the ones with 1
+and 2 layers were cancelled there and queued here (32 MB); those with 4 and 6 layers stay pending there.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
