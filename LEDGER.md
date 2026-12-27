@@ -592,6 +592,17 @@ a softened start from the first byte (`p2-a0-sh8`, started 00:19) against the st
 Queued now, as they do not depend on that: the one-step layer controls at width 512, `rnn-bptt-lstm-vocab-graph-
 norm` `c512-l1/l2/l4/l6-fast-h20-lr2e-3-s2e4-norm`, to 32 MB.
 
+27 Dec, 01:15 (tick). No new run at 100 MB. The softened start from the first byte, 3 x 512, gap to the one-step
+control (minus is ahead): enwik9 +0.0378 at 0.32 MB, +0.0014 at 3.55 MB, -0.0017 at 7.08 MB, where the starts at
+60 KB and at 0.6 MB are both at -0.0079. babylm (user asked, started 01:04, 32 MB): -0.0015 at 0.32 MB and
+-0.0044 at 1.78 MB, ahead from the first point, where the start at 0.6 MB is at -0.0005. So the early cost of
+looping from the first byte is there on enwik9 and not on babylm. For the enwik9 sweep the start stays at 0.6 MB
+(`a2e5-sh8`), which also keeps the runs already made as points of the sweep.
+The tick's step (configs, the user's sweep): layers 1, 2, 4, 6 by two and three steps at width 512,
+`c512-l{1,2,4,6}-fast-h20-lr2e-3-s2e4-norm-p{2,3}-a2e5-sh8`, queued to 32 MB behind the one-step layer controls;
+`harness.check` on CPU passes for the smallest and the largest but for the FLOPs count. To make room for the
+babylm runs, three steps on 3 x 512 and on 3 x 1024 were stopped and requeued (they resume from their checkpoints).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
