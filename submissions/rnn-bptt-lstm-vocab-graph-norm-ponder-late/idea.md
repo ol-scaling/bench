@@ -76,4 +76,6 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   0.016 at 35.5 MB), 3 x 3072 0.014 at 11.2 MB.
 - Where the loop starts, at 10 MB on 3 x 512, lead over the control. enwik9: from the first byte (softened)
   0.0030, from 60 KB 0.0081, from 0.6 MB 0.0087. babylm: 0.0038, 0.0038, 0.0047. So a short delay matters on
-  enwik9 and hardly on babylm. babylm at 100 MB from 0.6 MB: 1.0105 against 1.0176.
+  enwik9 and hardly on babylm. babylm at 100 MB from 0.6 MB: 1.0105 against 1.0176; on 3 x 1024,
+  0.9967 against 1.0045.
+- A third step adds little: on 3 x 512 at 100 MB 1.3855 against 1.3867 for two steps (57.4 M against 44.7 M).

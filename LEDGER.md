@@ -698,6 +698,17 @@ Sweep, width 512, enwik9 at 31.6 MB: 2 layers with three steps 1.5204 (two steps
 ahead of 3 layers (seed 1) at 10 MB, where seed 0 was 0.0026 behind; it runs on to 32 MB.
 The babylm sweep has started: 1 layer one step is 0.0432 behind 3 layers at 10 MB (enwik9: 0.0852).
 
+27 Dec, 13:15 (tick). Rung 3, babylm, 100 MB: the loop on 3 x 1024 from 0.6 MB
+(`c1024-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`), seed 0: 0.9967 against 1.0045, 0.0078 ahead (3 x 512: 0.0071;
+3 x 2048 one step 0.9924). `local/ladder_rules.py` unchanged, 328 of 357 (89%).
+Sweep. Width 1024: the loop on 4 layers is 0.0106 ahead of 4 x 1024 at 25.1 MB but 0.0078 behind the loop on
+3 x 1024 there (0.0151 behind at 10 MB), so at width 1024 the fourth layer has not paid by 25 MB, with or without
+the loop. babylm, one step, against 3 layers: 1 layer +0.0519 at 31.6 MB (1.1267); 2 layers +0.0092 at 17.8 MB;
+4 layers +0.0053 at 10 MB, closing.
+The tick's step, towards the widest net with the loop: three steps on 3 x 2048
+(`c2048-fast-h20-s6e4-norm-p3-a2e5-sh8`), queued to 100 MB; its controls are one step (1.3463) and two steps (in
+flight, 0.0157 ahead at 63.1 MB).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
