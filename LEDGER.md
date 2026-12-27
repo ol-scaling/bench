@@ -618,6 +618,16 @@ against 1.3886, 0.0118 ahead (seed 0: 1.3778 against 1.3883, 0.0105). babylm, 3 
 0.0134 ahead of its control (0.0095 at 3.16 MB, projected 0.021). The sweep's one-step controls have started:
 1 layer of 512 is 0.085 behind 3 layers at 10 MB (1.7500).
 
+27 Dec, 04:40. Rung 2, 100 MB. The loop on 3 x 1024 from 0.6 MB (`c1024-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`),
+seed 0: 1.3551 against 1.3681, 0.0129 ahead; the start at 2.8 MB gave 1.3552, so the two starts are level here
+(seed 1 from 0.6 MB: 0.0124 ahead at 89.1 MB). babylm start points at 31.6 MB, 3 x 512 (both runs ended at 32 MB):
+from the first byte -0.0042, from 60 KB -0.0052, from 0.6 MB -0.0062; a small edge for the delay, about 0.002.
+Sweep at width 512, one step, against 3 layers at equal bytes: 1 layer +0.0852 at 10 MB and +0.0929 at 31.6 MB
+(1.6098); 2 layers +0.0143 at 10 MB and +0.0185 at 20 MB; 4 layers +0.0026 at 10 MB (it was +0.0193 at 3.16 MB,
+closing); 6 layers +0.0486 at 5.6 MB, closing. The loop on 1 layer is 0.0163 ahead of 1 layer at 5.6 MB.
+Queued, a sweep point at width 1024: the loop on 4 x 1024 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`,
+to 32 MB; its one-step control is at 100 MB already).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
