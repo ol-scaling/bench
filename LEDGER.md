@@ -666,6 +666,15 @@ step). In flight: three steps on 1 layer 0.0226 ahead of 1 layer at 6.3 MB (two 
 4 layers 0.0068 ahead at 14.1 MB, on 6 layers 0.0064 at 7.9 MB, on 4 x 1024 0.0082 at 6.3 MB.
 Queued on the other cluster: 4 and 6 layers of 512, one step, to 100 MB, to see where depth ends up.
 
+27 Dec, 09:15 (tick). No new run at 100 MB since 08:30; `local/ladder_rules.py` unchanged, 328 of 357 (89%).
+LADDER.md and the Outcome of `-ponder-late` now carry seed 1 of both starts on 3 x 1024. Sweep, width 512, the
+lead of the two-step loop over the same stack with one step, at 10 MB: 1 layer 0.0185, 2 layers 0.0126, 3 layers
+0.0087, 4 layers 0.0063, 6 layers 0.0070; the lead falls with depth to 4 layers and is flat after. Over width
+at 3 layers it rises: 0.0087 at 512, 0.0101 at 1024 and 1536, 0.0127 at 2048, 0.0134 at 3072. Three steps over
+one step at 10 MB: 1 layer 0.0250, 3 layers 0.0101; 3 x 1024 0.0117. The loop on 4 x 1024 is 0.0089 ahead at
+8.9 MB. No new config this tick: the grid on enwik9 has 6 points still running or queued and the babylm grid
+(13 runs) is behind them.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
