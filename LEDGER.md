@@ -612,6 +612,12 @@ byte was stopped at 18 MB (its GPU went to the one-step control with 1 layer); t
 Nothing new at 100 MB. Loop leads at equal bytes, for the record: 3 x 2048 -0.0154 at 44.7 MB (seed 1 -0.0154 at
 31.6 MB), 3 x 3072 -0.0133 at 8.9 MB, 3 x 1536 -0.0124 at 44.7 MB, 3 x 1024 from 0.6 MB -0.0128 at 89.1 MB.
 
+27 Dec, 03:25. Rung 2, 100 MB. The loop on 3 x 640 (`c640-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`), seed 1: 1.3768
+against 1.3886, 0.0118 ahead (seed 0: 1.3778 against 1.3883, 0.0105). babylm, 3 x 2048 one step
+(`-norm` `c2048-fast-h20-s6e4-norm`), seed 1: 0.9946 (seed 0: 0.9924). Rung 1: the loop on 3 x 3072 at 10 MB is
+0.0134 ahead of its control (0.0095 at 3.16 MB, projected 0.021). The sweep's one-step controls have started:
+1 layer of 512 is 0.085 behind 3 layers at 10 MB (1.7500).
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
