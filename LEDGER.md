@@ -556,6 +556,14 @@ The tick's step (a config): the loop on the widest stack, `c3072-fast-h20-s6e4-n
 at 1.4306 at 50.1 MB). Also queued: babylm for the loop on 3 x 1024 (`c1024-...-p2-a2e5-sh8`).
 `local/ladder_rules.py` rerun: 328 of 357 (89%), unchanged.
 
+26 Dec, 18:25. Rung 2, enwik9, 100 MB: seed 1 of the take-over at 0.6 MB (`p2-a2e5-sh8`, 44.7 M FLOPs/byte)
+ends at 1.3884 against its control's 1.3989 (0.0106 ahead); seed 0 was 1.3867 against 1.3984. The 3 x 640
+control at the same FLOPs is 1.3883 and 1.3886, so over two seeds the loop is level with width at 3 x 512
+(mean 1.3876 against 1.3885). Still running, gap at the last common point: 3 x 640 + loop 0.0101 (70.8 MB),
+3 x 1024 + loop 0.0122 (50.1 MB) and 0.0112 (seed 1, 35.5 MB), 3 x 1536 + loop 0.0115 (20.0 MB), 3 x 2048 + loop
+0.0148 (25.1 MB) and 0.0147 (seed 1, 15.8 MB); three steps from 0.6 MB 0.0101 (10.0 MB). The loop on 3 x 3072
+started 17:50.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
