@@ -770,6 +770,12 @@ loop 0.0157 ahead at 28.2 MB; three steps on 3 x 2048 0.0157 ahead of one step a
 config this tick: three steps on 3 x 1536 and the loop on 4 x 1024 to 100 MB, added in the last two hours, are
 this tick's step.
 
+27 Dec, 22:25. Rung 2, enwik9, 100 MB, seed 0: 3 x 3072 one step (`rnn-bptt-lstm-vocab-graph-norm`
+`c3072-fast-h20-s6e4-norm`, 625.9 M) 1.3408, against 1.3463 for 3 x 2048 (301.5 M) and 1.3537 for 3 x 1536
+(182.7 M): width alone still pays, 0.0055 for the last doubling of cost. The loop on 3 x 1536 (1.3400, about
+296 M) is level with it at less than half the cost. The loop on 3 x 3072 is 0.0157 ahead of this control at
+28.2 MB. Queued on enwik9 to 100 MB: 6 layers with three steps and 2 layers with two steps at width 512.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
