@@ -743,6 +743,11 @@ Outcome of `-ponder-late` as a table. babylm grid so far at 31.6 MB, one step an
 0.0162 at 63.1 MB); three steps on 3 x 2048 0.0131 ahead at 6.3 MB; 3 x 3072 with the loop 0.0155 ahead at
 25.1 MB. No new config this tick: the widest nets are the open question and they are running.
 
+27 Dec, 18:25. babylm grid at 31.6 MB, two more points: 1 layer with three steps 1.1108 (one step 1.1267, two
+1.1151); 4 layers with two steps 1.0678 (one step 1.0732), the best babylm point so far, as on enwik9. Queued on
+enwik9 to 100 MB, to see whether the order of the grid holds past 32 MB: 4 layers with three steps, 6 layers with
+two steps, and seed 1 of three steps on 3 x 1024.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
