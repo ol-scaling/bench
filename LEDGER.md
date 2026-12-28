@@ -794,6 +794,11 @@ one, so the third step adds 0.0033. At 32 MB, three steps on 4 x 512, seed 1: 1.
 (1.5020) against 1.5113 for one. Queued, seed 1 to 100 MB: the loop on 4 x 512 with two and with three steps,
 and three steps on 3 x 1536.
 
+28 Dec, 05:15 (tick). No new run at its rung's length since 04:25; `local/ladder_rules.py` 328 of 357 (89%). In
+flight: the loop on 3 x 2048, seed 1, 1.3494 at 89.1 MB; the loop on 3 x 3072 1.4659 at 35.5 MB. New step, rung 3
+for the best run: the loop on 3 x 2048 queued on babylm to 100 MB; its control without the loop is 0.9924
+(seed 1: 0.9946).
+
 28 Dec, 01:15 (tick). No new run at 100 MB; `local/ladder_rules.py` 328 of 357 (89%). A caution on the grid: the
 same run (same code, config, seed, so the same run folder) gives other numbers on other hardware. 6 x 512 one
 step, enwik9: 1.6925 at 10 MB and 1.5187 at 31.6 MB on the first cluster; 1.6809 and 1.5143 on the second, where
