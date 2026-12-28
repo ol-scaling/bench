@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 15:40. New submission, asked for by the user: `rnn-bptt-lstm-vocab-graph-norm-ponder-top`, the late
+loop with the top layer's outputs of the step before given to the bottom layer on a later step (a matrix `down`,
+n by 4n, starting at 0). Without `feedback` the parent to the bit; every weight's gradient within 4e-15 of
+autograd's; `harness.check` passes on CPU and GPU (47.6 M FLOPs reported, the parent 44.7 M). Rung 1, started on
+idle GPUs of another node, 3 x 512 from 0.6 MB to 100 MB: `p2-a2e5-sh8-fb`, `p2-a2e5-sh2-fb`, `p3-a2e5-sh8-fb`,
+against the parent's `p2-a2e5-sh8` (1.3867 at 100 MB).
+
 28 Dec, 15:25. A short test of the wide nets' slow start (asked for by the user): 3 x 1024 on enwik9 to 1 MB
 with the weights changed every 20 tokens (the control, 93 M FLOPs), every 10 (139 M) and every 5 (230 M), the
 window 20 in all three and `settle` stretched so that the rate per token read is the same
