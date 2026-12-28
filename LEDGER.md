@@ -803,6 +803,10 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 13:25. After the finding below, stopped two three-step runs early in their text (seed 1 of three steps
+on 3 x 1536, at 12.6 MB, and on 6 x 512, at 7 MB): a third step that cannot write to the cell is not worth a
+second seed. Their GPUs go to `p2-a2e5-sh2` and `p2-a2e5-sh0`, moved to the head of the queue.
+
 28 Dec, 13:15 (tick). No run reached its rung's length. A finding on what the loop does, read from the
 checkpoints (the later steps' flags, which start at +`shut` on the forget part and -`shut` on the in part): with
 `shut` 8 and with `shut` 4 the flags have not moved by 100 MB (4 x 512 two steps at 100 MB: forget +7.96 to +8.27,
