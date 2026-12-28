@@ -723,6 +723,18 @@ babylm, width 512: 4 layers one step 1.0732, 0.0016 ahead of 3 layers (it was 0.
 with two steps 1.1151, 0.0116 ahead of 1 layer (enwik9: 0.0212). In flight: three steps on 3 x 2048 0.0096 ahead
 of one step at 3.16 MB (two steps: 0.0083 there).
 
+27 Dec, 16:30. Sweep at 31.6 MB. enwik9, width 512: 4 layers with three steps 1.5009, the best point of the grid
+(two steps 1.5023, one step 1.5107): the third step is worth 0.0014 here. babylm, width 512: 6 layers one step
+1.0759, 0.0010 behind 3 layers and 0.0027 behind 4 layers (1.0732); 2 layers with two steps 1.0775, 0.0084 ahead
+of 2 layers. In flight: three steps on 3 x 2048 0.0120 ahead of one step at 5.0 MB; three steps on 3 x 1024
+0.0151 ahead at 50.1 MB.
+Queued: 4 layers of 512 with two steps on to 100 MB (the best shape of the grid at 32 MB; the one-step 4 layers to
+100 MB is running on the other cluster), and its second seed to 32 MB.
+Prior work found (the user's pointer): Miles 2026, "Weight-tied looped depth for data-constrained pretraining"
+(BabyLM workshop): an 8-layer transformer stack applied twice, 10 epochs of 10M words; held-out 1.3222 to 1.3175
+bits per byte on three seeds, a third pass 0.0006 more, 1.71 times the training time, and a model of twice the
+parameters at the same cost ahead. The same pattern as here: the second pass pays, the third hardly.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
