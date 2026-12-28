@@ -90,8 +90,18 @@ Development, on top of `l3-90`: a second step on every byte with the memory's wo
 (The parent with 11 orders was run to 10 MB only: 1.735 at 90 cells.) The gain does not fade with the stream as
 the parent's own did: 0.09 at 90 cells at 10 MB and at 100 MB. `l3-90-m11` at 2.2 M FLOPs is level with the
 parent's 180 cells (1.481 at 6.7 M) and under `rnn-bptt-lstm-norm`'s 256 (1.496 at 12.7 M); `l3-180-m11` at 7 M
-is under the parent's 256 cells (1.445 at 12.7 M) and under `rnn-bptt-lstm-norm`'s 360 (1.453 at 23.9 M). The
-7-order configs at four widths and babylm are still on their way.
+is under the parent's 256 cells (1.445 at 12.7 M) and under `rnn-bptt-lstm-norm`'s 360 (1.453 at 23.9 M). 
+The 7-order configs (28 Dec; one seed each), beside the parent's at the same orders:
+
+| Config | FLOPs | enwik9 100 MB | parent | babylm 100 MB | parent |
+|---|---|---|---|---|---|
+| `l3-90` | 2.16 M | **1.503** | 1.570 (-0.067) | **1.035** | 1.062 (-0.027) |
+| `l3-128` | 3.86 M | **1.468** | 1.522 (-0.054) | | |
+| `l3-180` | 6.95 M | **1.436** | 1.481 (-0.045) | **1.002** | 1.016 (-0.014) |
+| `l3-256` | 13.03 M | running (1.356 over the last stretch at 79 MB) | 1.445 | | |
+
+Predicted: `l3-90` 1.50 to 1.53 (held); `l3-180` 1.43 to 1.46 (held); babylm `l3-90` 0.01 to 0.04 under the
+parent (0.027). The gain shrinks with width (0.067, 0.054, 0.045) and is about half as large on babylm.
 
 ## Limits
 

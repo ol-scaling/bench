@@ -3375,6 +3375,8 @@ has the loop and pondering tests (development code) that came before it: none pa
 | 26 Dec | `l3-90`, 2.16 M, seeds 1, 2 | parent `l3-90`, 2.05 M, 2 seeds | 1 | 1.666 / 1.745 | win | 100 MB running at 90, 128, 180, 256 cells; babylm |
 | 27 Dec | `l3-90-m11` (11 orders from 3), 2.19 M | parent `l3-90` (7 orders), 2.05 M | 2 | 1.484 / 1.570 | win | level with the parent's 180 cells at a third of the FLOPs |
 | 27 Dec | `l3-180-m11`, 7.00 M | parent `l3-180`, 6.72 M | 2 | 1.427 / 1.481 | win | lowest byte run in the repo; under `rnn-bptt-lstm-norm` `l3-360` (1.453 at 23.9 M) |
+| 28 Dec | `l3-90`; `l3-128`; `l3-180` (7 orders) | parent, same configs | 2 | 1.503; 1.468; 1.436 / 1.570; 1.522; 1.481 | win at every width; the gain shrinks with it | `l3-256` running |
+| 28 Dec | babylm `l3-90`; `l3-180` | parent, same configs | 2 | 1.035; 1.002 / 1.062; 1.016 | win, half of enwik9's | none |
 | 26 Dec | `l3-90-byte`; `l3-90-run` | parent `l3-90` | 1 | 1.668; 1.752 / 1.745 | the named byte is all of it | none |
 | 26 Dec | `l3-90-m12-24` | parent `l3-90-m12-24` | 1 | 1.804 / 1.814 | small: the gain is in the orders 4 to 8 | none |
 
