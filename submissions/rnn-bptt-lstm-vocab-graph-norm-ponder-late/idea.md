@@ -79,3 +79,20 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   enwik9 and hardly on babylm. babylm at 100 MB from 0.6 MB: 1.0105 against 1.0176; on 3 x 1024,
   0.9967 against 1.0045.
 - A third step adds little: on 3 x 512 at 100 MB 1.3855 against 1.3867 for two steps (57.4 M against 44.7 M).
+- Layers by steps at width 512, enwik9, bits per byte at 31.6 MB, the loop from 0.6 MB (27 Dec):
+
+  | layers | one step | two steps | three steps |
+  |---|---|---|---|
+  | 1 | 1.6098 | 1.5886 | 1.5816 |
+  | 2 | 1.5377 | 1.5236 | 1.5204 |
+  | 3 | 1.5169 | 1.5064 | 1.5050 |
+  | 4 | 1.5107 (seed 1: 1.5113) | 1.5023 | 1.5009 |
+  | 6 | 1.5187 | 1.5095 | running |
+
+  The second step's gain falls with depth (0.021, 0.014, 0.011, 0.008, 0.009) and the third step's with it (0.007,
+  0.003, 0.001, 0.001). At equal layer passes the stack with more layers of its own is ahead up to 4 layers
+  (2 layers against 1 x 2: 0.051; 4 layers against 2 x 2: 0.013) and behind at 6 (3 x 2 ahead of 6 layers by
+  0.012, down from 0.036 at 10 MB). At width 1024 the fourth layer does not pay by 32 MB: 4 x 1024 with two steps
+  1.4944 against 1.4879 for 3 x 1024 with two steps.
+- Prior work with the same pattern on transformers: Miles (2026), "Weight-tied looped depth for data-constrained
+  pretraining": a second pass over the stack pays on a fixed small corpus, a third hardly.

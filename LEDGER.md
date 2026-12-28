@@ -735,6 +735,14 @@ Prior work found (the user's pointer): Miles 2026, "Weight-tied looped depth for
 bits per byte on three seeds, a third pass 0.0006 more, 1.71 times the training time, and a model of twice the
 parameters at the same cost ahead. The same pattern as here: the second pass pays, the third hardly.
 
+27 Dec, 17:15 (tick). No new run at 100 MB; `local/ladder_rules.py` unchanged, 328 of 357 (89%). The grid of
+layers by steps at width 512 on enwik9 is complete but for 6 layers with three steps and is written into the
+Outcome of `-ponder-late` as a table. babylm grid so far at 31.6 MB, one step and two steps: 1 layer 1.1267 and
+1.1151; 2 layers 1.0859 and 1.0775; 3 layers 1.0748 and 1.0687; 4 layers 1.0732; 6 layers 1.0759. In flight:
+3 x 1536 with the loop 1.3541 at 89.1 MB, 0.0135 ahead; 3 x 2048 with the loop 0.0157 ahead at 70.8 MB (seed 1
+0.0162 at 63.1 MB); three steps on 3 x 2048 0.0131 ahead at 6.3 MB; 3 x 3072 with the loop 0.0155 ahead at
+25.1 MB. No new config this tick: the widest nets are the open question and they are running.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
