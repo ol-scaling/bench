@@ -786,6 +786,14 @@ loop 1.3451 at 89.1 MB, 0.0160 ahead; babylm 3 x 1536 with the loop 0.0062 ahead
 (`c1024-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`) on enwik9 to 1 GB, beside its control's 1 GB run (1.0516 at
 891 MB). Also queued: seed 1 of the loop on 6 x 512 to 32 MB.
 
+28 Dec, 04:25. Rung 2, enwik9 at 100 MB, seed 0. The loop on 3 x 2048 (`c2048-fast-h20-s6e4-norm-p2-a2e5-sh8`,
+503.3 M FLOPs): 1.3303 against 1.3463 without the loop (301.5 M), a lead of 0.0160 and the best score of the line
+without counts (before: 3 x 1536 with the loop, 1.3400). Seed 1 is at 79.4 MB. Three steps on 3 x 1024
+(`c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 194.0 M): 1.3518 against 1.3551 for two steps and 1.3681 for
+one, so the third step adds 0.0033. At 32 MB, three steps on 4 x 512, seed 1: 1.5020, the same as two steps
+(1.5020) against 1.5113 for one. Queued, seed 1 to 100 MB: the loop on 4 x 512 with two and with three steps,
+and three steps on 3 x 1536.
+
 28 Dec, 01:15 (tick). No new run at 100 MB; `local/ladder_rules.py` 328 of 357 (89%). A caution on the grid: the
 same run (same code, config, seed, so the same run folder) gives other numbers on other hardware. 6 x 512 one
 step, enwik9: 1.6925 at 10 MB and 1.5187 at 31.6 MB on the first cluster; 1.6809 and 1.5143 on the second, where
