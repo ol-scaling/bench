@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 09:15 (tick). Rung 2, enwik9 at 100 MB, seed 0: two steps on 4 x 512
+(`c512-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 61.4 M FLOPs) 1.3758, against 1.3868 for one step and 1.3749 for
+three (79.2 M): the third step adds 0.0009, as little as on 3 x 512 (0.0012). `local/ladder_rules.py` 328 of 357
+(89%). In flight: the loop on 4 x 1024 is 0.0027 behind the loop on 3 x 1024 at 70.8 MB (0.0065 behind at
+31.6 MB), so the fourth layer is catching up there as the sixth did at width 512. New step, scaling width, depth
+and the loop together: 4 x 1536 with two steps (`c1536-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 411 M FLOPs
+reported), queued to 100 MB against 3 x 1536 with two steps (1.3400). Also queued: 4 x 1024 one step to 100 MB
+(the control for the loop on 4 x 1024) and seed 1 of two steps on 6 x 512 to 100 MB.
+
 28 Dec, 05:15 (tick). No new run at its rung's length since 04:25; `local/ladder_rules.py` 328 of 357 (89%). In
 flight: the loop on 3 x 2048, seed 1, 1.3494 at 89.1 MB; the loop on 3 x 3072 1.4659 at 35.5 MB. New step, rung 3
 for the best run: the loop on 3 x 2048 queued on babylm to 100 MB; its control without the loop is 0.9924

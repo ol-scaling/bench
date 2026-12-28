@@ -97,7 +97,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   0.012, down from 0.036 at 10 MB). At width 1024 the fourth layer does not pay by 32 MB: 4 x 1024 with two steps
   1.4944 against 1.4879 for 3 x 1024 with two steps.
 - The grid at 100 MB, enwik9, so far (28 Dec): 4 x 512 with three steps 1.3749 (79.2 M), the best at width 512,
-  against 1.3868 for 4 x 512 one step and 1.3867 for 3 x 512 two steps; 2 x 512 with two steps 1.4104 (28.0 M),
+  against 1.3868 for 4 x 512 one step, 1.3758 for two steps (61.4 M) and 1.3867 for 3 x 512 two steps; 2 x 512 with two steps 1.4104 (28.0 M),
   behind 3 x 512 one step (1.3984, 32.0 M); 6 x 512 one step 1.3810 (66.8 M), now ahead of 4 x 512 one step, so
   depth past four layers pays later than 32 MB.
 - The same grid on babylm at 31.6 MB (28 Dec), the same picture: 4 layers best, a third step adds 0.001 to 0.004.
