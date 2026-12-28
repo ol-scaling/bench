@@ -101,6 +101,11 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   2 x 512 with two steps 1.4104 (28.0 M), behind 3 x 512 one step (1.3984, 32.0 M); 6 x 512 one step 1.3810
   (66.8 M), now ahead of 4 x 512 one step, so depth past four layers pays later than 32 MB; 6 x 512 with two
   steps 1.3722 (94.8 M), the best at width 512. The loop on 3 x 2048, seed 1: 1.3344 against 1.3509.
+- What the later step does (28 Dec, from the checkpoints): with `shut` 8 or 4 its flags stay where they start
+  through 100 MB (forget about +8, in about -8 on every layer; no cell's in part above -2), so the later step
+  never writes to the cell state. It only reads the state again, with the layer below already moved on, and
+  gives a new output. A third such step has little left to add. With `shut` 0 from the first byte the flags end
+  open and the score is worse (1.3970). In flight: `shut` 2 and `shut` 0 from 0.6 MB on 3 x 512.
 - The same grid on babylm at 31.6 MB (28 Dec), the same picture: 4 layers best, a third step adds 0.001 to 0.004.
 
   | layers | one step | two steps | three steps |

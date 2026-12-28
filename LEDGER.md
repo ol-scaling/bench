@@ -803,6 +803,18 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 13:15 (tick). No run reached its rung's length. A finding on what the loop does, read from the
+checkpoints (the later steps' flags, which start at +`shut` on the forget part and -`shut` on the in part): with
+`shut` 8 and with `shut` 4 the flags have not moved by 100 MB (4 x 512 two steps at 100 MB: forget +7.96 to +8.27,
+in -7.79 to -8.35 on the four layers; three steps on seed 1 at 55 MB: the same on both later steps; 3 x 512
+`p2-a4e6-sh4` at 100 MB: forget +4.3 to +4.5, in -3.8 to -4.4). No cell has its in part above -2. So in every
+winning run the later step does not write to the cell state at all: it reads the state again, with the layer
+below already moved on, and gives a new output. That is why a third step adds nothing (0.001 to 0.003, and on
+4 x 512 seed 1 two and three steps agree to 0.0001 from 10 to 56 MB). With `shut` 0 from the first byte
+(`p2-a0-sh0`) the flags end open (in -0.7 to -1.1) and the score is worse (1.3970 against 1.3928), but that run
+also starts at byte 0. New step, to separate the two: `p2-a2e5-sh2` and `p2-a2e5-sh0` on 3 x 512 queued to 100 MB
+against `p2-a2e5-sh8` (1.3867) and one step (1.3984).
+
 28 Dec, 11:25. Rung 4, enwik9 at 1 GB: 3 x 1024 one step (`rnn-bptt-lstm-vocab-graph-norm`
 `c1024-fast-h20-lr2e-3-s2e4-norm`, 92.9 M FLOPs) ends at 1.0518 (1.3681 at 100 MB, 1.2551 at 316 MB); the loop
 on the same stack is on its way to 1 GB beside it. At 32 MB, two steps on 6 x 512, seed 1: 1.5050 (seed 0:
