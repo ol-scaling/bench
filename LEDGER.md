@@ -786,6 +786,19 @@ loop 1.3451 at 89.1 MB, 0.0160 ahead; babylm 3 x 1536 with the loop 0.0062 ahead
 (`c1024-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`) on enwik9 to 1 GB, beside its control's 1 GB run (1.0516 at
 891 MB). Also queued: seed 1 of the loop on 6 x 512 to 32 MB.
 
+28 Dec, 01:15 (tick). No new run at 100 MB; `local/ladder_rules.py` 328 of 357 (89%). A caution on the grid: the
+same run (same code, config, seed, so the same run folder) gives other numbers on other hardware. 6 x 512 one
+step, enwik9: 1.6925 at 10 MB and 1.5187 at 31.6 MB on the first cluster; 1.6809 and 1.5143 on the second, where
+it is being run to 100 MB. 4 x 512 one step: 0.018 apart at 1 MB, 0.002 at 10 MB, equal to four places at
+31.6 MB (1.5107). So one run carries about 0.004 of noise at 32 MB on 6 layers, the size of a seed, and the
+loop's gain on 6 layers (0.009) is about twice that. The 100 MB score of 4 x 512 (1.3868) is from the second
+cluster; the logs in the repo for these two runs are now the second cluster's. In flight on enwik9: 3 x 2048
+with the loop 1.3451 at 89.1 MB, 0.0160 ahead (seed 1 0.0164 at 79.4 MB); three steps on 3 x 2048 0.0169 ahead
+of one step at 17.8 MB; three steps on 3 x 1536 0.0138 ahead at 12.6 MB (two steps were 0.0101 ahead at 10 MB);
+4 x 512 with three steps 0.0209 ahead of 3 x 512 one step at 63.1 MB; the loop on 4 x 1024 0.0067 ahead of
+3 x 1024 one step at 39.8 MB, still behind the loop on 3 x 1024 (0.012). babylm, the loop on 3 x 1536: 0.0068
+ahead at 17.8 MB. No new config this tick: the 1 GB run of the loop queued at 00:25 is the step.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
