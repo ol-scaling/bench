@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 11:25. Rung 4, enwik9 at 1 GB: 3 x 1024 one step (`rnn-bptt-lstm-vocab-graph-norm`
+`c1024-fast-h20-lr2e-3-s2e4-norm`, 92.9 M FLOPs) ends at 1.0518 (1.3681 at 100 MB, 1.2551 at 316 MB); the loop
+on the same stack is on its way to 1 GB beside it. At 32 MB, two steps on 6 x 512, seed 1: 1.5050 (seed 0:
+1.5095). A mistake of mine: I queued 4 x 1024 one step to 100 MB at 09:15 though that run was already there
+(1.3684, 23 Dec); stopped after an hour and the two lines it appended to the log removed. So the loop on
+4 x 1024 (1.3798 at 79.4 MB) is judged against 1.3684. Login to the second node works again. Queued: 6 x 512 one
+step, seed 1, to 100 MB; the loop on 3 x 3072, seed 1, to 32 MB.
+
 28 Dec, 10:25. Rung 2, enwik9 at 100 MB. The loop on 3 x 2048, seed 1: 1.3344 against 1.3509 without the loop,
 a lead of 0.0165 (seed 0: 1.3303 against 1.3463, 0.0160). Two steps on 6 x 512, seed 0
 (`c512-l6-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 94.8 M FLOPs): 1.3722, against 1.3810 for 6 x 512 one step
