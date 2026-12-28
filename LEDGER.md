@@ -748,6 +748,13 @@ Outcome of `-ponder-late` as a table. babylm grid so far at 31.6 MB, one step an
 enwik9 to 100 MB, to see whether the order of the grid holds past 32 MB: 4 layers with three steps, 6 layers with
 two steps, and seed 1 of three steps on 3 x 1024.
 
+27 Dec, 19:30. Rung 2, enwik9, 100 MB, seed 0. Depth without the loop: 4 x 512 one step (43.6 M) 1.3868 against
+3 x 512 one step (32.0 M) 1.3984 and 3 x 512 with the loop (44.7 M) 1.3867; the fourth layer buys what the second
+step buys, at the same cost. The loop on 3 x 1024 from 11 MB (`p2-a4e6-sh4`), seed 1: 1.3623 against the control
+1.3672 and against 1.3546 for the loop from 0.6 MB; the early start holds. babylm grid at 31.6 MB: three steps
+on 2 layers 1.0755 (two steps 1.0775), on 3 layers 1.0671 (two steps 1.0687). Queued: three steps on 3 x 1536
+(`c1536-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`) to 100 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
