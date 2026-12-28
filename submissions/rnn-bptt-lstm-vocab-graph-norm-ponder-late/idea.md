@@ -87,7 +87,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   | 1 | 1.6098 | 1.5886 | 1.5816 |
   | 2 | 1.5377 | 1.5236 | 1.5204 |
   | 3 | 1.5169 | 1.5064 | 1.5050 |
-  | 4 | 1.5107 (seed 1: 1.5113) | 1.5023 | 1.5009 |
+  | 4 | 1.5107 (seed 1: 1.5113) | 1.5023 (seed 1: 1.5020) | 1.5009 |
   | 6 | 1.5187 | 1.5095 | 1.5083 |
 
   The second step's gain falls with depth (0.021, 0.014, 0.011, 0.008, 0.009) and the third step's with it (0.007,

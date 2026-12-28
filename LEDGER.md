@@ -776,6 +776,10 @@ this tick's step.
 296 M) is level with it at less than half the cost. The loop on 3 x 3072 is 0.0157 ahead of this control at
 28.2 MB. Queued on enwik9 to 100 MB: 6 layers with three steps and 2 layers with two steps at width 512.
 
+27 Dec, 23:30. Sweep, enwik9, 31.6 MB, seed 1: the loop on 4 x 512 1.5020 against 1.5113 for 4 x 512 one step
+(seed 0: 1.5023 against 1.5107); the best shape of the grid holds on the second seed. In flight: 3 x 2048 with the
+loop 1.3451 at 89.1 MB, 0.0160 ahead; babylm 3 x 1536 with the loop 0.0062 ahead at 10 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
