@@ -72,7 +72,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
 - On wider stacks the gain over the same width without the loop does not shrink. At 100 MB, taking over at
   0.6 MB: 3 x 640 1.3778 against 1.3883 (seed 1: 1.3768 against 1.3886); 3 x 1024 1.3551 against 1.3681
   (seed 1: 1.3546 against 1.3672); the take-over at 2.8 MB gave 1.3552 and, on seed 1, 1.3586, so 0.6 MB is the
-  steadier start. 3 x 1536 1.3400 against 1.3537, below the best one-step score (3 x 2048, 1.3463) at about
+  steadier start. 3 x 1536 1.3400 against 1.3537 (seed 1: 1.3398 against 1.3538), below the best one-step score (3 x 2048, 1.3463) at about
   the same cost (296 M against 301.5 M). In flight (27 Dec 20:30): 3 x 2048 0.016 ahead at 79.4 MB (seed 1
   0.016 at 70.8 MB), 3 x 3072 0.016 at 28.2 MB.
 - Where the loop starts, at 10 MB on 3 x 512, lead over the control. enwik9: from the first byte (softened)
@@ -95,5 +95,15 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   (2 layers against 1 x 2: 0.051; 4 layers against 2 x 2: 0.013) and behind at 6 (3 x 2 ahead of 6 layers by
   0.012, down from 0.036 at 10 MB). At width 1024 the fourth layer does not pay by 32 MB: 4 x 1024 with two steps
   1.4944 against 1.4879 for 3 x 1024 with two steps.
+- The same grid on babylm at 31.6 MB (28 Dec), the same picture: 4 layers best, a third step adds 0.001 to 0.004.
+
+  | layers | one step | two steps | three steps |
+  |---|---|---|---|
+  | 1 | 1.1267 | 1.1151 | 1.1108 |
+  | 2 | 1.0859 | 1.0775 | 1.0755 |
+  | 3 | 1.0748 | 1.0687 | 1.0671 |
+  | 4 | 1.0732 | 1.0678 | 1.0664 |
+  | 6 | 1.0759 | 1.0699 | 1.0695 |
+
 - Prior work with the same pattern on transformers: Miles (2026), "Weight-tied looped depth for data-constrained
   pretraining": a second pass over the stack pays on a fixed small corpus, a third hardly.
