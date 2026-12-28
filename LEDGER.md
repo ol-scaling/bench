@@ -762,6 +762,14 @@ best score of the line without counts. Seed 1 is 0.0138 ahead at 89.1 MB. Rung 3
 completes the enwik9 grid; babylm 6 layers with two steps 1.0699 (one step 1.0759). Also queued on enwik9: seed 1
 of three steps on 4 x 512 to 32 MB, and the loop on 4 x 1024 to 100 MB.
 
+27 Dec, 21:15 (tick). No new run at 100 MB since 20:30; `local/ladder_rules.py` 328 of 357 (89%). babylm grid at
+31.6 MB: 4 layers with three steps 1.0664 (two steps 1.0678); only 6 layers with three steps is left. In flight on
+enwik9: 3 x 2048 with the loop 1.3560 at 79.4 MB, 0.0159 ahead (seed 1 0.0163 at 70.8 MB); 3 x 3072 with the
+loop 0.0157 ahead at 28.2 MB; three steps on 3 x 2048 0.0157 ahead of one step at 12.6 MB; three steps on
+3 x 1024 0.0157 ahead at 70.8 MB; 4 x 512 with three steps 0.0185 ahead of 3 x 512 one step at 44.7 MB. No new
+config this tick: three steps on 3 x 1536 and the loop on 4 x 1024 to 100 MB, added in the last two hours, are
+this tick's step.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
