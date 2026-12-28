@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 15:25. A short test of the wide nets' slow start (asked for by the user): 3 x 1024 on enwik9 to 1 MB
+with the weights changed every 20 tokens (the control, 93 M FLOPs), every 10 (139 M) and every 5 (230 M), the
+window 20 in all three and `settle` stretched so that the rate per token read is the same
+(`rnn-bptt-lstm-vocab-graph-norm` `c1024-fast-h20-lr2e-3-s2e4-norm-st20`, `-s4e4-norm-st10`, `-s8e4-norm-st5`;
+run on idle GPUs of another node). At 0.4 MB: 2.4962, 2.3787, 2.2974 (3 x 512: 2.3422). At 1 MB: 2.1572, 2.0956,
+2.0574 (3 x 512: 2.0913). So four times the changes take 3 x 1024 from 0.066 behind 3 x 512 at 1 MB to 0.034
+ahead; the gain from doubling falls from 0.23 at 0.16 MB to 0.06 at 1 MB. `-st20` gives the existing control's
+numbers to four places. 3 x 2048 every 20: 2.3807 at 1 MB; its every-10 run failed at the start (that GPU gave
+no CUDA) and runs on the second cluster. Queued, rung 1: `-st5` and `-st10` on 3 x 1024 to 10 MB.
+
 28 Dec, 13:25. After the finding below, stopped two three-step runs early in their text (seed 1 of three steps
 on 3 x 1536, at 12.6 MB, and on 6 x 512, at 7 MB): a third step that cannot write to the cell is not worth a
 second seed. Their GPUs go to `p2-a2e5-sh2` and `p2-a2e5-sh0`, moved to the head of the queue.
