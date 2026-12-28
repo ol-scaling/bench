@@ -80,6 +80,19 @@ tell a context whose continuation varies from one whose continuation is fixed) a
 Development, on top of `l3-90`: a second step on every byte with the memory's word at both steps: 1.734 against
 1.739 at 5 MB for 1.7 times the recurrent work. The loop stays closed.
 
+### Official runs, enwik9, 100 MB (27 Dec; one seed each)
+
+| Config | orders | FLOPs | 10 MB | 100 MB | parent `rnn-bptt-lstm-match`, same cells (7 orders) |
+|---|---|---|---|---|---|
+| `l3-90-m11` | 11, from 3 | 2.19 M | 1.643 | **1.484** | 1.570 at 2.05 M |
+| `l3-180-m11` | 11, from 3 | 7.00 M | 1.606 | **1.427** | 1.481 at 6.72 M |
+
+(The parent with 11 orders was run to 10 MB only: 1.735 at 90 cells.) The gain does not fade with the stream as
+the parent's own did: 0.09 at 90 cells at 10 MB and at 100 MB. `l3-90-m11` at 2.2 M FLOPs is level with the
+parent's 180 cells (1.481 at 6.7 M) and under `rnn-bptt-lstm-norm`'s 256 (1.496 at 12.7 M); `l3-180-m11` at 7 M
+is under the parent's 256 cells (1.445 at 12.7 M) and under `rnn-bptt-lstm-norm`'s 360 (1.453 at 23.9 M). The
+7-order configs at four widths and babylm are still on their way.
+
 ## Limits
 
 - Everything said under the parent's limits holds: the gain rests on memory the FLOPs axis does not charge, and
