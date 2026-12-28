@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 10:25. Rung 2, enwik9 at 100 MB. The loop on 3 x 2048, seed 1: 1.3344 against 1.3509 without the loop,
+a lead of 0.0165 (seed 0: 1.3303 against 1.3463, 0.0160). Two steps on 6 x 512, seed 0
+(`c512-l6-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 94.8 M FLOPs): 1.3722, against 1.3810 for 6 x 512 one step
+(second cluster) and 1.3758 for 4 x 512 with two steps; the best at width 512, though 3 x 640 with the loop
+reaches 1.3778 at 62 M. Queued, seed 1 to 100 MB: two steps on 4 x 1024 and three steps on 6 x 512. The second
+node could not be reached by login at this check (its shared connection is gone); its dispatcher is working,
+it started a run at 10:22.
+
 28 Dec, 09:15 (tick). Rung 2, enwik9 at 100 MB, seed 0: two steps on 4 x 512
 (`c512-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 61.4 M FLOPs) 1.3758, against 1.3868 for one step and 1.3749 for
 three (79.2 M): the third step adds 0.0009, as little as on 3 x 512 (0.0012). `local/ladder_rules.py` 328 of 357

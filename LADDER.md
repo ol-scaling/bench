@@ -140,7 +140,8 @@ each loss by under 0.01 and between two widths.
 | 2 x 512, `lr2e-3-s2e4-norm`, two cell steps a token from 0.6 MB on, 28.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c512-l2-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` | 1.8612 | 1.6665 | 1.4104 |
 | LSTM on tokens, 6 x 512, `lr2e-3-s2e4-norm`, one step, 66.8 M FLOPs (second cluster) | `rnn-bptt-lstm-vocab-graph-norm` `c512-l6-fast-h20-lr2e-3-s2e4-norm` | 1.9134 | 1.6809 | 1.3810 |
 | 3 x 1024, `lr2e-3-s2e4-norm`, three cell steps a token from 0.6 MB on, 194.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8` | 1.8757 | 1.6509 | 1.3518 |
-| 3 x 2048, `s6e4-norm`, two cell steps a token from 0.6 MB on, 503.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c2048-fast-h20-s6e4-norm-p2-a2e5-sh8` | 1.9470 | 1.6734 | 1.3303 |
+| 3 x 2048, `s6e4-norm`, two cell steps a token from 0.6 MB on, 503.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c2048-fast-h20-s6e4-norm-p2-a2e5-sh8` | 1.9470 | 1.6734 | 1.3303 (seed 1: 1.3344) |
+| 6 x 512, `lr2e-3-s2e4-norm`, two cell steps a token from 0.6 MB on, 94.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c512-l6-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` | 1.9396 | 1.6855 | 1.3722 |
 | 3 x 1536, `lr2e-3-s2e4-norm`, two cell steps a token from 0.6 MB on, about 296 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` | 1.9008 | 1.6575 | 1.3400 (seed 1: 1.3398) |
 | LSTM on tokens, 3 x 1536, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 182.7 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c1536-fast-h20-lr2e-3-s2e4-norm` | 1.9077 | 1.6675 | 1.3537 (seed 1: 1.3538) |
 | LSTM on tokens, 3 x 2048, layer normalization, fast weights, clip 5, window 20, lr 1e-3 falling (settle 6e4), 301.5 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c2048-fast-h20-s6e4-norm` | 1.9553 | 1.6860 | 1.3463 (seed 1: 1.3509) |
