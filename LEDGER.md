@@ -794,6 +794,15 @@ one, so the third step adds 0.0033. At 32 MB, three steps on 4 x 512, seed 1: 1.
 (1.5020) against 1.5113 for one. Queued, seed 1 to 100 MB: the loop on 4 x 512 with two and with three steps,
 and three steps on 3 x 1536.
 
+28 Dec, 08:25. Rung 2, enwik9 at 100 MB, seed 0, width 512. Three steps on 4 x 512
+(`c512-l4-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 79.2 M FLOPs): 1.3749, against 1.3868 for 4 x 512 one step
+(43.6 M), 1.3867 for 3 x 512 two steps and 1.3984 for 3 x 512 one step; the best score at width 512 and below
+3 x 640 with the loop (1.3778, 62 M). Two steps on 2 x 512 (`c512-l2-...-p2-a2e5-sh8`, 28.0 M): 1.4104, behind
+3 x 512 one step (1.3984, 32.0 M) at about the same cost. 6 x 512 one step (`c512-l6-...-norm`, 66.8 M, run on
+the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers pass four between 32 and 100 MB
+(at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
+seed 1 loops on 4 x 512.
+
 28 Dec, 05:15 (tick). No new run at its rung's length since 04:25; `local/ladder_rules.py` 328 of 357 (89%). In
 flight: the loop on 3 x 2048, seed 1, 1.3494 at 89.1 MB; the loop on 3 x 3072 1.4659 at 35.5 MB. New step, rung 3
 for the best run: the loop on 3 x 2048 queued on babylm to 100 MB; its control without the loop is 0.9924
