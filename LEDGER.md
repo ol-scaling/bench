@@ -755,6 +755,13 @@ step buys, at the same cost. The loop on 3 x 1024 from 11 MB (`p2-a4e6-sh4`), se
 on 2 layers 1.0755 (two steps 1.0775), on 3 layers 1.0671 (two steps 1.0687). Queued: three steps on 3 x 1536
 (`c1536-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`) to 100 MB.
 
+27 Dec, 20:30. Rung 2, enwik9, 100 MB, seed 0: the loop on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`,
+about 296 M) 1.3400 against its control 1.3537 (182.7 M), and below 3 x 2048 one step, 1.3463 (301.5 M): the
+best score of the line without counts. Seed 1 is 0.0138 ahead at 89.1 MB. Rung 3 queued: the same on babylm to
+100 MB (control 0.9974). Grid at 31.6 MB: enwik9 6 layers with three steps 1.5083 (two steps 1.5095), which
+completes the enwik9 grid; babylm 6 layers with two steps 1.0699 (one step 1.0759). Also queued on enwik9: seed 1
+of three steps on 4 x 512 to 32 MB, and the loop on 4 x 1024 to 100 MB.
+
 25 Dec, 08:50. Rung 3, babylm, 100 MB: `-r22` beside 3 x 512 (`-norm-counts-fast`
 `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22`, 32.0 M, about 1.4 GB of tables uncharged), seed 0: 0.9826, the best
 babylm score (counts beside 6 x 768, 124.0 M and 400 MB: 0.9898; 3 x 2048 without counts 0.9924).
