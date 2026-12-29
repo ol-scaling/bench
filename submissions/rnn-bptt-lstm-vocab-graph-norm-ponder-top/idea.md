@@ -37,4 +37,10 @@ the take-over gives the same scores. `harness.check`: see the ledger.
 
 ## Outcome
 
-Pending.
+Rung 1 (28 Dec), enwik9, against the parent at the same bytes, 3.16 and 10 MB:
+
+- `p2-a2e5-sh8-fb`: -0.0001, -0.0001 (1.8583, 1.6560); -0.0004 at 14 MB. Level. Runs on to 100 MB.
+- `p2-a2e5-sh2-fb`: +0.0031, +0.0022. Behind, as the parent's `sh2` is. Stopped at 14 MB.
+- `p3-a2e5-sh8-fb` against the parent's three steps: -0.0007, -0.0008 (1.8564, 1.6539). Stopped at 10 MB.
+
+No config passes the rung (0.005). So far the way back from the top layer adds nothing to the loop.

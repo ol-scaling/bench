@@ -803,6 +803,19 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 17:15 (tick). Rung 2, enwik9 at 100 MB, seed 0: the loop on 4 x 1024
+(`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 198.5 M FLOPs) 1.3563, against 1.3684 for 4 x 1024 one step and
+1.3551 for the loop on 3 x 1024 (130 M): the loop is worth 0.012 there too, the fourth layer nothing at width
+1024. Rung 1, `-ponder-top` against the parent at the same bytes (3.16, 10 MB): `p2-a2e5-sh8-fb` -0.0001, -0.0001
+(projected -0.0001; -0.0004 at 14 MB); `p2-a2e5-sh2-fb` +0.0031, +0.0022 (projected +0.0004); `p3-a2e5-sh8-fb`
+against the parent's three steps -0.0007, -0.0008 (projected -0.0011). None passes (0.005): the way back from the
+top layer is level with the parent so far. The last two stopped; `p2-a2e5-sh8-fb` runs on to 100 MB on a GPU that
+is not ours. Rung 1, the loop on 4 x 1536 against the loop on 3 x 1536: +0.0346, +0.0121 (projected -0.033, a
+pass by the rule; but the same shape on 4 x 1024 ended level, so the rule overshoots for depth); it runs on.
+More changes a token, 3 x 1024 at 3.16 MB: every 10 tokens 1.8489 against 1.8835 for every 20 and 1.8639 for
+3 x 512; every 5 is at 2 MB, 1.9089 against 1.9769. New step: the same on 3 x 2048 to 10 MB, every 5 and every 10
+(`c2048-fast-h20-s24e4-norm-st5`, `-s12e4-norm-st10`), queued. `local/ladder_rules.py` rerun below.
+
 28 Dec, 16:25. Rung 1, enwik9, 3 x 512, the later step's flags starting more open, against `p2-a2e5-sh8` at the
 same bytes: `p2-a2e5-sh2` +0.0040 at 3.16 MB, +0.0039 at 10 MB, +0.0028 at 25 MB (projected +0.0036);
 `p2-a2e5-sh0` +0.0141, +0.0113, +0.0082 (projected +0.0057). Both behind and both stopped at 25 MB: a second step
