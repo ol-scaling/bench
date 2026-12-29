@@ -1,0 +1,34 @@
+identity: aca19d5d202c188b8aea1da70cab9bcadeba5d6dc34dc0b842d52f1d089b339b
+harness: 1
+seed: 0
+submission:
+  name: rnn-bptt-lstm-vocab-graph-norm-sparse
+  code: e20ac2e155c450ab659230cadc43a690d92dfab40c485134ce2bac431cf71e20
+config:
+  name: c2048-fast-h20-lr2e-3-s2e4-norm-d50
+  values:
+    cells: 2048
+    layers: 3
+    horizon: 20
+    lr: 0.002
+    opt: adam
+    beta1: 0.0
+    beta2: 0.9999
+    vocabulary: 4096
+    rate: 2.5
+    exclude: true
+    share: true
+    clip: 5.0
+    fast_lr: 0.001
+    fast_decay: 0.01
+    meta: 0.001
+    settle: 20000.0
+    norm: true
+    density: 0.5
+dataset:
+  name: enwik9
+  checked:
+    bytes: 100000000
+    sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
+cost:
+  flops_per_byte: 303181496.32

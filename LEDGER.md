@@ -803,6 +803,10 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 02:25. Rung 2: 6 x 512 with two steps (`c512-l6-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 94.8 M FLOPs),
+seed 1, at 100 MB: 1.3698 (seed 0 1.3722); its one-step control's seed 1 is at 63 MB. The loop with a 10 token
+window on 3 x 1024 at 3.16 MB: 1.8490 (the loop with 20: 1.8768; update every 10 without the loop: 1.8489).
+
 29 Dec, 01:15 (tick). Rung 1, sparse 3 x 2048 (`rnn-bptt-lstm-vocab-graph-norm-sparse`), seed 0, against the
 dense net at the same rate (1.9411 / 1.6802 at 3.16 / 10 MB): `d50-b2` 1.9437 / 1.6877 (projected +0.017),
 `d25-b2` 1.9495 / 1.6924 (+0.020), `d25-b4` 1.9671 / 1.7072 (+0.029): fail, stopped. `d25` at boost 1 2.0234 /
