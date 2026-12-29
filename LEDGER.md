@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 21:15 (tick). Rung 2, enwik9 at 100 MB, seed 1: 4 x 512 one step 1.3891 (second cluster), so the loop on
+4 x 512 is worth 0.0125 at seed 1 (two steps 1.3766) as at seed 0 (1.3868 against 1.3758); 3 x 1024 with three
+steps 1.3520 (seed 0: 1.3518). `local/ladder_rules.py` rerun. The tick's new step is the sparse submission of
+20:40. Its first points, 1.58 MB: density 0.25 2.2812, density 0.5 2.2008, against 2.1399 for dense 3 x 2048 at
+the same rate and 2.0273 for dense 3 x 1024: fewer weights in W start slower, not faster, so far. Verdict at
+10 MB.
+
 28 Dec, 20:45. Rung 1, weights changed every 5 tokens on 3 x 1024 (`c1024-fast-h20-lr2e-3-s8e4-norm-st5`,
 230.3 M FLOPs): 1.8293 at 3.16 MB, 1.6421 at 10 MB, against 1.8835, 1.6627 for every 20 and 1.8489, 1.6435 for
 every 10 (138.7 M). Its lead over every 10 fell from 0.020 to 0.001: every 5 buys nothing past 10 MB for 1.7
