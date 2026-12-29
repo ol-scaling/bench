@@ -44,3 +44,6 @@ Rung 1 (28 Dec), enwik9, against the parent at the same bytes, 3.16 and 10 MB:
 - `p3-a2e5-sh8-fb` against the parent's three steps: -0.0007, -0.0008 (1.8564, 1.6539). Stopped at 10 MB.
 
 No config passes the rung (0.005). So far the way back from the top layer adds nothing to the loop.
+
+At 100 MB (29 Dec), `p2-a2e5-sh8-fb`, seed 0: 1.3850 against 1.3867 for the parent's loop on 3 x 512. A gain
+of 0.0017, inside the spread between seeds (about 0.004): level. Not taken further.

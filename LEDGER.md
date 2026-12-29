@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 03:25. Rung 2: the loop with the top layer's state fed back to the bottom
+(`rnn-bptt-lstm-vocab-graph-norm-ponder-top`, `c512-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8-fb`, seed 0) at
+100 MB: 1.3850 against 1.3867 for the plain loop on 3 x 512. Level (0.0017, seeds differ by about 0.004); not
+taken further. The loop with a 10 token window on 3 x 1024 at 3.16 / 5.01 MB: 1.8490 / 1.7616 (update every 10
+without the loop 1.8489 / 1.7612; the loop with 20: 1.8768 / 1.7804).
+
 29 Dec, 02:25. Rung 2: 6 x 512 with two steps (`c512-l6-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 94.8 M FLOPs),
 seed 1, at 100 MB: 1.3698 (seed 0 1.3722); its one-step control's seed 1 is at 63 MB. The loop with a 10 token
 window on 3 x 1024 at 3.16 MB: 1.8490 (the loop with 20: 1.8768; update every 10 without the loop: 1.8489).
