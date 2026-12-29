@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 05:25. Sparse 3 x 2048, `d50` at boost 1, at 3.16 / 10 MB: 1.9729 / 1.6929 against 1.9411 / 1.6802
+(gaps +0.0318, +0.0127; projected -0.025). The same shape as `d25` at boost 1, whose projected win did not come
+(still +0.0345 at 20 MB), and no faster start, which was the hypothesis: stopped. No sparse run is left; the
+direction rests here (fixed random mask; learned rewiring not built).
+
 29 Dec, 05:15 (tick). Sparse 3 x 2048, `d25` at boost 1, at 20 MB: 1.5957 against 1.5612 dense (gaps +0.0823,
 +0.0402, +0.0345 at 3.16 / 10 / 20 MB). The gap stopped closing, so the rule's projected win at 10 MB (-0.044)
 was wrong: stopped. `d50` at boost 1 runs to its 10 MB verdict.
