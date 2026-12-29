@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 07:25. Rung 2: 6 x 512 one step (`c512-l6-fast-h20-lr2e-3-s2e4-norm`, 66.8 M FLOPs), seed 1, at
+100 MB: 1.3802 (seed 0 1.3810). The loop on it, seed 1: 1.3698, a gain of 0.0104 (seed 0: 0.0088). Update every
+10 on 3 x 1024, seed 2, at 3.16 / 10 MB: 1.8703 / 1.6535 against 1.8820 / 1.6612 for the control's seed 2 (gaps
+-0.0117, -0.0077; seeds 0 and 1: -0.035, -0.018). Queued: the loop with a 10 token window on 3 x 1024, seed 1;
+update every 10 on 3 x 2048, seed 1.
+
 29 Dec, 05:25. Sparse 3 x 2048, `d50` at boost 1, at 3.16 / 10 MB: 1.9729 / 1.6929 against 1.9411 / 1.6802
 (gaps +0.0318, +0.0127; projected -0.025). The same shape as `d25` at boost 1, whose projected win did not come
 (still +0.0345 at 20 MB), and no faster start, which was the hypothesis: stopped. No sparse run is left; the
