@@ -803,6 +803,21 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 09:15 (tick). Update every 10 on 3 x 1024 against the control at the same bytes and seed: seed 0
+-0.0346, -0.0192, -0.0120, -0.0072, -0.0031, -0.0011 at 3.16 / 10 / 20 / 31.6 / 50 / 63 MB; seed 1 -0.0009 at
+50 MB; seed 2 -0.0030 at 20 MB. The lead is gone by 63 MB: more frequent changes buy the start, not the
+100 MB score, at twice the cost of the pass back. Seeds 1 and 2 stopped; seed 0 (71 MB) and 3 x 2048 (-0.0168
+at 20 MB) run to 100 MB; the queued seed 1 of 3 x 2048 dropped. The loop with a 10 token window on 3 x 1024
+against the loop with 20: -0.0278, -0.0086, -0.0002, +0.0053 at 3.16 / 10 / 20 / 31.6 MB: behind, stopped
+(its seed 1 dropped from the queue); the same on 3 x 2048 runs to its 10 MB verdict.
+In flight against their controls at the same bytes: the loop on 3 x 3072 at 63 MB 1.3836 (one step 1.3999;
+the loop on 3 x 2048 1.3853); three steps on 3 x 2048 at 63 MB 1.3819 (two 1.3853); three steps on 3 x 1536
+at 79 MB 1.3605 (two 1.3642); the loop on 4 x 1536 at 50 MB 1.4176 (on 3 x 1536 1.4181).
+New step, width: the loop on 3 x 4096 (`c4096-fast-h20-s6e4-norm-p2-a2e5-sh8`) and its one-step control
+(`c4096-fast-h20-s6e4-norm`), and depth at 2048: the loop on 4 x 2048
+(`c2048-l4-fast-h20-s6e4-norm-p2-a2e5-sh8`), all to 32 MB. Queued: three steps on 3 x 1536 and on 3 x 2048,
+seed 1.
+
 29 Dec, 07:25. Rung 2: 6 x 512 one step (`c512-l6-fast-h20-lr2e-3-s2e4-norm`, 66.8 M FLOPs), seed 1, at
 100 MB: 1.3802 (seed 0 1.3810). The loop on it, seed 1: 1.3698, a gain of 0.0104 (seed 0: 0.0088). Update every
 10 on 3 x 1024, seed 2, at 3.16 / 10 MB: 1.8703 / 1.6535 against 1.8820 / 1.6612 for the control's seed 2 (gaps
