@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 16:25. Rung 1, enwik9, 3 x 512, the later step's flags starting more open, against `p2-a2e5-sh8` at the
+same bytes: `p2-a2e5-sh2` +0.0040 at 3.16 MB, +0.0039 at 10 MB, +0.0028 at 25 MB (projected +0.0036);
+`p2-a2e5-sh0` +0.0141, +0.0113, +0.0082 (projected +0.0057). Both behind and both stopped at 25 MB: a second step
+that can write to the cell does not beat one that cannot; the gaps close slowly, so at 100 MB they would be about
+level at best. The slow start, 3 x 2048 at 1 MB (the second cluster's hardware for the last two): every 20 tokens
+2.3807, every 10 2.2890, every 5 2.1311; 3 x 512 is 2.0913. `-ponder-top` at 7 MB: `p2-a2e5-sh8-fb` 1.7159, level
+with the parent (-0.0001); `p2-a2e5-sh2-fb` +0.0027; `p3-a2e5-sh8-fb` -0.0019 at 5 MB. Too early for a verdict.
+
 28 Dec, 15:40. New submission, asked for by the user: `rnn-bptt-lstm-vocab-graph-norm-ponder-top`, the late
 loop with the top layer's outputs of the step before given to the bottom layer on a later step (a matrix `down`,
 n by 4n, starting at 0). Without `feedback` the parent to the bit; every weight's gradient within 4e-15 of

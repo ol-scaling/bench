@@ -105,7 +105,9 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   through 100 MB (forget about +8, in about -8 on every layer; no cell's in part above -2), so the later step
   never writes to the cell state. It only reads the state again, with the layer below already moved on, and
   gives a new output. A third such step has little left to add. With `shut` 0 from the first byte the flags end
-  open and the score is worse (1.3970). In flight: `shut` 2 and `shut` 0 from 0.6 MB on 3 x 512.
+  open and the score is worse (1.3970). From 0.6 MB on 3 x 512, against `shut` 8 at the same bytes: `shut` 2
+  is 0.0039 behind at 10 MB and 0.0028 at 25 MB, `shut` 0 0.0113 and 0.0082; both stopped at 25 MB. A second
+  step that can write to the cell does not beat one that cannot.
 - The same grid on babylm at 31.6 MB (28 Dec), the same picture: 4 layers best, a third step adds 0.001 to 0.004.
 
   | layers | one step | two steps | three steps |
