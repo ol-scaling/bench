@@ -100,7 +100,8 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   against 1.3868 for 4 x 512 one step, 1.3758 for two steps (61.4 M) and 1.3867 for 3 x 512 two steps;
   2 x 512 with two steps 1.4104 (28.0 M), behind 3 x 512 one step (1.3984, 32.0 M); 6 x 512 one step 1.3810
   (66.8 M), now ahead of 4 x 512 one step, so depth past four layers pays later than 32 MB; 6 x 512 with two
-  steps 1.3722 (94.8 M), the best at width 512. The loop on 3 x 2048, seed 1: 1.3344 against 1.3509.
+  steps 1.3722 (94.8 M) and with three steps 1.3711 (122.7 M), the best at width 512; 4 x 512 with two steps,
+  seed 1: 1.3766. The loop on 3 x 2048, seed 1: 1.3344 against 1.3509.
 - What the later step does (28 Dec, from the checkpoints): with `shut` 8 or 4 its flags stay where they start
   through 100 MB (forget about +8, in about -8 on every layer; no cell's in part above -2), so the later step
   never writes to the cell state. It only reads the state again, with the layer below already moved on, and

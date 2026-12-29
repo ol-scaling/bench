@@ -803,6 +803,17 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 19:25. Rung 2, enwik9 at 100 MB: 6 x 512 with three steps (`c512-l6-...-p3-a2e5-sh8`, 122.7 M FLOPs)
+1.3711, against 1.3722 for two steps (94.8 M) and 1.3810 for one: a third step is worth 0.001 there, as on
+4 x 512. 4 x 512 with two steps, seed 1: 1.3766 (seed 0: 1.3758); its one-step control, seed 1, is at 71 MB.
+Rung 1, weights changed every 10 tokens on 3 x 1024 (`c1024-fast-h20-lr2e-3-s4e4-norm-st10`, 138.7 M FLOPs)
+against every 20 (93 M): -0.0346 at 3.16 MB, -0.0192 at 10 MB (1.8489, 1.6435 against 1.8835, 1.6627); the loop
+on 3 x 1024 (130 M) has 1.6525 at 10 MB. The rule projects +0.012, a fail, because the lead shrinks; but a head
+start alone would shrink with 1/bytes to -0.011 at 10 MB, and it is -0.019, so the later text is still read
+better. Run on to 100 MB against the rule, to see which is right (control 1.3681; the loop 1.3551), and seed 1
+to 10 MB. Every 5 tokens (230.3 M) is at 7.9 MB: 1.6800 against 1.7064 and 1.6847 for every 10. Started from
+the queue: 3 x 2048 every 5 and every 10 to 10 MB, the loop on 3 x 3072 seed 1 to 32 MB.
+
 28 Dec, 17:15 (tick). Rung 2, enwik9 at 100 MB, seed 0: the loop on 4 x 1024
 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 198.5 M FLOPs) 1.3563, against 1.3684 for 4 x 1024 one step and
 1.3551 for the loop on 3 x 1024 (130 M): the loop is worth 0.012 there too, the fourth layer nothing at width
