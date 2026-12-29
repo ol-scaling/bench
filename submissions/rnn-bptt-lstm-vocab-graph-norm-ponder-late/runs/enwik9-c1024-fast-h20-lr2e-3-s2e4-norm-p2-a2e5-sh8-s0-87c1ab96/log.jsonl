@@ -223,3 +223,6 @@
 {"ckpt": {"bytes": 79715328, "sha256": "8c8eae697a487903461b4c514bf198446b61d6834f569d15e05a57532564e050"}}
 {"ckpt": {"bytes": 82291712, "sha256": "babbe17f750646796b402a39dcb1af090f1ec6d2ad84231ad5ed6c16bf8ad0e2"}}
 {"ckpt": {"bytes": 84882432, "sha256": "890c77de0eab4b5e91cf6b684e27f61df16b9f75eece590d87681d7f801c7cac"}}
+{"env": {"python": "3.11.4", "torch": "2.6.0+cu124", "device": "cuda", "gpu": "NVIDIA A40", "platform": "Linux-5.4.0-173-generic-x86_64-with-glibc2.31", "threads": 1}}
+{"ckpt": {"bytes": 102382592, "sha256": "38310a09b631f8386948607d18c2e9e9e8b71a85ae62deecbe872967441bfdef"}}
+{"ckpt": {"bytes": 104856576, "sha256": "08c9d9eedf63b50e5158811090e30008e61cf6d58e98417a7359a050e78b41d5"}}
