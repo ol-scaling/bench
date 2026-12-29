@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 23:30. Update every 10 tokens on 3 x 1024, seed 1 at 3.16 / 10 MB: 1.8533 / 1.6456, against 1.8869 /
+1.6625 for the control's seed 1 (gap -0.0336, -0.0169; seed 0 -0.0346, -0.0192). The early gain repeats;
+seed 1 queued on to 100 MB. Sparse 3 x 2048 at 3.16 / 5.01 MB: density 0.25 boost 1 2.0234 / 1.8848, boost 2
+1.9495 / 1.8354, boost 4 1.9671 / 1.8526; density 0.5 boost 2 1.9437 / 1.8315; dense at the same rate 1.9411 /
+1.8262; dense 3 x 1024 1.8835 / 1.7887. The sparse nets sit just behind the dense net of their width and well
+behind the narrower dense net: no sign so far that fewer recurrent weights start faster. Verdict at 10 MB.
+Queued: the 4 x 1024 loop, seed 1. On the second cluster: the loop on 3 x 2048 and on 3 x 1536, seed 2, to
+100 MB.
+
 28 Dec, 22:25. Rung 3, babylm at 100 MB: the loop on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`,
 296.3 M FLOPs) 0.9897, against 0.9974 for one step: the loop's gain holds there (0.008; on enwik9 0.014).
 The sparse 3 x 2048 at density 0.25, 2.51 MB: boost 1 2.0920, boost 2 2.0016, boost 4 2.0206, against 1.9941
