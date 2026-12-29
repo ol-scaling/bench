@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 13:15 (tick). Rung 2: the loop on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`), seed 2,
+on the second cluster, at 100 MB: 1.3422 (seeds 0 and 1 on the nodes: 1.3400, 1.3398; one step 1.3537, 1.3538).
+It took 12.9 hours there (7.8 MB an hour), several times the nodes' pace for nets this wide, so the widest
+runs go there from now on: started on the second cluster the loop on 3 x 3072, seed 2, to 100 MB and the loop
+on 3 x 4096, seed 1, to 32 MB. Update every 10: on 3 x 1024, seed 0, at 79 MB 1.3912 against 1.3903 (now
+behind); on 3 x 2048 at 31.6 MB 1.4851 against 1.4965 (gaps -0.0412, -0.0245, -0.0114). No new submission this
+tick: every GPU is on the width, depth and loop sweep.
+
 29 Dec, 12:25. Rung 1: the loop with a 10 token window on 3 x 2048 (`c2048-fast-h10-s12e4-norm-p2-a2e5-sh8`,
 seed 0) at 3.16 / 10 MB: 1.8812 / 1.6451 against the loop with 20 (1.9470 / 1.6734): gaps -0.0658, -0.0283,
 projected +0.047. A fail by the rule; the lead at 10 MB is three times that on 3 x 1024 (-0.0086, behind by
