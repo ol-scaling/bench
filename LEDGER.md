@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 12:25. Rung 1: the loop with a 10 token window on 3 x 2048 (`c2048-fast-h10-s12e4-norm-p2-a2e5-sh8`,
+seed 0) at 3.16 / 10 MB: 1.8812 / 1.6451 against the loop with 20 (1.9470 / 1.6734): gaps -0.0658, -0.0283,
+projected +0.047. A fail by the rule; the lead at 10 MB is three times that on 3 x 1024 (-0.0086, behind by
+32 MB), so it runs to 32 MB before it is stopped or kept. The loop on 3 x 3072, seed 1, at 10 MB: 1.6989
+against 1.7127 for one step, seed 1. The loop on 3 x 3072, seed 0, at 70.8 MB: 1.3686 (the loop on 3 x 2048,
+seed 2: 1.3730; three steps on 3 x 2048: 1.3680).
+
 29 Dec, 09:15 (tick). Update every 10 on 3 x 1024 against the control at the same bytes and seed: seed 0
 -0.0346, -0.0192, -0.0120, -0.0072, -0.0031, -0.0011 at 3.16 / 10 / 20 / 31.6 / 50 / 63 MB; seed 1 -0.0009 at
 50 MB; seed 2 -0.0030 at 20 MB. The lead is gone by 63 MB: more frequent changes buy the start, not the
