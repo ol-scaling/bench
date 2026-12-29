@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 14:25. Rung 2: three steps on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 410.0 M FLOPs),
+seed 0, at 100 MB: 1.3364 against 1.3400 for two steps (296.3 M) and 1.3537 for one step; 1.8997, 1.6545 and
+1.4777 at 3.16, 10 and 31.6 MB. The third step is worth 0.0036 here, as on 3 x 1024 (0.0033). Its seed 1 was
+already queued and started at 13:40. Nothing stopped.
+
 29 Dec, 13:15 (tick). Rung 2: the loop on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`), seed 2,
 on the second cluster, at 100 MB: 1.3422 (seeds 0 and 1 on the nodes: 1.3400, 1.3398; one step 1.3537, 1.3538).
 It took 12.9 hours there (7.8 MB an hour), several times the nodes' pace for nets this wide, so the widest
