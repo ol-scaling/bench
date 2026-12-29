@@ -803,6 +803,18 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 01:15 (tick). Rung 1, sparse 3 x 2048 (`rnn-bptt-lstm-vocab-graph-norm-sparse`), seed 0, against the
+dense net at the same rate (1.9411 / 1.6802 at 3.16 / 10 MB): `d50-b2` 1.9437 / 1.6877 (projected +0.017),
+`d25-b2` 1.9495 / 1.6924 (+0.020), `d25-b4` 1.9671 / 1.7072 (+0.029): fail, stopped. `d25` at boost 1 2.0234 /
+1.7204: gaps +0.0823, +0.0402, projected -0.044, runs on; `d50` at boost 1 queued. No sparse net starts faster
+than the dense net of its width (dense 3 x 1024: 1.8835 / 1.6627), so the hypothesis fails.
+Update every 10 tokens on 3 x 2048 (`c2048-fast-h20-s12e4-norm-st10`, seed 0) against `c2048-fast-h20-s6e4-norm`
+(1.9553 / 1.6860): 1.9141 / 1.6615, gaps -0.0412, -0.0245, projected +0.009. By the rule a fail; as for
+3 x 1024 the rule is set aside (it undershoots a head start that shrinks) and the run goes on to 100 MB.
+New step: the loop with a 10 token window on 3 x 1024 (`c1024-fast-h10-lr2e-3-s4e4-norm-p2-a2e5-sh8`): a change
+every 10 tokens with the loop, since the loop's code has no overlapping windows. Queued to 100 MB with the
+4 x 1024 loop seed 1, the 3 x 1536 loop seed 1 and update every 10 on 3 x 1024 seed 2.
+
 28 Dec, 23:30. Update every 10 tokens on 3 x 1024, seed 1 at 3.16 / 10 MB: 1.8533 / 1.6456, against 1.8869 /
 1.6625 for the control's seed 1 (gap -0.0336, -0.0169; seed 0 -0.0346, -0.0192). The early gain repeats;
 seed 1 queued on to 100 MB. Sparse 3 x 2048 at 3.16 / 5.01 MB: density 0.25 boost 1 2.0234 / 1.8848, boost 2

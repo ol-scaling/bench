@@ -70,4 +70,20 @@ token as 2.5 bytes. The mask adds 1.7 M.
 
 ## Outcome
 
-Pending.
+Rung 1, enwik9, seed 0, 3 x 2048, at 3.16 / 10 MB (gap against the dense control at the same rate, then the
+projected gap):
+
+| Config | 3.16 MB | 10 MB | Gaps | Projected |
+|---|---|---|---|---|
+| dense, same rate (control) | 1.9411 | 1.6802 | | |
+| dense 3 x 1024 | 1.8835 | 1.6627 | | |
+| `d50-b2` | 1.9437 | 1.6877 | +0.0026, +0.0075 | +0.017 |
+| `d25-b2` | 1.9495 | 1.6924 | +0.0084, +0.0122 | +0.020 |
+| `d25-b4` | 1.9671 | 1.7072 | +0.0260, +0.0270 | +0.029 |
+| `d25` (boost 1) | 2.0234 | 1.7204 | +0.0823, +0.0402 | -0.044 |
+
+The hypothesis fails: no sparse net starts faster than the dense net of its width, and all are well behind the
+dense net of half the width. The slow start of a wide net is not the number of recurrent weights. With longer
+steps the sparse net tracks the dense one closely and then falls slowly behind; the three boosted runs are
+stopped. Without them (`d25`) it starts far behind and closes fast, so the rule projects a win; it runs on, and
+`d50` at boost 1 is queued beside it. Learned rewiring (step 2) is not built.
