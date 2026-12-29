@@ -44,12 +44,21 @@ at 100 MB; at its best rate (`c2048-fast-h20-s6e4-norm`): 1.9553, 1.6866, 1.3463
 ## Configs
 
 - `c2048-fast-h20-lr2e-3-s2e4-norm-d25`: density 0.25, the first.
-- `c2048-fast-h20-lr2e-3-s2e4-norm-d50`, `-d10`: density 0.5 and 0.1.
-- `c2048-fast-h20-s6e4-norm-d25`: density 0.25 at dense 3 x 2048's own rate.
+- `c2048-fast-h20-lr2e-3-s2e4-norm-d25-b4`, `-d25-b2`: the same with W's steps 4 and 2 times as long (`boost`).
+- `c2048-fast-h20-lr2e-3-s2e4-norm-d50-b2`: density 0.5, W's steps twice as long.
+- `c2048-fast-h20-lr2e-3-s2e4-norm-d50`, `-d10`, `c2048-fast-h20-s6e4-norm-d25`: not run yet.
+
+Why `boost` (28 Dec, added after the first points). The first runs, without it, started slower than the dense
+net: at 1.58 MB density 0.25 had 2.2812 and density 0.5 2.2008, against 2.1399 dense (those runs were of the
+code before `boost` and are not kept). That is what the rate predicts: Adam moves each weight about `lr` a
+change, so a part that reads a quarter of the inputs has its sum moved a quarter as far. The sparse net was
+given the dense net's rate for each weight, which is a quarter of its rate for each cell. The paper's rule is a
+rate of 1 / density for the sparse weights, which I had read wrongly as "the dense net's rate"; `boost` 4 at
+density 0.25 is that rule, applied to W alone.
 
 ## Checks
 
-With `density` 1 the scores equal the parent's to the bit (3000 bytes). At density 0.25 every part of every cell
+With `density` 1 and `boost` 1 the scores equal the parent's to the bit (3000 bytes). At density 0.25 every part of every cell
 keeps the same number of inputs; the weights left out, their fast parts and their mean squares are 0 after 3000
 bytes; saving and loading gives the same scores. The gradient is the parent's, times the mask.
 

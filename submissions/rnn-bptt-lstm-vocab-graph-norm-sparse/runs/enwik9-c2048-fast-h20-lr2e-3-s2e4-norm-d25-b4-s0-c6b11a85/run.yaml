@@ -1,11 +1,11 @@
-identity: 29f493f47aefa35923d61855d92458132df4403ea721b236e3f42c8d162d2f88
+identity: c6b11a85e7fe7a41ea5aa8821f2014330959a93363c85d8ba597d3f509034f43
 harness: 1
 seed: 0
 submission:
   name: rnn-bptt-lstm-vocab-graph-norm-sparse
-  code: b4b2024587c637f12a306a908e55b86c48b94811890268e06175ded841bc1567
+  code: e20ac2e155c450ab659230cadc43a690d92dfab40c485134ce2bac431cf71e20
 config:
-  name: c2048-fast-h20-lr2e-3-s2e4-norm-d10
+  name: c2048-fast-h20-lr2e-3-s2e4-norm-d25-b4
   values:
     cells: 2048
     layers: 3
@@ -24,11 +24,12 @@ config:
     meta: 0.001
     settle: 20000.0
     norm: true
-    density: 0.1
+    density: 0.25
+    boost: 4.0
 dataset:
   name: enwik9
   checked:
     bytes: 100000000
     sha256: 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8
 cost:
-  flops_per_byte: 303181496.32
+  flops_per_byte: 304859217.91999996

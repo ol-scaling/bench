@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 21:35. The sparse runs' slow start (asked: is it a mistake?). No fault found in the code, but one in the
+setting: Adam moves each weight about `lr` a change, so a cell part reading a quarter of the inputs is moved a
+quarter as far; the runs had the dense net's rate for each weight. `boost` added to the submission (W's steps
+that many times as long; 1 with density 1 is the parent to the bit), which changes its code, so the three runs
+of 20:40 and 21:22 were stopped and their folders removed (last points 2.1841 and 2.1159 at 2 MB for density
+0.25 and 0.5). Started to 100 MB, verdict at 10 MB: density 0.25 with boost 4, boost 2 and boost 1
+(`c2048-fast-h20-lr2e-3-s2e4-norm-d25-b4`, `-d25-b2`, `-d25`); queued: density 0.5 with boost 2.
+
 28 Dec, 21:25. Rung 2, enwik9 at 100 MB, seed 1: 4 x 512 with three steps 1.3763, against 1.3766 for two and
 1.3891 for one (seed 0: 1.3749, 1.3758, 1.3868). The third step is worth nothing at either seed. Started from
 the queue: the sparse 3 x 2048 at density 0.1.

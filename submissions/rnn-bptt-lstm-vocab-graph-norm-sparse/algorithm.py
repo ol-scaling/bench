@@ -13,7 +13,12 @@ The work is done with full matrices (a weight left out is multiplied as a 0), so
 count, with one multiplication more for each of W's weights at a change; a sparse product would take `density`
 of W's share.
 
-With `density` 1 this is the parent, to the bit. The parent's text follows.
+`boost`: a part of a cell that reads a quarter of the inputs is moved a quarter as far by a step of the same
+length on each weight (Adam's steps are about `lr` a weight, whatever the gradient). So W's steps can be made
+`boost` times as long, the other weights' left as they are: 1 / density keeps what a change does to a part's
+sum where the full net has it (the rate's scaling in Dey et al. 2024, "Sparse maximal update parameterization").
+
+With `density` 1 and `boost` 1 this is the parent, to the bit. The parent's text follows.
 
 `rnn-bptt-lstm-vocab-graph-sched` with layer normalization on what goes into the gates.
 
@@ -256,16 +261,20 @@ class Algorithm:
     settle: the changes after which the rate is lr / sqrt(2) (0: the rate stays at lr). floor: the least the rate
     falls to, as a fraction of lr. norm: what goes into each of a layer's four parts is brought to mean 0 and
     variance 1 over the cells, then given a gain and the bias. density: the fraction of a layer's inputs each
-    part of each cell reads through W, chosen at random at the start (1: all)."""
+    part of each cell reads through W, chosen at random at the start (1: all). boost: W's steps are this many
+    times as long as the rate gives (1: as every other weight's)."""
     def __init__(self, device: str, *, cells: int = 90, layers: int = 3, horizon: int = 10, lr: float = 1e-3,
                  opt: str = 'adam', beta1: float = 0.0, beta2: float = 0.9999, eps: float = 1e-8,
                  vocabulary: int = 256, grow: int = 256, merges: int = 4, longest: int = 16, rate: float = 1.0,
                  exclude: bool = False, share: bool = False, graph: bool = True,
                  fast_lr: float = 0.0, fast_decay: float = 0.0, meta: float = 0.0, clip: float = 0.0,
                  stride: int = 0, decay: float = 0.0, settle: float = 0.0, floor: float = 0.0,
-                 norm: bool = False, density: float = 1.0) -> None:
+                 norm: bool = False, density: float = 1.0, boost: float = 1.0) -> None:
         if not 0.0 < density <= 1.0:
             raise ValueError(f'density must be over 0 and at most 1, not {density}')
+        if boost <= 0.0:
+            raise ValueError(f'boost must be over 0, not {boost}')
+        self.boost: float = boost
         if opt != 'adam' or beta1:
             raise ValueError(f'only opt adam with beta1 0 is recorded, not {opt!r} with beta1 {beta1}')
         if norm and decay:
@@ -567,6 +576,8 @@ class Algorithm:
         for i, (p, g, v) in enumerate(zip(self.weights[L:], grads, self.v[L:])):
             v.mul_(self.beta2).addcmul_(g, g, value=1 - self.beta2)
             step = self.size * (g / (v.sqrt() + low))
+            if i < L and self.boost != 1.0:                                # W's steps alone, `boost` times as long
+                step = step * self.boost
             if self.keep != 1.0:
                 p.mul_(self.keep)
             if ratio is None:
@@ -605,6 +616,8 @@ class Algorithm:
             token += (6 + 8 * over) * 4 * n * L                            # and 8 back, and 2 for the gains' gradient
         if self.mask:                                                      # the gradient of W times its mask
             step += sum(m.numel() for m in self.mask)
+        if self.boost != 1.0:                                              # W's steps times `boost`
+            step += sum(p.numel() for p in self.W)
         return dict(flops_per_byte=(token + step / self.stride) / self.rate)
 
     def state_dict(self) -> dict[str, Any]:
