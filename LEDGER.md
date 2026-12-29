@@ -803,6 +803,18 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 05:15 (tick). Sparse 3 x 2048, `d25` at boost 1, at 20 MB: 1.5957 against 1.5612 dense (gaps +0.0823,
++0.0402, +0.0345 at 3.16 / 10 / 20 MB). The gap stopped closing, so the rule's projected win at 10 MB (-0.044)
+was wrong: stopped. `d50` at boost 1 runs to its 10 MB verdict.
+Update every 5 tokens on 3 x 2048 (`c2048-fast-h20-s24e4-norm-st5`, seed 0) at 3.16 / 10 MB: 1.8540 / 1.6436
+against 1.9553 / 1.6860 (gaps -0.1013, -0.0424; every 10: -0.0412, -0.0245). Ended at 10 MB, not taken on: the
+lead of update every 10 on 3 x 1024 keeps shrinking with length (-0.0346, -0.0192, -0.0120, -0.0072 at 3.16 /
+10 / 20 / 31.6 MB against 1.8835 / 1.6627 / 1.5574 / 1.4996), so by 100 MB little may be left; the 100 MB
+runs of every 10 (3 x 1024 seeds 0 to 2, 3 x 2048) decide.
+The loop on 3 x 3072, seed 1, at 10 MB: 1.6989 (seed 0 1.7016); its one-step control's seed 1 queued to 32 MB.
+New step: the loop with a 10 token window on 3 x 2048 (`c2048-fast-h10-s12e4-norm-p2-a2e5-sh8`), to 100 MB,
+against the loop with 20 (1.3303). Queued: 6 x 512 with three steps, seed 1.
+
 29 Dec, 04:25. Rung 1: the loop with a 10 token window on 3 x 1024
 (`c1024-fast-h10-lr2e-3-s4e4-norm-p2-a2e5-sh8`, seed 0) at 3.16 / 10 MB: 1.8490 / 1.6439. Against the loop
 with 20 (1.8768 / 1.6525): gaps -0.0278, -0.0086, projected +0.030, a fail by the rule, set aside as for the

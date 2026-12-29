@@ -85,5 +85,6 @@ projected gap):
 The hypothesis fails: no sparse net starts faster than the dense net of its width, and all are well behind the
 dense net of half the width. The slow start of a wide net is not the number of recurrent weights. With longer
 steps the sparse net tracks the dense one closely and then falls slowly behind; the three boosted runs are
-stopped. Without them (`d25`) it starts far behind and closes fast, so the rule projects a win; it runs on, and
-`d50` at boost 1 is queued beside it. Learned rewiring (step 2) is not built.
+stopped. Without them (`d25`) it starts far behind and closes fast, so the rule projects a win; it ran on, and
+at 20 MB it is still 0.0345 behind (1.5957 against 1.5612): the gap stopped closing and the run is stopped.
+`d50` at boost 1 runs to its 10 MB verdict. Learned rewiring (step 2) is not built.
