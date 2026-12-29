@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 20:40. New submission `rnn-bptt-lstm-vocab-graph-norm-sparse` (asked for): the parent with a fixed random
+`density` of W's weights kept, the same number of inputs for every part of every cell; the rest 0 and never
+stepped; the table and the scores' weights full. Does a wide net's slow start come from W's weight count?
+Checks in its idea.md (density 1 equals the parent to the bit; `harness.check` fails flops at 2000 bytes by
+2.02, exactly as the parent's dense 3 x 2048 does there). Started to 100 MB, to be judged at 10 MB against dense
+3 x 2048 at the same rate (1.9411, 1.6802) and dense 3 x 1024 (1.8835, 1.6627): 3 x 2048 at density 0.25 and
+0.5 (`c2048-fast-h20-lr2e-3-s2e4-norm-d25`, `-d50`); queued: density 0.1, and 0.25 at lr 1e-3, settle 6e4.
+To start them at once two of my runs were stopped: the 1 GB loop on 3 x 1024 (kept its checkpoint, queued
+again at the end) and the loop on 4 x 1024, seed 1 (at 32 MB; seed 0 ended level with three layers).
+
 28 Dec, 19:25. Rung 2, enwik9 at 100 MB: 6 x 512 with three steps (`c512-l6-...-p3-a2e5-sh8`, 122.7 M FLOPs)
 1.3711, against 1.3722 for two steps (94.8 M) and 1.3810 for one: a third step is worth 0.001 there, as on
 4 x 512. 4 x 512 with two steps, seed 1: 1.3766 (seed 0: 1.3758); its one-step control, seed 1, is at 71 MB.

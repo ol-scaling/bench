@@ -1,0 +1,63 @@
+# A wide LSTM with most of its recurrent weights left out from the start
+
+Parent: `rnn-bptt-lstm-vocab-graph-norm` (the LSTM stack on tokens with layer normalization and fast weights).
+
+## Why
+
+Wide nets end lower but start slower. At 100 MB on enwik9 the one-step nets score 1.3984 (3 x 512), 1.3681
+(3 x 1024) and 1.3463 (3 x 2048), but on the cumulative score 3 x 1024 passes 3 x 512 only at 9 MB and 3 x 2048
+at 18 MB. Is the slow start a matter of how many weights there are to learn, or of the width itself?
+
+## Idea
+
+Leave most of W out from the first byte: each of the four parts of each cell reads a random `density` of its
+layer's inputs, the same number for every part, fixed for the whole run. The weights left out are 0 and are
+never stepped. No rewiring yet: this is the static sparse net, the simplest member of the family.
+
+Prior work, read before building:
+
+- Demeester et al. 2018, "Predefined Sparseness in Recurrent Sequence Models": a fixed sparse LSTM against a
+  dense one with as many weights; the sparse one about 1 perplexity point better without finetuning.
+- Zhu and Gupta 2017, "To prune, or not to prune": large sparse nets beat small dense ones with as many nonzero
+  weights (there by pruning during training, which starts dense and so keeps our slow start; not used here).
+- Mocanu et al. 2018 (SET), Evci et al. 2020 (RigL), Liu et al. 2021 (Selfish-RNN): sparse from the start with
+  rewiring as training goes. The next step if the static net shows something.
+- Dey et al. 2024, "Sparse maximal update parameterization": with a static random mask, start the weights by
+  the inputs kept and take the rates of the dense net with that many inputs. So the first config has the rate of
+  3 x 512 and 3 x 1024 (lr 2e-3, settle 2e4), not that of dense 3 x 2048 (lr 1e-3, settle 6e4).
+
+What is not sparse: the table (a row of 4 x cells numbers a token and layer) and the scores' weights. At 2048
+cells they hold more weights than W does, so a net at density 0.25 does not have the weight count of 3 x 1024.
+
+## Hypothesis
+
+If the slow start comes from W's weight count, 3 x 2048 at density 0.25 starts like 3 x 1024 (1.8835 at
+3.16 MB, 1.6627 at 10 MB) or better and keeps a wide net's later gains. If it starts like dense 3 x 2048, the
+slow start comes from the width (the table, the scores, the normalization over more cells), not from W.
+
+## Control
+
+Dense 3 x 2048 at the same rate (`c2048-fast-h20-lr2e-3-s2e4-norm`): 1.9411 at 3.16 MB, 1.6802 at 10 MB, 1.3502
+at 100 MB; at its best rate (`c2048-fast-h20-s6e4-norm`): 1.9553, 1.6866, 1.3463. Dense 3 x 1024: 1.8835, 1.6627,
+1.3681. The compute is the dense net's (the products are done with full matrices).
+
+## Configs
+
+- `c2048-fast-h20-lr2e-3-s2e4-norm-d25`: density 0.25, the first.
+- `c2048-fast-h20-lr2e-3-s2e4-norm-d50`, `-d10`: density 0.5 and 0.1.
+- `c2048-fast-h20-s6e4-norm-d25`: density 0.25 at dense 3 x 2048's own rate.
+
+## Checks
+
+With `density` 1 the scores equal the parent's to the bit (3000 bytes). At density 0.25 every part of every cell
+keeps the same number of inputs; the weights left out, their fast parts and their mean squares are 0 after 3000
+bytes; saving and loading gives the same scores. The gradient is the parent's, times the mask.
+
+`harness.check` on 2000 bytes, CPU and GPU, `c2048-fast-h20-lr2e-3-s2e4-norm-d25`: runs, determinism and resume
+ok; flops reported 303.2 M, counted 2.02 times that, over the 1.5 allowed. The parent's dense config gives the
+same 2.02 on the same bytes (301.5 M reported): the first 2000 bytes are one token a byte, and cost() takes a
+token as 2.5 bytes. The mask adds 1.7 M.
+
+## Outcome
+
+Pending.
