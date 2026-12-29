@@ -58,7 +58,8 @@ density 0.25 is that rule, applied to W alone.
 
 ## Checks
 
-With `density` 1 and `boost` 1 the scores equal the parent's to the bit (3000 bytes). At density 0.25 every part of every cell
+With `density` 1 and `boost` 1 the scores equal the parent's to the bit (3000 bytes).
+At density 0.25 every part of every cell
 keeps the same number of inputs; the weights left out, their fast parts and their mean squares are 0 after 3000
 bytes; saving and loading gives the same scores. The gradient is the parent's, times the mask.
 

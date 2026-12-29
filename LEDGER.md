@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 22:25. Rung 3, babylm at 100 MB: the loop on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`,
+296.3 M FLOPs) 0.9897, against 0.9974 for one step: the loop's gain holds there (0.008; on enwik9 0.014).
+The sparse 3 x 2048 at density 0.25, 2.51 MB: boost 1 2.0920, boost 2 2.0016, boost 4 2.0206, against 1.9941
+dense at the same rate and 1.9226 for dense 3 x 1024. With longer steps for W the sparse net starts as the
+dense one of its width does, not as a smaller one. Verdict at 10 MB. Weights changed more often on 3 x 2048:
+every 5 tokens 1.8540 at 3.16 MB, every 10 1.9141, against 1.9553 for every 20 and 1.8639 for 3 x 512.
+The logs of those two runs in the repo were until now the second cluster's 1 MB runs of the same configs
+(2.2890, 2.1311 at 1 MB), which the fetch wrote over the nodes' logs at each check; the second cluster's
+copies are moved aside and the repo has the nodes' runs (2.2855, 2.1263 at 1 MB).
+
 28 Dec, 21:35. The sparse runs' slow start (asked: is it a mistake?). No fault found in the code, but one in the
 setting: Adam moves each weight about `lr` a change, so a cell part reading a quarter of the inputs is moved a
 quarter as far; the runs had the dense net's rate for each weight. `boost` added to the submission (W's steps

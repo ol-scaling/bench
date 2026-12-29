@@ -28,7 +28,7 @@ config:
 dataset:
   name: enwik9
   checked:
-    bytes: 1000000
-    sha256: 369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad
+    bytes: 10000000
+    sha256: 5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97
 cost:
   flops_per_byte: 822978478.08
