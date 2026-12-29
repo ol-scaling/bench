@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+28 Dec, 20:45. Rung 1, weights changed every 5 tokens on 3 x 1024 (`c1024-fast-h20-lr2e-3-s8e4-norm-st5`,
+230.3 M FLOPs): 1.8293 at 3.16 MB, 1.6421 at 10 MB, against 1.8835, 1.6627 for every 20 and 1.8489, 1.6435 for
+every 10 (138.7 M). Its lead over every 10 fell from 0.020 to 0.001: every 5 buys nothing past 10 MB for 1.7
+times the compute. Not taken further; every 10 runs on to 100 MB.
+
 28 Dec, 20:40. New submission `rnn-bptt-lstm-vocab-graph-norm-sparse` (asked for): the parent with a fixed random
 `density` of W's weights kept, the same number of inputs for every part of every cell; the rest 0 and never
 stepped; the table and the scores' weights full. Does a wide net's slow start come from W's weight count?
