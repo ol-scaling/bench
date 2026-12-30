@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 13:15 (tick). No run reached its rung's length; nothing promoted or stopped. The step in hand is the
+sweep over the number of steps: on 3 x 512 at 10 MB, eight steps 1.6541 and four 1.6540 (three 1.6547); 16
+steps at 7 MB, 32 at 2 MB; on 3 x 2048 four steps at 8.9 MB, eight at 6.3 MB. NNCP read again for the user
+(2019 paper, table 1): its 1.34 is 7 layers of 384 cells, 16 388 symbols, 48.0 M weights beside the token
+tables, batch 16, about 100 M FLOPs a byte by my count. What this line already has of it: a token table for
+each layer, scores read from every layer, layer normalization, windows of 20, Adam without momentum. What it
+has not: the vocabulary built over the file beforehand, the 16 places read side by side, each layer reading
+all the layers under it (the skip of `-skip` adds them instead), the bounded cell.
+
 30 Dec, 11:25. Rung 2: three steps on 6 x 512 (`c512-l6-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 122.7 M FLOPs),
 seed 1, at 100 MB: 1.3696 (seed 0: 1.3711). The sweep over steps on 3 x 512: four steps at 10 MB 1.6540 (three
 1.6547, two 1.6561, one 1.6648); eight steps at 3.16 MB 1.8564, the same as four; sixteen 1.8571; 32 steps
