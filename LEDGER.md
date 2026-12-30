@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 09:15 (tick). No run reached 100 MB. Stopped, to start the sweep over the number of steps at once: the
+seed 0 runs of 3 x 4096 on the first cluster (loop at 14.1 MB 1.6432, one step at 22.4 MB 1.5615; seed 1 of
+both runs on the second cluster, at 40 and 56 MB) and the 1 GB run of the loop on 3 x 1024 (251 MB, 1.2583;
+more data is not the question now). Started in their place on 3 x 512: 8, 16 and 4 steps to 32 MB; 32 steps
+is next in the queue. Also submitted on the second cluster: 4 and 8 steps on 3 x 2048 to 100 MB
+(`c2048-fast-h20-s6e4-norm-p{4,8}-a2e5-sh8`), pending there. Readings: the loop on 4 x 1024, seed 2, at 31.6 MB
+1.4934; the loop on 4 x 1536, seed 1, at 10 MB 1.6663 (seed 0: 1.6695); the loop with a 10 token window on
+3 x 2048, seed 1, at 10 MB 1.6458 (seed 0: 1.6451; 20 token window 1.6734). The rule check is unchanged.
+
 30 Dec, 08:30. New step, asked for: how far the number of steps goes. What 3 x 512 shows so far at 100 MB: one
 step 1.3984, two 1.3867, three 1.3855 (loop on after 0.2 M tokens); with the loop on after 1 M tokens two
 1.3889, three 1.3877, four 1.3873. So the gain flattens by four steps there. Queued to 32 MB on 3 x 512, loop
