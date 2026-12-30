@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 05:15 (tick). Rung 2: the loop on 4 x 1536 (`c1536-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 411.3 M
+FLOPs), seed 0, at 100 MB: 1.3360 against 1.3400 for 3 x 1536 with the loop (296.3 M; seeds 1 and 2: 1.3398,
+1.3422) and 1.3364 for three steps on 3 x 1536 (410.0 M). So at width 1536 a fourth layer is worth 0.004, the
+same as a third step at the same cost; at 63 MB the two depths were level, so depth pays late. Its seed 1 is
+at 6 MB. In flight: the loop on 3 x 3072, seed 0, at 89.1 MB 1.3401 (three steps on 3 x 2048 there: 1.3416;
+two steps, seed 2: 1.3467). New step, a config: three steps on 4 x 1536
+(`c1536-l4-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`), queued to 100 MB, to see whether the fourth layer and the
+third step add up. The loop with a 10 token window on 3 x 1536 started at 05:12. The rule check still reads
+328 of 357 (89%).
+
 30 Dec, 03:30. Rung 2: three steps on 3 x 2048 (`c2048-fast-h20-s6e4-norm-p3-a2e5-sh8`, 705.2 M FLOPs), seed
 0, at 100 MB: 1.3268 against 1.3303 for two steps (503.3 M) and 1.3463 for one step: the best score so far, the
 third step worth 0.0035 as at the other widths (0.0033, 0.0036); 1.9456, 1.6712 and 1.4783 at 3.16, 10 and
