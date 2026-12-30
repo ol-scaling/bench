@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 06:25. The loop on 4 x 2048 (`c2048-l4-fast-h20-s6e4-norm-p2-a2e5-sh8`, 700.0 M FLOPs), seed 0, ended
+at 32 MB as set: 1.4869 against 1.4814 for 3 x 2048 with the loop (1.9997 and 1.6920 at 3.16 and 10 MB against
+1.9470 and 1.6734). Behind by 0.0055, but 4 x 1536 was behind by 0.006 at the same point and won at 100 MB, so
+this is queued on to 100 MB. Three steps on 3 x 3072 (1533.4 M) at 10 MB: 1.6980 against 1.7016 for two steps
+(2.0191 against 2.0216 at 3.16 MB). Three steps on 4 x 1536 started at 05:49. No run reached 100 MB.
+
 30 Dec, 05:15 (tick). Rung 2: the loop on 4 x 1536 (`c1536-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 411.3 M
 FLOPs), seed 0, at 100 MB: 1.3360 against 1.3400 for 3 x 1536 with the loop (296.3 M; seeds 1 and 2: 1.3398,
 1.3422) and 1.3364 for three steps on 3 x 1536 (410.0 M). So at width 1536 a fourth layer is worth 0.004, the
