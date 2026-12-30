@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 16:25. Rung 2, two results. Update every 10 tokens on 3 x 1024 (`-norm`
+`c1024-fast-h20-lr2e-3-s4e4-norm-st10`), seed 0, at 100 MB: 1.3707 against 1.3681 for the control, so it loses
+by 0.0026 after leading by 0.035 at 3.16 MB; the 3 x 2048 one runs on to 100 MB (lead 0.0114 at 31.6 MB). The
+loop on 3 x 2048, seed 2, on the second cluster: 1.3318 (seeds 0 and 1: 1.3303, 1.3344). Rung 1: the loop on
+4 x 2048 at 3.16 and 10 MB 1.9997 and 1.6920 against 1.9470 and 1.6734 for 3 x 2048 (gaps +0.0527, +0.0186;
+the rule projects -0.050, but it has overshot for depth before); it runs to 32 MB as planned. Queued: three
+steps on 3 x 3072 to 32 MB (new config `c3072-fast-h20-s6e4-norm-p3-a2e5-sh8`). Started on the second cluster:
+3 x 4096 one step, seed 1, to 32 MB, the control for the loop running there.
+
 29 Dec, 14:25. Rung 2: three steps on 3 x 1536 (`c1536-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 410.0 M FLOPs),
 seed 0, at 100 MB: 1.3364 against 1.3400 for two steps (296.3 M) and 1.3537 for one step; 1.8997, 1.6545 and
 1.4777 at 3.16, 10 and 31.6 MB. The third step is worth 0.0036 here, as on 3 x 1024 (0.0033). Its seed 1 was
