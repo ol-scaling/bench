@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 18:25. Rung 2: the loop on 4 x 1024 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 198.5 M FLOPs),
+seed 1, at 100 MB: 1.3487 against 1.3563 for seed 0 (one step, seed 0: 1.3684; the loop on 3 x 1024: 1.3551).
+The two seeds are 0.0076 apart, the widest spread so far, so whether the fourth layer adds anything at this
+width is open again. Queued: the one step control on 4 x 1024, seed 1, to 100 MB. Three steps on 3 x 3072
+started at 17:25.
+
 29 Dec, 17:15 (tick). No run reached a rung's length since 16:25; nothing stopped or promoted. The rule check
 still reads 328 of 357 (89%). In flight: the loop on 3 x 3072, seed 0, at 70.8 MB 1.3686; three steps on
 3 x 2048 at 79.4 MB 1.3525; the loop on 4 x 1536 at 70.8 MB 1.3765; the loop on 3 x 4096 at 5 MB. No new
