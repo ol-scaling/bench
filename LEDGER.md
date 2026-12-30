@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 01:15 (tick). No run reached 100 MB. At 31.6 MB: the loop with a 10 token window on 3 x 2048
+(`c2048-fast-h10-s12e4-norm-p2-a2e5-sh8`) 1.4766 against 1.4814 for the 20 token window, ahead by 0.0048 (it led
+by 0.066 and 0.028 at 3.16 and 10 MB, so the lead is shrinking; on 3 x 1024 it was behind by 32 MB); it is not
+stopped and runs to 100 MB, and its seed 1 is queued to 32 MB. The loop on 3 x 3072, seed 1: 1.4869 (seed 0
+1.4879, seed 2 on the second cluster 1.4844); that run ended at 32 MB as set. 3 x 4096 one step, seed 1, on the
+second cluster: 1.5123 against 1.5037 for 3 x 3072 one step (seed 0), so width 4096 is still behind at 32 MB;
+carried on there to 100 MB. Rung 1: the loop on 3 x 4096, seed 0, 2.0781 and 1.7181 at 3.16 and 10 MB against
+2.0868 and 1.7322 for one step (gaps -0.0087, -0.0141, projected -0.025): the loop pays at this width too. The
+loop on 4 x 1024, seed 2, started at 00:49. No new submission this tick: every GPU is on the sweep.
+
 29 Dec, 21:20 (tick). Rung 3, babylm, 100 MB: the loop on 3 x 2048 (`c2048-fast-h20-s6e4-norm-p2-a2e5-sh8`),
 seed 0: 0.9834 against 0.9924 for one step, a gain of 0.0090 (on 3 x 1536 it was 0.0077), so the loop is
 confirmed on babylm at this width too; 1.4211, 1.2209 and 1.0620 at 3.16, 10 and 31.6 MB. Earlier notes that
