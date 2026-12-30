@@ -803,6 +803,15 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 03:30. Rung 2: three steps on 3 x 2048 (`c2048-fast-h20-s6e4-norm-p3-a2e5-sh8`, 705.2 M FLOPs), seed
+0, at 100 MB: 1.3268 against 1.3303 for two steps (503.3 M) and 1.3463 for one step: the best score so far, the
+third step worth 0.0035 as at the other widths (0.0033, 0.0036); 1.9456, 1.6712 and 1.4783 at 3.16, 10 and
+31.6 MB. Its seed 1 is at 18 MB. At 31.6 MB on the second cluster, seed 1: the loop on 3 x 4096 1.4958 against
+1.5123 for one step (gain 0.0165), still behind the loop on 3 x 3072 (1.4844 to 1.4879). The one step control
+on 4 x 1024, seed 1, at 31.6 MB: 1.5015. The loop on 4 x 1536, seed 1, started at 02:32. Queued: the loop with
+a 10 token window on 3 x 1536 to 32 MB (new config `c1536-fast-h10-lr2e-3-s4e4-norm-p2-a2e5-sh8`), since that
+window was behind at 32 MB on 3 x 1024 and ahead on 3 x 2048.
+
 30 Dec, 02:25. 3 x 3072 one step (`-norm` `c3072-fast-h20-s6e4-norm`), seed 1, ended at 32 MB as set: 1.5023 at
 31.6 MB against 1.4869 for the loop with the same seed, a gain of 0.0154 (seed 0: 1.5037 against 1.4879,
 0.0158). The loop with a 10 token window on 3 x 2048, seed 1, started at 02:05 to 32 MB. Queued: the loop on

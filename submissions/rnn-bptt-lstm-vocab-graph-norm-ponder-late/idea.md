@@ -105,6 +105,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   The loop on 3 x 2048, seed 1: 1.3344 against 1.3509. 6 x 512 with two steps, seed 1: 1.3698.
   The loop on 3 x 1536, seed 2 (second cluster): 1.3422. The loop on 3 x 2048, seed 2 (second cluster): 1.3318.
   3 x 1536 with three steps (410.0 M): 1.3364 against 1.3400 for two steps.
+  3 x 2048 with three steps (705.2 M): 1.3268 against 1.3303 for two steps, the best score so far (30 Dec).
   The loop on 4 x 1024, seed 1: 1.3487 (seed 0: 1.3563), the widest spread between two seeds so far.
 - What the later step does (28 Dec, from the checkpoints): with `shut` 8 or 4 its flags stay where they start
   through 100 MB (forget about +8, in about -8 on every layer; no cell's in part above -2), so the later step
