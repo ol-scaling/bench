@@ -803,6 +803,21 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 15:25. Rung 2, enwik9 at 100 MB. The loop on 3 x 3072 (`c3072-fast-h20-s6e4-norm-p2-a2e5-sh8`, two
+steps, 1080.2 M FLOPs, seed 0): 1.3243, against 1.3408 for one step on 3 x 3072 (625.9 M), a gain of 0.0165, and
+0.0025 under the best so far (three steps on 3 x 2048, 1.3268 at 705 M). New best of the line, at 1.5 times the
+FLOPs of the previous best; against two steps on 3 x 2048 (1.3303, 503.3 M) width 3072 gives 0.0060 for 2.1
+times the FLOPs. Seed 2 on the second cluster is at 1.3387 at 89.1 MB (seed 0 there: 1.3401). One step on
+4 x 1024, seed 1: 1.3616 (seed 0: 1.3684), so the seed spread of that net is 0.007 with one step as with two
+(1.3563, 1.3487), and the loop's gain on it is 0.012 to 0.013 on either seed. Sweep over steps on 3 x 512 at
+31.6 MB: four steps 1.5045 (70.1 M), three 1.5050, two 1.5064, one 1.5169; at 10 MB eight steps 1.6541 and
+sixteen 1.6548 against 1.6540 for four; thirty-two at 3.16 MB 1.8583 against 1.8564 for four and eight. So on
+this net the gain is spent by three to four steps and more steps neither help nor hurt much. On 3 x 2048 at
+10 MB: eight steps 1.6720, four 1.6726 (second cluster; three steps on the nodes 1.6712). Queued: four steps on
+3 x 512 on to 100 MB, and seed 1 of three and four steps to 32 MB to size the noise of the 0.0005 differences.
+The 8k and 16k vocabulary runs and the loop on 4 x 2048 (to 100 MB) started. `local/ladder_rules.py` unchanged:
+328 of 357 (89%).
+
 30 Dec, 13:15 (tick). No run reached its rung's length; nothing promoted or stopped. The step in hand is the
 sweep over the number of steps: on 3 x 512 at 10 MB, eight steps 1.6541 and four 1.6540 (three 1.6547); 16
 steps at 7 MB, 32 at 2 MB; on 3 x 2048 four steps at 8.9 MB, eight at 6.3 MB. NNCP read again for the user

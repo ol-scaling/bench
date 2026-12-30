@@ -76,6 +76,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   score (3 x 2048, 1.3463) at about the same cost (296 M against 301.5 M). 3 x 2048 1.3303 against 1.3463
   (503.3 M against 301.5 M), the best score of the line. Three steps on 3 x 1024 (194.0 M): 1.3518, 0.0033
   better than two. In flight (28 Dec 04:25): 3 x 2048 seed 1 0.016 ahead at 79.4 MB, 3 x 3072 at 35.5 MB.
+  3 x 3072 with two steps (30 Dec): 1.3243 against 1.3408 for one step (1080.2 M against 625.9 M).
 - Where the loop starts, at 10 MB on 3 x 512, lead over the control. enwik9: from the first byte (softened)
   0.0030, from 60 KB 0.0081, from 0.6 MB 0.0087. babylm: 0.0038, 0.0038, 0.0047. So a short delay matters on
   enwik9 and hardly on babylm. babylm at 100 MB from 0.6 MB: 1.0105 against 1.0176; on 3 x 1024,
