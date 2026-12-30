@@ -114,6 +114,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   is 0.0039 behind at 10 MB and 0.0028 at 25 MB, `shut` 0 0.0113 and 0.0082; both stopped at 25 MB. A second
   step that can write to the cell does not beat one that cannot.
 - babylm at 100 MB, the loop on 3 x 1536 (28 Dec): 0.9897 against 0.9974 for one step (296.3 M FLOPs).
+  The loop on 3 x 2048 (29 Dec): 0.9834 against 0.9924 for one step.
 - The same grid on babylm at 31.6 MB (28 Dec), the same picture: 4 layers best, a third step adds 0.001 to 0.004.
 
   | layers | one step | two steps | three steps |

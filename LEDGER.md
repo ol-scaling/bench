@@ -803,6 +803,17 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+29 Dec, 21:20 (tick). Rung 3, babylm, 100 MB: the loop on 3 x 2048 (`c2048-fast-h20-s6e4-norm-p2-a2e5-sh8`),
+seed 0: 0.9834 against 0.9924 for one step, a gain of 0.0090 (on 3 x 1536 it was 0.0077), so the loop is
+confirmed on babylm at this width too; 1.4211, 1.2209 and 1.0620 at 3.16, 10 and 31.6 MB. Earlier notes that
+called this run behind at 71 to 89 MB set it against the control's 100 MB score, not the same byte count. The
+one step control on 4 x 1024, seed 1, started at 21:10. Queued: the loop on 4 x 1024, seed 2, to 100 MB (its
+two seeds are 0.0076 apart). In flight: the loop on 3 x 3072 at 79.4 MB 1.3521 (3 x 2048, seed 2, there:
+1.3576); three steps on 3 x 2048 at 89.1 MB 1.3416. The rule check still reads 328 of 357 (89%). No new
+submission this tick: every GPU is on the sweep. A side exercise outside the benchmark, in `local/`: an agent
+taught a small learner from text it wrote itself, to see what teaching one is like; nothing of it is a result
+here.
+
 29 Dec, 18:25. Rung 2: the loop on 4 x 1024 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8`, 198.5 M FLOPs),
 seed 1, at 100 MB: 1.3487 against 1.3563 for seed 0 (one step, seed 0: 1.3684; the loop on 3 x 1024: 1.3551).
 The two seeds are 0.0076 apart, the widest spread so far, so whether the fourth layer adds anything at this
