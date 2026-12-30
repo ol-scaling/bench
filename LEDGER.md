@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 02:25. 3 x 3072 one step (`-norm` `c3072-fast-h20-s6e4-norm`), seed 1, ended at 32 MB as set: 1.5023 at
+31.6 MB against 1.4869 for the loop with the same seed, a gain of 0.0154 (seed 0: 1.5037 against 1.4879,
+0.0158). The loop with a 10 token window on 3 x 2048, seed 1, started at 02:05 to 32 MB. Queued: the loop on
+4 x 1536, seed 1, to 100 MB (seed 0 is at 89 MB, 1.3506).
+
 30 Dec, 01:15 (tick). No run reached 100 MB. At 31.6 MB: the loop with a 10 token window on 3 x 2048
 (`c2048-fast-h10-s12e4-norm-p2-a2e5-sh8`) 1.4766 against 1.4814 for the 20 token window, ahead by 0.0048 (it led
 by 0.066 and 0.028 at 3.16 and 10 MB, so the lead is shrinking; on 3 x 1024 it was behind by 32 MB); it is not
