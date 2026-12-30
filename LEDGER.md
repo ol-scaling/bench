@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 11:25. Rung 2: three steps on 6 x 512 (`c512-l6-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`, 122.7 M FLOPs),
+seed 1, at 100 MB: 1.3696 (seed 0: 1.3711). The sweep over steps on 3 x 512: four steps at 10 MB 1.6540 (three
+1.6547, two 1.6561, one 1.6648); eight steps at 3.16 MB 1.8564, the same as four; sixteen 1.8571; 32 steps
+started at 11:00. On the second cluster the four step run on 3 x 2048 failed once on saving a checkpoint
+("Device or resource busy", the file system) and was submitted again; at 3.16 MB four steps 1.9501, eight
+1.9492.
+
 30 Dec, 09:15 (tick). No run reached 100 MB. Stopped, to start the sweep over the number of steps at once: the
 seed 0 runs of 3 x 4096 on the first cluster (loop at 14.1 MB 1.6432, one step at 22.4 MB 1.5615; seed 1 of
 both runs on the second cluster, at 40 and 56 MB) and the 1 GB run of the loop on 3 x 1024 (251 MB, 1.2583;

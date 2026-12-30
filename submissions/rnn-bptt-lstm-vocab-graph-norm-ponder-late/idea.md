@@ -103,6 +103,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   steps 1.3722 (94.8 M) and with three steps 1.3711 (122.7 M), the best at width 512; 4 x 512 with two steps,
   seed 1: 1.3766 against 1.3891 for one step; 3 x 1024 with three steps, seed 1: 1.3520.
   The loop on 3 x 2048, seed 1: 1.3344 against 1.3509. 6 x 512 with two steps, seed 1: 1.3698.
+  6 x 512 with three steps, seed 1: 1.3696 (seed 0: 1.3711), so no gain from a third step at six layers.
   The loop on 3 x 1536, seed 2 (second cluster): 1.3422. The loop on 3 x 2048, seed 2 (second cluster): 1.3318.
   3 x 1536 with three steps (410.0 M): 1.3364 against 1.3400 for two steps.
   3 x 2048 with three steps (705.2 M): 1.3268 against 1.3303 for two steps, the best score so far (30 Dec).
