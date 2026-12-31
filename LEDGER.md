@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 23:25. Second seeds on 3 x 512 at 31.6 MB: three steps 1.5075, four steps 1.5071, against 1.5091 for two
+steps and 1.5188 for one (all seed 1). Seed 0 read 1.5050 / 1.5045 / 1.5064 / 1.5169, so on both seeds the third
+step is worth about 0.0015 and the fourth nothing. Gates less shut, first readings at 3.16 MB: eight steps with
+shut 4 1.8627, with shut 2 1.8798; four steps with shut 2 1.8688; shut 8 reads 1.8564 for both. Behind so far,
+more so the more steps write; judged at 10 MB. Eight steps on 3 x 2048 (second cluster) finished its 32 MB; its
+last log is fetched at the next check (10 MB: 1.6720 against 1.6726 for four). New configs, the window of 10
+carried to more steps and more width: `c2048-fast-h10-s12e4-norm-p3-a2e5-sh8` (queued to 32 MB, seeds 0 and 1;
+controls: the window of 10 with two steps 1.4766 / 1.4776, the window of 20 with three steps 1.4783 / 1.4852)
+and `c3072-fast-h10-s12e4-norm-p2-a2e5-sh8` (second cluster, to 100 MB; control: window of 20, 1.3243 / 1.3231).
+
 30 Dec, 22:25. Rung 1, thirty-two steps on 3 x 512 (`...-p32-a2e5-sh8`, 425.9 M FLOPs): 1.8583 / 1.6555 at
 3.16 / 10 MB against 1.8564 / 1.6540 for four steps (70.1 M): behind by 0.0019 and 0.0015, no gain for six
 times the FLOPs; stopped at 10 MB. So with the gates shut at 8 the count of steps has no use past three or
