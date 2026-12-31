@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 16:25. Rung 1, the vocabulary size on 3 x 512 with one step (`rnn-bptt-lstm-vocab-graph-norm`, control
+`c512-fast-h20-lr2e-3-s2e4-norm` at 4096 tokens: 1.8639 / 1.6648 at 3.16 / 10 MB, 32.0 M FLOPs). 8192 tokens
+(`-v8k`, 49 M): 1.9096 / 1.6847, behind by 0.0457 then 0.0199, projected gap +0.032. 16384 tokens (`-v16k`,
+84 M): 1.9431 / 1.7135, behind by 0.0792 then 0.0487, projected +0.012. Both behind but closing fast, so both
+pass rung 1 by the projection and go on to 32 MB as queued. No run reached 100 MB this hour.
+
 30 Dec, 15:25. Rung 2, enwik9 at 100 MB. The loop on 3 x 3072 (`c3072-fast-h20-s6e4-norm-p2-a2e5-sh8`, two
 steps, 1080.2 M FLOPs, seed 0): 1.3243, against 1.3408 for one step on 3 x 3072 (625.9 M), a gain of 0.0165, and
 0.0025 under the best so far (three steps on 3 x 2048, 1.3268 at 705 M). New best of the line, at 1.5 times the
