@@ -803,6 +803,20 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 22:25. Rung 1, thirty-two steps on 3 x 512 (`...-p32-a2e5-sh8`, 425.9 M FLOPs): 1.8583 / 1.6555 at
+3.16 / 10 MB against 1.8564 / 1.6540 for four steps (70.1 M): behind by 0.0019 and 0.0015, no gain for six
+times the FLOPs; stopped at 10 MB. So with the gates shut at 8 the count of steps has no use past three or
+four up to 32, and does little harm. The window of 10 on 3 x 2048 with two steps, seed 1, finished its 32 MB:
+1.4776 at 31.6 MB (seed 0: 1.4766), against 1.4814 / 1.4884 / 1.4831 for the window of 20 on three seeds, so the
+short window is ahead by about 0.005 to 0.007 at 543 M against 503 M FLOPs; seed 0 runs on to 100 MB (63 MB:
+1.3916). Four steps on 3 x 2048, seed 1 (second cluster), at 10 MB: 1.6855 (three steps seed 1 on the nodes:
+1.6858). Started: eight steps with shut 4 (3.16 MB: 1.8627, behind shut 8 by 0.006 so far) and with shut 2;
+four steps with shut 2 takes the freed GPU.
+
+30 Dec, 21:25. Stopped (my own, to free a GPU for the runs with the gates less shut): sixteen steps on 3 x 512
+at 20.0 MB, 1.5578 (10 MB: 1.6548 against 1.6540 for four steps); its checkpoint was read for the measurement
+below. Eight steps with shut 4 started in its place. Nothing reached a new length.
+
 30 Dec, 21:15 (tick). No run reached a new rung's length; nothing promoted or stopped. Three steps on 3 x 3072,
 seed 1 (second cluster), at 10 MB: 1.6963, level with two steps there (seed 2: 1.6959). The step of this tick
 is a measurement, read off the windows kept in the checkpoints of the loop runs on 3 x 512 (20 tokens each, so
