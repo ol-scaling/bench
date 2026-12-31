@@ -803,6 +803,32 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 21:15 (tick). No run reached a new rung's length; nothing promoted or stopped. Three steps on 3 x 3072,
+seed 1 (second cluster), at 10 MB: 1.6963, level with two steps there (seed 2: 1.6959). The step of this tick
+is a measurement, read off the windows kept in the checkpoints of the loop runs on 3 x 512 (20 tokens each, so
+rough): for each step of a token, the mean forget and in gates of the top layer and how far the outputs move
+from the step before (size of the change over size of the outputs).
+
+| run | step 1 forget / in | later steps forget / in | outputs moved at later steps |
+|---|---|---|---|
+| 2 steps, shut 8, 100 MB | 0.37 / 0.24 | 0.990 / 0.001 | 0.66 |
+| 4 steps, shut 8, 51 MB | 0.38 / 0.24 | 0.994 / 0.001 | 0.50 to 0.58 |
+| 8 steps, shut 8, 32 MB | 0.43 / 0.23 | 0.993 / 0.001 | 0.36 to 0.62 |
+| 16 steps, shut 8, 20 MB | 0.42 / 0.25 | 0.994 / 0.001 | 0.29 to 0.75 |
+| 2 steps, shut 2, 23 MB | 0.42 / 0.23 | 0.72 / 0.07 | 0.72 |
+| 2 steps, shut 0, 23 MB | 0.44 / 0.20 | 0.44 / 0.21 | 0.87 |
+
+The later steps' flags sit where they started (about +8 on forget, -8 on in, after 100 MB too), so with shut 8
+a later step leaves the cell memory as it is and changes only the out gate: the steps past the first are a
+re-reading of the same memory, h = o x tanh(c) with a new o each step. The state does not settle (the outputs
+still move by 0.3 to 0.6 a step at steps 5 to 16), so early convergence is not what stops the gain here; the
+later steps have nothing to write with. Shut 8 is still the best start measured at two steps (10 MB: 1.6561
+against 1.6599 for shut 2 and 1.6674 for shut 0). Also noted: each step after the first already has a bias of
+its own (the flag), so a step embedding is in the net. Queued first in line, configs only, on 3 x 512 to 32 MB:
+eight steps with shut 4 and with shut 2, four steps with shut 2 (`...-p8-a2e5-sh4`, `...-p8-a2e5-sh2`,
+`...-p4-a2e5-sh2`), to see whether steps that can write make more steps pay; controls eight steps shut 8
+(1.8564 / 1.6541 / 1.5042 at 3.16 / 10 / 31.6 MB) and two steps shut 2 (1.8624 / 1.6599).
+
 30 Dec, 19:25. Rung 2, enwik9 at 100 MB: one step on 3 x 4096 (`rnn-bptt-lstm-vocab-graph-norm`
 `c4096-fast-h20-s6e4-norm`, 1066 M FLOPs, seed 1, second cluster; seed 0 was stopped at 22 MB): 1.3392, against
 1.3408 for 3 x 3072 (625.9 M) and 1.3463 for 3 x 2048 (301.5 M). So with one step the width still gains, but

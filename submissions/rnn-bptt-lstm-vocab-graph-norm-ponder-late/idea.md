@@ -105,6 +105,12 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   seed 1: 1.3766 against 1.3891 for one step; 3 x 1024 with three steps, seed 1: 1.3520.
   The loop on 3 x 2048, seed 1: 1.3344 against 1.3509. 6 x 512 with two steps, seed 1: 1.3698.
   6 x 512 with three steps, seed 1: 1.3696 (seed 0: 1.3711), so no gain from a third step at six layers.
+- The number of steps (30 Dec). On 3 x 512 at 31.6 MB: one step 1.5169, two 1.5064, three 1.5050, four 1.5045,
+  eight 1.5042; 16 and 32 steps level with four at 10 and 3.16 MB. On 3 x 2048 at 31.6 MB: two 1.4814, three
+  1.4783, four 1.4786. Steps past three add nothing, within the seeds' spread. Read off the checkpoints: with
+  `shut` 8 the later steps' flags stay where they start (forget gate 0.99, in gate 0.001, after 100 MB too),
+  so a later step leaves the cell memory alone and changes only the out gate; the outputs still move by 0.3
+  to 0.6 a step, so the state has not settled. The later steps re-read one memory and cannot write to it.
   The loop on 3 x 1536, seed 2 (second cluster): 1.3422. The loop on 3 x 2048, seed 2 (second cluster): 1.3318.
   3 x 1536 with three steps (410.0 M): 1.3364 against 1.3400 for two steps.
   3 x 2048 with three steps (705.2 M): 1.3268 against 1.3303 for two steps, the best score so far (30 Dec).
