@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 08:25. At 31.6 MB. Three steps on 3 x 3072, seed 0 (1533.4 M FLOPs): 1.4842 against 1.4879 for two steps
+on seed 0; with seed 1 (1.4830 against 1.4869) the third step is ahead by 0.004 on both seeds: promoted, seed 0
+queued on to 100 MB (seed 1 is already running there on the second cluster). Eight steps on 3 x 512 with the
+gates less shut: shut 4 1.5073, shut 2 1.5146, against 1.5042 for shut 8: behind by 0.003 and 0.010; closed.
+Rung 1, three steps with the window of 10 on 3 x 2048 (744.5 M): 1.8794 / 1.6427 at 3.16 / 10 MB against 1.8812 /
+1.6451 for two steps with the same window (542.6 M): ahead by 0.002; runs to its 32 MB. Queued besides: a third
+seed of three steps on 3 x 2048 with the window of 20, to 32 MB.
+
 31 Dec, 06:25. Rung 2, two steps on 3 x 4096, seed 1 (second cluster, 1872.4 M FLOPs): 1.3228 at 100 MB against
 1.3392 for one step on the same seed (1066 M): ahead by 0.016, and level with 3 x 3072 with two steps (1.3243 /
 1.3231 at 1080.2 M). The best score by 0.0003, inside the seeds' spread: width past 3072 adds nothing with the
