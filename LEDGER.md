@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 03:25. Rung 2, one step on 3 x 2048 with an update every 10 tokens (`...-norm-st10`, 475.3 M FLOPs):
+1.3471 at 100 MB against 1.3463 for an update every 20 (the control): level, not a win; closed. Rung 2, the loop
+on 4 x 1024, seed 2 (198.5 M): 1.3523 (seeds 0 and 1: 1.3563 / 1.3487; one step 1.3684 / 1.3616). Rung 1, the
+window of 10 with two steps on 3 x 3072 (second cluster, 1161.2 M): 1.9126 / 1.6531 at 3.16 / 10 MB against
+2.0216 / 1.7016 for the window of 20 (1080.2 M): ahead by 0.109 then 0.049, an early lead that is shrinking
+(on 3 x 2048 the same lead was 0.005 by 31.6 MB); runs on to 100 MB. Queued: its seed 1 and a third seed of the
+window of 10 with three steps on 3 x 2048, both to 32 MB.
+
 31 Dec, 02:25. Rung 2, three steps on 3 x 1536, seed 1 (410.0 M FLOPs): 1.3372 at 100 MB (seed 0: 1.3364),
 against 1.3400 / 1.3422 for two steps on seeds 0 and 2. The third step holds on a second seed, worth about
 0.004. Eight steps on 3 x 512, seed 1, at 10 MB: 1.6588 (four steps 1.6593, three 1.6596, two 1.6610). Queued:
