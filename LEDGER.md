@@ -803,6 +803,10 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 00:25. Rung 1, four steps with shut 2 on 3 x 512: 1.8688 / 1.6628 at 3.16 / 10 MB against 1.8564 /
+1.6540 for shut 8: behind by 0.0124 then 0.0088, projected 0.0016 behind at 100 MB. Not a win; kept to its
+32 MB because its checkpoint is wanted for the gate measurement. Nothing else reached a new length.
+
 30 Dec, 23:25. Second seeds on 3 x 512 at 31.6 MB: three steps 1.5075, four steps 1.5071, against 1.5091 for two
 steps and 1.5188 for one (all seed 1). Seed 0 read 1.5050 / 1.5045 / 1.5064 / 1.5169, so on both seeds the third
 step is worth about 0.0015 and the fourth nothing. Gates less shut, first readings at 3.16 MB: eight steps with
