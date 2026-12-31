@@ -803,6 +803,18 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 17:15 (tick). Rung 2, enwik9 at 100 MB: the loop on 3 x 3072 (two steps, 1080.2 M FLOPs), seed 2, run on
+the second cluster: 1.3231 (seed 0 on the nodes: 1.3243), so the two seeds agree within 0.0012 and the best
+score of the line is 1.3231. Nothing stopped. Sweep over steps, no change in the reading: on 3 x 512 eight
+steps 1.6541 and sixteen 1.6548 at 10 MB against 1.6540 for four; on 3 x 2048 eight steps 1.6720 and four
+1.6726 at 10 MB. The loop on 4 x 2048 has passed 31.6 MB again on its way to 100 MB (1.4869). Started on the
+second cluster in the freed place: three steps on 3 x 3072, seed 1, to 100 MB (seed 0 runs on the nodes to
+32 MB; 1.6980 at 10 MB against 1.7016 for two steps). The step of this tick is reading, not building: since
+steps past four add nothing as the loop is built now (same token fed again, loss on the last step only), the
+literature on many steps per input (adaptive computation time, recurrent highway networks, fast-slow RNNs,
+PonderNet, loss on every iteration) is being read for a proposal to the user before anything is built.
+`local/ladder_rules.py` unchanged: 328 of 357 (89%).
+
 30 Dec, 16:25. Rung 1, the vocabulary size on 3 x 512 with one step (`rnn-bptt-lstm-vocab-graph-norm`, control
 `c512-fast-h20-lr2e-3-s2e4-norm` at 4096 tokens: 1.8639 / 1.6648 at 3.16 / 10 MB, 32.0 M FLOPs). 8192 tokens
 (`-v8k`, 49 M): 1.9096 / 1.6847, behind by 0.0457 then 0.0199, projected gap +0.032. 16384 tokens (`-v16k`,
