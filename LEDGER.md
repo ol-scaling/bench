@@ -803,6 +803,22 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 18:25. The vocabulary size on 3 x 512 with one step, at 31.6 MB (control at 4096 tokens 1.5169):
+8192 tokens 1.5258 (49 M FLOPs), behind by 0.0089 (0.0457 at 3.16 MB, 0.0199 at 10 MB); 16384 tokens 1.5422
+(84 M), behind by 0.0253 (0.0792, 0.0487). Both still behind and still closing; at this pace 8192 would meet
+the control near 100 MB, so its sum over 100 MB would still be no better. Queued as the last of this side
+check: 8192 tokens on to 100 MB (control 1.3984); 16384 is left here. The window of 10 on 3 x 1536 with two
+steps (`c1536-fast-h10-lr2e-3-s4e4-norm-p2-a2e5-sh8`, 320 M) at 31.6 MB: 1.4838 against 1.4777 for the window
+of 20 (296 M), behind by 0.0061 after leading at 10 MB (1.6423 against 1.6534); not promoted. Seed 1 of four
+steps on 3 x 512 reads 1.8675 at 3.16 MB against 1.8564 for seed 0, so one seed's spread at that point (0.011)
+is far larger than the differences between 3, 4, 8, 16 and 32 steps there (0.002). From the literature read at
+17:15 (not yet checked against the papers by hand): the same ceiling at two to four steps is reported for
+weight-tied loops elsewhere (Graves 2016 on Wikipedia text; Mujika et al. 2017, 1.290 at two fast steps and
+1.277 at four on enwik8; Miles 2026), and the one stated cause is early convergence of the state when the same
+input is fed again (Wang et al. 2025). Designs reported to make more steps pay: a loss on every step, a slow
+state or a step embedding that breaks the fixed point, highway carry gates across steps (Zilly et al. 2017),
+a learned or sampled number of steps. Proposal put to the user; nothing built.
+
 30 Dec, 17:15 (tick). Rung 2, enwik9 at 100 MB: the loop on 3 x 3072 (two steps, 1080.2 M FLOPs), seed 2, run on
 the second cluster: 1.3231 (seed 0 on the nodes: 1.3243), so the two seeds agree within 0.0012 and the best
 score of the line is 1.3231. Nothing stopped. Sweep over steps, no change in the reading: on 3 x 512 eight
