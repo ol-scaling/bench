@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 05:15 (research tick). No run reached a new length since 04:25; nothing promoted or stopped. The step, a
+measurement on the wide nets' checkpoints (`local/loopmove.py`, 20 tokens each): three steps on 3 x 2048 at
+62 MB and on 3 x 3072 at 29 MB, and four steps on 3 x 512 at 95 MB, all read forget 0.99 / in 0.0003 to 0.003 on
+the later steps with the flags still near +8 / -8, and the outputs move 0.5 to 1.1 a step. So the wide nets use
+the loop the same way as 3 x 512: later steps re-read the memory through the out gate and do not write. The
+build of a loss on every step is still held for the user's go.
+
 31 Dec, 04:25. At 31.6 MB. Three steps on 3 x 3072, seed 1 (second cluster, 1533.4 M FLOPs): 1.4830 against
 1.4879 / 1.4869 / 1.4844 for two steps on seeds 0, 1, 2: ahead by about 0.004; runs on to 100 MB. Four steps on
 3 x 2048, seed 1 (second cluster): 1.4834 (three steps seed 1: 1.4852; two: 1.4884). Three steps on 3 x 512,
