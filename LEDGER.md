@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 02:25. Rung 2, three steps on 3 x 1536, seed 1 (410.0 M FLOPs): 1.3372 at 100 MB (seed 0: 1.3364),
+against 1.3400 / 1.3422 for two steps on seeds 0 and 2. The third step holds on a second seed, worth about
+0.004. Eight steps on 3 x 512, seed 1, at 10 MB: 1.6588 (four steps 1.6593, three 1.6596, two 1.6610). Queued:
+a second seed of the window of 10 with two steps on 3 x 1536 to 32 MB (seed 0 was behind the window of 20).
+
 31 Dec, 01:15 (research tick). Rung 2, vocabulary of 8192 tokens on 3 x 512 one step (`...-norm-v8k`, 49.3 M
 FLOPs): 1.4016 at 100 MB against 1.3984 for 4096 tokens (32.0 M): behind by 0.0032 (by 0.0089 at 31.6 MB), not a
 win; closed. Rung 1, the gates less shut with eight steps on 3 x 512 (120.9 M), 3.16 / 10 MB against shut 8
