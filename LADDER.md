@@ -115,6 +115,7 @@ each loss by under 0.01 and between two widths.
 | LSTM on tokens, 3 x 768, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 58.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c768-fast-h20-lr2e-3-s2e4-norm` | 1.8724 | 1.6614 | 1.3791 |
 | The same with count tables of orders 1 to 4 beside it (400 MB of tables not in the FLOPs), 58.8 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c768-fast-h20-lr2e-3-s2e4-norm-n4` | 1.8341 | 1.6292 | 1.3577 |
 | LSTM on tokens, 3 x 512, layer normalization, fast weights, clip 5, window 20, lr 2e-3 falling (settle 2e4), 32.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c512-fast-h20-lr2e-3-s2e4-norm` | 1.8639 | 1.6648 | 1.3984 |
+| The same with a vocabulary of 8192 tokens, 49.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm` `c512-fast-h20-lr2e-3-s2e4-norm-v8k` | 1.9096 | 1.6847 | 1.4016 |
 | The same with count tables of orders 1 to 4 beside it (400 MB of tables not in the FLOPs), 32.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4` | 1.8254 | 1.6301 | 1.3694 |
 | The same with a quarter of the table places (about 150 MB of tables not in the FLOPs), 32.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4-r18` | 1.8276 | 1.6366 | 1.3799 |
 | The same with four times the table places (about 1.4 GB of tables not in the FLOPs), 32.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-counts-fast` `c512-fast-h20-lr2e-3-s2e4-norm-n4-r22` | 1.8249 | 1.6279 | 1.3607 (seed 1: 1.3601) |
