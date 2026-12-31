@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 06:25. Rung 2, two steps on 3 x 4096, seed 1 (second cluster, 1872.4 M FLOPs): 1.3228 at 100 MB against
+1.3392 for one step on the same seed (1066 M): ahead by 0.016, and level with 3 x 3072 with two steps (1.3243 /
+1.3231 at 1080.2 M). The best score by 0.0003, inside the seeds' spread: width past 3072 adds nothing with the
+loop either. Rung 2, four steps on 3 x 512 (70.1 M): 1.3850 against 1.3855 for three, 1.3867 for two and 1.3984
+for one: the fourth step adds nothing at 100 MB. Started on the second cluster in the freed place: three steps
+on 3 x 2048 with the window of 10, to 100 MB.
+
 31 Dec, 05:15 (research tick). No run reached a new length since 04:25; nothing promoted or stopped. The step, a
 measurement on the wide nets' checkpoints (`local/loopmove.py`, 20 tokens each): three steps on 3 x 2048 at
 62 MB and on 3 x 3072 at 29 MB, and four steps on 3 x 512 at 95 MB, all read forget 0.99 / in 0.0003 to 0.003 on
