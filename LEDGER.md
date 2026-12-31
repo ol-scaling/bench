@@ -803,6 +803,14 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 12:25. Four steps on 3 x 512, seed 2, at 31.6 MB: 1.5080 (three steps 1.5080, two 1.5100 on that
+seed): no gain from the fourth step on this seed. Three steps with the window of 10 on 3 x 2048, seed 2, at
+10 MB: 1.6434 (seeds 0, 1, 3: 1.6427, 1.6433, 1.6427; two steps 1.6451 / 1.6464). The five runs on the second
+cluster were cancelled at 11:23 from the account itself, not by this loop: four steps on 3 x 2048 seed 0 at
+89.1 MB (1.3415) and seed 1 at 56.2 MB, three steps on 3 x 3072 seed 1 at 50.1 MB, the window of 10 on
+3 x 3072 at 35.5 MB (1.4545) and three steps with the window of 10 on 3 x 2048 seed 3 at 17.8 MB. Their
+checkpoints are kept; not resubmitted until the user says.
+
 31 Dec, 10:25. The window of 10 on 3 x 3072 with two steps (`c3072-fast-h10-s12e4-norm-p2-a2e5-sh8`, 1161 M
 FLOPs, second cluster) at 31.6 MB: 1.4739, against 1.4879 / 1.4869 / 1.4844 for the window of 20 (1080 M) and
 1.4842 / 1.4830 for three steps with the window of 20 (1533 M): ahead by 0.011 to 0.014, the best score at
