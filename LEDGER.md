@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 10:25. The window of 10 on 3 x 3072 with two steps (`c3072-fast-h10-s12e4-norm-p2-a2e5-sh8`, 1161 M
+FLOPs, second cluster) at 31.6 MB: 1.4739, against 1.4879 / 1.4869 / 1.4844 for the window of 20 (1080 M) and
+1.4842 / 1.4830 for three steps with the window of 20 (1533 M): ahead by 0.011 to 0.014, the best score at
+31.6 MB so far (3 x 2048 with the window of 10: 1.4766). It goes on to 100 MB. Three steps with the window of
+10 on 3 x 2048, seed 1, at 10 MB: 1.6433 (seeds 0 and 3: 1.6427). Queued: three steps with the window of 10 on
+3 x 3072 (`c3072-fast-h10-s12e4-norm-p3-a2e5-sh8`) to 32 MB.
+
 31 Dec, 09:15 (research tick). Eight steps on 3 x 512, seed 1, at 31.6 MB: 1.5064 (four 1.5071, three 1.5075, two
 1.5091, one 1.5188 on the same seed): past two steps each doubling is worth under 0.002, as on seed 0. Rung 1,
 the window of 10 with three steps on 3 x 2048 at 10 MB: seed 0 1.6427, seed 3 (second cluster) 1.6427, against
