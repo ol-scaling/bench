@@ -118,6 +118,14 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   The loop on 3 x 1536, seed 2 (second cluster): 1.3422. The loop on 3 x 2048, seed 2 (second cluster): 1.3318.
   3 x 1536 with three steps (410.0 M): 1.3364 against 1.3400 for two steps.
   3 x 2048 with three steps (705.2 M): 1.3268 against 1.3303 for two steps, the best score so far (30 Dec).
+  At 100 MB (31 Dec): 3 x 4096 with two steps, seed 1 (1872.4 M): 1.3228 against 1.3392 for one step; level
+  with 3 x 3072 with two steps (1.3243 / 1.3231), so width past 3072 adds nothing with the loop either.
+  3 x 512 with four steps (70.1 M): 1.3850 against 1.3855 for three and 1.3867 for two. 3 x 1536 with three
+  steps, seed 1: 1.3372. The loop on 4 x 1024, seed 2: 1.3523.
+  At 31.6 MB (31 Dec): 3 x 3072 with three steps 1.4842 / 1.4830 (seeds 0, 1) against 1.4879 / 1.4869 for two;
+  3 x 512 on seed 1: one step 1.5188, two 1.5091, three 1.5075, four 1.5071, eight 1.5064.
+  The window of 10 with two steps on 3 x 2048: 1.4766 / 1.4776 at 31.6 MB against 1.4814 / 1.4884 / 1.4831 for
+  the window of 20.
   The loop on 4 x 1024, seed 1: 1.3487 (seed 0: 1.3563), the widest spread between two seeds so far.
   The loop on 4 x 1536 (411.3 M): 1.3360 against 1.3400 for 3 x 1536; a fourth layer and a third step cost and
   gain the same there (three steps on 3 x 1536: 410.0 M, 1.3364).

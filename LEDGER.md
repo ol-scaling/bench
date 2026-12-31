@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 09:15 (research tick). Eight steps on 3 x 512, seed 1, at 31.6 MB: 1.5064 (four 1.5071, three 1.5075, two
+1.5091, one 1.5188 on the same seed): past two steps each doubling is worth under 0.002, as on seed 0. Rung 1,
+the window of 10 with three steps on 3 x 2048 at 10 MB: seed 0 1.6427, seed 3 (second cluster) 1.6427, against
+1.6451 / 1.6464 for two steps with that window (seeds 0, 2): ahead by 0.002 to 0.004. Nothing promoted or
+stopped. The step: the Outcome of `-ponder-late` brought up to date with the 100 MB and 32 MB results of
+31 Dec. The build of a loss on every step is still held for the user's go.
+
 31 Dec, 08:25. At 31.6 MB. Three steps on 3 x 3072, seed 0 (1533.4 M FLOPs): 1.4842 against 1.4879 for two steps
 on seed 0; with seed 1 (1.4830 against 1.4869) the third step is ahead by 0.004 on both seeds: promoted, seed 0
 queued on to 100 MB (seed 1 is already running there on the second cluster). Eight steps on 3 x 512 with the
