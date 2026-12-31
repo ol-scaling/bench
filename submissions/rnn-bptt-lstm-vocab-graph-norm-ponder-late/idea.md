@@ -125,7 +125,9 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   At 31.6 MB (31 Dec): 3 x 3072 with three steps 1.4842 / 1.4830 (seeds 0, 1) against 1.4879 / 1.4869 for two;
   3 x 512 on seed 1: one step 1.5188, two 1.5091, three 1.5075, four 1.5071, eight 1.5064.
   The window of 10 with two steps on 3 x 2048: 1.4766 / 1.4776 at 31.6 MB against 1.4814 / 1.4884 / 1.4831 for
-  the window of 20.
+  the window of 20. That lead is early only: on 3 x 2048 (seed 0) the window of 10 is 0.066 ahead at 3.2 MB,
+  0.005 at 31.6 MB, level at 42 MB and 0.011 behind at 89 MB; on 3 x 3072 its lead falls the same way (0.109 at
+  3.2 MB, 0.014 at 31.6 MB, 0.011 at 35.5 MB). The window of 10 is closed.
   The loop on 4 x 1024, seed 1: 1.3487 (seed 0: 1.3563), the widest spread between two seeds so far.
   The loop on 4 x 1536 (411.3 M): 1.3360 against 1.3400 for 3 x 1536; a fourth layer and a third step cost and
   gain the same there (three steps on 3 x 1536: 410.0 M, 1.3364).

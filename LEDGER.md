@@ -803,6 +803,20 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 13:15 (research tick). The window of 10 against the window of 20, two steps, same seed, byte by byte.
+3 x 2048: ahead by 0.066 at 3.2 MB, 0.028 at 10 MB, 0.005 at 31.6 MB, level at 42 MB, behind by 0.011 at
+89.1 MB (1.3565 against 1.3451). 3 x 3072: ahead by 0.109 at 3.2 MB, 0.049 at 10 MB, 0.014 at 31.6 MB, 0.011 at
+35.5 MB, falling at the same pace. So the lead of 10:25 is an early one and turns into a loss before 100 MB;
+the 32 MB cap hid it. For comparison the window of 20 changed every 10 tokens (`-norm` `st10`, one step) led by
+0.041 at 3.2 MB and 0.011 at 31.6 MB and ended level at 100 MB (1.3471 against 1.3463). Verdict: the window of
+10 is closed. Stopped: its six runs short of 32 MB (3 x 3072 seed 1, 3 x 2048 three steps seeds 0, 1, 2 and
+two steps seed 2, 3 x 1536 seed 1) and the queued three steps on 3 x 3072; the 3 x 2048 run at 89 MB goes on
+to 100 MB for the row. Four steps on 3 x 512, seed 1, at 31.6 MB: 1.5071 (as before). The step: the count of
+loop steps by width at 100 MB, to fill the table (so far 512: 1 to 4 steps, 1024: 2 and 3, 1536: 2 and 3,
+2048: 2 and 3). Queued to 100 MB: four steps on 3 x 1024 (seeds 0, 1; new config), four on 3 x 1536 (new
+config), four on 3 x 2048 (the cancelled run, from the start), eight on 3 x 512 (seeds 0, 1); to 32 MB: sixteen
+on 3 x 512.
+
 31 Dec, 12:25. Four steps on 3 x 512, seed 2, at 31.6 MB: 1.5080 (three steps 1.5080, two 1.5100 on that
 seed): no gain from the fourth step on this seed. Three steps with the window of 10 on 3 x 2048, seed 2, at
 10 MB: 1.6434 (seeds 0, 1, 3: 1.6427, 1.6433, 1.6427; two steps 1.6451 / 1.6464). The five runs on the second
