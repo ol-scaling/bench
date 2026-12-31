@@ -803,6 +803,17 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+30 Dec, 19:25. Rung 2, enwik9 at 100 MB: one step on 3 x 4096 (`rnn-bptt-lstm-vocab-graph-norm`
+`c4096-fast-h20-s6e4-norm`, 1066 M FLOPs, seed 1, second cluster; seed 0 was stopped at 22 MB): 1.3392, against
+1.3408 for 3 x 3072 (625.9 M) and 1.3463 for 3 x 2048 (301.5 M). So with one step the width still gains, but
+only 0.0016 for the last 1.7 times the FLOPs, and two steps on 3 x 3072 (1.3231 / 1.3243, 1080 M) beat it by
+0.015 at the same cost. Sweep over steps at 31.6 MB. 3 x 512: eight steps 1.5042 (120.9 M), four 1.5045, three
+1.5050, two 1.5064 (seeds 1 and 2: 1.5091, 1.5100), one 1.5169 (seed 1: 1.5188). 3 x 2048: four steps 1.4786
+(907 M, second cluster), three 1.4783 (seed 1: 1.4852), two 1.4814 (1.4884, 1.4831). On both nets the steps
+past three are level with three, within a seed spread of about 0.004 to 0.007. Queued: eight steps seed 1 and
+three steps seed 2 on 3 x 512 to 32 MB; on the second cluster four steps on 3 x 2048, seed 1, to 100 MB.
+`local/ladder_rules.py` unchanged: 328 of 357 (89%).
+
 30 Dec, 18:25. The vocabulary size on 3 x 512 with one step, at 31.6 MB (control at 4096 tokens 1.5169):
 8192 tokens 1.5258 (49 M FLOPs), behind by 0.0089 (0.0457 at 3.16 MB, 0.0199 at 10 MB); 16384 tokens 1.5422
 (84 M), behind by 0.0253 (0.0792, 0.0487). Both still behind and still closing; at this pace 8192 would meet
