@@ -803,6 +803,19 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 01:15 (research tick). Rung 2, vocabulary of 8192 tokens on 3 x 512 one step (`...-norm-v8k`, 49.3 M
+FLOPs): 1.4016 at 100 MB against 1.3984 for 4096 tokens (32.0 M): behind by 0.0032 (by 0.0089 at 31.6 MB), not a
+win; closed. Rung 1, the gates less shut with eight steps on 3 x 512 (120.9 M), 3.16 / 10 MB against shut 8
+(1.8564 / 1.6541): shut 4 1.8627 / 1.6591, projected 0.0024 behind; shut 2 1.8798 / 1.6711, projected 0.0042
+behind. With four steps and shut 2: projected 0.0016 behind (00:25). None wins; all three run to their 32 MB,
+no further. The step, a measurement on their 10 MB checkpoints (`local/loopmove.py`, 20 tokens each): later
+steps' forget / in gates are 0.75 / 0.08 with shut 2 (four and eight steps) and 0.92 / 0.018 with shut 4, and the
+flags on the in gate have moved further shut than they started (-2 to about -2.5; -4 to about -4.3) while
+the forget flags stayed put. So when the later steps may write, training moves to close the writes, and the
+score is worse the more they write. This contradicts the reading of 30 Dec 21:15 that the shut gates are what
+holds more steps back. Queued: a third seed of the window of 10 with two steps on 3 x 2048 to 32 MB. The window
+of 10 with three steps on 3 x 2048 started (node 2).
+
 31 Dec, 00:25. Rung 1, four steps with shut 2 on 3 x 512: 1.8688 / 1.6628 at 3.16 / 10 MB against 1.8564 /
 1.6540 for shut 8: behind by 0.0124 then 0.0088, projected 0.0016 behind at 100 MB. Not a win; kept to its
 32 MB because its checkpoint is wanted for the gate measurement. Nothing else reached a new length.

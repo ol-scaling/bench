@@ -111,6 +111,10 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   `shut` 8 the later steps' flags stay where they start (forget gate 0.99, in gate 0.001, after 100 MB too),
   so a later step leaves the cell memory alone and changes only the out gate; the outputs still move by 0.3
   to 0.6 a step, so the state has not settled. The later steps re-read one memory and cannot write to it.
+  Letting them write from the start does not help (31 Dec): at 10 MB eight steps read 1.6591 with `shut` 4 and
+  1.6711 with `shut` 2 against 1.6541 with `shut` 8; four steps with `shut` 2 read 1.6628 against 1.6540. In
+  those checkpoints the in gates' flags have moved further shut than they started (from -2 to about -2.5,
+  from -4 to about -4.3) and the forget flags have not moved: training closes the later steps' writes.
   The loop on 3 x 1536, seed 2 (second cluster): 1.3422. The loop on 3 x 2048, seed 2 (second cluster): 1.3318.
   3 x 1536 with three steps (410.0 M): 1.3364 against 1.3400 for two steps.
   3 x 2048 with three steps (705.2 M): 1.3268 against 1.3303 for two steps, the best score so far (30 Dec).
