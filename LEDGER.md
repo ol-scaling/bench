@@ -803,6 +803,11 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+1 Jan, 03:25. Three steps on 3 x 1536, seed 2, at its length of 31.6 MB: 1.4814 against 1.4851 for two steps on
+the same seed (0.0037 ahead; seeds 0 and 1: 1.4777 and 1.4777 against 1.4814 and 1.4805). The third step's gain
+at this width holds on a third seed; not carried to 100 MB (two seeds are there already). The freed GPU took
+four steps on 3 x 2048, seed 1, to 100 MB. All 16 GPUs busy.
+
 1 Jan, 01:15 (research tick). Sixteen steps on 3 x 512 (`...-p16-a2e5-sh8`, 223.0 M FLOPs, seed 0) at its
 length of 31.6 MB: 1.5048, against 1.5042 for eight, 1.5045 for four, 1.5050 for three, 1.5064 for two and 1.5169
 for one (all seed 0; seeds differ by 0.003 to 0.004 there). Verdict: level with three steps at seven times their
