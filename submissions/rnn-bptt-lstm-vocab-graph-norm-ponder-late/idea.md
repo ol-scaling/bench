@@ -153,7 +153,8 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   | 6 | 1.0759 | 1.0699 | 1.0695 |
 
 - The steps by width at 100 MB (enwik9, 3 layers, means over the seeds run, 31 Dec). The gain of the second
-  step grows with the width, and so does the third's:
+  step grows with the width; the third's is 0.002 to 0.004 at every width (at 2048 it read 0.0054 on one seed and
+  0.0032 with the second, 1 Jan: seed 1 three steps 1.3311 against 1.3344 for two; seed 0 1.3268 against 1.3303):
 
   | cells | one step | two | three | four | gain of the 2nd | of the 3rd |
   |---|---|---|---|---|---|---|
@@ -161,12 +162,12 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   | 640 | 1.3885 | 1.3773 | | | 0.0112 | |
   | 1024 | 1.3673 | 1.3549 | 1.3519 | | 0.0124 | 0.0030 |
   | 1536 | 1.3538 | 1.3407 | 1.3368 | | 0.0131 | 0.0039 |
-  | 2048 | 1.3486 | 1.3322 | 1.3268 | | 0.0164 | 0.0054 |
+  | 2048 | 1.3486 | 1.3322 | 1.3290 | | 0.0164 | 0.0032 |
   | 3072 | 1.3408 | 1.3237 | | | 0.0171 | |
   | 4096 | 1.3392 | 1.3228 | | | 0.0164 | |
 
-  Seeds: three for two steps at 512, 1536, 2048; two for most others; one for 3072 and 4096 one step, 2048
-  three steps, 512 four steps. Two seeds of one setting differ by up to 0.005. At equal work the steps and the
+  Seeds: three for two steps at 512, 1536, 2048; two for most others; one for 3072 and 4096 one step,
+  512 four steps. Two seeds of one setting differ by up to 0.005. At equal work the steps and the
   width trade about evenly (3 x 1024 two steps, 143 M FLOPs: 1.3549; 3 x 1536 one step, 183 M: 1.3538).
 
 - Prior work with the same pattern on transformers: Miles (2026), "Weight-tied looped depth for data-constrained

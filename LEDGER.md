@@ -803,6 +803,16 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+1 Jan, 05:15 (research tick). Rung 2: three steps on 3 x 2048, seed 1, at 100 MB: 1.3311 (705.4 M FLOPs) against
+1.3344 for two steps on the same seed, 0.0033 ahead (seed 0: 1.3268 against 1.3303, 0.0035). Mean of two seeds
+1.3290 against 1.3322 for two steps (three seeds). This corrects the table of 31 Dec, which gave the third step
+0.0054 at 2048 from one seed and said its gain grows with the width: it is 0.002 to 0.004 at every width from 512
+to 2048. Three steps on 3 x 2048, seed 2, at its length of 31.6 MB: 1.4794 against 1.4831 for two (0.0037).
+`local/ladder_rules.py` unchanged, 328 of 357 (89%). The freed GPUs took three steps on 3 x 3072, seed 1, and the
+loop on 4 x 2048, seed 1, both to 100 MB. No new submission this tick: a later step that does more than read
+again waits for the user's word. Queued to 100 MB: three steps on 4 x 1536, seed 1; eight steps on 3 x 512,
+seed 2.
+
 1 Jan, 03:25. Three steps on 3 x 1536, seed 2, at its length of 31.6 MB: 1.4814 against 1.4851 for two steps on
 the same seed (0.0037 ahead; seeds 0 and 1: 1.4777 and 1.4777 against 1.4814 and 1.4805). The third step's gain
 at this width holds on a third seed; not carried to 100 MB (two seeds are there already). The freed GPU took
@@ -810,7 +820,7 @@ four steps on 3 x 2048, seed 1, to 100 MB. All 16 GPUs busy.
 
 1 Jan, 01:15 (research tick). Sixteen steps on 3 x 512 (`...-p16-a2e5-sh8`, 223.0 M FLOPs, seed 0) at its
 length of 31.6 MB: 1.5048, against 1.5042 for eight, 1.5045 for four, 1.5050 for three, 1.5064 for two and 1.5169
-for one (all seed 0; seeds differ by 0.003 to 0.004 there). Verdict: level with three steps at seven times their
+for one (all seed 0; seeds differ by 0.003 to 0.004 there). Verdict: level with three steps at four times their
 FLOPs, not promoted to 100 MB. With the target on the last step alone and the later steps' gates shut, the loop's
 gain is all in steps two and three at every width measured (3 x 1024 at 31.6 MB, two seeds: two 1.4879, three
 1.4854, four 1.4848). The step: this limit written into the Outcome of `-ponder-late`; more steps need a later
