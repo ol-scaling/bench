@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 17:15 (research tick). No run reached a rung's length; nothing promoted or stopped. Four steps on
+3 x 1024 at 10 MB: 1.6498 / 1.6514 (seeds 0, 1), on their way to 100 MB. The step: the Outcome of `-ponder-each`
+written from its three babylm runs of 25 Dec (the target on every step: 0.002 to 0.003 behind the last step
+alone with two steps, 0.003 ahead with four, behind no thinking in all). This corrects the ledger's lines of
+30 and 31 Dec that call a loss on every step "not built": it was built and run once, from the first token and
+on babylm only; what is still untried is that loss with the late start and shut gates.
+
 31 Dec, 13:15 (research tick). The window of 10 against the window of 20, two steps, same seed, byte by byte.
 3 x 2048: ahead by 0.066 at 3.2 MB, 0.028 at 10 MB, 0.005 at 31.6 MB, level at 42 MB, behind by 0.011 at
 89.1 MB (1.3565 against 1.3451). 3 x 3072: ahead by 0.109 at 3.2 MB, 0.049 at 10 MB, 0.014 at 31.6 MB, 0.011 at

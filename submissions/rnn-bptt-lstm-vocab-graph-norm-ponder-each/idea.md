@@ -34,4 +34,15 @@ CPU: runs, determinism, resume ok, FLOPs counted 2.03 times the reported (as wit
 
 ## Outcome
 
-Pending.
+Closed at rung 1 (babylm, 10 MB, 3 x 512, seed 0, steps from the first token; 25 Dec). With the target on every
+step (`each` 1) the score is a little behind the parent's, where the last step alone is scored:
+
+| window, steps | every step scored | last step scored | no thinking |
+|---|---|---|---|
+| 10, 2 | 1.1913 | 1.1894 | 1.1855 |
+| 20, 2 | 1.2120 | 1.2089 | 1.2012 |
+| 5, 4 | 1.1962 | 1.1988 | 1.1857 |
+
+Behind by 0.002 to 0.003 with two steps, ahead by 0.003 with four, and behind the net without thinking in all
+three. Not tried: enwik9, and the steps switched on late with shut gates (`-ponder-late`), which is where the
+steps came to pay.
