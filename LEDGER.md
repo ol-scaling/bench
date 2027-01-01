@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 22:25. Rung 2: the loop on 4 x 1536, seed 1, at 100 MB: 1.3339 (seed 0: 1.3360; 411.3 M FLOPs). Mean
+of two seeds 1.3350 against 1.3407 for 3 x 1536 with two steps (three seeds), so the fourth layer adds 0.006 at
+this width, and it is level with three steps on 3 x 1536 (1.3368, 410.0 M). `local/ladder_rules.py` unchanged,
+328 of 357 (89%). The freed GPU took four steps on 3 x 1536, seed 1, to 100 MB. No verdict elsewhere; all 16
+GPUs busy.
+
 31 Dec, 21:15 (research tick). No run reached a rung's length; nothing promoted or stopped. The step: the
 100 MB scores put in one table of steps by width (Outcome of `-ponder-late`). Gain of the second step, means
 over seeds: 0.0105 at 512 cells, 0.0112 at 640, 0.0124 at 1024, 0.0131 at 1536, 0.0164 at 2048, 0.0171 at 3072,
