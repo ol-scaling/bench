@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 21:15 (research tick). No run reached a rung's length; nothing promoted or stopped. The step: the
+100 MB scores put in one table of steps by width (Outcome of `-ponder-late`). Gain of the second step, means
+over seeds: 0.0105 at 512 cells, 0.0112 at 640, 0.0124 at 1024, 0.0131 at 1536, 0.0164 at 2048, 0.0171 at 3072,
+0.0164 at 4096; of the third: 0.0023, 0.0030, 0.0039, 0.0054 at 512, 1024, 1536, 2048. So the loop pays more
+on the wider nets, up to 2048 to 3072 cells; seeds differ by up to 0.005, so the last three are not told apart.
+
 31 Dec, 20:25. Rung 2, the window of 10 with two steps on 3 x 2048, seed 0, at 100 MB: 1.3432 (543.0 M FLOPs)
 against 1.3303 for the window of 20 on the same seed (503.3 M; seed 1 1.3344): behind by 0.013, as the curve
 of 13:15 said. The window of 10 stays closed.
