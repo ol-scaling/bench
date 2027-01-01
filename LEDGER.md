@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 18:25. Rung 2, three steps on 3 x 512, seed 1, at 100 MB: 1.3862 (57.4 M FLOPs; seed 0 1.3855; two
+steps 1.3867 / 1.3884 / 1.3894 on seeds 0, 1, 2; one step 1.3984): the third step is worth 0.001 to 0.002 at
+100 MB on both seeds. Eight steps on 3 x 512, seed 2, at 31.6 MB: 1.5084 (four 1.5080, three 1.5080, two
+1.5100 on that seed): nothing past three steps on this seed. Queued to 100 MB: three and four steps on 3 x 512,
+seed 2, and four steps on 3 x 1536, seed 1.
+
 31 Dec, 17:15 (research tick). No run reached a rung's length; nothing promoted or stopped. Four steps on
 3 x 1024 at 10 MB: 1.6498 / 1.6514 (seeds 0, 1), on their way to 100 MB. The step: the Outcome of `-ponder-each`
 written from its three babylm runs of 25 Dec (the target on every step: 0.002 to 0.003 behind the last step
