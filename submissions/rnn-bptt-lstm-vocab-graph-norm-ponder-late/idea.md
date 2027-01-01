@@ -158,7 +158,7 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
 
   | cells | one step | two | three | four | gain of the 2nd | of the 3rd |
   |---|---|---|---|---|---|---|
-  | 512 | 1.3987 | 1.3882 | 1.3859 | 1.3850 | 0.0105 | 0.0023 |
+  | 512 | 1.3987 | 1.3882 | 1.3863 | 1.3855 | 0.0105 | 0.0019 |
   | 640 | 1.3885 | 1.3773 | | | 0.0112 | |
   | 1024 | 1.3673 | 1.3549 | 1.3519 | | 0.0124 | 0.0030 |
   | 1536 | 1.3538 | 1.3407 | 1.3368 | | 0.0131 | 0.0039 |
@@ -166,8 +166,8 @@ In progress (26 Dec). enwik9, seed 0 unless said, against the one-step control `
   | 3072 | 1.3408 | 1.3237 | | | 0.0171 | |
   | 4096 | 1.3392 | 1.3228 | | | 0.0164 | |
 
-  Seeds: three for two steps at 512, 1536, 2048; two for most others; one for 3072 and 4096 one step,
-  512 four steps. Two seeds of one setting differ by up to 0.005. At equal work the steps and the
+  Seeds: three for two steps at 512, 1536, 2048 and three steps at 512; two for most others; one for 3072 and
+  4096 one step. Two seeds of one setting differ by up to 0.005. At equal work the steps and the
   width trade about evenly (3 x 1024 two steps, 143 M FLOPs: 1.3549; 3 x 1536 one step, 183 M: 1.3538).
 
 - Prior work with the same pattern on transformers: Miles (2026), "Weight-tied looped depth for data-constrained

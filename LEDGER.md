@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+1 Jan, 06:25. Rung 2 on 3 x 512 at 100 MB: three steps, seed 2: 1.3873 (two steps, seed 2: 1.3894); four steps,
+seed 1: 1.3859 (three, seed 1: 1.3862; two: 1.3884). Means over seeds: two steps 1.3882 (three seeds), three
+1.3863 (three seeds), four 1.3855 (two seeds): the third step adds 0.0019, the fourth 0.0008 (0.0004 on the two
+seeds that have both). Four steps on 3 x 1536, seed 0, at 31.6 MB: 1.4764 against 1.4777 for three.
+`local/ladder_rules.py` unchanged, 328 of 357 (89%). The freed GPUs took three steps on 4 x 1536, seed 1, and
+eight steps on 3 x 512, seed 2. Queued to 100 MB: three steps on 3 x 1024, seed 2, and on 3 x 2048, seed 2.
+
 1 Jan, 05:15 (research tick). Rung 2: three steps on 3 x 2048, seed 1, at 100 MB: 1.3311 (705.4 M FLOPs) against
 1.3344 for two steps on the same seed, 0.0033 ahead (seed 0: 1.3268 against 1.3303, 0.0035). Mean of two seeds
 1.3290 against 1.3322 for two steps (three seeds). This corrects the table of 31 Dec, which gave the third step
