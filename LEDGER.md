@@ -803,6 +803,10 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+31 Dec, 20:25. Rung 2, the window of 10 with two steps on 3 x 2048, seed 0, at 100 MB: 1.3432 (543.0 M FLOPs)
+against 1.3303 for the window of 20 on the same seed (503.3 M; seed 1 1.3344): behind by 0.013, as the curve
+of 13:15 said. The window of 10 stays closed.
+
 31 Dec, 18:25. Rung 2, three steps on 3 x 512, seed 1, at 100 MB: 1.3862 (57.4 M FLOPs; seed 0 1.3855; two
 steps 1.3867 / 1.3884 / 1.3894 on seeds 0, 1, 2; one step 1.3984): the third step is worth 0.001 to 0.002 at
 100 MB on both seeds. Eight steps on 3 x 512, seed 2, at 31.6 MB: 1.5084 (four 1.5080, three 1.5080, two
