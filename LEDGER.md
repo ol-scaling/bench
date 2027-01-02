@@ -803,6 +803,13 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+1 Jan, 20:25. Rung 2: four steps on 3 x 1024 (`c1024-fast-h20-lr2e-3-s2e4-norm-p4-a2e5-sh8`, 244.6 M FLOPs)
+at 100 MB: seed 0 1.3510, seed 1 1.3517, against 1.3518 for three steps (194.0 M) and 1.3551 for two on seed 0.
+The fourth step adds 0.0008 at this width as at 512 (0.0005): nothing past the third step. The freed GPUs took
+three steps on 4 x 1536 and four steps on 3 x 1024, both seed 2. New config, since layer and step gains added
+on 4 x 1536: three steps on 4 x 1024 (`c1024-l4-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8`), queued to 100 MB on
+seeds 0 and 1, with two steps on 4 x 2048, seed 2.
+
 1 Jan, 19:25. Rung 2: four steps on 3 x 512, seed 2, at 100 MB: 1.3870 (70.1 M FLOPs), against 1.3873 for
 three and 1.3894 for two on the same seed. Mean of three seeds: four 1.3860, three 1.3863. The freed GPU took
 two steps on 4 x 1536, seed 2. Queued to 100 MB: four steps on 3 x 1024, seed 2.

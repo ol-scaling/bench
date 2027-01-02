@@ -145,6 +145,7 @@ each loss by under 0.01 and between two widths.
 | 2 x 512, `lr2e-3-s2e4-norm`, two cell steps a token from 0.6 MB on, 28.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c512-l2-fast-h20-lr2e-3-s2e4-norm-p2-a2e5-sh8` | 1.8612 | 1.6665 | 1.4104 |
 | LSTM on tokens, 6 x 512, `lr2e-3-s2e4-norm`, one step, 66.8 M FLOPs (second cluster) | `rnn-bptt-lstm-vocab-graph-norm` `c512-l6-fast-h20-lr2e-3-s2e4-norm` | 1.9134 | 1.6809 | 1.3810 |
 | 3 x 1024, `lr2e-3-s2e4-norm`, three cell steps a token from 0.6 MB on, 194.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c1024-fast-h20-lr2e-3-s2e4-norm-p3-a2e5-sh8` | 1.8757 | 1.6509 | 1.3518 |
+| 3 x 1024, `lr2e-3-s2e4-norm`, four cell steps a token from 0.6 MB on, 244.6 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c1024-fast-h20-lr2e-3-s2e4-norm-p4-a2e5-sh8` | 1.8752 | 1.6498 | 1.3510 (seed 1: 1.3517) |
 | 3 x 2048, `s6e4-norm`, two cell steps a token from 0.6 MB on, 503.3 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c2048-fast-h20-s6e4-norm-p2-a2e5-sh8` | 1.9470 | 1.6734 | 1.3303 (seed 1: 1.3344) |
 | The same with a window of 10 tokens (`s12e4`), 543.0 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c2048-fast-h10-s12e4-norm-p2-a2e5-sh8` | 1.8812 | 1.6451 | 1.3432 |
 | 3 x 2048, `s6e4-norm`, three cell steps a token from 0.6 MB on, 705.2 M FLOPs | `rnn-bptt-lstm-vocab-graph-norm-ponder-late` `c2048-fast-h20-s6e4-norm-p3-a2e5-sh8` | 1.9456 | 1.6712 | 1.3268 (seed 1: 1.3311) |
