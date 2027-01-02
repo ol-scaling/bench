@@ -803,6 +803,12 @@ the second cluster): 1.3810, ahead of 4 x 512 one step by 0.0058, so six layers 
 (at 31.6 MB four led). Started on the second cluster: 4 x 512 one step, seed 1, to 100 MB, the control for the
 seed 1 loops on 4 x 512.
 
+2 Jan, 08:25. Rung 2: two steps on 4 x 2048 (`c2048-l4-fast-h20-s6e4-norm-p2-a2e5-sh8`, 700.0 M FLOPs), seed 0,
+at 100 MB: 1.3290, against 1.3303 for two steps on 3 x 2048 (503.3 M) and 1.3268 for three steps on 3 x 2048
+(705.2 M) on the same seed. The fourth layer adds 0.0013 here (0.006 at 1536, two seeds), and at equal FLOPs
+the third step beats the fourth layer by 0.002. One seed; seed 1 is at 40 MB. The freed GPU took three steps on
+4 x 1024, seed 0.
+
 1 Jan, 20:25. Rung 2: four steps on 3 x 1024 (`c1024-fast-h20-lr2e-3-s2e4-norm-p4-a2e5-sh8`, 244.6 M FLOPs)
 at 100 MB: seed 0 1.3510, seed 1 1.3517, against 1.3518 for three steps (194.0 M) and 1.3551 for two on seed 0.
 The fourth step adds 0.0008 at this width as at 512 (0.0005): nothing past the third step. The freed GPUs took
